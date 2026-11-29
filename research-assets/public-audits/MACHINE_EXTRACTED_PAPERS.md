@@ -10180,3 +10180,380 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1103/physrevapplied.13.064029 | Unclear | new X reading |
 | 10.1103/physrevmaterials.3.023001 | Out of scope | new X reading |
 | 10.1149/2.0241610jss | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-223-X12 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1002/jps.21348 | Unclear | new X reading |
+| 10.1007/s00216-023-04571-4 | Unclear | new X reading |
+| 10.1007/s00339-017-0785-9 | Out of scope | new X reading |
+| 10.1007/s00339-024-07360-7 | Unclear | new X reading |
+| 10.1007/s10008-018-4081-1 | Unclear | new X reading |
+| 10.1007/s10853-019-03520-w | Unclear | new X reading |
+| 10.1007/s10853-022-07654-2 | Out of scope | new X reading |
+| 10.1007/s10854-019-00814-2 | Out of scope | new X reading |
+| 10.1007/s10904-022-02225-z | Unclear | new X reading |
+| 10.1007/s11051-019-4490-9 | Unclear | new X reading |
+| 10.1007/s11581-018-2540-4 | Unclear | new X reading |
+| 10.1007/s13738-020-01924-z | Unclear | new X reading |
+| 10.1016/j.ab.2022.114710 | Unclear | new X reading |
+| 10.1016/j.ab.2023.115433 | Unclear | new X reading |
+| 10.1016/j.actamat.2010.03.025 | Out of scope | new X reading |
+| 10.1016/j.apcatb.2011.08.031 | Unclear | new X reading |
+| 10.1016/j.apcatb.2013.12.050 | Unclear | new X reading |
+| 10.1016/j.apcatb.2018.06.012 | Unclear | new X reading |
+| 10.1016/j.apcatb.2025.125690 | Unclear | new X reading |
+| 10.1016/j.apsusc.2004.04.014 | Unclear | new X reading |
+| 10.1016/j.apsusc.2011.06.162 | Out of scope | new X reading |
+| 10.1016/j.apsusc.2014.09.167 | Unclear | new X reading |
+| 10.1016/j.apsusc.2015.03.207 | Unclear | new X reading |
+| 10.1016/j.apsusc.2015.05.112 | Unclear | new X reading |
+| 10.1016/j.apsusc.2016.03.146 | Unclear | new X reading |
+| 10.1016/j.apsusc.2018.12.242 | Unclear | new X reading |
+| 10.1016/j.apsusc.2019.02.030 | Out of scope | new X reading |
+| 10.1016/j.apsusc.2019.144899 | Unclear | new X reading |
+| 10.1016/j.apsusc.2023.157483 | Unclear | new X reading |
+| 10.1016/j.apsusc.2023.159014 | Unclear | new X reading |
+| 10.1016/j.apsusc.2024.160491 | Unclear | new X reading |
+| 10.1016/j.apsusc.2024.161637 | Out of scope | new X reading |
+| 10.1016/j.biomaterials.2012.02.058 | Unclear | new X reading |
+| 10.1016/j.biomaterials.2014.03.062 | Unclear | new X reading |
+| 10.1016/j.bios.2008.08.006 | Unclear | new X reading |
+| 10.1016/j.bios.2009.05.008 | Unclear | new X reading |
+| 10.1016/j.bios.2010.08.021 | Unclear | new X reading |
+| 10.1016/j.bios.2012.04.008 | Unclear | new X reading |
+| 10.1016/j.bios.2013.05.038 | Unclear | new X reading |
+| 10.1016/j.bios.2013.09.034 | Unclear | new X reading |
+| 10.1016/j.bios.2015.12.084 | Unclear | new X reading |
+| 10.1016/j.bios.2016.01.079 | Unclear | new X reading |
+| 10.1016/j.bios.2019.111786 | Out of scope | new X reading |
+| 10.1016/j.bios.2023.115335 | Unclear | new X reading |
+| 10.1016/j.bios.2023.115580 | Unclear | new X reading |
+| 10.1016/j.bmcl.2005.08.030 | Unclear | new X reading |
+| 10.1016/j.cap.2006.01.036 | Out of scope | new X reading |
+| 10.1016/j.cap.2015.11.016 | Unclear | new X reading |
+| 10.1016/j.cap.2016.04.011 | Unclear | new X reading |
+| 10.1016/j.carbon.2011.03.041 | Unclear | new X reading |
+| 10.1016/j.carbon.2013.12.085 | Unclear | new X reading |
+| 10.1016/j.carbon.2016.09.038 | Unclear | new X reading |
+| 10.1016/j.carbon.2016.12.030 | Unclear | new X reading |
+| 10.1016/j.carbon.2017.01.090 | Unclear | new X reading |
+| 10.1016/j.carbon.2019.04.074 | Unclear | new X reading |
+| 10.1016/j.carbon.2022.07.071 | Unclear | new X reading |
+| 10.1016/j.carbon.2023.118095 | Unclear | new X reading |
+| 10.1016/j.carbon.2024.119396 | Unclear | new X reading |
+| 10.1016/j.carbon.2024.119667 | Unclear | new X reading |
+| 10.1016/j.cej.2013.07.007 | Unclear | new X reading |
+| 10.1016/j.cej.2018.01.030 | Unclear | new X reading |
+| 10.1016/j.cej.2018.03.075 | Unclear | new X reading |
+| 10.1016/j.cej.2019.122813 | Out of scope | new X reading |
+| 10.1016/j.cej.2019.123622 | Unclear | new X reading |
+| 10.1016/j.cej.2020.124119 | Unclear | new X reading |
+| 10.1016/j.cej.2020.124417 | Unclear | new X reading |
+| 10.1016/j.cej.2020.124877 | Out of scope | new X reading |
+| 10.1016/j.cej.2020.127978 | Unclear | new X reading |
+| 10.1016/j.cej.2022.137296 | Out of scope | new X reading |
+| 10.1016/j.cej.2023.142851 | Unclear | new X reading |
+| 10.1016/j.cej.2023.143005 | Unclear | new X reading |
+| 10.1016/j.cej.2024.150196 | Unclear | new X reading |
+| 10.1016/j.cej.2024.152121 | Unclear | new X reading |
+| 10.1016/j.cej.2024.152278 | Unclear | new X reading |
+| 10.1016/j.cej.2024.153553 | Unclear | new X reading |
+| 10.1016/j.cej.2024.158191 | Unclear | new X reading |
+| 10.1016/j.cej.2025.161440 | Unclear | new X reading |
+| 10.1016/j.cep.2019.04.017 | Thin | new X reading |
+| 10.1016/j.chphi.2024.100631 | Unclear | new X reading |
+| 10.1016/j.cjac.2023.100257 | Unclear | new X reading |
+| 10.1016/j.colsurfa.2008.04.018 | Unclear | new X reading |
+| 10.1016/j.colsurfa.2009.01.013 | Unclear | new X reading |
+| 10.1016/j.colsurfa.2011.04.028 | Unclear | new X reading |
+| 10.1016/j.colsurfa.2020.125370 | Unclear | new X reading |
+| 10.1016/j.colsurfb.2015.09.004 | Unclear | new X reading |
+| 10.1016/j.colsurfb.2015.10.050 | Unclear | new X reading |
+| 10.1016/j.cplett.2005.10.085 | Unclear | new X reading |
+| 10.1016/j.cplett.2007.03.043 | Unclear | new X reading |
+| 10.1016/j.cplett.2010.03.041 | Unclear | new X reading |
+| 10.1016/j.cplett.2014.10.059 | Unclear | new X reading |
+| 10.1016/j.diamond.2016.07.008 | Unclear | new X reading |
+| 10.1016/j.dyepig.2022.110116 | Unclear | new X reading |
+| 10.1016/j.electacta.2010.10.050 | Unclear | new X reading |
+| 10.1016/j.electacta.2012.07.120 | Unclear | new X reading |
+| 10.1016/j.electacta.2013.12.168 | Unclear | new X reading |
+| 10.1016/j.electacta.2015.01.042 | Out of scope | new X reading |
+| 10.1016/j.electacta.2015.09.108 | Out of scope | new X reading |
+| 10.1016/j.electacta.2017.01.084 | Unclear | new X reading |
+| 10.1016/j.electacta.2017.07.179 | Out of scope | new X reading |
+| 10.1016/j.electacta.2017.08.075 | Unclear | new X reading |
+| 10.1016/j.electacta.2018.05.143 | Unclear | new X reading |
+| 10.1016/j.eurpolymj.2024.113194 | Out of scope | new X reading |
+| 10.1016/j.foodcont.2022.109474 | Unclear | new X reading |
+| 10.1016/j.heliyon.2019.e01596 | Unclear | new X reading |
+| 10.1016/j.ijbiomac.2023.125157 | Unclear | new X reading |
+| 10.1016/j.ijhydene.2014.11.070 | Unclear | new X reading |
+| 10.1016/j.ijhydene.2023.08.012 | Unclear | new X reading |
+| 10.1016/j.ijhydene.2025.150698 | Unclear | new X reading |
+| 10.1016/j.jallcom.2011.07.095 | Unclear | new X reading |
+| 10.1016/j.jallcom.2012.05.106 | Unclear | new X reading |
+| 10.1016/j.jallcom.2014.04.082 | Unclear | new X reading |
+| 10.1016/j.jallcom.2015.01.033 | Unclear | new X reading |
+| 10.1016/j.jallcom.2015.07.164 | Out of scope | new X reading |
+| 10.1016/j.jallcom.2015.09.272 | Unclear | new X reading |
+| 10.1016/j.jallcom.2015.11.211 | Unclear | new X reading |
+| 10.1016/j.jallcom.2016.03.136 | Unclear | new X reading |
+| 10.1016/j.jallcom.2016.06.065 | Unclear | new X reading |
+| 10.1016/j.jallcom.2016.07.275 | Unclear | new X reading |
+| 10.1016/j.jallcom.2016.12.408 | Unclear | new X reading |
+| 10.1016/j.jallcom.2018.06.211 | Unclear | new X reading |
+| 10.1016/j.jallcom.2018.07.368 | Unclear | new X reading |
+| 10.1016/j.jallcom.2019.04.111 | Unclear | new X reading |
+| 10.1016/j.jallcom.2020.155386 | Unclear | new X reading |
+| 10.1016/j.jallcom.2023.170702 | Unclear | new X reading |
+| 10.1016/j.jallcom.2024.173436 | Unclear | new X reading |
+| 10.1016/j.jallcom.2024.176404 | Unclear | new X reading |
+| 10.1016/j.jallcom.2024.177664 | Unclear | new X reading |
+| 10.1016/j.jallcom.2025.181985 | Unclear | new X reading |
+| 10.1016/j.jcat.2017.09.019 | Unclear | new X reading |
+| 10.1016/j.jcis.2010.12.075 | Unclear | new X reading |
+| 10.1016/j.jcis.2013.02.047 | Unclear | new X reading |
+| 10.1016/j.jcis.2016.01.070 | Unclear | new X reading |
+| 10.1016/j.jcis.2016.08.042 | Out of scope | new X reading |
+| 10.1016/j.jcis.2018.02.064 | Unclear | new X reading |
+| 10.1016/j.jcis.2018.07.015 | Unclear | new X reading |
+| 10.1016/j.jcis.2018.12.037 | Unclear | new X reading |
+| 10.1016/j.jcis.2020.01.006 | Unclear | new X reading |
+| 10.1016/j.jcis.2023.07.144 | Unclear | new X reading |
+| 10.1016/j.jcis.2024.01.015 | Unclear | new X reading |
+| 10.1016/j.jconrel.2007.10.007 | Thin | new X reading |
+| 10.1016/j.jcrysgro.2003.10.061 | Unclear | new X reading |
+| 10.1016/j.jcrysgro.2004.05.029 | Unclear | new X reading |
+| 10.1016/j.jcrysgro.2004.11.368 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2004.12.056 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2005.09.025 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2006.09.014 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2006.11.176 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2010.09.079 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2010.11.069 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2011.01.067 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2012.11.006 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2013.02.004 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2015.09.023 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2016.09.033 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2018.03.010 | Unclear | new X reading |
+| 10.1016/j.jcrysgro.2019.02.033 | Unclear | new X reading |
+| 10.1016/j.jcrysgro.2024.128016 | Out of scope | new X reading |
+| 10.1016/j.jelechem.2010.03.006 | Unclear | new X reading |
+| 10.1016/j.jiec.2023.11.055 | Unclear | new X reading |
+| 10.1016/j.jiec.2024.01.002 | Unclear | new X reading |
+| 10.1016/j.jnoncrysol.2006.03.085 | Unclear | new X reading |
+| 10.1016/j.jpcs.2006.05.053 | Unclear | new X reading |
+| 10.1016/j.jpcs.2007.07.112 | Out of scope | new X reading |
+| 10.1016/j.jphotobiol.2012.12.005 | Unclear | new X reading |
+| 10.1016/j.jphotobiol.2016.03.010 | Unclear | new X reading |
+| 10.1016/j.jphotochem.2010.09.020 | Unclear | new X reading |
+| 10.1016/j.jphotochem.2018.04.021 | Unclear | new X reading |
+| 10.1016/j.jpowsour.2015.11.062 | Unclear | new X reading |
+| 10.1016/j.jpowsour.2016.07.085 | Unclear | new X reading |
+| 10.1016/j.jpowsour.2016.12.118 | Out of scope | new X reading |
+| 10.1016/j.jpowsour.2018.09.056 | Out of scope | new X reading |
+| 10.1016/j.jpowsour.2019.227341 | Unclear | new X reading |
+| 10.1016/j.jpowsour.2021.230946 | Unclear | new X reading |
+| 10.1016/j.jssc.2008.01.005 | Unclear | new X reading |
+| 10.1016/j.materresbull.2005.06.014 | Thin | new X reading |
+| 10.1016/j.materresbull.2010.06.037 | Unclear | new X reading |
+| 10.1016/j.materresbull.2010.11.027 | Unclear | new X reading |
+| 10.1016/j.materresbull.2012.10.052 | Unclear | new X reading |
+| 10.1016/j.materresbull.2015.04.034 | Unclear | new X reading |
+| 10.1016/j.materresbull.2015.07.036 | Unclear | new X reading |
+| 10.1016/j.materresbull.2018.01.017 | Unclear | new X reading |
+| 10.1016/j.matpr.2020.01.082 | Unclear | new X reading |
+| 10.1016/j.mcat.2018.10.009 | Unclear | new X reading |
+| 10.1016/j.mex.2020.101022 | Unclear | new X reading |
+| 10.1016/j.molliq.2018.03.129 | Unclear | new X reading |
+| 10.1016/j.mseb.2005.08.115 | Unclear | new X reading |
+| 10.1016/j.mseb.2007.07.008 | Unclear | new X reading |
+| 10.1016/j.mseb.2008.11.014 | Out of scope | new X reading |
+| 10.1016/j.mseb.2010.05.014 | Unclear | new X reading |
+| 10.1016/j.mseb.2013.06.015 | Unclear | new X reading |
+| 10.1016/j.mseb.2013.11.023 | Unclear | new X reading |
+| 10.1016/j.mseb.2017.07.005 | Unclear | new X reading |
+| 10.1016/j.msec.2021.112132 | Unclear | new X reading |
+| 10.1016/j.nanoen.2016.09.033 | Unclear | new X reading |
+| 10.1016/j.nanoen.2019.104298 | Unclear | new X reading |
+| 10.1016/j.nanoen.2025.110672 | Unclear | new X reading |
+| 10.1016/j.nxmate.2025.100634 | Unclear | new X reading |
+| 10.1016/j.optcom.2010.10.005 | Unclear | new X reading |
+| 10.1016/j.optcom.2011.05.004 | Unclear | new X reading |
+| 10.1016/j.optcom.2017.06.083 | Unclear | new X reading |
+| 10.1016/j.optmat.2012.06.013 | Out of scope | new X reading |
+| 10.1016/j.optmat.2013.11.024 | Out of scope | new X reading |
+| 10.1016/j.optmat.2018.03.045 | Unclear | new X reading |
+| 10.1016/j.optmat.2019.03.042 | Unclear | new X reading |
+| 10.1016/j.optmat.2019.109516 | Unclear | new X reading |
+| 10.1016/j.orgel.2016.01.009 | Unclear | new X reading |
+| 10.1016/j.orgel.2017.11.024 | Unclear | new X reading |
+| 10.1016/j.physb.2004.01.120 | Out of scope | new X reading |
+| 10.1016/j.physb.2005.12.211 | Out of scope | new X reading |
+| 10.1016/j.physe.2003.11.037 | Unclear | new X reading |
+| 10.1016/j.physe.2003.11.199 | Out of scope | new X reading |
+| 10.1016/j.physe.2003.12.126 | Out of scope | new X reading |
+| 10.1016/j.physe.2004.01.020 | Out of scope | new X reading |
+| 10.1016/j.physe.2004.06.026 | Unclear | new X reading |
+| 10.1016/j.physe.2005.12.034 | Unclear | new X reading |
+| 10.1016/j.physe.2005.12.067 | Out of scope | new X reading |
+| 10.1016/j.physe.2009.11.141 | Unclear | new X reading |
+| 10.1016/j.physe.2010.01.038 | Out of scope | new X reading |
+| 10.1016/j.physe.2010.05.023 | Out of scope | new X reading |
+| 10.1016/j.physe.2015.10.008 | Unclear | new X reading |
+| 10.1016/j.physe.2018.06.010 | Unclear | new X reading |
+| 10.1016/j.physe.2019.113708 | Unclear | new X reading |
+| 10.1016/j.progsolidstchem.2005.11.041 | Unclear | new X reading |
+| 10.1016/j.rineng.2024.101973 | Unclear | new X reading |
+| 10.1016/j.rinp.2021.104224 | Unclear | new X reading |
+| 10.1016/j.saa.2015.01.110 | Unclear | new X reading |
+| 10.1016/j.saa.2018.08.006 | Unclear | new X reading |
+| 10.1016/j.saa.2021.120442 | Unclear | new X reading |
+| 10.1016/j.saa.2023.122833 | Unclear | new X reading |
+| 10.1016/j.saa.2023.123290 | Unclear | new X reading |
+| 10.1016/j.saa.2024.124285 | Thin | new X reading |
+| 10.1016/j.saa.2024.124878 | Thin | new X reading |
+| 10.1016/j.saa.2024.125041 | Unclear | new X reading |
+| 10.1016/j.saa.2024.125048 | Unclear | new X reading |
+| 10.1016/j.saa.2024.125555 | Unclear | new X reading |
+| 10.1016/j.saa.2025.125758 | Unclear | new X reading |
+| 10.1016/j.snb.2009.09.049 | Unclear | new X reading |
+| 10.1016/j.snb.2011.03.019 | Unclear | new X reading |
+| 10.1016/j.snb.2013.05.015 | Unclear | new X reading |
+| 10.1016/j.snb.2014.06.133 | Unclear | new X reading |
+| 10.1016/j.snb.2016.11.044 | Unclear | new X reading |
+| 10.1016/j.snb.2016.12.048 | Unclear | new X reading |
+| 10.1016/j.snb.2017.02.062 | Unclear | new X reading |
+| 10.1016/j.snb.2017.07.033 | Unclear | new X reading |
+| 10.1016/j.snb.2017.07.046 | Unclear | new X reading |
+| 10.1016/j.snb.2017.08.140 | Unclear | new X reading |
+| 10.1016/j.snb.2017.09.009 | Unclear | new X reading |
+| 10.1016/j.snb.2018.10.026 | Unclear | new X reading |
+| 10.1016/j.snb.2018.12.135 | Unclear | new X reading |
+| 10.1016/j.snb.2019.126698 | Unclear | new X reading |
+| 10.1016/j.snb.2019.127161 | Unclear | new X reading |
+| 10.1016/j.snb.2019.127222 | Unclear | new X reading |
+| 10.1016/j.snb.2020.128131 | Unclear | new X reading |
+| 10.1016/j.snb.2022.133235 | Unclear | new X reading |
+| 10.1016/j.snb.2023.134399 | Unclear | new X reading |
+| 10.1016/j.snb.2023.134750 | Unclear | new X reading |
+| 10.1016/j.snb.2023.135024 | Unclear | new X reading |
+| 10.1016/j.snb.2023.135038 | Unclear | new X reading |
+| 10.1016/j.snb.2023.135096 | Unclear | new X reading |
+| 10.1016/j.snb.2024.136040 | Unclear | new X reading |
+| 10.1016/j.solener.2020.01.010 | Unclear | new X reading |
+| 10.1016/j.ssc.2006.04.020 | Unclear | new X reading |
+| 10.1016/j.ssc.2009.04.047 | Unclear | new X reading |
+| 10.1016/j.susc.2014.03.013 | Out of scope | new X reading |
+| 10.1016/j.synthmet.2015.02.012 | Unclear | new X reading |
+| 10.1016/j.synthmet.2017.07.006 | Unclear | new X reading |
+| 10.1016/j.synthmet.2024.117704 | Unclear | new X reading |
+| 10.1016/j.talanta.2008.05.029 | Unclear | new X reading |
+| 10.1016/j.talanta.2009.09.014 | Unclear | new X reading |
+| 10.1016/j.talanta.2011.02.041 | Unclear | new X reading |
+| 10.1016/j.talanta.2013.06.053 | Unclear | new X reading |
+| 10.1016/j.talanta.2015.07.025 | Unclear | new X reading |
+| 10.1016/j.talanta.2017.01.031 | Thin | new X reading |
+| 10.1016/j.tsf.2005.07.357 | Unclear | new X reading |
+| 10.1016/j.tsf.2006.02.015 | Unclear | new X reading |
+| 10.1016/j.tsf.2015.02.057 | Unclear | new X reading |
+| 10.1016/j.tsf.2016.05.033 | Unclear | new X reading |
+| 10.1016/j.tsf.2016.11.032 | Out of scope | new X reading |
+| 10.1016/j.tsf.2022.139218 | Unclear | new X reading |
+| 10.1016/j.ultramic.2011.03.018 | Out of scope | new X reading |
+| 10.1016/j.watres.2023.120846 | Unclear | new X reading |
+| 10.1016/j.watres.2025.124254 | Unclear | new X reading |
+| 10.1016/s0021-9797(02)00237-0 | Unclear | new X reading |
+| 10.1016/s0022-0248(02)02309-6 | Out of scope | new X reading |
+| 10.1016/s0022-0248(02)02472-7 | Out of scope | new X reading |
+| 10.1038/lsa.2016.255 | Unclear | new X reading |
+| 10.1038/ncomms1746 | Out of scope | new X reading |
+| 10.1038/ncomms4316 | Unclear | new X reading |
+| 10.1038/ncomms8767 | Unclear | new X reading |
+| 10.1038/nphoton.2013.41 | Unclear | new X reading |
+| 10.1038/s41467-017-00591-8 | Unclear | new X reading |
+| 10.1038/s41467-021-26705-x | Unclear | new X reading |
+| 10.1038/s41467-024-54413-9 | Unclear | new X reading |
+| 10.1038/s41528-019-0059-z | Unclear | new X reading |
+| 10.1038/s41557-024-01477-1 | Unclear | new X reading |
+| 10.1038/s41563-017-0008-y | Unclear | new X reading |
+| 10.1038/s41565-025-01858-8 | Unclear | new X reading |
+| 10.1038/s41586-018-0375-9 | Unclear | new X reading |
+| 10.1038/s41598-018-36044-5 | Unclear | new X reading |
+| 10.1038/s41598-019-40433-9 | Unclear | new X reading |
+| 10.1038/s41598-019-51048-5 | Unclear | new X reading |
+| 10.1038/s41598-020-80438-3 | Unclear | new X reading |
+| 10.1038/s41598-022-24829-8 | Unclear | new X reading |
+| 10.1038/s41598-023-33652-8 | Unclear | new X reading |
+| 10.1038/s41928-018-0180-3 | Unclear | new X reading |
+| 10.1038/s42004-019-0166-8 | Unclear | new X reading |
+| 10.1038/s43246-024-00501-8 | Unclear | new X reading |
+| 10.1038/srep10883 | Unclear | new X reading |
+| 10.1038/srep22659 | Unclear | new X reading |
+| 10.1038/srep24732 | Unclear | new X reading |
+| 10.1038/srep26656 | Out of scope | new X reading |
+| 10.1039/c5ra00902b | Unclear | new X reading |
+| 10.1039/c5ra05365j | Unclear | new X reading |
+| 10.1039/c5ra07310c | Thin | new X reading |
+| 10.1039/c5ta04573h | Unclear | new X reading |
+| 10.1039/c6ra04167a | Unclear | new X reading |
+| 10.1039/c6ra14901d | Out of scope | new X reading |
+| 10.1039/c6ra17850b | Unclear | new X reading |
+| 10.1039/c6ra19636e | Unclear | new X reading |
+| 10.1039/c6ra24971j | Unclear | new X reading |
+| 10.1039/c6ra26048a | Unclear | new X reading |
+| 10.1039/c7ra00307b | Unclear | new X reading |
+| 10.1039/c7ra04640e | Unclear | new X reading |
+| 10.1039/c7ra11945c | Unclear | new X reading |
+| 10.1039/c7ra12252g | Unclear | new X reading |
+| 10.1039/c8na00224j | Unclear | new X reading |
+| 10.1039/c8nj04919j | Out of scope | new X reading |
+| 10.1039/c8ra08182d | Out of scope | new X reading |
+| 10.1039/c8ta00076j | Unclear | new X reading |
+| 10.1039/c8tb03103g | Unclear | new X reading |
+| 10.1039/c9na00181f | Unclear | new X reading |
+| 10.1039/c9nj02291k | Unclear | new X reading |
+| 10.1039/c9ra00168a | Unclear | new X reading |
+| 10.1039/c9ra08477k | Thin | new X reading |
+| 10.1039/c9ra09019c | Unclear | new X reading |
+| 10.1039/c9ra10635a | Unclear | new X reading |
+| 10.1039/d0na00829j | Unclear | new X reading |
+| 10.1039/d0ra05693f | Unclear | new X reading |
+| 10.1039/d0ra06107g | Unclear | new X reading |
+| 10.1039/d0ra10258j | Unclear | new X reading |
+| 10.1039/d1nh00638j | Unclear | new X reading |
+| 10.1039/d1ra08148a | Unclear | new X reading |
+| 10.1039/d1ra08219a | Unclear | new X reading |
+| 10.1039/d1ta01281a | Out of scope | new X reading |
+| 10.1039/d2ra02834d | Unclear | new X reading |
+| 10.1039/d2ra05759j | Unclear | new X reading |
+| 10.1039/d3ay00421j | Unclear | new X reading |
+| 10.1039/d3ay00591g | Unclear | new X reading |
+| 10.1039/d3cc05231a | Out of scope | new X reading |
+| 10.1039/d3cp04768g | Unclear | new X reading |
+| 10.1039/d3nj02474a | Unclear | new X reading |
+| 10.1039/d3ta04656g | Out of scope | new X reading |
+| 10.1039/d3ta05705d | Unclear | new X reading |
+| 10.1039/d3tc02564k | Unclear | new X reading |
+| 10.1039/d3tc03072e | Out of scope | new X reading |
+| 10.1039/d4ay00909f | Unclear | new X reading |
+| 10.1039/d4dt02186j | Out of scope | new X reading |
+| 10.1039/d4nj04171b | Unclear | new X reading |
+| 10.1039/d4qm00903g | Unclear | new X reading |
+| 10.1039/d4ra05655h | Unclear | new X reading |
+| 10.1039/d4tc01064g | Out of scope | new X reading |
+| 10.1039/d4tc03659j | Unclear | new X reading |
+| 10.1039/d4tc04405c | Unclear | new X reading |
+| 10.1039/d5ay01524c | Unclear | new X reading |
+| 10.1039/d5tc03150h | Unclear | new X reading |
+| 10.1103/physrevb.103.245309 | Unclear | new X reading |
+| 10.1149/2.0531609jes | Unclear | new X reading |
+| 10.1186/s11671-017-1938-7 | Unclear | new X reading |
+| 10.1186/s40543-020-00208-8 | Unclear | new X reading |
