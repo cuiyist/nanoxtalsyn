@@ -6,6 +6,7 @@ import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {isEquipment} from '../../recipe-atlas/static/reader-utils.mjs';
 
 export const TARGET_SCHEMA = 'mattersyn-method-family-targets/2';
 export const LEGACY_TARGET_SCHEMA = 'mattersyn-method-family-targets/1';
@@ -186,7 +187,66 @@ async function downloadPin(context, page, recordID) {
   assert(href); const url = new URL(href, page.url());
   assert(url.pathname.endsWith('/data/records/' + recordID + '.json'), 'Download JSON changed destination');
   const response = await context.request.get(url.href); assert.equal(response.status(), 200); const raw = await response.body();
-  return {bytes: raw.length, sha256: sha(raw)};
+  return {raw, pin:{bytes: raw.length, sha256: sha(raw)}};
+}
+// Independent denominator: the hash-checked download, not the new CSS class.
+// Option/product cards have no primary material ID but must still satisfy the
+// same layout checks. These pinned benchmark targets are positive cases.
+export function checkPrecursorCoverage(record,cards){
+  const ids=record.materials.filter(m=>!isEquipment(m)).map(m=>m.id);
+  assert(ids.length>0 && ids.every(id=>typeof id==='string' && id.length>0),'expected primary precursors');
+  assert.equal(new Set(ids).size,ids.length,'duplicate primary precursor ID');
+  assert.deepEqual(cards.filter(c=>c.id!==null).map(c=>c.id).sort(),ids.sort(),'rendered primary precursor IDs');
+  assert(cards.every(c=>c.aligned===true),'unaligned precursor card');
+}
+
+export async function checkRenderedPrecursors(page,record){
+  const chemicals=page.locator('#precursors .reader-chemical');
+  checkPrecursorCoverage(record,await chemicals.evaluateAll(nodes=>nodes.map(c=>({
+    id:c.getAttribute('data-material-id'),aligned:c.classList.contains('reader-aligned-chemical')
+  }))));
+  for(const card of await chemicals.all()){
+    assert.equal(await card.locator('.reader-chemical-art').count(),1);
+    assert.equal(await card.locator(':scope > .molecule-link').count(),1);
+    assert.equal(await card.locator('.reader-formula').filter({hasText:'Not reported'}).count(),0);
+  }
+}
+
+// Exercise keyboard input on the actual sticky strip; checking the CSS
+// position or focusability alone cannot detect a partially clipped label.
+export async function checkMobileSectionNav(page,recordID){
+  const nav=page.locator('nav.reader-nav'),links=nav.locator('.reader-nav-links a:visible');
+  await page.locator('.reader-nav-boundary').evaluate(e=>window.scrollBy(0,e.getBoundingClientRect().bottom+80));
+  await page.waitForSelector('nav.reader-nav.is-stuck');
+  const ids=await links.evaluateAll(nodes=>nodes.map(e=>e.hash));
+  assert(ids.length>=2 && new Set(ids).size===ids.length);
+  async function visibleFocus(id){
+    await page.waitForFunction(id=>{
+      const a=document.activeElement,n=a?.closest('nav.reader-nav.is-stuck');
+      if(!n || a.hash!==id || !a.parentElement.matches('.reader-nav-links'))return false;
+      const r=a.getBoundingClientRect(),s=a.parentElement.getBoundingClientRect();
+      return Math.abs(n.getBoundingClientRect().top)<=2 && r.width>0 && r.height>0 &&
+        r.left>=s.left-1 && r.right<=s.right+1 && r.top>=s.top-1 && r.bottom<=s.bottom+1 &&
+        a.scrollWidth<=a.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth+1;
+    },id,{timeout:4000});
+  }
+  await links.first().focus();await visibleFocus(ids[0]);
+  for(const id of ids.slice(1)){await page.keyboard.press('Tab');await visibleFocus(id);}
+  for(const id of ids.slice(0,-1).reverse()){await page.keyboard.press('Shift+Tab');await visibleFocus(id);}
+  // At the very first section scroll-margin may legitimately put the boundary
+  // back below the viewport top. Exercise a deeper fragment for the pinned check.
+  const deep=ids[1];await page.keyboard.press('Tab');await visibleFocus(deep);
+  async function fragmentClear(){
+    await page.waitForFunction(id=>{
+      const target=document.getElementById(id.slice(1)),n=document.querySelector('nav.reader-nav.is-stuck');
+      if(location.hash!==id || !target || target.hidden || !n)return false;
+      const r=target.getBoundingClientRect(),s=n.getBoundingClientRect();
+      return Math.abs(s.top)<=2 && r.top>=s.bottom-1 && r.top<innerHeight;
+    },deep,{timeout:5000});
+  }
+  await page.keyboard.press('Enter');await fragmentClear();
+  await page.reload({waitUntil:'domcontentloaded'});await waitRecord(page,recordID);await fragmentClear();
+  return {visible_links:ids.length,forward_and_reverse:true,enter_and_direct_fragment:true};
 }
 async function waitRecord(page, recordID) {
   await page.waitForFunction(rid => document.querySelector('main')?.dataset.readerReady === rid, recordID, {timeout: 60000});
@@ -201,7 +261,8 @@ async function visit(browser, args, target, viewport) {
     await waitRecord(page, target.default_record_id);
     const root = page.locator('.reader-method-families').first();
     await root.waitFor({state: 'visible'}); await root.scrollIntoViewIfNeeded();
-    row.download_json = await downloadPin(context, page, target.default_record_id);
+    const download=await downloadPin(context,page,target.default_record_id);
+    row.download_json=download.pin;
     assert.equal(row.download_json.bytes, target.record_json_bytes); assert.equal(row.download_json.sha256, target.record_json_sha256);
     const materialResponse = await context.request.get(new URL('data/materials/' + target.material_id + '.json', args.base.endsWith('/') ? args.base : args.base + '/').href);
     assert.equal(materialResponse.status(), 200); const material = await materialResponse.json(), groups = checkFamilyMetadata(material.method_families, material.records, target);
@@ -209,6 +270,22 @@ async function visit(browser, args, target, viewport) {
     row.metrics = await root.evaluate(methodListMetrics); checkMethodListMetrics(row.metrics, target, groups,{phase:args.phase,previewPolicy:args.previewPolicy});
     const initialMask=previewCardMask(groups,args.previewPolicy),initialCount=initialMask.flat().filter(Boolean).length;
     if (args.phase === 'after') {
+      // WEB1: verify the new locations without dropping any of the legacy navigation probes.
+      const info=page.locator('article.reader-method-info'), nav=page.locator('nav.reader-nav');
+      assert.equal(await root.locator('h2 .reader-family-toggle').count(),1);
+      assert(await info.locator('h2.reader-recipe-title').isVisible());
+      assert(await info.locator('.reader-switch a.reader-download').isVisible());
+      assert.equal(await info.locator('.reader-card-navigation button').count(),2);
+      assert.equal(await nav.locator('.reader-selected-recipe button').count(),2);
+      assert.equal(await nav.locator('.reader-nav-links a[href="#precursors"]').count(),1);
+      assert.equal(await page.getByRole('button',{name:'Change method',exact:true}).count(),0);
+      assert.equal(await nav.evaluate(n=>getComputedStyle(n).position),'sticky');
+      assert.notEqual(await info.evaluate(n=>getComputedStyle(n).position),'sticky');
+      const record=JSON.parse(download.raw);assert.equal(record.record_id,target.default_record_id);
+      await checkRenderedPrecursors(page,record);
+      if(viewport.width<=700 && target.material_id===MATERIALS.ZnS){
+        row.keyboard_sections=await checkMobileSectionNav(page,target.default_record_id);
+      }
       if (target.paper_card_count>initialCount) {
         const toggle=root.locator('.reader-family-toggle');assert.equal(await toggle.getAttribute('aria-expanded'),'false');await toggle.click();
         assert.equal(await toggle.getAttribute('aria-expanded'),'true');

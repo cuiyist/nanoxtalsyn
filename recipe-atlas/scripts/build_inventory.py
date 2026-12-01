@@ -73,10 +73,19 @@ def main():
     (ROOT/'dist/inventory.html').write_text(page,encoding='utf-8',newline='\n')
     # Generated homepage summary is replaced, never accumulated on rebuild.
     home = ROOT/'dist/index.html';text=home.read_text(encoding='utf-8')
-    text=re.sub(r'<!--inventory-summary-start-->.*?<!--inventory-summary-end-->','',text,flags=re.S)
-    snippet='<!--inventory-summary-start--><section class="inventory-overview" aria-label="Website source coverage and published collection">'+cards+'<p>'+link('Materials and recipes: view the inventory →','inventory.html')+'</p></section><!--inventory-summary-end-->'
-    text=text.replace('<div class="element-controls">',snippet+'<div class="element-controls">',1)
-    home.write_text(text,encoding='utf-8',newline='\n')
+    home.write_text(home_inventory_link(text),encoding='utf-8',newline='\n')
     print(f"Inventory reconciled: {summary['local_paper_groups_indexed']:,} paper groups; {summary['direct_synthesis_target_systems']} direct systems; {summary['synthesis_route_variant_records']} routes; unknown full-corpus totals preserved.")
+
+def home_inventory_link(text):
+    text=re.sub(r'<!--inventory-summary-start-->.*?<!--inventory-summary-end-->','',text,flags=re.S)
+    anchor='<div class="element-controls">'
+    if text.count(anchor)!=1:
+        raise ValueError('Homepage element-controls anchor missing or duplicated')
+    snippet=('<!--inventory-summary-start--><section class="inventory-link" '
+             'aria-label="Website source coverage and published collection"><p>'
+             +link('Materials and recipes: view the inventory →','inventory.html')
+             +'</p></section><!--inventory-summary-end-->')
+    return text.replace(anchor,snippet+anchor,1)
+
 
 if __name__=='__main__': main()

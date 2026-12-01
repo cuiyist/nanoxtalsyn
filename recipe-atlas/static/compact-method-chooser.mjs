@@ -1,5 +1,5 @@
 // O integration: project prebuilt families without changing recipe metadata.
-import {mountCompactMethodPicker} from './compact-method-dom.mjs?v=0.49.0';
+import {mountCompactMethodPicker} from './compact-method-dom.mjs?v=0.53.0';
 
 export function completeChooserGroups(groups,records,baseTitle){
   if(groups)return groups;

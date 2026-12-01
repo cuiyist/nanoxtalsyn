@@ -20,9 +20,10 @@ HTML_FILES=['static/index.html','static/library.html','static/paper.html',
 
 
 class Head(HTMLParser):
-    def __init__(self):super().__init__();self.icons=[];self.in_head=False;self.in_title=False;self.title=''
+    def __init__(self):super().__init__();self.icons=[];self.module_scripts=[];self.in_head=False;self.in_title=False;self.title=''
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='script' and a.get('type')=='module':self.module_scripts.append(a.get('src'))
         if tag=='head':self.in_head=True
         if tag=='title'and self.in_head:self.in_title=True
         if tag=='link'and a.get('rel')=='icon':self.icons.append(a.get('href'))
@@ -79,7 +80,7 @@ class VisibleBrandingTests(unittest.TestCase):
         value=f['shell']('Material','<p>Unchanged body</p>','material-hub.mjs')
         h=self.assertNIcon(value);self.assertEqual(h.title,'Material · '+BRAND)
         self.assertIn('<p>Unchanged body</p>',value)
-        self.assertIn('material-hub.mjs?v=0.52.0',value)
+        self.assertEqual(h.module_scripts,['material-hub.mjs?v=0.53.0'])
 
     def test_review_scope_display_changes_no_record_value(self):
         path=ROOT/'scripts/build_dataset.py';tree=ast.parse(path.read_text(encoding='utf-8'))

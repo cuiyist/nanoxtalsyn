@@ -3,9 +3,21 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {checkPrecursorCoverage} from './method-families-check.mjs';
 import {TARGET_SCHEMA, LEGACY_TARGET_SCHEMA, J_PREVIEW_POLICY, LEGACY_PREVIEW_POLICY, previewCardMask, FAMILY_SCHEMA, MATERIALS, VIEWPORTS, validateTargets, targetURL, stableJSON, checkFamilyMetadata, checkMethodListMetrics, argumentsFor, beforeTargetsFromProtocolSnapshot, methodListMetrics} from './method-families-check.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
+test('primary precursor coverage cannot disappear with the alignment selector',()=>{
+  const record={materials:[{id:'a',role:'reagent'},{id:'b',role:'reagent'},{id:'tool',role:'apparatus'}]};
+  const cards=[{id:'b',aligned:true},{id:null,aligned:true},{id:'a',aligned:true}];
+  checkPrecursorCoverage(record,cards);
+  assert.throws(()=>checkPrecursorCoverage(record,[]),/primary precursor IDs/);
+  assert.throws(()=>checkPrecursorCoverage(record,cards.map(c=>({...c,aligned:false}))),/unaligned/);
+  assert.throws(()=>checkPrecursorCoverage(record,cards.slice(1)),/primary precursor IDs/);
+  assert.throws(()=>checkPrecursorCoverage(record,[cards[0],cards[0]]),/primary precursor IDs/);
+  assert.throws(()=>checkPrecursorCoverage(record,cards.map(c=>c.id===null?{...c,aligned:false}:c)),/unaligned/);
+  assert.throws(()=>checkPrecursorCoverage({materials:[]},[]),/expected primary precursors/);
+});
 function groups() {return {schema: FAMILY_SCHEMA, default_record_id: 'r1', families: [{id: 'f', kind: 'synthesis', label: 'Own route - own source', paper_count: 1, papers: [{citation: 'Alpha et al. (2000)', record_ids: ['r1','r2']}]}]};}
 function targets(phase = 'after') {return {schema: TARGET_SCHEMA, phase, preview_policy:phase==='before'?LEGACY_PREVIEW_POLICY:J_PREVIEW_POLICY, targets: Object.entries(MATERIALS).map(([formula, material_id]) => ({id: 'method-list-' + formula.toLowerCase(), formula, material_id, route: formula === 'CdSe' ? 'cdse.html' : 'material.html?id=' + material_id, default_record_id: 'r1', record_json_bytes: 100, record_json_sha256: 'a'.repeat(64), ...{family_metadata_sha256: sha(stableJSON(groups())), family_count: 1, paper_card_count: 1, first_family_id: 'f', first_family_papers: 1}}))};}
 const rows = ['r1','r2'].map(record_id => ({record_id, is_synthesis_route: true, collection: 'reviewed_literature'}));

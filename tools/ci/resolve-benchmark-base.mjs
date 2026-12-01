@@ -13,6 +13,31 @@ const METHODS = 'tools/ci/method-families-targets.json';
 const changedFields = new Set(['record_id','operation_index','operation_id','operation_label','record_json_bytes','record_json_sha256']);
 const explicitPinFields = new Set(['operation_index','record_json_bytes','record_json_sha256']);
 
+function readReconciliationInputs(entry, readFile) {
+  const inline = Object.hasOwn(entry, 'protocol_inline') || Object.hasOwn(entry, 'methods_inline');
+  if (inline) {
+    // A new comparison base can use the already reviewed registry file. Do not
+    // grant new paths, permit two competing bindings, or reconcile explicit pins.
+    assert.deepEqual(Object.keys(entry).sort(), [
+      'changed_protocol_defaults', 'methods_inline', 'methods_sha256',
+      'original_methods_sha256', 'original_protocol_sha256', 'prior_site_commit',
+      'protocol_inline', 'protocol_sha256',
+    ], 'Inline comparison binding must declare exactly both snapshots and their pins');
+    const inputs = ['protocol', 'methods'].map(kind => {
+      const value = entry[kind + '_inline'];
+      assert(value && typeof value === 'object' && !Array.isArray(value), 'Inline target snapshot must be a JSON object');
+      const raw = Buffer.from(JSON.stringify(value, null, 2) + '\n');
+      assert(raw.length <= 512_000, 'Inline comparison input exceeds the bound');
+      return raw;
+    });
+    return inputs;
+  }
+  for (const kind of ['protocol','methods']) {
+    assert(new RegExp('^tools/ci/release[0-9]+-before-'+(kind==='protocol'?'protocol':'method')+'-targets\\.json$').test(entry[kind+'_path']));
+  }
+  return [readFile(entry.protocol_path), readFile(entry.methods_path)];
+}
+
 export function checkReconciledDefaults(original, replacement, declared) {
   validateTargets(original); validateTargets(replacement);
   assert.equal(original.schema, replacement.schema);
@@ -68,10 +93,7 @@ export function resolveBaseTargets(base, readGit, readFile, reconciliations) {
     assert.equal(entry.original_protocol_sha256,sha(originalProtocol));
     assert.equal(entry.original_methods_sha256,sha(originalMethods));
     assert(/^[0-9a-f]{40}$/.test(entry.prior_site_commit));
-    for (const kind of ['protocol','methods']) {
-      assert(new RegExp('^tools/ci/release[0-9]+-before-'+(kind==='protocol'?'protocol':'method')+'-targets\\.json$').test(entry[kind+'_path']));
-    }
-    const pr=readFile(entry.protocol_path), mr=readFile(entry.methods_path);
+    const [pr, mr] = readReconciliationInputs(entry, readFile);
     assert.equal(sha(pr),entry.protocol_sha256);
     assert.equal(sha(mr),entry.methods_sha256);
     const revisedProtocol=JSON.parse(pr), revisedMethods=JSON.parse(mr);

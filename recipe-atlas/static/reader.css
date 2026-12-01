@@ -75,3 +75,44 @@
  .reader-method-preview .reader-method-family{margin:5px 0 2px}
  .reader-method-preview .reader-methods{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 }
+
+/* The recipe identity is one card; only the section navigation sticks. */
+.reader-method-compact>h2{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.reader-main .reader-family-toggle{border:0;background:none;padding:.4rem 0;color:var(--reader-accent);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer}
+.reader-method-info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;margin-block:1rem 0;padding:1rem;border:1px solid var(--reader-line);border-radius:.7rem}
+.reader-method-info>*{grid-column:1/-1;margin:0}
+.reader-method-info .reader-recipe-title{grid-column:1;grid-row:2;font-size:clamp(1.1rem,2.5vw,1.45rem);overflow-wrap:anywhere}
+.reader-method-info .reader-card-navigation{grid-column:2;grid-row:2;align-self:start;display:flex;gap:.35rem}
+.reader-method-info .reader-recipe-kicker,.reader-method-info .reader-recipe-authors{color:#526878}
+.reader-method-info .reader-switch{margin:.4rem 0 0;gap:.25rem}
+.reader-method-info .reader-switch .reader-download,.reader-data-nav .reader-download{border:none;background:none;text-decoration:underline;color:var(--reader-accent)}
+.reader-nav-boundary{height:1px}
+.reader-main .reader-nav{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:.65rem;margin:0;padding:4px 0;background:white;overflow:visible}
+.reader-nav-links{display:flex;align-items:center;gap:1rem;overflow-x:auto;min-width:0;flex:1;white-space:nowrap}
+.reader-nav-links a{padding:.5rem 0}
+.reader-nav-links a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.reader-nav .reader-selected-recipe{display:none;position:static;border:0;box-shadow:none;padding:0}
+.reader-nav.is-stuck .reader-selected-recipe{display:flex;width:19rem;max-width:48%}
+.reader-card-navigation .reader-chip,.reader-nav .reader-chip,.reader-method-info .reader-switch a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:36px;margin:0}
+.reader-main .reader-section{scroll-margin-top:60px}
+.reader-main .reader-aligned-chemical{display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:.4rem;align-items:start;min-width:0}
+.reader-aligned-chemical>small{grid-row:1}
+.reader-aligned-chemical>h3{grid-row:2;margin:0}
+.reader-aligned-chemical>.reader-formula{grid-row:3;font-family:inherit;font-size:1rem;margin:0;overflow-wrap:anywhere}
+.reader-chemical-art{grid-row:4;display:grid;place-items:center;height:140px;min-width:0;background:var(--reader-soft);border-radius:.5rem;overflow:hidden}
+.reader-chemical-art>*{grid-area:1/1}
+.reader-chemical-art>.chemical-preview{width:100%;height:100%;max-height:140px;object-fit:contain}
+.reader-art-fallback{font-family:inherit;font-size:1.2rem;font-weight:600;text-align:center;overflow-wrap:anywhere}
+.reader-chemical-art:has(.chemical-preview) .reader-art-fallback,.reader-chemical-art .chemical-reference-picture-note{display:none}
+.reader-aligned-chemical>.molecule-link{grid-row:5;justify-self:start;padding:6px 12px;min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center}
+.reader-aligned-chemical>.reader-chemical-facts{grid-row:6;min-width:0}
+.reader-aligned-chemical>.reader-data-link{grid-row:7}
+@media(max-width:700px){
+ .reader-method-info{grid-template-columns:minmax(0,1fr);padding:.75rem}
+ .reader-method-info .reader-card-navigation{grid-column:1;grid-row:auto;justify-self:end}
+ .reader-nav.is-stuck .reader-selected-recipe{max-width:62%;gap:2px}
+ .reader-nav .reader-selected-citation{max-width:18vw}
+ /* A long label must fit inside the remaining strip even with the sticky controls visible. */
+ .reader-nav-links a{flex:none;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+ .reader-main .reader-section{scroll-margin-top:max(72px,4.75rem)}
+}
