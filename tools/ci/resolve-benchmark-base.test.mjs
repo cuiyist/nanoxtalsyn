@@ -3,12 +3,38 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {checkReconciledDefaults,checkReconciledExplicitPins,resolveBaseTargets} from './resolve-benchmark-base.mjs';
+import {createHash} from 'node:crypto';
 
 const base='95df7dcb18150ee633e081d05c3d50babfe81c25';
 const read=(commit,path)=>execFileSync('git',['show',commit+':'+path],{maxBuffer:4_000_000});
 const config=()=>JSON.parse(fs.readFileSync('tools/ci/benchmark-base-reconciliations.json'));
 const original=()=>JSON.parse(read(base,'tools/ci/protocol-scenes-targets.json'));
 const replacement=()=>JSON.parse(fs.readFileSync('tools/ci/release06-before-protocol-targets.json'));
+
+test('inline comparison snapshots preserve the same exact source and route checks', ()=>{
+  const ordinary=config();
+  const fixed=resolveBaseTargets(base,read,fs.readFileSync,ordinary);
+  const entry=ordinary.bases[base];
+  const protocol_inline=JSON.parse(fs.readFileSync(entry.protocol_path));
+  const methods_inline=JSON.parse(fs.readFileSync(entry.methods_path));
+  const hash=value=>createHash('sha256').update(JSON.stringify(value,null,2)+'\n').digest('hex');
+  const inline={prior_site_commit:entry.prior_site_commit,original_protocol_sha256:entry.original_protocol_sha256,
+    original_methods_sha256:entry.original_methods_sha256,changed_protocol_defaults:entry.changed_protocol_defaults,
+    protocol_inline,methods_inline,protocol_sha256:hash(protocol_inline),methods_sha256:hash(methods_inline)};
+  ordinary.bases[base]=inline;
+  const noExtraPaths=()=>assert.fail('Inline comparison must not open a new fixture path');
+  assert.deepEqual(resolveBaseTargets(base,read,noExtraPaths,ordinary),fixed);
+  inline.protocol_path=entry.protocol_path;
+  assert.throws(()=>resolveBaseTargets(base,read,noExtraPaths,ordinary),/declare exactly both snapshots/);
+  delete inline.protocol_path;
+  inline.methods_sha256='0'.repeat(64);
+  assert.throws(()=>resolveBaseTargets(base,read,noExtraPaths,ordinary));
+  inline.methods_sha256=hash(methods_inline);
+  const fixedExplicit=protocol_inline.targets.find(t=>t.group!=='benchmark-default');
+  fixedExplicit.operation_index++;
+  inline.protocol_sha256=hash(protocol_inline);
+  assert.throws(()=>resolveBaseTargets(base,read,noExtraPaths,ordinary),/Explicit regression targets cannot be reconciled/);
+});
 
 test('two stale defaults reconcile without changing any explicit regression target',()=>{
   checkReconciledDefaults(original(),replacement(),['default-cds','default-inp']);
