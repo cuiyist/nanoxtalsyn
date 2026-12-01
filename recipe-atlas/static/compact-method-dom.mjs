@@ -28,7 +28,7 @@ export function mountCompactMethodPicker(host,{groups,records,onSelect,decorateC
   const close=btn('Close methods',()=>sheet.close(),'reader-chip reader-method-panel-close');
   panelTop.append(title,close,selectedInfo,label,filter,result);panel.append(panelTop,list);sheet.append(panel);
   sheet.addEventListener('close',()=>{
-    list.replaceChildren();all.setAttribute('aria-expanded','false');change.setAttribute('aria-expanded','false');
+    list.replaceChildren();all.setAttribute('aria-expanded','false');
     if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});
   });
   sheet.addEventListener('click',event=>{if(event.target===sheet)sheet.close();});
@@ -37,7 +37,7 @@ export function mountCompactMethodPicker(host,{groups,records,onSelect,decorateC
     if(sheet.open)return;
     focusBefore=event?.currentTarget||doc.activeElement;
     filter.value='';sheet.showModal();renderVisiblePanel();
-    all.setAttribute('aria-expanded','true');change.setAttribute('aria-expanded','true');
+    all.setAttribute('aria-expanded','true');
     filter.focus({preventScroll:true});
   }
   const all=btn('Show all',open,'reader-family-toggle');
@@ -46,9 +46,12 @@ export function mountCompactMethodPicker(host,{groups,records,onSelect,decorateC
   const caption=create('span','reader-selected-citation');caption.setAttribute('aria-live','polite');
   const previous=btn('Previous',()=>selectNeighbor('previous'),'reader-chip reader-method-previous');
   const next=btn('Next',()=>selectNeighbor('next'),'reader-chip reader-method-next');
-  const change=btn('Change method',open,'reader-chip reader-method-change');
-  for(const b of [change,all]){b.setAttribute('aria-controls',sheet.id);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');}
-  bar.append(caption,previous,next,change);
+  const cardNav=create('div','reader-card-navigation');
+  const cardPrevious=btn('Previous',()=>selectNeighbor('previous'),'reader-chip reader-method-previous');
+  const cardNext=btn('Next',()=>selectNeighbor('next'),'reader-chip reader-method-next');
+  cardNav.append(cardPrevious,cardNext);
+  all.setAttribute('aria-controls',sheet.id);all.setAttribute('aria-haspopup','dialog');all.setAttribute('aria-expanded','false');
+  bar.append(caption,previous,next);
 
   function turn(id,fromPanel){
     if(fromPanel){
@@ -99,11 +102,12 @@ export function mountCompactMethodPicker(host,{groups,records,onSelect,decorateC
     preview.replaceChildren(sections(shown,false));
     all.hidden=shown.reduce((n,x)=>n+x.cards.length,0)===total;
     const q=state.selected(active),name=`${q.citation} · ${q.family}`;
-    caption.textContent=name;caption.title=name;
+    caption.textContent=q.citation;caption.title=name;
     selectedInfo.textContent=`Selected: ${name}`;
-    previous.disabled=!q.previous;next.disabled=!q.next;
+    previous.disabled=cardPrevious.disabled=!q.previous;next.disabled=cardNext.disabled=!q.next;
     if(sheet.open)renderVisiblePanel();
   }
-  root.append(preview,all,sheet);host.append(root);select(active);
-  return {select,root,bar,open,familyCount:groups.families.length,cardCount:total};
+  const heading=host.querySelector('h2');heading.append(all);
+  root.append(heading,preview,sheet);host.append(root);select(active);
+  return {select,root,bar,cardNav,open,selected:()=>state.selected(active),familyCount:groups.families.length,cardCount:total};
 }

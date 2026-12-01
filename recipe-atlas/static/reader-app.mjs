@@ -1,6 +1,6 @@
 import {formulaFieldText,READER_COPY} from './source-field-copy.mjs?v=0.45.0';
 import {chooseMethodRecord,validateMethodFamilies} from './method-families.mjs?v=0.44.0';
-import {mountReaderMethodChooser,revealSelectedRecipe} from './compact-method-chooser.mjs?v=0.49.0';
+import {mountReaderMethodChooser,revealSelectedRecipe} from './compact-method-chooser.mjs?v=0.53.0';
 import {appendFigureCaptions,figureCaptionTexts} from './figure-captions.mjs?v=0.41.9';
 import {installReaderHashNavigation,applyReaderFragment} from './reader-navigation.mjs';
 import {renderPendingVariants,PENDING_BADGE,pendingVariants} from './pending-variants.mjs';
@@ -69,25 +69,60 @@ export function methodBadges(r,presentation={}){
 }
 
 
-function installStyle(){if(document.querySelector('link[data-reader-css]'))return;const style=el('link');style.rel='stylesheet';style.href=siteURL('reader.css?v=0.49.0');style.dataset.readerCss='true';document.head.append(style);}
+function installStyle(){if(document.querySelector('link[data-reader-css]'))return;const style=el('link');style.rel='stylesheet';style.href=siteURL('reader.css?v=0.53.0');style.dataset.readerCss='true';document.head.append(style);}
+function appendChemicalHeader(card,role,name,entry,rawFormula,r,cardImage) {
+ // Registry identity only; no inference from a partial name or from a recipe.
+ // NIST Chemistry WebBook, CAS 13465-10-6 (Hill formula ClIn).
+ const monochloride=entry?.id==='name-card-indium-i-chloride' && entry?.name==='Indium(I) chloride';
+ if(monochloride && [entry.displayFormula,entry.formula,rawFormula].every(v=>formulaFieldText(v)==='Not reported')){
+   entry={...entry,formula:'InCl',displayFormula:'InCl'};
+ }
+ const formula=[entry?.displayFormula,entry?.formula,rawFormula].map(formulaFieldText)
+   .find(v=>typeof v==='string' && v!=='Not reported');
+ const showFormula=target=>{
+   // Subscript atom/group counts only, not hydrate coefficients, charges or names.
+   if(!formula)return;
+   if(!/^(?:[A-Z][a-z]?|[()\[\]·.0-9+−-])+$/.test(formula)){target.textContent=formula;return;}
+   let end=0;
+   // Fe3+ and [Fe(CN)6]3- have a charge magnitude, unlike NH4+.
+   const charge=formula.match(/^(?:[A-Z][a-z]?|\[.*\])(\d+)[+−-]$/);
+   const chargeStart=charge?formula.length-1-charge[1].length:-1;
+   for(const m of formula.matchAll(/(?<=[A-Za-z)\]])\d+/g)){
+     if(m.index===chargeStart)continue;
+     target.append(formula.slice(end,m.index),el('sub',m[0]));end=m.index+m[0].length;
+   }
+   target.append(formula.slice(end));
+ };
+ card.classList.add('reader-aligned-chemical');
+ card.append(el('small',role),el('h3',name));
+ if(formula){const line=el('div',undefined,'reader-formula');showFormula(line);
+   if(monochloride && formula==='InCl')line.title='Reference formula: NIST Chemistry WebBook, CAS 13465-10-6';
+   card.append(line);}
+ const art=el('div',undefined,'reader-chemical-art'),fallback=el('span',undefined,'reader-art-fallback');
+ if(formula)showFormula(fallback);else fallback.textContent='No drawing available';
+ art.append(fallback);
+ if(entry)art.append(chemicalCardPicture(entry,name+' reference drawing',()=>{const img=cardImage(entry);img.alt=name+' chemical structure';return img;}));
+ const control=entry?button(chemicalButtonLabel(entry),()=>openChemical(entry),'molecule-link'):link('View source details',recordURL(r.record_id)+'#precursors','molecule-link');
+ card.append(art,control);
+}
 async function precursors(host,r,presentation={}){
 
  const [data,thumbs,stockBindings]=await Promise.all([chemicalRegistry(r.record_id),json('data/chemical-thumbnail-map.json'),json('data/reader-stock-bindings.json')]);if(!host.isConnected)return;function cardImage(entry){const img=chemicalImage(entry),item=thumbs.entries[entry.id];if(item?.thumbnail_path)img.src=siteURL(item.thumbnail_path);return img;}const chemicals=r.materials.filter(m=>!isEquipment(m)),grid=el('div',undefined,'reader-chemicals');
 
- for(const m of chemicals){const card=el('article',undefined,'reader-chemical');card.dataset.materialId=m.id;const entry=chemicalEntry(data,r.record_id,m.id);card.append(el('small',human(m.role)),el('h3',m.name),el('div',formulaFieldText(entry?.displayFormula||entry?.formula||m.formula),'reader-formula'));
+ for(const m of chemicals){const card=el('article',undefined,'reader-chemical');card.dataset.materialId=m.id;const entry=chemicalEntry(data,r.record_id,m.id);appendChemicalHeader(card,human(m.role),m.name,entry,m.formula,r,cardImage);
+  const facts=el('div',undefined,'reader-chemical-facts');
 
-  if(entry){const image=chemicalCardPicture(entry,m.name+' reference drawing',()=>{const a=cardImage(entry);a.alt=m.name+' chemical structure';return a;});card.append(image,button(chemicalButtonLabel(entry),()=>openChemical(entry),'molecule-link'));}else card.append(el('p','Chemical identity is retained in the source record.','reader-note'));
+  const qs=Object.entries(m.quantities||{}),known=qs.filter(([,q])=>quantityValue(q)!==null);known.sort(([a],[b])=>Number(/purity|grade/.test(a))-Number(/purity|grade/.test(b)));facts.append(quantities(known.slice(0,3),true,r));
 
-  const qs=Object.entries(m.quantities||{}),known=qs.filter(([,q])=>quantityValue(q)!==null);known.sort(([a],[b])=>Number(/purity|grade/.test(a))-Number(/purity|grade/.test(b)));card.append(quantities(known.slice(0,3),true,r));
+  if(qs.length>3||qs.some(([,q])=>quantityValue(q)===null||q.qualifier||q.basis))facts.append(disclosure('All quantities and specifications',quantities(qs,false,r)));
 
-  if(qs.length>3||qs.some(([,q])=>quantityValue(q)===null||q.qualifier||q.basis))card.append(disclosure('All quantities and specifications',quantities(qs,false,r)));
+  const charge=presentation.precursor_card_quantities?.[m.id];if(charge)facts.append(el('p',charge.label||'Source-reported charge','reader-note'),quantities(Object.entries(charge.quantities||{}).map(([key,q])=>[(charge.source_operation_id?charge.source_operation_id+':':'')+key,q]),false,r));
 
-  const charge=presentation.precursor_card_quantities?.[m.id];if(charge)card.append(el('p',charge.label||'Source-reported charge','reader-note'),quantities(Object.entries(charge.quantities||{}).map(([key,q])=>[(charge.source_operation_id?charge.source_operation_id+':':'')+key,q]),false,r));
+  const notes=(m.notes||[]).map(safeText).filter(Boolean),storage=notes.filter(x=>/stor|drybox|dry box/i.test(x));for(const note of storage)facts.append(el('p',note,'reader-note'));
+  const specifications=notes.filter(x=>!storage.includes(x));if(specifications.length)facts.append(disclosure('Handling and source qualifications',...specifications.map(note=>el('p',note))));
 
-  const notes=(m.notes||[]).map(safeText).filter(Boolean),storage=notes.filter(x=>/stor|drybox|dry box/i.test(x));for(const note of storage)card.append(el('p',note,'reader-note'));
-  const specifications=notes.filter(x=>!storage.includes(x));if(specifications.length)card.append(disclosure('Handling and source qualifications',...specifications.map(note=>el('p',note))));
 
-  card.append(link('Source details →',recordURL(r.record_id)+'#precursors','reader-data-link'));grid.append(card);
+  card.append(facts,link('Source details →',recordURL(r.record_id)+'#precursors','reader-data-link'));grid.append(card);
 
  }host.append(grid);
 
@@ -98,9 +133,9 @@ async function precursors(host,r,presentation={}){
   for(const option of alternatives){
    const material=r.materials.find(item=>item.id===option.chemical_material_id),entry=chemicalEntry(data,r.record_id,option.chemical_material_id);
    const card=el('article',undefined,'reader-chemical');
-   card.append(badge('Source-defined alternative','scope'),el('h3',material?.name||entry?.name||option.chemical_material_id),el('div',formulaFieldText(entry?.displayFormula||entry?.formula||material?.formula),'reader-formula'),el('p',option.label,'reader-note'));
-   if(entry){card.append(cardImage(entry),button(chemicalButtonLabel(entry),()=>openChemical(entry),'molecule-link'));}
-   const parameters=Object.entries(option.parameters||{});if(parameters.length)card.append(quantities(parameters,false));
+   appendChemicalHeader(card,'Source-defined alternative',material?.name||entry?.name||option.chemical_material_id,entry,material?.formula,r,cardImage);
+   const facts=el('div',undefined,'reader-chemical-facts');facts.append(el('p',option.label,'reader-note'));card.append(facts);
+   const parameters=Object.entries(option.parameters||{});if(parameters.length)facts.append(quantities(parameters,false));
    card.append(link('Source details →',recordURL(r.record_id)+'#protocol','reader-data-link'));
    choiceGrid.append(card);
   }
@@ -132,10 +167,10 @@ async function precursors(host,r,presentation={}){
 
  const products=presentation.precursorProductReferences||[];
  if(products.length){const productsGrid=el('div',undefined,'reader-chemicals');host.append(el('h3','Precursor products'),el('p','Reference molecular connectivity for the products of these precursor procedures; these are separate from nanocrystal specimen structures.','reader-note'));
-  for(const product of products){const entry=data.entries.get(product.registry_id),card=el('article',undefined,'reader-chemical');card.append(el('h3',entry?.name||product.label),el('div',formulaFieldText(product.formula||entry?.displayFormula||entry?.formula),'reader-formula'));
-   if(entry)card.append(cardImage(entry),button(chemicalButtonLabel(entry),()=>openChemical(entry),'molecule-link'));
-   card.append(el('p',product.label),el('p',chemicalDisplayCaption(entry,product.caption),'reader-note'));
-   if(product.composition_evidence?.length)card.append(disclosure('Source evidence',...product.composition_evidence.map(e=>el('p',e.source_id+' · '+e.locator))));
+  for(const product of products){const entry=data.entries.get(product.registry_id),card=el('article',undefined,'reader-chemical');
+   appendChemicalHeader(card,'Precursor product',entry?.name||product.label,entry,product.formula,r,cardImage);
+   const facts=el('div',undefined,'reader-chemical-facts');card.append(facts);facts.append(el('p',product.label),el('p',chemicalDisplayCaption(entry,product.caption),'reader-note'));
+   if(product.composition_evidence?.length)facts.append(disclosure('Source evidence',...product.composition_evidence.map(e=>el('p',e.source_id+' · '+e.locator))));
    productsGrid.append(card);
   }host.append(productsGrid);
  }
@@ -190,7 +225,14 @@ export function renderIntuition(host,r,presentation={}){
  host.append(el('p',interpretationFallback(r),'reader-note'),link('Source discussion →',reviewURL(r,presentation,'#source-intuition'),'reader-data-link'));return false;
 }
 function sourceDisagreements(host,pairs,r){if(!Array.isArray(pairs)||!pairs.length)return;const heading=el('h3','Source comparisons','reader-conflict-heading');heading.id='source-disagreements';host.append(heading,el('p','Each account retains its context and source locator. Unresolved discrepancies remain marked; distinct measurement bases are shown separately.','reader-conflict-intro'));for(const pair of pairs){if(!Array.isArray(pair.claims)||pair.claims.length<2){if(pair.context){const note=el('article',undefined,'reader-conflict');note.append(el('h4',pair.topic||pair.field||'Source qualification'),el('p',safeText(pair.context)),link('Complete source qualification →',recordURL(r.record_id)+'#evidence','reader-data-link'));host.append(note);}continue;}const card=el('article',undefined,'reader-conflict');const top=el('div',undefined,'reader-conflict-top');top.append(el('h4',pair.topic||pair.field||'Source disagreement'),badge(pair.status==='preserved_distinct'?'Distinct bases':'Unresolved','reader-conflict-status'));card.append(top);if(pair.context)card.append(el('p',pair.context,'reader-conflict-context'));const claims=el('div',undefined,'reader-conflict-claims');pair.claims.forEach((claim,index)=>{const item=el('section',undefined,'reader-conflict-claim');item.append(el('span',claim.label||`Report ${index+1}`,'reader-conflict-label'),el('p',safeText(claim.statement)||safeText(claim.value)||safeText(claim.claim)||'Claim text not supplied.'));const locator=claim.sourceLocator||claim.source_locator;if(locator)item.append(el('small',safeText(locator),'reader-conflict-locator'));const source=r.sources.find(s=>s.id===(claim.sourceId||claim.source_id));if(source)item.append(link(source.title+' ↗',sourceURL(source),'reader-data-link'));claims.append(item);});card.append(claims);host.append(card);}}
-function dataSwitch(r,active='reader'){const nav=el('nav',undefined,'reader-switch');nav.setAttribute('aria-label','Reader or data view');nav.append(link('Reader',recordURL(r.record_id,'reader'),active==='reader'?'active':''),link('Data and evidence',recordURL(r.record_id,'data'),active==='data'?'active':''),link('Download JSON ↓','data/records/'+r.record_id+'.json'));return nav;}
+function dataSwitch(r,active='reader'){
+  const nav=el('nav',undefined,'reader-switch');
+  const download=link('Download JSON ↓','data/records/'+r.record_id+'.json','reader-download');
+  if(new URL(download.href).origin===location.origin) download.download=r.record_id+'.json';
+  nav.setAttribute('aria-label','Reader or data view');
+  nav.append(link('Reader',recordURL(r.record_id,'reader'),active==='reader'?'active':''),link('Data and evidence',recordURL(r.record_id,'data'),active==='data'?'active':''),download);
+  return nav;
+}
 export function renderProperties(host,figures,r,presentation={}){
  const count=figureGallery(host,figures,r,'property',presentation),seen=new Set();
  // Use the record's measurements once, not their mirrored presentation facts.
@@ -297,9 +339,32 @@ export async function mountReader(main,{materialId,recordId}={}){
  const familyUI=mountReaderMethodChooser(selector,{groups:useGroups?groups:null,records,baseTitle,
   onSelect:(id,options)=>{void select(id,options);},pendingVariants,decoratePending:card=>card.append(el('small',PENDING_BADGE))});
 
- const methodInfo=el('div',undefined,'reader-method-info'),nav=el('nav',undefined,'reader-nav');nav.setAttribute('aria-label','Reader sections');for(const [id,title] of [['precursors','Precursors'],['protocol','Synthesis protocol'],['structures','Final structures'],['properties','Properties'],['intuition','Chemical intuition'],['sources','Sources']])nav.append(link(title,'#'+id));const body=el('div');main.append(methodInfo,nav,familyUI.bar,body);let generation=0;
+ const methodInfo=el('article',undefined,'reader-method-info'),nav=el('nav',undefined,'reader-nav');
+ nav.setAttribute('aria-label','Reader sections');const links=el('div',undefined,'reader-nav-links');
+ // Native Tab scrolling can leave most of a partially visible link clipped.
+ // Move only the inline scroller; the document and its fragment stay put.
+ function revealFocusedLink(){
+   const link=document.activeElement;if(link?.parentElement!==links)return;
+   const item=link.getBoundingClientRect(),strip=links.getBoundingClientRect();
+   const dx=item.left<strip.left?item.left-strip.left:Math.max(0,item.right-strip.right);
+   if(Math.abs(dx)>.5)links.scrollBy({left:dx,behavior:'instant'});
+ }
+ links.addEventListener('focusin',revealFocusedLink);
+ for(const [id,title] of [['precursors','Precursors'],['protocol','Synthesis protocol'],['structures','Final structures'],['properties','Properties'],['intuition','Chemical intuition'],['sources','Sources']])links.append(link(title,'#'+id));
+ const boundary=el('div',undefined,'reader-nav-boundary'),body=el('div');nav.append(familyUI.bar,links);main.append(methodInfo,boundary,nav,body);
+ let tick=0;
+ function syncSticky(){tick=0;if(!boundary.isConnected){window.removeEventListener('scroll',queueSticky);observer.disconnect();return;}nav.classList.toggle('is-stuck',boundary.getBoundingClientRect().bottom<=0);}
+ function queueSticky(){if(!tick)tick=requestAnimationFrame(syncSticky);}
+ const observer=new ResizeObserver(()=>{queueSticky();revealFocusedLink();});
+ observer.observe(methodInfo);observer.observe(selector);observer.observe(links);
+ window.addEventListener('scroll',queueSticky,{passive:true});queueSticky();
+ let generation=0;
 
- async function select(rid,{scrollToRecipe=false}={}){delete main.dataset.readerReady;const turn=++generation;active=rid;familyUI.select(rid);const r=await json('data/records/'+rid+'.json');if(turn!==generation)return;const presentation=presentations.records?.[rid]||{};methodInfo.replaceChildren();const badges=methodBadges(r,presentation);methodInfo.append(badges,el('p',r.sources[0].title,'reader-citation'),dataSwitch(r));const pending=pendingVariants(records.find(meta=>meta.record_id===rid)?.pending_variants);if(pending.length){const more=el('details',undefined,'reader-pending-disclosure');more.append(el('summary',PENDING_BADGE));renderPendingVariants(more,pending);methodInfo.append(more);}if(data?.component_only||data&&data.formula!==r.material.formula)methodInfo.append(el('p','This method produces '+r.material.formula+'. Evidence describes the named product and its components.','reader-note'));body.replaceChildren();const content=el('div');body.append(content);const hidden=await buildMethod(content,r,presentation);if(turn!==generation)return;for(const tab of nav.children)tab.hidden=hidden.has((tab.getAttribute?.('href')||'').slice(1));{const label=displayMethod(r.method,presentation.method_label);document.title=baseTitle+(label?' · '+label:'')+' | NanoXtalSyn';}const url=new URL(location.href);url.searchParams.set('method',rid);if(scrollToRecipe)url.hash='';history.replaceState(null,'',url);main.dataset.readerReady=rid;if(scrollToRecipe){revealSelectedRecipe(main,rid);}else{await applyReaderFragment(main);}}
+ async function select(rid,{scrollToRecipe=false}={}){delete main.dataset.readerReady;const turn=++generation;active=rid;familyUI.select(rid);const r=await json('data/records/'+rid+'.json');if(turn!==generation)return;const presentation=presentations.records?.[rid]||{};methodInfo.replaceChildren();const source=r.sources[0],chosen=familyUI.selected();
+   const route=displayMethod(r.method,presentation.method_label)||chosen.family;
+   const year=source.year??'Year unverified';
+   const authors=Array.isArray(source.authors)?source.authors.join(', '):source.authors;
+   methodInfo.append(el('small',route+' · '+year,'reader-recipe-kicker'),el('h2',source.title,'reader-recipe-title'),familyUI.cardNav,el('p',authors?authors+' · '+year:chosen.citation,'reader-recipe-authors'),dataSwitch(r));const pending=pendingVariants(records.find(meta=>meta.record_id===rid)?.pending_variants);if(pending.length){const more=el('details',undefined,'reader-pending-disclosure');more.append(el('summary',PENDING_BADGE));renderPendingVariants(more,pending);methodInfo.append(more);}if(data?.component_only||data&&data.formula!==r.material.formula)methodInfo.append(el('p','This method produces '+r.material.formula+'. Evidence describes the named product and its components.','reader-note'));body.replaceChildren();const content=el('div');body.append(content);const hidden=await buildMethod(content,r,presentation);if(turn!==generation)return;for(const tab of links.children)tab.hidden=hidden.has((tab.getAttribute?.('href')||'').slice(1));{const label=displayMethod(r.method,presentation.method_label);document.title=baseTitle+(label?' · '+label:'')+' | NanoXtalSyn';}const url=new URL(location.href);url.searchParams.set('method',rid);if(scrollToRecipe)url.hash='';history.replaceState(null,'',url);main.dataset.readerReady=rid;if(scrollToRecipe){revealSelectedRecipe(main,rid);}else{await applyReaderFragment(main);}}
 
  if(data?.experimental_series?.length){
   const series=el('section',undefined,'reader-section');series.id='experimental-series';series.append(el('h2','Experimental series'),el('p','Published recipe parameters and optical measurements from an additional source. These rows are part of this material collection; they do not establish row-specific particle structures or complete preparation protocols.','reader-note'));

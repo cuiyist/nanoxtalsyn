@@ -1,4 +1,4 @@
-import base64,copy,hashlib,importlib.util,json,subprocess,sys,unittest,uuid
+import base64,copy,hashlib,importlib.util,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 HERE=Path(__file__).resolve().parent
@@ -73,7 +73,6 @@ class PublicParts(unittest.TestCase):
   refs[-1]['sha256']=hashlib.sha256(raw).hexdigest()
   with self.assertRaisesRegex(ValueError,'Duplicate'):merge({**parts,m.BASE:m.encoded(base),name:raw})
  def test_shard_loader_reads_all_parts_with_exact_shard_objects(self):
-  import tempfile
   from build_reader_shards import load_public_view,shards
   with patch.object(m,'MAX_PART_BYTES',1500):parts=m.public_parts(value())
   with tempfile.TemporaryDirectory(prefix='reader-multipart-') as tmp:
@@ -105,7 +104,9 @@ assert.equal(calls,Object.keys(payload.parts).length);
   with patch.object(m,'MAX_PART_BYTES',len(raw)),self.assertRaisesRegex(ValueError,'below80MiB'):m.load_public_parts(raw,lambda name:b'')
  def test_normal_builder_uses_small_fixture_and_preserves_display_semantics(self):
   spec=importlib.util.spec_from_file_location('private_candidate_reader_builder',HERE.parent/'scripts/build_reader_metadata.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
-  root=HERE.parents[2]/'fixtures'/('reader-'+uuid.uuid4().hex);(root/'data/records').mkdir(parents=True);(root/'dist/data/materials').mkdir(parents=True)
+  fixture=tempfile.TemporaryDirectory(prefix='reader-')
+  self.addCleanup(fixture.cleanup)
+  root=Path(fixture.name);(root/'data/records').mkdir(parents=True);(root/'dist/data/materials').mkdir(parents=True)
   v=value()
   for rid in v['records']:
    v['records'][rid].update(source_id='s',scopeLabel='Source extracted scope')
