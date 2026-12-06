@@ -10557,3 +10557,62 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1149/2.0531609jes | Unclear | new X reading |
 | 10.1186/s11671-017-1938-7 | Unclear | new X reading |
 | 10.1186/s40543-020-00208-8 | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-225-X13 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1007/s10008-017-3782-1 | Unclear | new X reading |
+| 10.1007/s10895-025-04151-y | Unclear | new X reading |
+| 10.1016/j.apcatb.2025.125118 | Unclear | new X reading |
+| 10.1016/j.apsusc.2009.08.025 | Out of scope | new X reading |
+| 10.1016/j.apsusc.2015.11.231 | Unclear | new X reading |
+| 10.1016/j.apsusc.2019.04.056 | Unclear | new X reading |
+| 10.1016/j.biomaterials.2010.07.061 | Unclear | new X reading |
+| 10.1016/j.bios.2008.09.028 | Unclear | new X reading |
+| 10.1016/j.bios.2014.03.011 | Out of scope | new X reading |
+| 10.1016/j.bios.2016.07.017 | Unclear | new X reading |
+| 10.1016/j.bios.2016.08.051 | Unclear | new X reading |
+| 10.1016/j.bios.2025.117227 | Unclear | new X reading |
+| 10.1016/j.carbon.2021.02.095 | Out of scope | new X reading |
+| 10.1016/j.cej.2020.124454 | Unclear | new X reading |
+| 10.1016/j.cplett.2011.06.007 | Unclear | new X reading |
+| 10.1016/j.electacta.2017.03.171 | Unclear | new X reading |
+| 10.1016/j.ijbiomac.2024.129503 | Unclear | new X reading |
+| 10.1016/j.ijbiomac.2024.138690 | Unclear | new X reading |
+| 10.1016/j.ijhydene.2013.03.056 | Unclear | new X reading |
+| 10.1016/j.ijhydene.2025.01.492 | Unclear | new X reading |
+| 10.1016/j.jallcom.2009.10.139 | Unclear | new X reading |
+| 10.1016/j.jcis.2012.09.049 | Unclear | new X reading |
+| 10.1016/j.jconrel.2010.05.033 | Unclear | new X reading |
+| 10.1016/j.jcrysgro.2006.09.007 | Unclear | new X reading |
+| 10.1016/j.jcrysgro.2011.02.034 | Out of scope | new X reading |
+| 10.1016/j.jcrysgro.2012.09.006 | Unclear | new X reading |
+| 10.1016/j.jcrysgro.2015.02.043 | Out of scope | new X reading |
+| 10.1016/j.jpowsour.2024.235103 | Unclear | new X reading |
+| 10.1016/j.materresbull.2011.11.029 | Unclear | new X reading |
+| 10.1016/j.materresbull.2018.08.008 | Unclear | new X reading |
+| 10.1016/j.mseb.2019.114455 | Unclear | new X reading |
+| 10.1016/j.nimb.2007.03.045 | Unclear | new X reading |
+| 10.1016/j.nimb.2008.01.026 | Unclear | new X reading |
+| 10.1016/j.optlastec.2016.08.005 | Unclear | new X reading |
+| 10.1016/j.optmat.2004.06.005 | Unclear | new X reading |
+| 10.1016/j.physe.2003.11.030 | Unclear | new X reading |
+| 10.1016/j.physleta.2009.02.031 | Out of scope | new X reading |
+| 10.1016/j.snb.2017.06.079 | Unclear | new X reading |
+| 10.1016/j.snb.2020.127891 | Unclear | new X reading |
+| 10.1016/j.snb.2023.133577 | Unclear | new X reading |
+| 10.1016/j.tsf.2011.02.022 | Out of scope | new X reading |
+| 10.1038/s41467-024-51941-2 | Unclear | new X reading |
+| 10.1038/s41566-019-0556-6 | Unclear | new X reading |
+| 10.1038/s41598-022-16666-6 | Unclear | new X reading |
+| 10.1039/c6ra15558h | Unclear | new X reading |
+| 10.1039/d2nr04102b | Unclear | new X reading |
+| 10.1039/d2ra05967c | Unclear | new X reading |
+| 10.1039/d3ay00738c | Unclear | new X reading |
+| 10.1039/d4tc00419a | Unclear | new X reading |
+| 10.1103/physrevb.101.125302 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04811-7 | Unclear | new X reading |
