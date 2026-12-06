@@ -13,6 +13,7 @@ from public_reader_registry import public_parts
 from route_labels import route_label
 from reader_background import attach_background, load_active_library as load_library, library_digest
 from reader_brand_projection import project_reader_branding
+from figure_source_citations import attach_figure_citations, legacy_figure_citations, published_bibliography, published_exact_crop_bibliography, reader_figure_citation_parts
 ROOT=Path(__file__).resolve().parents[1]
 
 def validate_reader_view(rid,view):
@@ -53,10 +54,22 @@ def main():
     background_coverage['library_sha256']=library_digest(ROOT)
     (target.parent/'reader-background-coverage.json').write_text(json.dumps(background_coverage,sort_keys=True)+'\n',encoding='utf-8',newline='\n')
     view=project_reader_branding(view)
+    bibliography=published_bibliography(ROOT)
+    assets, exact_bibliography, dates, origins=published_exact_crop_bibliography(ROOT)
+    cited_view=attach_figure_citations(view,records,bibliography,assets,exact_bibliography,dates,origins)
+    legacy=legacy_figure_citations(ROOT,bibliography,exact_bibliography,dates)
+    (target.parent/'source-figure-display-bibliography-v1.json').write_text(
+        json.dumps({'schema':'nanoxtalsyn-legacy-figure-citations/1','assets':legacy},
+                   ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     legacy_raw=source.read_bytes() if view is data and len(source_paths(source))==1 else (json.dumps(view,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
     payloads=public_parts(view,legacy_raw)
     for name,raw in payloads.items():(target.parent/name).write_bytes(raw)
     # Per-record and per-material files for the page loaders (build_reader_shards.py).
     write_reader_shards(ROOT)
+    citation_dir=target.parent/'reader/figure-citations'
+    citation_dir.mkdir()
+    for prefix, payload in reader_figure_citation_parts(cited_view).items():
+        (citation_dir/(prefix+'.json')).write_text(
+            json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     print(json.dumps({'reader_projection_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'records':len(data['records']),'materials':len(data['materials']),'route_labels_added':len(labels),'scientific_values_modified':False,'chemical_intuition':background_coverage}))
 if __name__=='__main__':main()

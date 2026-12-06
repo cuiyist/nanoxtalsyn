@@ -1,4 +1,4 @@
-import {initializeCharacterization} from './characterization.mjs';
+import {initializeCharacterization} from './characterization.mjs?v=0.43.0-v1';
 import {installReaderHashNavigation,applyReaderFragment} from './reader-navigation.mjs';
 import {renderApparatus,sceneRecords} from './apparatus-scenes.mjs';
 import {protocols,stocks,inventory,auxiliaryInventory,feedback} from './material-data.mjs';

@@ -18,10 +18,12 @@ function fixture(){
  const create=tag=>{const x=new Element(tag);created.push(x);return x;};
  const document={title:'',createElement:create,getElementById:id=>{if(!ids.has(id))ids.set(id,create(id==='figure-dialog'?'dialog':'div'));return ids.get(id);},addEventListener:(name,fn)=>listeners.set(name,fn)};
  const long='Registered public paraphrase. '+('Complete public detail. '.repeat(80));
- const data={title:'Synthetic legacy review',doi:'10.1000/synthetic',documents:[],recipe_inventory:[],characterization_inventory:[],figures:[
+ const data={title:'Synthetic legacy review',doi:'10.1000/synthetic',
+  paper:{authors:['A. Example','B. Figure'],title:'A fixture article',journal:'Fixture Journal',year:2026},
+  documents:[],recipe_inventory:[],characterization_inventory:[],figures:[
   {id:'figure-1',label:'Figure 1',public_asset:'synthetic-one.png',caption_paraphrase:long,document_role:'main',page:2,raw_quote:'PRIVATE-SYNTHETIC'},
   {id:'figure-2',label:'Figure 2',public_asset:'synthetic-two.png',description:'Existing short public description',document_role:'main',page:3},
-  {id:'figure-3',label:'Figure 3',public_asset:'synthetic-three.png',document_role:'main',page:4}
+  {id:'figure-3',label:'Figure 3',public_asset:'synthetic-three.png',document_role:'main',page:4,source_doi:'10.1000/different'}
  ],evidence_conflicts:[],remaining_gaps:[]};
  return {created,ids,listeners,document,data,long};
 }
@@ -37,13 +39,21 @@ test('legacy cards and native enlargement use complete safe public captions, pre
   const triggers=cards.map(x=>x.children.find(n=>n.dataset?.figure));
   assert.equal(cards[0].children.filter(x=>x.className==='reader-caption-text')[0].textContent,f.long.trim());
   assert.equal(cards[0].children.find(x=>x.tagName==='small').textContent,'main · PDF page 2');
+  const credit=cards[0].children.find(x=>x.className==='reader-figure-citation');
+  assert.match(credit.textContent,/A\. Example; B\. Figure \(2026\)\. A fixture article\. Fixture Journal/);
+  assert.equal(credit.children[0].href,'https://doi.org/10.1000/synthetic');
+  assert.equal(cards[2].children.some(x=>x.className==='reader-figure-citation'),false);
   const click=f.listeners.get('click');assert.equal(typeof click,'function');
   click({target:triggers[0],preventDefault(){}});
   const dialog=f.ids.get('figure-dialog'),host=dialog.children.find(x=>x.className==='review-figure-caption');
-  assert.equal(dialog.open,true);assert.equal(host.textContent,f.long.trim());assert.equal(host.textContent.includes('PRIVATE-SYNTHETIC'),false);
+  assert.equal(dialog.open,true);assert.equal(host.children[0].textContent,f.long.trim());
+  assert.equal(host.children[1].children[0].href,'https://doi.org/10.1000/synthetic');
+  assert.equal(host.textContent.includes('PRIVATE-SYNTHETIC'),false);
   assert.equal(f.ids.get('figure-large').alt,f.long.trim());
   click({target:triggers[1],preventDefault(){}});
-  assert.equal(host.textContent,'Existing short public description');assert.equal(host.children.length,1);
+  assert.equal(host.children[0].textContent,'Existing short public description');
+  assert.equal(host.children[1].children[0].href,'https://doi.org/10.1000/synthetic');
+  assert.equal(host.children.length,2);
   click({target:triggers[2],preventDefault(){}});
   assert.equal(host.textContent,'');assert.equal(host.children.length,0);assert.equal(f.ids.get('figure-title').textContent,'Figure 3');
  }finally{for(const k of keys){const descriptor=old.get(k);if(descriptor)Object.defineProperty(globalThis,k,descriptor);else delete globalThis[k];}}

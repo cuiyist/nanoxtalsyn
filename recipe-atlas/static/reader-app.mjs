@@ -1,7 +1,7 @@
 import {formulaFieldText,READER_COPY} from './source-field-copy.mjs?v=0.45.0';
 import {chooseMethodRecord,validateMethodFamilies} from './method-families.mjs?v=0.44.0';
 import {mountReaderMethodChooser,revealSelectedRecipe} from './compact-method-chooser.mjs?v=0.53.0';
-import {appendFigureCaptions,figureCaptionTexts} from './figure-captions.mjs?v=0.41.9';
+import {appendFigureCaptions,appendFigureCitation,figureCaptionTexts,withReaderFigureCitations} from './figure-captions.mjs?v=0.41.9-v1';
 import {installReaderHashNavigation,applyReaderFragment} from './reader-navigation.mjs';
 import {renderPendingVariants,PENDING_BADGE,pendingVariants} from './pending-variants.mjs';
 import {resolveMaterialEntry} from './material-aliases.mjs';
@@ -179,13 +179,14 @@ async function precursors(host,r,presentation={}){
 
 let figureDialog;
 
-function enlargeFigure(f){
+function enlargeFigure(f,source){
  if(!figureDialog){figureDialog=el('dialog',undefined,'reader-figure-dialog');document.body.append(figureDialog);}
  const header=el('header');header.append(el('h2',f.title||f.id),button('Close ×',()=>figureDialog.close()));
  figureDialog.replaceChildren(header);
  if(f.display_kind==='source_link')figureDialog.append(el('p',f.display_note||'Original figure withheld. Consult the source.','reader-note'),link('Read the source figure ↗',f.source_url));
  else{const img=el('img');img.src=siteURL(f.public_asset||f.asset);img.alt=figureCaptionTexts(f)[0]||f.title||f.id;figureDialog.append(img);}
  appendFigureCaptions(figureDialog,f,el);
+ appendFigureCitation(figureDialog,source,el,link);
  const loc=f.source_locator||f.locator;if(loc)figureDialog.append(el('small',typeof loc==='string'?loc:[loc.document_role,loc.page?'PDF p. '+loc.page:'',loc.figure].filter(Boolean).join(' · ')));
  if(!figureDialog.open)figureDialog.showModal();
 }
@@ -200,9 +201,11 @@ export function figureGallery(host,figures,r,category,presentation={}){
 
  const wrapper=el('div',undefined,'reader-figure-gallery'),tabs=el('div',undefined,'reader-figure-tabs'),display=el('div');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',category==='source'?'Source figures':category==='property'?'Property figures':category==='precursor'?'Precursor characterization':'Characterization figures');wrapper.append(tabs,display);host.append(wrapper);
 
- function render(i){const f=rows[i];for(const [n,b] of [...tabs.children].entries())b.setAttribute('aria-selected',String(n===i));const figure=el('figure',undefined,'reader-figure'),img=el('img',undefined,'reader-figure-image');img.loading='lazy';img.src=siteURL(f.public_asset||f.asset);img.alt=f.display_kind==='source_link'?'Source-link card; original figure withheld':f.title||f.id;img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(f.display_kind==='source_link'?'Open source reference for ':'Enlarge ')+img.alt);img.onclick=()=>enlargeFigure(f);img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlargeFigure(f);}};
+ const sourceFor=f=>{const sid=f.source_id||r.lineage?.source_group,path=f.public_asset||f.asset,sha=f.public_asset_sha256||f.asset_sha256;
+  return presentation.figure_citations?.[sid]||presentation.figure_citations_by_exact_asset?.[sid]?.[path+':'+sha];};
+ function render(i){const f=rows[i];for(const [n,b] of [...tabs.children].entries())b.setAttribute('aria-selected',String(n===i));const figure=el('figure',undefined,'reader-figure'),img=el('img',undefined,'reader-figure-image');img.loading='lazy';img.src=siteURL(f.public_asset||f.asset);img.alt=f.display_kind==='source_link'?'Source-link card; original figure withheld':f.title||f.id;img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(f.display_kind==='source_link'?'Open source reference for ':'Enlarge ')+img.alt);img.onclick=()=>enlargeFigure(f,sourceFor(f));img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlargeFigure(f,sourceFor(f));}};
 
-  const caption=el('figcaption',undefined,'reader-figure-caption');caption.append(el('h3',f.title||f.id));if(f.display_kind==='source_link')caption.append(el('p',f.display_note,'reader-note'),link('Read the source figure ↗',f.source_url));appendFigureCaptions(caption,f,el);caption.append(badge(f.scope_label||f.scope||'Source figure · specimen scope retained','scope'));if(f.scope_note)caption.append(el('p',f.scope_note,'reader-note'));const source=f.source_id||r.lineage.source_group;const loc=f.source_locator||f.locator||'';if(loc){const locationText=typeof loc==='string'?loc:[loc.document_role,loc.page?'PDF p. '+loc.page:'',loc.figure].filter(Boolean).join(' · ');caption.append(el('small',locationText));}caption.append(link('Full figure evidence →',reviewURL(r,presentation,category==='source'?'#figures':'#source-'+(category==='property'?'properties':category==='precursor'?'precursors':'structures')),'reader-data-link'));figure.append(img,caption);display.replaceChildren(figure);
+  const caption=el('figcaption',undefined,'reader-figure-caption');caption.append(el('h3',f.title||f.id));if(f.display_kind==='source_link')caption.append(el('p',f.display_note,'reader-note'),link('Read the source figure ↗',f.source_url));appendFigureCaptions(caption,f,el);appendFigureCitation(caption,sourceFor(f),el,link);caption.append(badge(f.scope_label||f.scope||'Source figure · specimen scope retained','scope'));if(f.scope_note)caption.append(el('p',f.scope_note,'reader-note'));const source=f.source_id||r.lineage.source_group;const loc=f.source_locator||f.locator||'';if(loc){const locationText=typeof loc==='string'?loc:[loc.document_role,loc.page?'PDF p. '+loc.page:'',loc.figure].filter(Boolean).join(' · ');caption.append(el('small',locationText));}caption.append(link('Full figure evidence →',reviewURL(r,presentation,category==='source'?'#figures':'#source-'+(category==='property'?'properties':category==='precursor'?'precursors':'structures')),'reader-data-link'));figure.append(img,caption);display.replaceChildren(figure);
 
  }rows.forEach((f,i)=>{const b=button(f.title||f.id,()=>render(i));b.setAttribute('role','tab');tabs.append(b);});render(0);return rows.length;
 
@@ -360,7 +363,7 @@ export async function mountReader(main,{materialId,recordId}={}){
  window.addEventListener('scroll',queueSticky,{passive:true});queueSticky();
  let generation=0;
 
- async function select(rid,{scrollToRecipe=false}={}){delete main.dataset.readerReady;const turn=++generation;active=rid;familyUI.select(rid);const r=await json('data/records/'+rid+'.json');if(turn!==generation)return;const presentation=presentations.records?.[rid]||{};methodInfo.replaceChildren();const source=r.sources[0],chosen=familyUI.selected();
+ async function select(rid,{scrollToRecipe=false}={}){delete main.dataset.readerReady;const turn=++generation;active=rid;familyUI.select(rid);const r=await json('data/records/'+rid+'.json');if(turn!==generation)return;const presentation=await withReaderFigureCitations(rid,presentations.records?.[rid]||{});if(turn!==generation)return;methodInfo.replaceChildren();const source=r.sources[0],chosen=familyUI.selected();
    const route=displayMethod(r.method,presentation.method_label)||chosen.family;
    const year=source.year??'Year unverified';
    const authors=Array.isArray(source.authors)?source.authors.join(', '):source.authors;

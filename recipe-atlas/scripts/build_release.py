@@ -21,10 +21,12 @@ TEST_MODULE_INPUTS=('tools/simple-pipeline/to_site.py','tools/simple-pipeline/lo
                     'tools/simple-pipeline/chemical_name_card_identity.py','tools/simple-pipeline/starting_particle_roles.py',
                     'tools/simple-pipeline/completeness_identity.py',
                     'tools/package-importer/importer.py','tools/package-importer/preflight.py')
-def copy_test_dependencies(source_root,work,snapshot):
-    """Carry only the exact snapshot-bound authored build and test dependencies."""
+CITATION_CONTROL_INPUTS=('publication/public-release-policy.json','publication/asset-rights-registry.json')
+
+def copy_bound_dependencies(source_root,work,snapshot,inputs):
+    """Carry only explicitly selected, snapshot-bound dependencies outside dist."""
     selected=[]
-    for relative in TEST_MODULE_INPUTS:
+    for relative in inputs:
         rows=[row for row in snapshot['input_files'] if row['path']==relative]
         if len(rows)!=1:raise ValueError('Missing or duplicate test dependency snapshot row: '+relative)
         source=(source_root/relative).resolve()
@@ -35,6 +37,16 @@ def copy_test_dependencies(source_root,work,snapshot):
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,target)
         if sha(target)!=digest:raise ValueError('Copied test dependency hash mismatch: '+relative)
+
+def copy_test_dependencies(source_root,work,snapshot):
+    copy_bound_dependencies(source_root,work,snapshot,TEST_MODULE_INPUTS)
+
+def copy_figure_citation_controls(source_root,work,snapshot):
+    # The cite builders require the same rights-policy verification in the
+    # isolated artifact as in Source. Neither file is delivered as site data.
+    if (work/'data/source-figure-exact-asset-bibliography-v1.json').is_file():
+        copy_bound_dependencies(source_root,work,snapshot,CITATION_CONTROL_INPUTS)
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--gate',type=Path);p.add_argument('--allowlist',type=Path);p.add_argument('--policy',type=Path);p.add_argument('--registry',type=Path,required=True);p.add_argument('--display-overrides',type=Path);p.add_argument('--artifact-transform',type=Path);p.add_argument('--candidate',action='store_true',help='Build a review artifact only; never approve or emit release-manifest.json');a=p.parse_args()
     if not a.candidate and not all([a.gate,a.allowlist,a.policy]):raise SystemExit('Final release requires --gate, --allowlist and --policy; use --candidate for unapproved review output')
@@ -53,6 +65,7 @@ def main():
     for name in ['scripts','templates','data','static','tests']:
         if (ROOT/name).exists():shutil.copytree(ROOT/name,work/name)
     copy_test_dependencies(ROOT.parent,work,snapshot)
+    copy_figure_citation_controls(ROOT.parent,work,snapshot)
     if(ROOT.parent/'README.md').is_file():shutil.copyfile(ROOT.parent/'README.md',work.parent/'README.md')
     shutil.copytree(work/'static',work/'dist');runs=[]
     if a.display_overrides:

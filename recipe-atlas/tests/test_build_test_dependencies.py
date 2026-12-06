@@ -81,6 +81,31 @@ class BuildTestDependencies(unittest.TestCase):
         self.copy()
         self.assertEqual(record.read_bytes(),raw)
 
+    def test_figure_citation_build_gets_only_the_two_pinned_controls(self):
+        wanted=set(build_release.CITATION_CONTROL_INPUTS)
+        self.assertEqual(wanted,{'publication/public-release-policy.json','publication/asset-rights-registry.json'})
+        rows=[]
+        for relative in wanted|{'publication/other.json'}:
+            path=self.source/relative
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes((relative+'\n').encode())
+            rows.append({'path':relative,'sha256':build_release.sha(path)})
+        build_release.copy_figure_citation_controls(self.source,self.work,{'input_files':rows})
+        self.assertFalse((self.work.parent/'publication').exists())
+        bibliography=self.work/'data/source-figure-exact-asset-bibliography-v1.json'
+        bibliography.parent.mkdir()
+        bibliography.touch()
+        with self.assertRaisesRegex(ValueError,'Missing or duplicate'):
+            build_release.copy_figure_citation_controls(self.source,self.work,
+                {'input_files':[r for r in rows if r['path']!='publication/public-release-policy.json']})
+        self.assertFalse((self.work.parent/'publication').exists())
+        build_release.copy_figure_citation_controls(self.source,self.work,{'input_files':rows})
+        copied={p.relative_to(self.work.parent).as_posix() for p in (self.work.parent/'publication').iterdir()}
+        self.assertEqual(copied,wanted)
+        for p in copied:
+            self.assertEqual((self.work.parent/p).read_bytes(),(self.source/p).read_bytes())
+        self.assertFalse((self.work/'dist/publication').exists())
+
     def test_every_dependency_requires_its_own_unique_unchanged_snapshot_row(self):
         for relative in build_release.TEST_MODULE_INPUTS:
             with self.subTest(dependency=relative):

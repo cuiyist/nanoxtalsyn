@@ -15,9 +15,11 @@ import re
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'recipe-atlas/scripts'))
 from reader_presentation_registry import load_reviewed_reader
+from figure_source_citations import bind_citation, published_bibliography
 
 COMPACT_RIGHTS_THRESHOLD = 80 * 2**20
 RIGHTS_BLOB_LIMIT = 100 * 2**20
+DECEMBER_5_FIGURE_DIRECTION = 'owner-2026-12-05-V1'
 
 
 def digest(raw):
@@ -75,6 +77,7 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
         raise ValueError('existing registry checksum is not pinned')
     guard._registry_assets(registry)
     side = load_reviewed_reader(atlas / 'data/reader-presentation-reviewed.json')
+    figure_bibliography = published_bibliography(atlas) if direction_id == DECEMBER_5_FIGURE_DIRECTION else None
     chemical_base = atlas / 'static/assets/chemical-registry'
     chemistry = {e['id']: e for e in read(chemical_base / 'registry.json')['entries']}
     chemical_bindings = read(chemical_base / 'bindings.json')['recordBindings']
@@ -130,6 +133,14 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
                       'user_direction': {'record_id': direction_id, 'recorded_at': recorded_at,
                                          'scope': 'display_source_figures_for_source_extracted_papers',
                                          'paper_id': sid, 'doi': doi, 'asset_hash': expected, 'previous_delivery': []}}
+            if figure_bibliography is not None:
+                citation = bind_citation(source, figure_bibliography)
+                if not citation or citation['doi'].casefold() != doi.casefold():
+                    raise ValueError(f'V1 requires complete source-bound figure citation: {rid}')
+                rights['attribution'] = (
+                    f'{citation["authors"]} ({citation["year"]}). {citation["title"]}. '
+                    f'{citation["journal"]}. https://doi.org/{citation["doi"]}; '
+                    f'{locator["figure"]}, main PDF page {locator["page"]}.')
             add(path, expected, 'source_figure', binding, provenance, rights, 'source_extracted')
         art = meta.get('protocol_art') or {}
         operations = {o['id']: o for o in record.get('operations') or []}
