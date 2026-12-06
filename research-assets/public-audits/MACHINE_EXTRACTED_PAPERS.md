@@ -15603,3 +15603,110 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1103/physrevx.8.021078 | Unclear | new X reading |
 | 10.1103/prxquantum.2.020309 | Unclear | new X reading |
 | 10.1103/prxquantum.2.020335 | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-382-X16 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1103/prxquantum.3.040335 | Unclear | new X reading |
+| 10.1103/prxquantum.4.010329 | Unclear | new X reading |
+| 10.1103/prxquantum.4.030303 | Unclear | new X reading |
+| 10.1103/prxquantum.4.030309 | Unclear | new X reading |
+| 10.1103/prxquantum.6.020329 | Unclear | new X reading |
+| 10.1103/pz15-3f87 | Unclear | new X reading |
+| 10.1103/qlvx-wpbf | Unclear | new X reading |
+| 10.1103/rdv5-z6pj | Unclear | new X reading |
+| 10.1103/ss3r-sx4c | Unclear | new X reading |
+| 10.1103/tzjr-45sz | Unclear | new X reading |
+| 10.1103/vbbj-138r | Unclear | new X reading |
+| 10.1103/vkxf-qjc8 | Unclear | new X reading |
+| 10.1103/wl1m-s2y9 | Unclear | new X reading |
+| 10.1103/xkbl-ctwn | Unclear | new X reading |
+| 10.1103/zjgr-1cxw | Unclear | new X reading |
+| 10.1103/zq4l-5r96 | Unclear | new X reading |
+| 10.1107/s1600576717018040 | Unclear | new X reading |
+| 10.1107/s1600576718009500 | Unclear | new X reading |
+| 10.1107/s1600576722006367 | Unclear | new X reading |
+| 10.1107/s160057752300365x | Unclear | new X reading |
+| 10.1107/s2052252519015471 | Unclear | new X reading |
+| 10.1107/s2052252520004030 | Unclear | new X reading |
+| 10.1107/s2052252521010605 | Unclear | new X reading |
+| 10.1107/s2052252523009661 | Unclear | new X reading |
+| 10.1107/s2052252523010357 | Unclear | new X reading |
+| 10.1107/s2053230x21009961 | Unclear | new X reading |
+| 10.1107/s2059798317010348 | Unclear | new X reading |
+| 10.1111/ahe.12508 | Unclear | new X reading |
+| 10.1111/exd.13365 | Unclear | new X reading |
+| 10.1111/ffe.12045 | Unclear | new X reading |
+| 10.1111/ffe.12367 | Unclear | new X reading |
+| 10.1111/ffe.12732 | Unclear | new X reading |
+| 10.1111/ffe.14011 | Unclear | new X reading |
+| 10.1111/ijag.12032 | Unclear | new X reading |
+| 10.1111/ijag.12074 | Unclear | new X reading |
+| 10.1111/ijag.12115 | Unclear | new X reading |
+| 10.1111/ijag.15888 | Out of scope | new X reading |
+| 10.1111/j.1551-2916.2011.04738.x | Unclear | new X reading |
+| 10.1111/j.1551-2916.2011.04825.x | Out of scope | new X reading |
+| 10.1111/j.1551-2916.2011.04868.x | Unclear | new X reading |
+| 10.1111/j.1551-2916.2011.04887.x | Out of scope | new X reading |
+| 10.1111/j.1551-2916.2012.05280.x | Out of scope | new X reading |
+| 10.1111/j.1551-2916.2012.05314.x | Unclear | new X reading |
+| 10.1111/j.1551-2916.2012.05409.x | Unclear | new X reading |
+| 10.1111/j.1600-0854.2011.01287.x | Unclear | new X reading |
+| 10.1111/j.2042-7158.2011.01351.x | Unclear | new X reading |
+| 10.1111/jace.12617 | Unclear | new X reading |
+| 10.1111/jace.12673 | Unclear | new X reading |
+| 10.1111/jace.12810 | Unclear | new X reading |
+| 10.1111/jace.12895 | Unclear | new X reading |
+| 10.1111/jace.13726 | Unclear | new X reading |
+| 10.1111/jace.14753 | Unclear | new X reading |
+| 10.1111/jace.14864 | Out of scope | new X reading |
+| 10.1111/jace.15331 | Unclear | new X reading |
+| 10.1111/jace.15775 | Out of scope | new X reading |
+| 10.1111/jace.15895 | Unclear | new X reading |
+| 10.1111/jace.16227 | Unclear | new X reading |
+| 10.1111/jace.16794 | Unclear | new X reading |
+| 10.1111/jace.17003 | Out of scope | new X reading |
+| 10.1111/jace.17644 | Unclear | new X reading |
+| 10.1111/jace.17930 | Unclear | new X reading |
+| 10.1111/jace.18087 | Out of scope | new X reading |
+| 10.1111/jace.18100 | Out of scope | new X reading |
+| 10.1111/jace.18767 | Out of scope | new X reading |
+| 10.1111/jace.18833 | Unclear | new X reading |
+| 10.1111/jace.18945 | Out of scope | new X reading |
+| 10.1111/jace.19116 | Out of scope | new X reading |
+| 10.1111/jace.19529 | Out of scope | new X reading |
+| 10.1111/jace.19914 | Out of scope | new X reading |
+| 10.1111/jace.20556 | Out of scope | new X reading |
+| 10.1111/jace.70155 | Out of scope | new X reading |
+| 10.1111/jace.70338 | Unclear | new X reading |
+| 10.1111/jace.70386 | Out of scope | new X reading |
+| 10.1111/jace.70843 | Unclear | new X reading |
+| 10.1111/jace.71110 | Unclear | new X reading |
+| 10.1111/jfs.12890 | Unclear | new X reading |
+| 10.1111/jmi.12239 | Unclear | new X reading |
+| 10.1111/jmi.12850 | Unclear | new X reading |
+| 10.1111/jmi.12862 | Unclear | new X reading |
+| 10.1111/jphp.12834 | Unclear | new X reading |
+| 10.1111/php.13875 | Unclear | new X reading |
+| 10.1111/wrr.13249 | Unclear | new X reading |
+| 10.1116/1.3294717 | Unclear | new X reading |
+| 10.1116/1.3516010 | Out of scope | new X reading |
+| 10.1116/1.3533938 | Out of scope | new X reading |
+| 10.1116/1.3555379 | Out of scope | new X reading |
+| 10.1116/1.3562186 | Unclear | new X reading |
+| 10.1116/1.3579462 | Unclear | new X reading |
+| 10.1116/1.3673784 | Unclear | new X reading |
+| 10.1116/1.4707154 | Out of scope | new X reading |
+| 10.1116/1.4731471 | Out of scope | new X reading |
+| 10.1116/1.4793478 | Unclear | new X reading |
+| 10.1116/1.4801791 | Out of scope | new X reading |
+| 10.1116/1.4804278 | Unclear | new X reading |
+| 10.1116/1.4858600 | Out of scope | new X reading |
+| 10.1116/1.4861338 | Unclear | new X reading |
+| 10.1116/1.4894461 | Unclear | new X reading |
+| 10.1116/1.4904547 | Unclear | new X reading |
+| 10.1116/1.4913866 | Unclear | new X reading |
