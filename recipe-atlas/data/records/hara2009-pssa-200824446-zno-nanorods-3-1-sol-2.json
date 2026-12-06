@@ -1,0 +1,517 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Yukihiro Hara; Jeffrey Brownson; Marc Anderson (2009): ZnO nanorods (3:1 sol)",
+  "material": {
+    "formula": "ZnO",
+    "family": "ZnO nanocrystals",
+    "elements": [
+      "Zn",
+      "O"
+    ],
+    "components": [
+      "ZnO"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Solvothermal",
+  "sources": [
+    {
+      "id": "hara2009-pssa-200824446",
+      "doi": "10.1002/pssa.200824446",
+      "title": "Solvothermal fabrication of ZnO nanorods using ethanolic quantum dot precursors",
+      "authors": "Yukihiro Hara; Jeffrey Brownson; Marc Anderson",
+      "year": 2009,
+      "url": "https://doi.org/10.1002/pssa.200824446",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information not read",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "hara2009-pssa-200824446",
+    "recipe_family": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "ZnO",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.6"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": "wurtzite",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.4"
+        }
+      ],
+      "note": ""
+    },
+    "size": {
+      "value": null,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "not_reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "not reported",
+      "evidence": [],
+      "derivation": null
+    },
+    "morphology": {
+      "value": "rod",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.4"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--zinc-acetate",
+      "name": "zinc acetate",
+      "formula": null,
+      "role": "metal_precursor",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "concentration": {
+          "value": 0.3,
+          "minimum": null,
+          "maximum": null,
+          "unit": "M",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "0.3 M",
+          "evidence": [
+            {
+              "source_id": "hara2009-pssa-200824446",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--lithium-hydroxide",
+      "name": "lithium hydroxide",
+      "formula": null,
+      "role": "nonmetal_precursor",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "concentration": {
+          "value": 0.14,
+          "minimum": null,
+          "maximum": null,
+          "unit": "M",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "0.14 M",
+          "evidence": [
+            {
+              "source_id": "hara2009-pssa-200824446",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s01-dissolve",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--zinc-acetate"
+      ]
+    },
+    {
+      "id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s02-peptize",
+      "name": "mixture after step 2",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s01-dissolve"
+      ]
+    },
+    {
+      "id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s03-filter",
+      "name": "mixture after step 3",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s02-peptize"
+      ]
+    },
+    {
+      "id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s04-wash",
+      "name": "mixture after step 4",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s03-filter"
+      ]
+    },
+    {
+      "id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s05-dry",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s04-wash"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-dissolve",
+      "action": "dissolve",
+      "label": "Zinc acetate was dissolved in ethanol",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--zinc-acetate"
+      ],
+      "outputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s01-dissolve"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Zinc acetate was dissolved in ethanol",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s02-peptize",
+      "action": "peptize",
+      "label": "Solution was sonicated to peptize aggregated solids",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-dissolve"
+      ],
+      "inputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s01-dissolve"
+      ],
+      "outputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s02-peptize"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 1,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "1 °C",
+          "evidence": [
+            {
+              "source_id": "hara2009-pssa-200824446",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Solution was sonicated to peptize aggregated solids",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s03-filter",
+      "action": "filter",
+      "label": "Solution was filtered using 0.80 μm and 0.45 μm filters",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s02-peptize"
+      ],
+      "inputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s02-peptize"
+      ],
+      "outputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s03-filter"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Solution was filtered using 0.80 μm and 0.45 μm filters",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s04-wash",
+      "action": "wash",
+      "label": "Products were washed with ethanol and water",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s03-filter"
+      ],
+      "inputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s03-filter"
+      ],
+      "outputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s04-wash"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Products were washed with ethanol and water",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s05-dry",
+      "action": "dry",
+      "label": "Products were dried at room temperature",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s04-wash"
+      ],
+      "inputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s04-wash"
+      ],
+      "outputs": [
+        "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s05-dry"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 4,
+          "minimum": null,
+          "maximum": null,
+          "unit": "d",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "4 days",
+          "evidence": [
+            {
+              "source_id": "hara2009-pssa-200824446",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Products were dried at room temperature",
+      "evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--product",
+      "source_sample_label": "ZnO nanorods (3:1 sol)",
+      "batch_id": null,
+      "material_state_id": "hara2009-pssa-200824446-zno-nanorods-3-1-sol-2--after-s05-dry",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "ZnO",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "hara2009-pssa-200824446",
+            "locator": "Main PDF p.6"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": "wurtzite",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "hara2009-pssa-200824446",
+            "locator": "Main PDF p.4"
+          }
+        ],
+        "note": ""
+      },
+      "morphology": {
+        "value": "rod",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "hara2009-pssa-200824446",
+            "locator": "Main PDF p.4"
+          }
+        ],
+        "note": ""
+      },
+      "surface": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "hara2009-pssa-200824446",
+          "locator": "Main PDF p.6"
+        }
+      ],
+      "notes": [
+        "Reactor: high-pressure solvothermal reaction vessel (autoclave) (Main PDF p.2).",
+        "Reaction time: 3 d (Main PDF p.2)."
+      ]
+    }
+  ],
+  "measurements": [],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Ligand not reported in the extracted text.",
+      "Size not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text.",
+      "Reaction temperature not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}
