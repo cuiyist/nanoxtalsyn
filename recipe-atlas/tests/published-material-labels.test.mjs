@@ -7,13 +7,18 @@ test('homepage uses published labels and keeps the audited option explicit',()=>
  for(const text of ['Published materials','Published synthesis contribution','Published synthesis pages','Audited methods'])assert.ok(html.includes(text),text);
  for(const text of ['Reviewed materials','Verified synthesis pages','Unreviewed materials remain blank','source-verified synthesis contributions'])assert.ok(!html.includes(text),text);
  assert.ok(html.includes('value="reviewed"'));
- assert.ok(html.includes('atlas-app.mjs?v=0.6.0-r3'));
+ assert.deepEqual([...html.matchAll(/src="atlas-app\.mjs\?v=([^"]+)"/g)].map(match=>match[1]),['0.6.0-r4']);
 });
 test('source-linked card and empty-state copy does not claim review',()=>{
  const app=source('static/atlas-app.mjs');
  assert.ok(app.includes('Source-linked synthesis records'));
  assert.ok(app.includes('No published synthesis page matches this selection yet.'));
  assert.ok(!app.includes('Reviewed synthesis records'));
+});
+test('homepage material cards omit the contribution and route count row',()=>{
+ const app=source('static/atlas-app.mjs');
+ assert.doesNotMatch(app,/entry-meta|source contributions\s*·|methods \/ variants/);
+ assert.ok(app.includes('card.append(status,h,p,a)'));
 });
 test('audited display filter excludes extracted-only pages and includes mixed pages',()=>{
  const app=source('static/atlas-app.mjs');

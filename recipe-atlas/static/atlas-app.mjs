@@ -20,8 +20,8 @@ function render(){
  const host=$('material-results');host.replaceChildren();$('material-count').textContent=matches.length+' material / component pages'+(selected.size?' containing '+[...selected].join(' + '):' in the collection');
  for(const m of matches.slice(0,60)){
   const card=document.createElement('article');card.className='material-entry';const status=document.createElement('span');status.className='atlas-status';status.textContent=(m.source_extracted_records||m.reviewed_records)?'Source-linked synthesis records':m.benchmark_records?'Published benchmark':'Indexed literature · awaiting review';
-  const h=document.createElement('h3');h.textContent=m.formula;const p=document.createElement('p');p.textContent=m.component_only?componentScopeLabel(m):m.name;const meta=document.createElement('div');meta.className='entry-meta';meta.textContent=`${m.paper_count} source contributions · ${routes(m)} methods / variants`;
-  const a=document.createElement('a');a.href=m.url;a.textContent='Open material →';card.append(status,h,p,meta,a);host.append(card);
+  const h=document.createElement('h3');h.textContent=m.formula;const p=document.createElement('p');p.textContent=m.component_only?componentScopeLabel(m):m.name;
+  const a=document.createElement('a');a.href=m.url;a.textContent='Open material →';card.append(status,h,p,a);host.append(card);
  }
  if(!matches.length){const p=document.createElement('p');p.className='atlas-empty';p.textContent='No published synthesis page matches this selection yet. Papers awaiting review remain in the Source library. This does not establish that synthesis methods do not exist.';host.append(p);}
  if(matches.length>60){const p=document.createElement('p');p.className='atlas-footnote';p.textContent='Showing the first 60 systems. Select additional elements or search a formula to narrow the collection.';host.append(p);}

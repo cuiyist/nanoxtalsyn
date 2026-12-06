@@ -152,14 +152,16 @@ test('Data fallback reads only the exact record presentation without adding othe
  assert.equal(nodes(h,'button').filter(n=>n.attributes.role==='tab').length,7);
  assert.doesNotMatch(h.textContent,/unrelated/);assert.match(h.textContent,/does not establish the same physical batch/);
  const absent=host();assert.equal(await fallbackSources(absent,{...record,record_id:'unreviewed-record'}),false);
- assert.equal(absent.children.length,0);assert.equal(requests.length,1);
- assert.ok(requests[0].endsWith('/data/reader-presentation.json'));assert.equal(JSON.stringify(data),before);
+ assert.equal(absent.children.length,0);assert.equal(requests.length,2);
+ assert.ok(requests[0].endsWith('/data/reader-presentation.json'));
+ assert.ok(requests[1].endsWith('/data/reader/figure-citations/ro.json'));assert.equal(JSON.stringify(data),before);
 });
 
 test('the core-scoped Data entrypoint renders the fallback and retains existing context links',async()=>{
  const {mountEvidence}=await isolatedGuide('data-entrypoint-fixture');
  const requests=[];globalThis.fetch=async url=>{const path=String(url);requests.push(path);
   if(path.endsWith('/data/paper-review-index.json'))return jsonResponse({papers:[]});
+  if(path.endsWith('/data/reader/figure-citations/ro.json'))return jsonResponse({schema:'nanoxtalsyn-reader-figure-citations/1',records:{}});
   assert.ok(path.endsWith('/data/reader-presentation.json'));
   return presentationResponse({records:{'route-a':{figures:fixture}}});
  };
@@ -167,7 +169,8 @@ test('the core-scoped Data entrypoint renders the fallback and retains existing 
  assert.equal(nodes(h,'button').filter(n=>n.attributes.role==='tab').length,7);
  assert.ok(nodes(h,'a').some(n=>n.textContent==='Reviewed source context →'));
  assert.doesNotMatch(h.textContent,/Original characterization is available/);
- assert.equal(requests.length,2);
+ assert.equal(requests.length,3);
+ assert.ok(requests[2].endsWith('/data/reader/figure-citations/ro.json'));
  const absent=host();await mountEvidence(absent,{...record,record_id:'unreviewed-record'});
  assert.equal(nodes(absent,'img').length,0);
  assert.match(absent.textContent,/Original characterization is available/);

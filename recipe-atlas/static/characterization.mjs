@@ -14,6 +14,8 @@ export async function initializeCharacterization(){
  try{const response=await fetch('data/paper-evidence/murray1993.json');if(!response.ok)throw Error('Evidence display metadata unavailable');const evidence=await response.json();figureDisplays=new Map(evidence.figures.map(f=>[f.figure,f.display_asset||(f.original_figure_asset?.file?{file:f.original_figure_asset.file,kind:'original'}:null)]));}catch(error){console.warn(error.message);}
  const displayFor=record=>figureDisplays.get(record.figure)||{kind:'source_link',source_url:'https://doi.org/10.1021/ja00072a025',display_note:'Original figure not reproduced; consult the cited publication.'};
  const dialog=document.getElementById('figure-dialog');
+ const creditHost=document.createElement('div');
+ document.getElementById('figure-dialog-caption').after(creditHost);
  const largeImage=document.getElementById('figure-dialog-image');
  const viewport=document.getElementById('figure-viewport');
  const zoomLabel=document.getElementById('figure-zoom-label');
@@ -28,6 +30,9 @@ export async function initializeCharacterization(){
  }
  function openFigure(record,trigger){
   activeFigure=record;returnFocus=trigger;zoom=1;
+  const credit=trigger.closest('figure')?.querySelector('.figure-attribution');
+  creditHost.replaceChildren();
+  if(credit)creditHost.append(credit.cloneNode(true));
   const display=displayFor(record),sourceOnly=display.kind==='source_link';
   viewport.hidden=sourceOnly;
   for(const id of ['figure-zoom-in','figure-zoom-out','figure-zoom-reset'])document.getElementById(id).hidden=sourceOnly;
@@ -38,7 +43,7 @@ export async function initializeCharacterization(){
    const caption=document.getElementById('figure-dialog-caption'),a=document.createElement('a');a.href=display.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Read the source figure ↗';caption.replaceChildren(document.createTextNode((display.display_note||'Original figure not reproduced.')+' '+record.caption+' '),a);dialog.showModal();return;
   }
   document.getElementById('figure-dialog-title').textContent='Figure '+record.figure+' · '+record.type;
-  document.getElementById('figure-dialog-caption').textContent=record.caption+' Murray, Norris & Bawendi, JACS 1993, p. '+record.page+'.';
+  document.getElementById('figure-dialog-caption').textContent=record.caption+' Printed p. '+record.page+'.';
   largeImage.alt=record.alt;largeImage.style.width='';largeImage.src=display.file;
   dialog.showModal();if(largeImage.complete)applyZoom();
   viewport.scrollTop=0;viewport.scrollLeft=0;
