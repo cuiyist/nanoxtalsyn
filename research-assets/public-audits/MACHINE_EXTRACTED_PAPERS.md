@@ -15869,3 +15869,233 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1134/s1063739725601663 | Unclear | new X reading |
 | 10.1134/s1063774512070127 | Unclear | new X reading |
 | 10.1134/s1063774516040283 | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-392-X18 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1134/s1063776112010104 | Unclear | new X reading |
+| 10.1134/s1063776113100099 | Unclear | new X reading |
+| 10.1134/s1063776114010087 | Unclear | new X reading |
+| 10.1134/s1063776114020186 | Unclear | new X reading |
+| 10.1134/s1063776114120176 | Unclear | new X reading |
+| 10.1134/s1063776116150176 | Unclear | new X reading |
+| 10.1134/s1063776123070026 | Unclear | new X reading |
+| 10.1134/s1063778817040111 | Unclear | new X reading |
+| 10.1134/s1063782611010131 | Out of scope | new X reading |
+| 10.1134/s1063782611020187 | Unclear | new X reading |
+| 10.1134/s1063782612020029 | Unclear | new X reading |
+| 10.1134/s1063782612020273 | Unclear | new X reading |
+| 10.1134/s1063782612020285 | Unclear | new X reading |
+| 10.1134/s1063782612050120 | Unclear | new X reading |
+| 10.1134/s1063782612120068 | Unclear | new X reading |
+| 10.1134/s1063782613100151 | Unclear | new X reading |
+| 10.1134/s1063782613120166 | Out of scope | new X reading |
+| 10.1134/s1063782613120233 | Unclear | new X reading |
+| 10.1134/s1063782614010242 | Unclear | new X reading |
+| 10.1134/s1063782614050042 | Out of scope | new X reading |
+| 10.1134/s1063782614090206 | Unclear | new X reading |
+| 10.1134/s1063782614090218 | Unclear | new X reading |
+| 10.1134/s1063782615040077 | Unclear | new X reading |
+| 10.1134/s1063782615090109 | Unclear | new X reading |
+| 10.1134/s1063782616050109 | Unclear | new X reading |
+| 10.1134/s1063782616110257 | Out of scope | new X reading |
+| 10.1134/s1063782616120150 | Out of scope | new X reading |
+| 10.1134/s1063782617090214 | Unclear | new X reading |
+| 10.1134/s1063782617110100 | Unclear | new X reading |
+| 10.1134/s106378261711015x | Unclear | new X reading |
+| 10.1134/s1063782618040103 | Out of scope | new X reading |
+| 10.1134/s1063782618140166 | Unclear | new X reading |
+| 10.1134/s1063782619090215 | Unclear | new X reading |
+| 10.1134/s1063782619110198 | Unclear | new X reading |
+| 10.1134/s106378261914015x | Unclear | new X reading |
+| 10.1134/s1063782620120234 | Unclear | new X reading |
+| 10.1134/s1063782624040109 | Unclear | new X reading |
+| 10.1134/s1063782624602954 | Unclear | new X reading |
+| 10.1134/s1063783412040038 | Unclear | new X reading |
+| 10.1134/s1063783412080276 | Unclear | new X reading |
+| 10.1134/s1063783412090259 | Unclear | new X reading |
+| 10.1134/s1063783413010186 | Unclear | new X reading |
+| 10.1134/s1063783413020194 | Out of scope | new X reading |
+| 10.1134/s1063783414080204 | Unclear | new X reading |
+| 10.1134/s106378341608031x | Unclear | new X reading |
+| 10.1134/s1063783418120041 | Unclear | new X reading |
+| 10.1134/s1063783418120156 | Unclear | new X reading |
+| 10.1134/s1063783419020173 | Unclear | new X reading |
+| 10.1134/s106378341904019x | Unclear | new X reading |
+| 10.1134/s1063783419110210 | Unclear | new X reading |
+| 10.1134/s1063783420080089 | Unclear | new X reading |
+| 10.1134/s1063783421090341 | Unclear | new X reading |
+| 10.1134/s1063783421100231 | Out of scope | new X reading |
+| 10.1134/s1063783424600584 | Unclear | new X reading |
+| 10.1134/s1063783424602224 | Out of scope | new X reading |
+| 10.1134/s1063784211030182 | Unclear | new X reading |
+| 10.1134/s1063784213080197 | Unclear | new X reading |
+| 10.1134/s1063784214010034 | Out of scope | new X reading |
+| 10.1134/s106378421506016x | Unclear | new X reading |
+| 10.1134/s1063784219050025 | Out of scope | new X reading |
+| 10.1134/s1063784222070064 | Unclear | new X reading |
+| 10.1134/s1063785007020204 | Out of scope | new X reading |
+| 10.1134/s1063785011050117 | Unclear | new X reading |
+| 10.1134/s1063785011090173 | Unclear | new X reading |
+| 10.1134/s1063785012010233 | Unclear | new X reading |
+| 10.1134/s1063785012060181 | Unclear | new X reading |
+| 10.1134/s1063785012110193 | Out of scope | new X reading |
+| 10.1134/s1063785013050076 | Unclear | new X reading |
+| 10.1134/s106378501411008x | Out of scope | new X reading |
+| 10.1134/s1063785015020236 | Unclear | new X reading |
+| 10.1134/s1063785016070245 | Unclear | new X reading |
+| 10.1134/s1063785016100023 | Out of scope | new X reading |
+| 10.1134/s1063785017100133 | Unclear | new X reading |
+| 10.1134/s1063785018040077 | Out of scope | new X reading |
+| 10.1134/s1063785018110068 | Unclear | new X reading |
+| 10.1134/s1063785018110305 | Unclear | new X reading |
+| 10.1134/s1063785023010133 | Unclear | new X reading |
+| 10.1134/s1063785023900546 | Unclear | new X reading |
+| 10.1134/s1063785023900728 | Unclear | new X reading |
+| 10.1134/s1063785023900832 | Unclear | new X reading |
+| 10.1134/s1064226911010098 | Unclear | new X reading |
+| 10.1134/s1064226915030092 | Unclear | new X reading |
+| 10.1134/s1068337222040065 | Unclear | new X reading |
+| 10.1134/s1068337223010164 | Unclear | new X reading |
+| 10.1134/s1068337223040126 | Unclear | new X reading |
+| 10.1134/s1068337224700269 | Unclear | new X reading |
+| 10.1134/s1068337225700161 | Unclear | new X reading |
+| 10.1134/s1068337225700367 | Unclear | new X reading |
+| 10.1134/s1068337225700483 | Unclear | new X reading |
+| 10.1134/s106833722570063x | Unclear | new X reading |
+| 10.1134/s1070363223080157 | Unclear | new X reading |
+| 10.1134/s1070427217060015 | Unclear | new X reading |
+| 10.1134/s199507801303004x | Unclear | new X reading |
+| 10.1134/s1995078014030100 | Unclear | new X reading |
+| 10.1134/s1995078015010127 | Unclear | new X reading |
+| 10.1134/s1995078017040140 | Unclear | new X reading |
+| 10.1134/s2070205118030036 | Out of scope | new X reading |
+| 10.1134/s2070205120040231 | Out of scope | new X reading |
+| 10.1134/s2075113321050270 | Out of scope | new X reading |
+| 10.1134/s2075113324700333 | Unclear | new X reading |
+| 10.1134/s2635167625601731 | Unclear | new X reading |
+| 10.1140/epjb/e2010-10603-1 | Unclear | new X reading |
+| 10.1140/epjb/e2011-10648-6 | Unclear | new X reading |
+| 10.1140/epjb/e2011-10745-6 | Unclear | new X reading |
+| 10.1140/epjb/e2011-10747-4 | Unclear | new X reading |
+| 10.1140/epjb/e2011-10831-9 | Unclear | new X reading |
+| 10.1140/epjb/e2011-10904-9 | Unclear | new X reading |
+| 10.1140/epjb/e2011-20149-3 | Unclear | new X reading |
+| 10.1140/epjb/e2011-20205-0 | Unclear | new X reading |
+| 10.1140/epjb/e2011-20295-6 | Unclear | new X reading |
+| 10.1140/epjb/e2011-20466-5 | Unclear | new X reading |
+| 10.1140/epjb/e2011-20804-7 | Unclear | new X reading |
+| 10.1140/epjb/e2012-20435-6 | Unclear | new X reading |
+| 10.1140/epjb/e2012-20876-9 | Unclear | new X reading |
+| 10.1140/epjb/e2012-30076-4 | Unclear | new X reading |
+| 10.1140/epjb/e2012-30131-2 | Unclear | new X reading |
+| 10.1140/epjb/e2012-30490-6 | Unclear | new X reading |
+| 10.1140/epjb/e2012-30589-8 | Unclear | new X reading |
+| 10.1140/epjb/e2012-30860-0 | Unclear | new X reading |
+| 10.1140/epjb/e2013-31061-1 | Unclear | new X reading |
+| 10.1140/epjb/e2013-40486-3 | Unclear | new X reading |
+| 10.1140/epjb/e2013-40677-x | Unclear | new X reading |
+| 10.1140/epjb/e2013-40761-3 | Unclear | new X reading |
+| 10.1140/epjb/e2013-40806-7 | Unclear | new X reading |
+| 10.1140/epjb/e2014-40922-x | Unclear | new X reading |
+| 10.1140/epjb/e2014-50093-5 | Unclear | new X reading |
+| 10.1140/epjb/e2014-50305-0 | Unclear | new X reading |
+| 10.1140/epjb/e2014-50656-4 | Unclear | new X reading |
+| 10.1140/epjb/e2015-50760-y | Unclear | new X reading |
+| 10.1140/epjb/e2015-50849-3 | Unclear | new X reading |
+| 10.1140/epjb/e2015-50885-y | Unclear | new X reading |
+| 10.1140/epjb/e2015-60098-1 | Unclear | new X reading |
+| 10.1140/epjb/e2015-60156-8 | Unclear | new X reading |
+| 10.1140/epjb/e2015-60284-1 | Unclear | new X reading |
+| 10.1140/epjb/e2015-60613-4 | Unclear | new X reading |
+| 10.1140/epjb/e2016-60988-6 | Unclear | new X reading |
+| 10.1140/epjb/e2016-70299-7 | Unclear | new X reading |
+| 10.1140/epjb/e2017-70738-y | Unclear | new X reading |
+| 10.1140/epjb/e2017-80242-1 | Unclear | new X reading |
+| 10.1140/epjb/e2018-80552-8 | Unclear | new X reading |
+| 10.1140/epjb/e2018-80666-y | Unclear | new X reading |
+| 10.1140/epjb/e2018-90027-7 | Unclear | new X reading |
+| 10.1140/epjb/e2018-90206-6 | Unclear | new X reading |
+| 10.1140/epjb/e2018-90257-7 | Unclear | new X reading |
+| 10.1140/epjb/e2018-90376-1 | Unclear | new X reading |
+| 10.1140/epjb/e2018-90432-x | Unclear | new X reading |
+| 10.1140/epjb/e2019-100262-9 | Unclear | new X reading |
+| 10.1140/epjb/e2019-90593-0 | Unclear | new X reading |
+| 10.1140/epjb/s10051-022-00409-7 | Unclear | new X reading |
+| 10.1140/epjb/s10051-022-00424-8 | Unclear | new X reading |
+| 10.1140/epjb/s10051-023-00620-0 | Unclear | new X reading |
+| 10.1140/epjb/s10051-024-00660-0 | Unclear | new X reading |
+| 10.1140/epjb/s10051-025-00880-y | Unclear | new X reading |
+| 10.1140/epjd/e2012-30626-x | Unclear | new X reading |
+| 10.1140/epjd/e2013-40197-y | Unclear | new X reading |
+| 10.1140/epjd/e2014-50163-x | Unclear | new X reading |
+| 10.1140/epjd/e2014-50389-6 | Unclear | new X reading |
+| 10.1140/epjd/e2015-60201-x | Unclear | new X reading |
+| 10.1140/epjd/e2017-70539-6 | Unclear | new X reading |
+| 10.1140/epjd/e2019-100460-5 | Unclear | new X reading |
+| 10.1140/epjd/e2020-100537-x | Unclear | new X reading |
+| 10.1140/epjd/e2020-100644-2 | Unclear | new X reading |
+| 10.1140/epjd/e2020-10095-6 | Unclear | new X reading |
+| 10.1140/epjd/s10053-020-00011-5 | Unclear | new X reading |
+| 10.1140/epjd/s10053-021-00102-x | Unclear | new X reading |
+| 10.1140/epjd/s10053-021-00183-8 | Unclear | new X reading |
+| 10.1140/epjd/s10053-021-00188-3 | Unclear | new X reading |
+| 10.1140/epjd/s10053-023-00700-x | Unclear | new X reading |
+| 10.1140/epjd/s10053-025-01091-x | Unclear | new X reading |
+| 10.1140/epjd/s10053-026-01214-y | Unclear | new X reading |
+| 10.1140/epjd/s10053-026-01216-w | Unclear | new X reading |
+| 10.1140/epjp/i2014-14201-5 | Unclear | new X reading |
+| 10.1140/epjp/i2016-16235-y | Unclear | new X reading |
+| 10.1140/epjp/i2016-16406-x | Unclear | new X reading |
+| 10.1140/epjp/i2017-11386-y | Unclear | new X reading |
+| 10.1140/epjp/i2017-11510-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-020-00101-8 | Unclear | new X reading |
+| 10.1140/epjp/s13360-020-00773-2 | Unclear | new X reading |
+| 10.1140/epjp/s13360-020-00835-5 | Unclear | new X reading |
+| 10.1140/epjp/s13360-020-00913-8 | Unclear | new X reading |
+| 10.1140/epjp/s13360-021-01532-7 | Unclear | new X reading |
+| 10.1140/epjp/s13360-021-01644-0 | Unclear | new X reading |
+| 10.1140/epjp/s13360-021-02207-z | Unclear | new X reading |
+| 10.1140/epjp/s13360-021-02314-x | Out of scope | new X reading |
+| 10.1140/epjp/s13360-022-02363-w | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-02698-4 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-02731-6 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-02735-2 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-02877-3 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-03028-4 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-03193-6 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-03279-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-03362-7 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-03398-9 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-03462-4 | Unclear | new X reading |
+| 10.1140/epjp/s13360-022-03530-9 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-03652-8 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-03810-y | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-03892-8 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04044-8 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04064-4 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04197-6 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04271-z | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04281-x | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04326-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04362-x | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04392-5 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04519-8 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04663-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04744-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-023-04825-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-024-05007-3 | Unclear | new X reading |
+| 10.1140/epjp/s13360-024-05167-2 | Unclear | new X reading |
+| 10.1140/epjp/s13360-024-05484-6 | Unclear | new X reading |
+| 10.1140/epjp/s13360-024-05544-x | Unclear | new X reading |
+| 10.1140/epjp/s13360-024-05834-4 | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-05982-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-06156-9 | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-06388-9 | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-06580-x | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-06635-z | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-06835-7 | Unclear | new X reading |
