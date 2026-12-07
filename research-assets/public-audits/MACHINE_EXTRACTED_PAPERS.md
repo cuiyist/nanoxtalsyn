@@ -15710,3 +15710,162 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1116/1.4894461 | Unclear | new X reading |
 | 10.1116/1.4904547 | Unclear | new X reading |
 | 10.1116/1.4913866 | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-386-X17 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1116/1.4923228 | Unclear | new X reading |
+| 10.1116/1.4926630 | Unclear | new X reading |
+| 10.1116/1.4961661 | Out of scope | new X reading |
+| 10.1116/1.4977577 | Unclear | new X reading |
+| 10.1116/1.4979848 | Out of scope | new X reading |
+| 10.1116/1.4984804 | Unclear | new X reading |
+| 10.1116/1.4989450 | Unclear | new X reading |
+| 10.1116/1.5121240 | Out of scope | new X reading |
+| 10.1116/1.5133063 | Unclear | new X reading |
+| 10.1116/1.5145205 | Unclear | new X reading |
+| 10.1116/11.20020601 | Out of scope | new X reading |
+| 10.1116/6.0000588 | Out of scope | new X reading |
+| 10.1116/6.0000768 | Unclear | new X reading |
+| 10.1116/6.0000833 | Unclear | new X reading |
+| 10.1116/6.0001365 | Out of scope | new X reading |
+| 10.1116/6.0003235 | Out of scope | new X reading |
+| 10.1116/6.0003335 | Unclear | new X reading |
+| 10.1116/6.0003787 | Unclear | new X reading |
+| 10.1116/6.0004409 | Unclear | new X reading |
+| 10.1116/6.0005246 | Out of scope | new X reading |
+| 10.1128/spectrum.01843-24 | Unclear | new X reading |
+| 10.1128/spectrum.03845-25 | Unclear | new X reading |
+| 10.1134/s0003683823060224 | Unclear | new X reading |
+| 10.1134/s0003683824607455 | Unclear | new X reading |
+| 10.1134/s0006297914010040 | Unclear | new X reading |
+| 10.1134/s0006297916010065 | Unclear | new X reading |
+| 10.1134/s0010508211030166 | Unclear | new X reading |
+| 10.1134/s0012500811100053 | Unclear | new X reading |
+| 10.1134/s001250161510005x | Unclear | new X reading |
+| 10.1134/s0020168511080103 | Unclear | new X reading |
+| 10.1134/s0020168511100049 | Unclear | new X reading |
+| 10.1134/s0020168511100050 | Unclear | new X reading |
+| 10.1134/s002016851201013x | Unclear | new X reading |
+| 10.1134/s002016851205007x | Unclear | new X reading |
+| 10.1134/s0020168512060088 | Unclear | new X reading |
+| 10.1134/s0020168513110046 | Out of scope | new X reading |
+| 10.1134/s0020168515020144 | Unclear | new X reading |
+| 10.1134/s0020168516150152 | Unclear | new X reading |
+| 10.1134/s0020168520100155 | Unclear | new X reading |
+| 10.1134/s0020168520110060 | Unclear | new X reading |
+| 10.1134/s0020168522110115 | Unclear | new X reading |
+| 10.1134/s0021364013020057 | Unclear | new X reading |
+| 10.1134/s0021364013040115 | Unclear | new X reading |
+| 10.1134/s0021364013180021 | Unclear | new X reading |
+| 10.1134/s0021364013240132 | Unclear | new X reading |
+| 10.1134/s0021364014040092 | Out of scope | new X reading |
+| 10.1134/s0021364015070036 | Unclear | new X reading |
+| 10.1134/s0021364015200096 | Unclear | new X reading |
+| 10.1134/s0021364016080026 | Unclear | new X reading |
+| 10.1134/s0021364016110035 | Unclear | new X reading |
+| 10.1134/s0021364016220021 | Unclear | new X reading |
+| 10.1134/s0021364016240061 | Unclear | new X reading |
+| 10.1134/s0021364017020096 | Out of scope | new X reading |
+| 10.1134/s0021364018040070 | Unclear | new X reading |
+| 10.1134/s0021364018130076 | Unclear | new X reading |
+| 10.1134/s0021364018150109 | Out of scope | new X reading |
+| 10.1134/s0021364018160063 | Out of scope | new X reading |
+| 10.1134/s0021364018190025 | Unclear | new X reading |
+| 10.1134/s0021364021110023 | Unclear | new X reading |
+| 10.1134/s0021364021160050 | Unclear | new X reading |
+| 10.1134/s0021364021200029 | Unclear | new X reading |
+| 10.1134/s002136402123003x | Unclear | new X reading |
+| 10.1134/s0021364022601737 | Unclear | new X reading |
+| 10.1134/s0021364023602105 | Unclear | new X reading |
+| 10.1134/s0021364024604743 | Out of scope | new X reading |
+| 10.1134/s0021364024605116 | Unclear | new X reading |
+| 10.1134/s0022476614060250 | Unclear | new X reading |
+| 10.1134/s0030400x11110269 | Unclear | new X reading |
+| 10.1134/s0030400x12030149 | Unclear | new X reading |
+| 10.1134/s0030400x12090111 | Unclear | new X reading |
+| 10.1134/s0030400x12090123 | Unclear | new X reading |
+| 10.1134/s0030400x14080116 | Unclear | new X reading |
+| 10.1134/s0030400x14080165 | Unclear | new X reading |
+| 10.1134/s0030400x16040020 | Unclear | new X reading |
+| 10.1134/s0030400x17010040 | Unclear | new X reading |
+| 10.1134/s0030400x1701012x | Unclear | new X reading |
+| 10.1134/s0030400x17010246 | Unclear | new X reading |
+| 10.1134/s0030400x18020066 | Unclear | new X reading |
+| 10.1134/s0030400x18040185 | Thin | new X reading |
+| 10.1134/s0030400x18110140 | Unclear | new X reading |
+| 10.1134/s0030400x18110243 | Unclear | new X reading |
+| 10.1134/s0030400x19080150 | Thin | new X reading |
+| 10.1134/s0030400x19090157 | Unclear | new X reading |
+| 10.1134/s0030400x20080160 | Unclear | new X reading |
+| 10.1134/s0030400x20100033 | Unclear | new X reading |
+| 10.1134/s0030400x20110156 | Unclear | new X reading |
+| 10.1134/s0030400x23050181 | Unclear | new X reading |
+| 10.1134/s0031918x15070108 | Unclear | new X reading |
+| 10.1134/s0031918x15080074 | Out of scope | new X reading |
+| 10.1134/s0031918x17060047 | Unclear | new X reading |
+| 10.1134/s0031918x20100026 | Unclear | new X reading |
+| 10.1134/s0031918x21090131 | Unclear | new X reading |
+| 10.1134/s0031918x22010136 | Unclear | new X reading |
+| 10.1134/s0031918x24603640 | Unclear | new X reading |
+| 10.1134/s0036023613120164 | Unclear | new X reading |
+| 10.1134/s0036023617050023 | Unclear | new X reading |
+| 10.1134/s0036023621020157 | Unclear | new X reading |
+| 10.1134/s0036023623600120 | Unclear | new X reading |
+| 10.1134/s0036023624603441 | Unclear | new X reading |
+| 10.1134/s0036023625601758 | Out of scope | new X reading |
+| 10.1134/s003602441912032x | Unclear | new X reading |
+| 10.1134/s0036024420110333 | Unclear | new X reading |
+| 10.1134/s0036024420120195 | Unclear | new X reading |
+| 10.1134/s0036024421060157 | Out of scope | new X reading |
+| 10.1134/s0036024425701584 | Unclear | new X reading |
+| 10.1134/s0036029514100048 | Unclear | new X reading |
+| 10.1134/s0036029515050055 | Out of scope | new X reading |
+| 10.1134/s0036029516100128 | Unclear | new X reading |
+| 10.1134/s0036029520110026 | Out of scope | new X reading |
+| 10.1134/s0965542510070055 | Unclear | new X reading |
+| 10.1134/s0965544121080090 | Unclear | new X reading |
+| 10.1134/s1023193514020013 | Unclear | new X reading |
+| 10.1134/s1027451011010204 | Out of scope | new X reading |
+| 10.1134/s1027451012010132 | Unclear | new X reading |
+| 10.1134/s1027451012060158 | Out of scope | new X reading |
+| 10.1134/s102745101207004x | Out of scope | new X reading |
+| 10.1134/s1027451013030063 | Out of scope | new X reading |
+| 10.1134/s1027451016050530 | Out of scope | new X reading |
+| 10.1134/s1027451018010299 | Unclear | new X reading |
+| 10.1134/s1027451018030023 | Unclear | new X reading |
+| 10.1134/s1027451019030273 | Unclear | new X reading |
+| 10.1134/s1027451020050067 | Out of scope | new X reading |
+| 10.1134/s1027451020060439 | Unclear | new X reading |
+| 10.1134/s1027451022060076 | Unclear | new X reading |
+| 10.1134/s1027451022060428 | Unclear | new X reading |
+| 10.1134/s1027451023070170 | Out of scope | new X reading |
+| 10.1134/s1027451023070327 | Unclear | new X reading |
+| 10.1134/s1027451025701897 | Unclear | new X reading |
+| 10.1134/s1028335818120091 | Unclear | new X reading |
+| 10.1134/s102833582107003x | Unclear | new X reading |
+| 10.1134/s1029959924020048 | Unclear | new X reading |
+| 10.1134/s1054660x12080051 | Unclear | new X reading |
+| 10.1134/s1054661820030025 | Unclear | new X reading |
+| 10.1134/s1061933x12040047 | Out of scope | new X reading |
+| 10.1134/s1061934825700509 | Unclear | new X reading |
+| 10.1134/s1062873825710943 | Unclear | new X reading |
+| 10.1134/s1063739712080021 | Out of scope | new X reading |
+| 10.1134/s1063739714010089 | Unclear | new X reading |
+| 10.1134/s1063739714050060 | Unclear | new X reading |
+| 10.1134/s1063739714060092 | Unclear | new X reading |
+| 10.1134/s1063739714080101 | Unclear | new X reading |
+| 10.1134/s1063739716010108 | Unclear | new X reading |
+| 10.1134/s1063739716080084 | Unclear | new X reading |
+| 10.1134/s1063739718020087 | Unclear | new X reading |
+| 10.1134/s1063739719020094 | Out of scope | new X reading |
+| 10.1134/s1063739719080067 | Unclear | new X reading |
+| 10.1134/s1063739720020080 | Unclear | new X reading |
+| 10.1134/s106373972560150x | Unclear | new X reading |
+| 10.1134/s1063739725601663 | Unclear | new X reading |
+| 10.1134/s1063774512070127 | Unclear | new X reading |
+| 10.1134/s1063774516040283 | Unclear | new X reading |
