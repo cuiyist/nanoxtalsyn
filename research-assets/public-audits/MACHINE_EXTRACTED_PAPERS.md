@@ -16178,3 +16178,80 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1155/2018/7215843 | Unclear | new X reading |
 | 10.1155/2018/8908354 | Unclear | new X reading |
 | 10.1155/2019/1069308 | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-396-X20 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1155/2019/6436508 | Unclear | new X reading |
+| 10.1155/2019/7916823 | Unclear | new X reading |
+| 10.1155/2019/9812719 | Unclear | new X reading |
+| 10.1155/2020/3698543 | Out of scope | new X reading |
+| 10.1155/2020/4707123 | Unclear | new X reading |
+| 10.1155/2020/4742158 | Unclear | new X reading |
+| 10.1155/2020/4937049 | Unclear | new X reading |
+| 10.1155/2020/7587314 | Unclear | new X reading |
+| 10.1155/2021/2717507 | Unclear | new X reading |
+| 10.1155/2021/7691202 | Unclear | new X reading |
+| 10.1155/2021/8569225 | Unclear | new X reading |
+| 10.1155/2021/8704363 | Unclear | new X reading |
+| 10.1155/2022/2377803 | Unclear | new X reading |
+| 10.1155/2022/2789732 | Unclear | new X reading |
+| 10.1155/2022/4272294 | Unclear | new X reading |
+| 10.1155/2022/5675038 | Out of scope | new X reading |
+| 10.1155/2022/5862204 | Unclear | new X reading |
+| 10.1155/2022/8454811 | Unclear | new X reading |
+| 10.1155/2022/9022821 | Unclear | new X reading |
+| 10.1155/2022/9711407 | Unclear | new X reading |
+| 10.1155/2023/1672030 | Unclear | new X reading |
+| 10.1155/2023/1941232 | Unclear | new X reading |
+| 10.1155/2023/7998917 | Unclear | new X reading |
+| 10.1155/2023/9580055 | Unclear | new X reading |
+| 10.1155/2024/5162989 | Unclear | new X reading |
+| 10.1155/acmp/1255460 | Unclear | new X reading |
+| 10.1159/000499435 | Unclear | new X reading |
+| 10.1177/02670836251317861 | Unclear | new X reading |
+| 10.1177/02670844251334574 | Unclear | new X reading |
+| 10.1186/s11671-014-0720-3 | Unclear | new X reading |
+| 10.1186/s11671-015-0837-z | Unclear | new X reading |
+| 10.1186/s11671-015-0844-0 | Unclear | new X reading |
+| 10.1186/s11671-015-0879-2 | Unclear | new X reading |
+| 10.1186/s11671-015-0908-1 | Out of scope | new X reading |
+| 10.1186/s11671-015-0938-8 | Out of scope | new X reading |
+| 10.1186/s11671-015-0973-5 | Out of scope | new X reading |
+| 10.1186/s11671-015-0989-x | Unclear | new X reading |
+| 10.1186/s11671-015-1049-2 | Out of scope | new X reading |
+| 10.1186/s11671-016-1231-1 | Unclear | new X reading |
+| 10.1186/s11671-016-1266-3 | Unclear | new X reading |
+| 10.1186/s11671-016-1355-3 | Unclear | new X reading |
+| 10.1186/s11671-016-1530-6 | Unclear | new X reading |
+| 10.1186/s11671-016-1567-6 | Unclear | new X reading |
+| 10.1186/s11671-016-1573-8 | Unclear | new X reading |
+| 10.1186/s11671-016-1677-1 | Out of scope | new X reading |
+| 10.1186/s11671-016-1701-5 | Unclear | new X reading |
+| 10.1186/s11671-016-1748-3 | Unclear | new X reading |
+| 10.1186/s11671-016-1816-8 | Unclear | new X reading |
+| 10.1186/s11671-017-1926-y | Unclear | new X reading |
+| 10.1186/s11671-017-1946-7 | Unclear | new X reading |
+| 10.1186/s11671-017-1954-7 | Unclear | new X reading |
+| 10.1186/s11671-017-2036-6 | Unclear | new X reading |
+| 10.1186/s11671-017-2091-z | Out of scope | new X reading |
+| 10.1186/s11671-017-2153-2 | Out of scope | new X reading |
+| 10.1186/s11671-017-2205-7 | Out of scope | new X reading |
+| 10.1186/s11671-017-2218-2 | Out of scope | new X reading |
+| 10.1186/s11671-017-2331-2 | Out of scope | new X reading |
+| 10.1186/s11671-017-2398-9 | Unclear | new X reading |
+| 10.1186/s11671-018-2449-x | Out of scope | new X reading |
+| 10.1186/s11671-018-2478-5 | Unclear | new X reading |
+| 10.1186/s11671-018-2674-3 | Out of scope | new X reading |
+| 10.1186/s11671-018-2784-y | Unclear | new X reading |
+| 10.1186/s11671-019-2943-9 | Unclear | new X reading |
+| 10.1186/s11671-019-2993-z | Unclear | new X reading |
+| 10.1186/s11671-019-2998-7 | Unclear | new X reading |
+| 10.1186/s11671-019-3188-3 | Out of scope | new X reading |
+| 10.1186/s11671-020-03307-y | Unclear | new X reading |
+| 10.1186/s11671-020-03326-9 | Unclear | new X reading |
+| 10.1186/s11671-020-03358-1 | Out of scope | new X reading |
