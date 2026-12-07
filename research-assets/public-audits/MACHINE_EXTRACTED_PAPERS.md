@@ -16099,3 +16099,82 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1140/epjp/s13360-025-06580-x | Unclear | new X reading |
 | 10.1140/epjp/s13360-025-06635-z | Unclear | new X reading |
 | 10.1140/epjp/s13360-025-06835-7 | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-394-X19 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1140/epjp/s13360-025-06925-6 | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-07150-x | Unclear | new X reading |
+| 10.1140/epjp/s13360-026-07339-8 | Unclear | new X reading |
+| 10.1140/epjp/s13360-026-07430-0 | Unclear | new X reading |
+| 10.1140/epjp/s13360-026-07966-1 | Unclear | new X reading |
+| 10.1140/epjp/s13360-026-07990-1 | Unclear | new X reading |
+| 10.1140/epjs/s11734-021-00072-6 | Unclear | new X reading |
+| 10.1140/epjst/e2013-01753-y | Unclear | new X reading |
+| 10.1140/epjst/e2018-800034-5 | Unclear | new X reading |
+| 10.1145/3290420.3290469 | Unclear | new X reading |
+| 10.1145/3649329.3655923 | Unclear | new X reading |
+| 10.1152/ajpcell.00310.2005 | Unclear | new X reading |
+| 10.1152/ajpcell.00633.2005 | Unclear | new X reading |
+| 10.1155/2011/139374 | Out of scope | new X reading |
+| 10.1155/2011/519274 | Out of scope | new X reading |
+| 10.1155/2011/634147 | Unclear | new X reading |
+| 10.1155/2011/691582 | Out of scope | new X reading |
+| 10.1155/2011/751498 | Unclear | new X reading |
+| 10.1155/2011/790517 | Out of scope | new X reading |
+| 10.1155/2011/810879 | Out of scope | new X reading |
+| 10.1155/2012/167128 | Unclear | new X reading |
+| 10.1155/2012/368786 | Unclear | new X reading |
+| 10.1155/2012/627602 | Unclear | new X reading |
+| 10.1155/2012/698934 | Out of scope | new X reading |
+| 10.1155/2012/719169 | Unclear | new X reading |
+| 10.1155/2012/845673 | Out of scope | new X reading |
+| 10.1155/2012/963485 | Out of scope | new X reading |
+| 10.1155/2013/451863 | Unclear | new X reading |
+| 10.1155/2013/539534 | Unclear | new X reading |
+| 10.1155/2013/797964 | Out of scope | new X reading |
+| 10.1155/2013/798153 | Unclear | new X reading |
+| 10.1155/2013/848275 | Unclear | new X reading |
+| 10.1155/2013/850352 | Unclear | new X reading |
+| 10.1155/2013/942139 | Unclear | new X reading |
+| 10.1155/2014/179289 | Out of scope | new X reading |
+| 10.1155/2014/219381 | Unclear | new X reading |
+| 10.1155/2014/314386 | Unclear | new X reading |
+| 10.1155/2014/492152 | Out of scope | new X reading |
+| 10.1155/2014/569763 | Unclear | new X reading |
+| 10.1155/2014/589415 | Unclear | new X reading |
+| 10.1155/2014/617241 | Out of scope | new X reading |
+| 10.1155/2014/732163 | Unclear | new X reading |
+| 10.1155/2014/748487 | Unclear | new X reading |
+| 10.1155/2014/794680 | Out of scope | new X reading |
+| 10.1155/2014/818160 | Unclear | new X reading |
+| 10.1155/2014/904104 | Unclear | new X reading |
+| 10.1155/2015/140617 | Out of scope | new X reading |
+| 10.1155/2015/172864 | Unclear | new X reading |
+| 10.1155/2015/298614 | Unclear | new X reading |
+| 10.1155/2015/326850 | Unclear | new X reading |
+| 10.1155/2015/358063 | Unclear | new X reading |
+| 10.1155/2015/627650 | Unclear | new X reading |
+| 10.1155/2015/657871 | Unclear | new X reading |
+| 10.1155/2015/673135 | Unclear | new X reading |
+| 10.1155/2015/693730 | Unclear | new X reading |
+| 10.1155/2015/710140 | Unclear | new X reading |
+| 10.1155/2015/847510 | Unclear | new X reading |
+| 10.1155/2015/894353 | Unclear | new X reading |
+| 10.1155/2015/915742 | Unclear | new X reading |
+| 10.1155/2015/920805 | Unclear | new X reading |
+| 10.1155/2016/5348471 | Out of scope | new X reading |
+| 10.1155/2017/2346895 | Unclear | new X reading |
+| 10.1155/2017/3620910 | Unclear | new X reading |
+| 10.1155/2017/4396915 | Unclear | new X reading |
+| 10.1155/2017/5461030 | Out of scope | new X reading |
+| 10.1155/2017/9048279 | Unclear | new X reading |
+| 10.1155/2018/5456731 | Unclear | new X reading |
+| 10.1155/2018/5687272 | Unclear | new X reading |
+| 10.1155/2018/7215843 | Unclear | new X reading |
+| 10.1155/2018/8908354 | Unclear | new X reading |
+| 10.1155/2019/1069308 | Unclear | new X reading |
