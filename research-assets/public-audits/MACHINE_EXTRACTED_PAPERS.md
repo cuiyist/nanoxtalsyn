@@ -16255,3 +16255,138 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.1186/s11671-020-03307-y | Unclear | new X reading |
 | 10.1186/s11671-020-03326-9 | Unclear | new X reading |
 | 10.1186/s11671-020-03358-1 | Out of scope | new X reading |
+
+<!-- owner-x5-checked-dispositions-400-X21 -->
+## X intake: DOI-only skipped papers
+
+Scope and thin-recipe dispositions from the checked extraction. These are not new recipe records or an independent audit. The saved passes and checked pairs remain available locally. Technical/context holds without a successful retry and already live records are not classified here.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1021/acsaem.8b00375 | Out of scope | new X reading |
+| 10.1186/s11671-020-3272-8 | Unclear | new X reading |
+| 10.1186/s11671-021-03575-2 | Unclear | new X reading |
+| 10.1186/s11671-021-03604-0 | Unclear | new X reading |
+| 10.1186/s11671-022-03739-8 | Unclear | new X reading |
+| 10.1186/s11671-024-04018-4 | Out of scope | new X reading |
+| 10.1186/s11671-025-04243-5 | Unclear | new X reading |
+| 10.1186/s12917-021-02760-w | Unclear | new X reading |
+| 10.1186/s12951-015-0064-x | Unclear | new X reading |
+| 10.1186/s12951-015-0092-6 | Unclear | new X reading |
+| 10.1186/s12951-017-0267-4 | Unclear | new X reading |
+| 10.1186/s12951-017-0270-9 | Unclear | new X reading |
+| 10.1186/s12951-021-00860-1 | Unclear | new X reading |
+| 10.1186/s12953-015-0072-7 | Unclear | new X reading |
+| 10.1186/s40001-023-01162-y | Unclear | new X reading |
+| 10.1186/s40486-019-0084-7 | Unclear | new X reading |
+| 10.1186/s40543-021-00261-x | Unclear | new X reading |
+| 10.1186/s40580-022-00337-3 | Unclear | new X reading |
+| 10.1186/s40580-025-00501-5 | Unclear | new X reading |
+| 10.1186/s43094-024-00754-7 | Unclear | new X reading |
+| 10.1186/s43593-026-00128-x | Out of scope | new X reading |
+| 10.1186/s44149-026-00219-9 | Unclear | new X reading |
+| 10.1208/s12248-025-01187-7 | Unclear | new X reading |
+| 10.1208/s12249-019-1447-3 | Unclear | new X reading |
+| 10.1208/s12249-019-1570-1 | Unclear | new X reading |
+| 10.1208/s12249-020-01653-9 | Unclear | new X reading |
+| 10.1208/s12249-022-02220-0 | Unclear | new X reading |
+| 10.1246/bcsj.20210127 | Unclear | new X reading |
+| 10.1246/cl.130892 | Unclear | new X reading |
+| 10.1246/cl.140321 | Unclear | new X reading |
+| 10.1246/cl.150854 | Unclear | new X reading |
+| 10.1246/cl.160388 | Unclear | new X reading |
+| 10.1246/cl.180998 | Unclear | new X reading |
+| 10.1246/cl.190210 | Unclear | new X reading |
+| 10.1246/cl.200655 | Unclear | new X reading |
+| 10.1246/cl.2012.1215 | Unclear | new X reading |
+| 10.1246/cl.210188 | Unclear | new X reading |
+| 10.1246/cl.220331 | Unclear | new X reading |
+| 10.12688/f1000research.173988.1 | Unclear | new X reading |
+| 10.15200/winn.146888.81164 | Unclear | new X reading |
+| 10.15406/jabb.2016.01.00003 | Unclear | new X reading |
+| 10.15407/mfint.42.11.1467 | Unclear | new X reading |
+| 10.15407/spqeo25.04.398 | Unclear | new X reading |
+| 10.15407/spqeo25.04.413 | Unclear | new X reading |
+| 10.1557/adv.2016.129 | Unclear | new X reading |
+| 10.1557/adv.2016.470 | Unclear | new X reading |
+| 10.1557/adv.2017.624 | Unclear | new X reading |
+| 10.1557/adv.2018.114 | Unclear | new X reading |
+| 10.1557/adv.2018.19 | Unclear | new X reading |
+| 10.1557/adv.2018.29 | Unclear | new X reading |
+| 10.1557/adv.2018.349 | Unclear | new X reading |
+| 10.1557/adv.2019.18 | Thin | new X reading |
+| 10.1557/adv.2019.268 | Unclear | new X reading |
+| 10.1557/adv.2020.403 | Unclear | new X reading |
+| 10.1557/adv.2020.436 | Unclear | new X reading |
+| 10.1557/jmr.2010.0082 | Unclear | new X reading |
+| 10.1557/jmr.2010.94 | Out of scope | new X reading |
+| 10.1557/jmr.2011.276 | Unclear | new X reading |
+| 10.1557/jmr.2011.316 | Unclear | new X reading |
+| 10.1557/jmr.2012.403 | Unclear | new X reading |
+| 10.1557/jmr.2012.429 | Unclear | new X reading |
+| 10.1557/jmr.2012.51 | Unclear | new X reading |
+| 10.1557/jmr.2012.55 | Unclear | new X reading |
+| 10.1557/jmr.2013.9 | Unclear | new X reading |
+| 10.1557/jmr.2014.340 | Unclear | new X reading |
+| 10.1557/jmr.2015.134 | Unclear | new X reading |
+| 10.1557/jmr.2015.18 | Unclear | new X reading |
+| 10.1557/jmr.2016.212 | Out of scope | new X reading |
+| 10.1557/jmr.2017.341 | Unclear | new X reading |
+| 10.1557/mrc.2017.51 | Unclear | new X reading |
+| 10.1557/mrc.2018.74 | Unclear | new X reading |
+| 10.1557/mrc.2020.83 | Out of scope | new X reading |
+| 10.1557/mrs.2011.337 | Unclear | new X reading |
+| 10.1557/mrs.2013.180 | Unclear | new X reading |
+| 10.1557/mrs.2013.183 | Unclear | new X reading |
+| 10.1557/mrs.2013.208 | Unclear | new X reading |
+| 10.1557/s43577-021-00055-x | Unclear | new X reading |
+| 10.1557/s43577-023-00608-2 | Unclear | new X reading |
+| 10.1557/s43578-020-00066-5 | Unclear | new X reading |
+| 10.1557/s43578-021-00140-6 | Unclear | new X reading |
+| 10.1557/s43578-021-00147-z | Unclear | new X reading |
+| 10.1557/s43578-021-00274-7 | Unclear | new X reading |
+| 10.1557/s43578-021-00325-z | Unclear | new X reading |
+| 10.1557/s43578-021-00344-w | Unclear | new X reading |
+| 10.1557/s43578-021-00462-5 | Unclear | new X reading |
+| 10.1557/s43578-022-00775-z | Unclear | new X reading |
+| 10.1557/s43578-022-00821-w | Unclear | new X reading |
+| 10.1557/s43578-022-00862-1 | Unclear | new X reading |
+| 10.1557/s43578-023-00945-7 | Out of scope | new X reading |
+| 10.1557/s43578-023-00992-0 | Unclear | new X reading |
+| 10.1557/s43578-023-01057-y | Unclear | new X reading |
+| 10.1557/s43578-024-01382-w | Out of scope | new X reading |
+| 10.1557/s43578-025-01598-4 | Unclear | new X reading |
+| 10.1557/s43579-023-00416-4 | Unclear | new X reading |
+| 10.1557/s43580-021-00019-y | Out of scope | new X reading |
+| 10.1557/s43580-021-00173-3 | Unclear | new X reading |
+| 10.1557/s43580-022-00345-9 | Unclear | new X reading |
+| 10.1557/s43580-026-01592-w | Unclear | new X reading |
+| 10.15625/0868-3166/28/1/11080 | Unclear | new X reading |
+| 10.15771/0949-8214_2019_2 | Out of scope | new X reading |
+| 10.17725/j.rensit.2024.16.249 | Unclear | new X reading |
+| 10.17725/rensit.2025.17.301 | Unclear | new X reading |
+| 10.18178/ijmerr.8.2.173-176 | Unclear | new X reading |
+| 10.18502/keg.v3i7.3081 | Unclear | new X reading |
+| 10.18502/ken.v3i2.1809 | Unclear | new X reading |
+| 10.18576/ijtfst/110307 | Unclear | new X reading |
+| 10.18576/ijtfst/140202 | Unclear | new X reading |
+| 10.18576/ijtfst/140301 | Unclear | new X reading |
+| 10.1889/1.3621094 | Unclear | new X reading |
+| 10.1889/1.3621135 | Unclear | new X reading |
+| 10.1889/1.3621376 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1004538/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-10348715/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1037376/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-10409475/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1142768/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-115041/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1232017/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-124087/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-146013/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-146294/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1472994/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1515292/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1517144/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1622061/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1644640/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1667853/v1 | Out of scope | new X reading |
