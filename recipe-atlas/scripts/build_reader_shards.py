@@ -28,6 +28,7 @@ SAFE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*$')
 INDEX_SCHEMA = 'mattersyn-reader-index/1'
 MATERIAL_SCHEMA = 'mattersyn-reader-material/1'
 CHEMICAL_SCHEMA = 'mattersyn-reader-chemicals/1'
+CHEMICAL_REFS_SCHEMA = 'nanoxtalsyn-reader-chemical-references/1'
 BINDING_TABLES = ('recordBindings', 'bindingNotes', 'recordStateBindings', 'stateBindingNotes',
                   'currentRoleSource', 'sourceRecordSha256')
 
@@ -92,6 +93,27 @@ def chemical_slices(view, chemistry):
             'bindings': {'schemaVersion': bindings.get('schemaVersion'), **tables},
             'solutionContexts': by_record.get(rid, [])})
     return out
+
+
+def compact_chemical_slice(value, shared_entries, registry_sha256):
+    """Replace exact repeated objects with references; preserve enriched exceptions inline."""
+    if value.get('schema')!=CHEMICAL_SCHEMA or not re.fullmatch('[a-f0-9]{64}', registry_sha256):
+        raise ValueError('Unbound public chemical slice')
+    entries = value['registry']['entries']
+    order = [x['id'] for x in entries]
+    if len(order)!=len(set(order)):
+        raise ValueError('Duplicate chemical slice identity')
+    shared = [x['id'] for x in entries if shared_entries.get(x['id'])==x]
+    if not shared:
+        return value
+    shared_set = set(shared)
+    local = {x['id']:x for x in entries if x['id'] not in shared_set}
+    reconstructed = [shared_entries[x] if x in shared_set else local[x] for x in order]
+    if reconstructed!=entries:
+        raise ValueError('Chemical entry identity or order was changed during compaction')
+    return {**value,'schema':CHEMICAL_REFS_SCHEMA,
+            'registry':{**value['registry'],'entries':list(local.values())},
+            'entry_refs':{'order':order,'shared':shared,'registry_sha256':registry_sha256}}
 
 
 def load_chemistry(dist):

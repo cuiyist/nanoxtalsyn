@@ -30,7 +30,7 @@ def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
-def serialized(path, data):
+def serialized(path, data, *, guard=None):
     path = Path(path)
     before = path.read_bytes()
     suffix = '\n' if before.endswith(b'\n') else ''
@@ -44,6 +44,9 @@ def serialized(path, data):
     if path.name == 'asset-rights-registry.json':
         if len(raw) > COMPACT_RIGHTS_THRESHOLD:
             raw = encode(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + suffix)
+        if guard is not None and (len(raw) >= RIGHTS_BLOB_LIMIT or
+                json.loads(before).get('schema_version') == guard.RIGHTS_POOL_SCHEMA):
+            raw = guard.encode_asset_rights_pool(data) + encode(suffix)
         if len(raw) >= RIGHTS_BLOB_LIMIT:
             raise ValueError('asset rights registry exceeds the bounded Git blob size; retain all entries and stop before writing')
     return raw
@@ -71,10 +74,12 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
     repo = Path(repo); atlas = repo / 'recipe-atlas'
     registry_path = repo / 'publication/asset-rights-registry.json'
     policy_path = repo / 'publication/public-release-policy.json'
-    registry, policy = read(registry_path), read(policy_path)
-    original_assets, original_rules = copy.deepcopy(registry['assets']), copy.deepcopy(policy['path_rules'])
-    if policy.get('asset_rights_registry_sha256') != digest(registry_path.read_bytes()):
+    current_bytes = registry_path.read_bytes()
+    policy = read(policy_path)
+    if policy.get('asset_rights_registry_sha256') != digest(current_bytes):
         raise ValueError('existing registry checksum is not pinned')
+    registry = guard.decode_asset_rights_registry(current_bytes)
+    original_assets, original_rules = copy.deepcopy(registry['assets']), copy.deepcopy(policy['path_rules'])
     guard._registry_assets(registry)
     side = load_reviewed_reader(atlas / 'data/reader-presentation-reviewed.json')
     figure_bibliography = published_bibliography(atlas) if direction_id == DECEMBER_5_FIGURE_DIRECTION else None
@@ -202,7 +207,7 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
             result = guard.history_project(delivery['repo'], delivery['path'], raw, config)
             if result.get('action') != 'allow' or result.get('content') != raw:
                 raise ValueError(f'unchanged release guard rejects {delivery["path"]}: {result.get("reason")}')
-    registry_bytes = serialized(registry_path, registry)
+    registry_bytes = serialized(registry_path, registry, guard=guard)
     policy['asset_rights_registry_sha256'] = digest(registry_bytes)
     policy_bytes = serialized(policy_path, policy)
     if apply:

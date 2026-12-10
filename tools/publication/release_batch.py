@@ -747,6 +747,14 @@ def stage_pages_workflow_name(src, site):
 
 def stage_controls(src, site, allow, sync_gate_tools):
     stage_pages_workflow_name(src, site)
+    # An old, exact historical replay must keep its original workflow bytes.
+    if (Path(src) / 'tools/publication/pages_budget.py').is_file():
+        from pages_budget import enforce_workflow_budget
+        target = Path(site) / '.github/workflows/pages.yml'
+        raw = target.read_bytes()
+        updated = enforce_workflow_budget(raw)
+        if updated != raw:
+            target.write_bytes(updated)
     rc = Path(site) / '.release-control'
     rc.mkdir(exist_ok=True)
     shutil.copyfile(allow, rc / 'site-allowlist.json')

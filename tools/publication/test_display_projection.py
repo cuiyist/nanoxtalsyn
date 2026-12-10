@@ -65,6 +65,11 @@ class DisplayProjectionTests(unittest.TestCase):
             target=dist/'data/figure.json';payload=(json.dumps(metadata,indent=2)+'\n').replace('\n','\r\n').encode();target.write_bytes(payload)
             coordinate=dist/'assets/reference.cif';coordinate_raw=b'data_fixture\r\n_cell_length_a 4.2\r\n';coordinate.write_bytes(coordinate_raw)
             record=dist/'data/records/example.json';record.parent.mkdir();record_raw=b'{\r\n  "value": 4.2\r\n}\r\n';record.write_bytes(record_raw)
+            redirect=dist/'progress.html'
+            redirect_raw=b'<!doctype html><meta http-equiv="refresh" content="0;url=dataset.html"><body><a href="dataset.html">Data</a></body>\n'
+            redirect.write_bytes(redirect_raw)
+            display=dist/'figure.html'
+            display.write_text(f'<!doctype html><body><img src="{path}"></body>\n',encoding='utf-8',newline='\n')
             for rel in RETIRED_PUBLIC_ARTIFACTS:
                 retired=dist/rel;retired.parent.mkdir(parents=True,exist_ok=True)
                 retired.write_text('{"schema":"retired-fixture","entries":[]}' if rel.endswith('.json') else 'retired synthetic fixture',encoding='utf-8')
@@ -73,6 +78,8 @@ class DisplayProjectionTests(unittest.TestCase):
                                    '--source-root',str(source),'--registry',str(registry)]),redirect_stdout(io.StringIO()):main()
             self.assertEqual(image.read_bytes(),raw);self.assertEqual(target.read_bytes(),payload)
             self.assertEqual(coordinate.read_bytes(),coordinate_raw);self.assertEqual(record.read_bytes(),record_raw)
+            self.assertEqual(redirect.read_bytes(),redirect_raw)
+            self.assertIn(b'<script type="module" src="source-figure-links.mjs"></script>',display.read_bytes())
             for rel in RETIRED_PUBLIC_ARTIFACTS:self.assertFalse((dist/rel).exists(),rel)
             self.assertEqual((dist/'source-figure-links.mjs').read_bytes(),SCRIPT.encode('utf-8'))
             self.assertNotIn(b'\r\n',(dist/'data/source-figure-links.json').read_bytes())

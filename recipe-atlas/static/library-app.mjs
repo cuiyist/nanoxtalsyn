@@ -16,8 +16,9 @@ function render(){
  $('paper-page').textContent=`Page ${page+1} of ${Math.max(1,Math.ceil(matches.length/pageSize))}`;$('paper-prev').disabled=page===0;$('paper-next').disabled=(page+1)*pageSize>=matches.length;
 }
 try{
- const response=await fetch('data/library-index.json',{cache:'no-store'});if(!response.ok)throw Error('Source index is unavailable');const data=await response.json();papers=data.papers.filter(p=>p.reviewedRecordIds?.length||p.extractedRecordIds?.length||p.benchmarkRecordIds?.length);
+ const response=await fetch('data/library-index.json',{cache:'no-store'});if(!response.ok)throw Error('Source index is unavailable');const data=await readInternalIndex(response,'data/library-index.json');papers=data.papers.filter(p=>p.reviewedRecordIds?.length||p.extractedRecordIds?.length||p.benchmarkRecordIds?.length);
  $('paper-total').textContent=papers.length.toLocaleString();$('reviewed-total').textContent=papers.filter(p=>p.fullDocumentReview).length;
  const params=new URLSearchParams(location.search);$('paper-search').value=params.get('q')||'';render();
  for(const id of ['paper-search','paper-status'])$(id).addEventListener(id==='paper-search'?'input':'change',()=>{page=0;render();});$('paper-prev').addEventListener('click',()=>{page--;render();});$('paper-next').addEventListener('click',()=>{page++;render();});
 }catch(e){$('paper-count').textContent=e.message;console.error(e);}
+import {readInternalIndex} from './internal-catalog-transport.mjs?v=0.56.0-index1';

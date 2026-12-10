@@ -654,7 +654,12 @@ def build_overlay(checkout: Path, package_dir: Path, evidence_root: Path, source
     rights_entries, rights_assets = verify_rights_delta(
         rights_delta, package_dir, contract, expected_base["publication/asset-rights-registry.json"]
     )
-    existing_rights = read_json(rights_path)
+    guard_path = checkout / "tools/mattersyn-release/public_release_guard.py"
+    spec = importlib.util.spec_from_file_location("matter_release_guard", guard_path)
+    guard = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(guard)
+    policy = guard.load_config(checkout / "publication/public-release-policy.json", rights_path)
+    existing_rights = policy["asset_rights_registry"]
     existing_delivery_keys = {
         (path.get("repo"), path.get("path"))
         for x in existing_rights.get("assets", []) for path in x.get("delivery_paths", [])
@@ -667,11 +672,6 @@ def build_overlay(checkout: Path, package_dir: Path, evidence_root: Path, source
 
     # Validate policy transformations of authored scientific JSON before any
     # output is created. Rights assets were checked against both delivery paths.
-    guard_path = checkout / "tools/mattersyn-release/public_release_guard.py"
-    spec = importlib.util.spec_from_file_location("matter_release_guard", guard_path)
-    guard = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(guard)
-    policy = guard.load_config(checkout / "publication/public-release-policy.json", rights_path)
     policy["asset_registry_indexes"] = guard._build_asset_indexes(existing_rights)
     for rel, raw in [
         (f"recipe-atlas/data/records/{p['record_id']}.json", record_raw),
@@ -730,7 +730,13 @@ def build_overlay(checkout: Path, package_dir: Path, evidence_root: Path, source
     }
     for name,raw in reader_payloads.items():
         staged["recipe-atlas/data/"+name]=raw
-    staged["publication/asset-rights-registry.json"] = json_bytes(proposed_rights)
+    next_rights = json_bytes(proposed_rights)
+    if (read_json(rights_path).get('schema_version') == guard.RIGHTS_POOL_SCHEMA or
+            len(next_rights) >= guard.RIGHTS_BLOB_MAX):
+        next_rights = guard.encode_asset_rights_pool(proposed_rights) + b'\n'
+    if len(next_rights) >= guard.RIGHTS_BLOB_MAX:
+        raise ImportRejected("Exact proposed asset rights would exceed the Git blob ceiling")
+    staged["publication/asset-rights-registry.json"] = next_rights
     staged.update({
         rel: raw for rel, (raw, _) in assets_to_stage.items()
     })

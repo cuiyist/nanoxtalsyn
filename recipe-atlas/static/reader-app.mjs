@@ -1,7 +1,8 @@
+import {readInternalIndex} from './internal-catalog-transport.mjs?v=0.56.0-index1';
 import {formulaFieldText,READER_COPY} from './source-field-copy.mjs?v=0.45.0';
 import {chooseMethodRecord,validateMethodFamilies} from './method-families.mjs?v=0.44.0';
 import {mountReaderMethodChooser,revealSelectedRecipe} from './compact-method-chooser.mjs?v=0.53.0';
-import {appendFigureCaptions,appendFigureCitation,figureCaptionTexts,withReaderFigureCitations} from './figure-captions.mjs?v=0.41.9-v1';
+import {appendFigureCaptions,appendFigureCitation,figureCaptionTexts,withReaderFigureCitations} from './figure-captions.mjs?v=0.56.0';
 import {installReaderHashNavigation,applyReaderFragment} from './reader-navigation.mjs';
 import {renderPendingVariants,PENDING_BADGE,pendingVariants} from './pending-variants.mjs';
 import {resolveMaterialEntry} from './material-aliases.mjs';
@@ -10,21 +11,22 @@ import {el,link,button,badge,section,disclosure,siteURL,recordURL,human,isEquipm
 
 import {quantityValue} from './quantity-value.mjs';
 
-import {chemicalRegistry,chemicalEntry,chemicalImage,chemicalCardPicture,openChemical,hasRotatableChemicalModel,chemicalButtonLabel,chemicalDisplayCaption} from './chemical-viewer.mjs?v=0.52.0';
+import {chemicalRegistry,chemicalEntry,chemicalImage,chemicalCardPicture,openChemical,hasRotatableChemicalModel,chemicalButtonLabel,chemicalDisplayCaption} from './chemical-viewer.mjs?v=0.56.0';
 
-import {mountProtocol} from './protocol-visuals.mjs?v=0.52.0';
+import {mountProtocol} from './protocol-visuals.mjs?v=0.56.0';
 
-import {mountReaderStructures} from './reader-structures.mjs?v=0.52.0';
+import {mountReaderStructures} from './reader-structures.mjs?v=0.56.0';
 
-import {loadReaderPresentations} from './reader-presentation-loader.mjs?v=0.49.0';
+import {figureDeliveryURL} from './figure-delivery.mjs?v=0.56.0';
+import {loadReaderPresentations,loadReaderRecordPresentation} from './reader-presentation-loader.mjs?v=0.56.0';
 const cache=new Map();
 
-function json(path){if(path==='data/reader-presentation.json')return loadReaderPresentations(siteURL(path));if(!cache.has(path))cache.set(path,fetch(siteURL(path),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Unavailable '+path);return r.json();}));return cache.get(path);}
+function json(path){if(path==='data/reader-presentation.json')return loadReaderPresentations(siteURL(path));if(!cache.has(path))cache.set(path,fetch(siteURL(path),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Unavailable '+path);return path==='assets/chemical-registry/solution-components.json'?readInternalIndex(r,path):r.json();}));return cache.get(path);}
 
 // Per-page Reader slices written by build_reader_shards.py. A material page loads its
 // material's method labels and then, for each record it opens, only that record's view;
-// record pages also load the record -> material index. The combined presentation file
-// is still used by the record Data view (reviewedProtocolArt).
+// record pages also load the record -> material index. The record Data view reads the
+// same per-record presentation, rather than fetching a second site-wide copy.
 function fetchJSON(path){return fetch(siteURL(path),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Unavailable '+path);return r.json();});}
 let readerIndexPromise;
 export function readerPresentations(withIndex,load=fetchJSON,combined=()=>json('data/reader-presentation.json')){const presentations={records:{},materials:{}};if(!withIndex)return Promise.resolve(presentations);readerIndexPromise??=load('data/reader/index.json');return readerIndexPromise.then(index=>{for(const [rid,mids] of Object.entries(index.record_materials||{})){presentations.records[rid]={};for(const mid of mids)(presentations.materials[mid]??={record_ids:[]}).record_ids.push(rid);}return presentations;},()=>combined());}
@@ -34,14 +36,15 @@ export async function attachReaderSlices(presentations,materialId,recordIds,load
  // A record outside every material page has no material file and no method labels.
  const slice=materialId?await load('data/reader/materials/'+materialId+'.json').catch(()=>null):{method_labels:{}};
  // A build without the per-page files still works from the combined presentation.
- if(!slice){const all=await combined();Object.assign(presentations.records,all.records||{});Object.assign(presentations.materials,all.materials||{});return;}
+ if(!slice){const all=await combined();Object.assign(presentations.records,all.records||{});Object.assign(presentations.materials,all.materials||{});if(all.representation!=='record_and_material_reader_shards')return;}
  for(const [rid,label] of Object.entries(slice?.method_labels||{}))presentations.records[rid]={...presentations.records[rid],method_label:label};
  for(const rid of new Set(recordIds)){const path='data/records/'+rid+'.json',earlier=store.get(path);
-  store.set(path,lazy(()=>Promise.all([earlier??load(path),load('data/reader/records/'+rid+'.json').then(view=>{presentations.records[rid]=view;},()=>{})]).then(([record])=>record)));}
+  const presented=()=>load===fetchJSON?loadReaderRecordPresentation(rid):load('data/reader/records/'+rid+'.json');
+  store.set(path,lazy(()=>Promise.all([earlier??load(path),presented().then(view=>{if(view)presentations.records[rid]=view;},()=>{})]).then(([record])=>record)));}
 }
 export async function reviewedProtocolArt(r){
  if(typeof r?.record_id!=='string')return null;
- const presentations=await json('data/reader-presentation.json'),binding=presentations?.records?.[r.record_id]?.protocol_art;
+ const binding=(await loadReaderRecordPresentation(r.record_id))?.protocol_art;
  if(!binding||binding.record_id!==r.record_id||!Array.isArray(binding.bindings)||!binding.bindings.every(item=>item&&typeof item==='object'))return null;
  return binding;
 }
@@ -184,7 +187,7 @@ function enlargeFigure(f,source){
  const header=el('header');header.append(el('h2',f.title||f.id),button('Close ×',()=>figureDialog.close()));
  figureDialog.replaceChildren(header);
  if(f.display_kind==='source_link')figureDialog.append(el('p',f.display_note||'Original figure withheld. Consult the source.','reader-note'),link('Read the source figure ↗',f.source_url));
- else{const img=el('img');img.src=siteURL(f.public_asset||f.asset);img.alt=figureCaptionTexts(f)[0]||f.title||f.id;figureDialog.append(img);}
+ else{const img=el('img');img.src=figureDeliveryURL(f.public_asset||f.asset).href;img.alt=figureCaptionTexts(f)[0]||f.title||f.id;figureDialog.append(img);}
  appendFigureCaptions(figureDialog,f,el);
  appendFigureCitation(figureDialog,source,el,link);
  const loc=f.source_locator||f.locator;if(loc)figureDialog.append(el('small',typeof loc==='string'?loc:[loc.document_role,loc.page?'PDF p. '+loc.page:'',loc.figure].filter(Boolean).join(' · ')));
@@ -203,7 +206,7 @@ export function figureGallery(host,figures,r,category,presentation={}){
 
  const sourceFor=f=>{const sid=f.source_id||r.lineage?.source_group,path=f.public_asset||f.asset,sha=f.public_asset_sha256||f.asset_sha256;
   return presentation.figure_citations?.[sid]||presentation.figure_citations_by_exact_asset?.[sid]?.[path+':'+sha];};
- function render(i){const f=rows[i];for(const [n,b] of [...tabs.children].entries())b.setAttribute('aria-selected',String(n===i));const figure=el('figure',undefined,'reader-figure'),img=el('img',undefined,'reader-figure-image');img.loading='lazy';img.src=siteURL(f.public_asset||f.asset);img.alt=f.display_kind==='source_link'?'Source-link card; original figure withheld':f.title||f.id;img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(f.display_kind==='source_link'?'Open source reference for ':'Enlarge ')+img.alt);img.onclick=()=>enlargeFigure(f,sourceFor(f));img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlargeFigure(f,sourceFor(f));}};
+ function render(i){const f=rows[i];for(const [n,b] of [...tabs.children].entries())b.setAttribute('aria-selected',String(n===i));const figure=el('figure',undefined,'reader-figure'),img=el('img',undefined,'reader-figure-image');img.loading='lazy';img.src=figureDeliveryURL(f.public_asset||f.asset).href;img.alt=f.display_kind==='source_link'?'Source-link card; original figure withheld':f.title||f.id;img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(f.display_kind==='source_link'?'Open source reference for ':'Enlarge ')+img.alt);img.onclick=()=>enlargeFigure(f,sourceFor(f));img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlargeFigure(f,sourceFor(f));}};
 
   const caption=el('figcaption',undefined,'reader-figure-caption');caption.append(el('h3',f.title||f.id));if(f.display_kind==='source_link')caption.append(el('p',f.display_note,'reader-note'),link('Read the source figure ↗',f.source_url));appendFigureCaptions(caption,f,el);appendFigureCitation(caption,sourceFor(f),el,link);caption.append(badge(f.scope_label||f.scope||'Source figure · specimen scope retained','scope'));if(f.scope_note)caption.append(el('p',f.scope_note,'reader-note'));const source=f.source_id||r.lineage.source_group;const loc=f.source_locator||f.locator||'';if(loc){const locationText=typeof loc==='string'?loc:[loc.document_role,loc.page?'PDF p. '+loc.page:'',loc.figure].filter(Boolean).join(' · ');caption.append(el('small',locationText));}caption.append(link('Full figure evidence →',reviewURL(r,presentation,category==='source'?'#figures':'#source-'+(category==='property'?'properties':category==='precursor'?'precursors':'structures')),'reader-data-link'));figure.append(img,caption);display.replaceChildren(figure);
 

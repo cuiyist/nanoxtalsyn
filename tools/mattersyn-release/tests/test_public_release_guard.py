@@ -11,8 +11,13 @@ from public_release_guard import (
     ALLOWLIST_SCHEMA,
     POLICY_SCHEMA,
     RIGHTS_SCHEMA,
+    RIGHTS_POOL_SCHEMA,
     BoundaryError,
+    _build_asset_indexes,
+    _rights_result,
     _sanitize_content,
+    decode_asset_rights_registry,
+    encode_asset_rights_pool,
     export_public_release,
     history_exclude_path,
     history_project,
@@ -22,6 +27,100 @@ from public_release_guard import (
     validate_stage,
     user_directed_display_error,
 )
+
+
+class ExactRightsTransportTests(unittest.TestCase):
+    def test_avif_derivative_keeps_original_rights_and_exact_candidate_binding(self):
+        original='assets/paper-reviews/source-a/figure-2.png'
+        target=original[:-4]+'.avif'
+        old=b'\x89PNG\r\n\x1a\nfixture'
+        new=b'\x00\x00\x00\x18ftypavif\x00\x00\x00\x00avifmif1'
+        source={'asset_hash':sha256(old),'classification':'source_figure',
+                'rights':{'status':'cleared','license_id':'synthetic',
+                          'license_evidence':'synthetic test witness','attribution':'Synthetic example'},
+                'delivery_paths':[{'repo':'mattersyn-site','path':original,'bytes':len(old)}]}
+        verdict={'schema':'nanoxtalsyn-reviewed-figure-display/1','whole_crop_preserved':True,
+                 'reuse_approved':True,'derivative_sha256':sha256(new),'original_sha256':sha256(old),
+                 'original_path':original,'source_site_commit':'1'*40,'visual_receipt_sha256':'2'*64,
+                 'reviewed_at':'2026-12-09T00:00:00+00:00','reviewer':'Local synthetic fixture'}
+        replay={'asset_hash':sha256(new),'classification':'source_figure',
+                'delivery_paths':[{'repo':'mattersyn2','path':target,'bytes':len(new)}],
+                'rights':{'status':'derived_for_display','figure_display_review':verdict}}
+        registry={'schema_version':RIGHTS_SCHEMA,'assets':[source,replay]}
+        self.assertIsNone(_rights_result(target,new,'mattersyn2',registry))
+        bad=copy.deepcopy(registry)
+        bad['assets'][1]['rights']['figure_display_review']['derivative_sha256']='3'*64
+        self.assertEqual(_rights_result(target,new,'mattersyn2',bad),'figure_display_review_not_bound_to_candidate')
+        bad=copy.deepcopy(registry)
+        bad['assets'][0]['rights']['status']='withheld'
+        self.assertEqual(_rights_result(target,new,'mattersyn2',bad),'figure_display_original_rights_not_exactly_approved')
+
+    def fixture(self):
+        binding = [{"doi":"10.1234/synthetic","locator":"Synthetic provenance " * 20}]
+        figure = b"\x89PNG\r\n\x1a\nfixture"
+        registry = {"schema_version":RIGHTS_SCHEMA, "assets":[
+            {"asset_hash":sha256(figure), "classification":"generated_artwork",
+             "delivery_paths":[{"repo":"mattersyn-site","path":f"assets/ref-{i}.png","bytes":len(figure)}],
+             "source_bindings":copy.deepcopy(binding),
+             "rights":{"status":"not_source_derived","attribution":"Synthetic artwork"}} for i in (1,2)
+        ]}
+        return registry, figure
+
+    def test_preserves_every_native_rights_decision_and_independent_row(self):
+        registry, figure = self.fixture()
+        packed = encode_asset_rights_pool(registry)
+        self.assertEqual(json.loads(packed)["schema_version"], RIGHTS_POOL_SCHEMA)
+        self.assertIn(b"10.1234/synthetic",packed)
+        self.assertEqual(packed,encode_asset_rights_pool(registry))
+        decoded = decode_asset_rights_registry(packed)
+        self.assertEqual(decoded,registry)
+        self.assertEqual(_build_asset_indexes(decoded),_build_asset_indexes(registry))
+        for path, body in (("assets/ref-1.png",figure),("assets/ref-2.png",figure),
+                           ("assets/ref-1.png",figure+b"wrong"),("assets/other.png",figure)):
+            self.assertEqual(_rights_result(path,body,"mattersyn-site",decoded),
+                             _rights_result(path,body,"mattersyn-site",registry))
+        decoded["assets"][0]["source_bindings"][0]["doi"]="10.1234/changed"
+        self.assertEqual(decoded["assets"][1]["source_bindings"],registry["assets"][1]["source_bindings"])
+
+    def test_fail_closed_with_bad_pointer_changed_hash_unused_rows_duplicate_keys(self):
+        registry, _ = self.fixture()
+        tree = json.loads(encode_asset_rights_pool(registry))
+        mutations = (
+            lambda v:v["assets"][0]["source_bindings"].update(pool=True),
+            lambda v:v["assets"][0]["source_bindings"].update(pool=-1),
+            lambda v:v["assets"][0]["source_bindings"].update(pool=1000),
+            lambda v:v["pools"]["source_bindings"][0][0].update(doi="10.1234/incorrect"),
+            lambda v:v["pools"]["source_bindings"].append([]),
+            lambda v:v.update(decoded_sha256="0"*64),
+            lambda v:v.update(decoded_bytes=5),
+            lambda v:v["header"].update(assets=[]),
+        )
+        for change in mutations:
+            modified = copy.deepcopy(tree)
+            change(modified)
+            with self.assertRaises(BoundaryError):
+                decode_asset_rights_registry(json.dumps(modified).encode())
+        malformed = encode_asset_rights_pool(registry).replace(b'"decoded_bytes":',b'"decoded_bytes":1,"decoded_bytes":',1)
+        with self.assertRaises(BoundaryError):
+            decode_asset_rights_registry(malformed)
+
+    def test_load_config_pins_exact_transport_bytes_then_replays_ordinary_index(self):
+        registry, _ = self.fixture()
+        packed = encode_asset_rights_pool(registry)
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            paper = folder/"asset-rights-registry.json"
+            policy = folder/"policy.json"
+            paper.write_bytes(packed)
+            approved = {"schema_version":POLICY_SCHEMA,"approval_status":"approved","approved_by":"fixture",
+                        "path_rules":[],"asset_rights_registry_sha256":sha256(packed)}
+            policy.write_text(json.dumps(approved),encoding="utf-8")
+            config = load_config(policy,paper)
+            self.assertEqual(config["asset_rights_registry"],registry)
+            self.assertEqual(config["asset_rights_registry_sha256"],sha256(packed))
+            paper.write_bytes(packed+b'\n')
+            with self.assertRaisesRegex(BoundaryError,"hash_not_pinned"):
+                load_config(policy,paper)
 
 
 def make_config(*, registry_assets=None, approvals=None):

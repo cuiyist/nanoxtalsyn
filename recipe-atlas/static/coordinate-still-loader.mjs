@@ -1,17 +1,21 @@
 // Card thumbnails from pinned existing coordinates only (not paper images).
 import {drawStillReference,thumbnailLayout} from './coordinate-still.mjs?v=0.52.0';
 import {assembleCellView} from './closed-cell-display.mjs?v=0.52.0';
+import {recoverIndexBytes} from './internal-catalog-transport.mjs?v=0.56.0-index3';
 
 const pinnedPath=/^models\/[A-Za-z0-9][A-Za-z0-9._/-]*\.json$/;
 const valid=(p,h)=>typeof p==='string'&&pinnedPath.test(p)&&!p.split('/').some(x=>x==='..'||x==='.')&&/^[a-f0-9]{64}$/.test(h||'');
 const models=new Map();
 
-async function modelFrom(url,sha){
+async function modelFrom(url,sha,relative){
   const key=url.href+'?sha='+sha;
   if(!models.has(key))models.set(key,(async()=>{
     const response=await fetch(key);if(!response.ok)throw Error('Pinned reference coordinates unavailable');
     const bytes=await response.arrayBuffer();
     if(bytes.byteLength>3_000_000)throw Error('Reference thumbnail asset exceeds supported size');
+    if(relative==='assets/crystal-references/models/pbse-illustrative-block.json'||
+       /^assets\/chemical-registry\/models\/[a-z0-9][a-z0-9_.-]*\.json$/.test(relative))
+      return (await recoverIndexBytes(new Uint8Array(bytes),relative,{digest:sha})).value;
     const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
     if(hash!==sha)throw Error('Reference thumbnail checksum changed');
     return JSON.parse(new TextDecoder().decode(bytes));
@@ -33,7 +37,7 @@ function upgradeReferenceStill(picture,entry,{chemicalBase,crystalBase,cellVecto
   async function replace(){
     if(!picture.isConnected)return;
     const isCrystal=source.kind==='crystal',url=new URL(source.path,isCrystal?crystalBase:chemicalBase);
-    const model=await modelFrom(url,source.sha);
+    const model=await modelFrom(url,source.sha,(isCrystal?'assets/crystal-references/':'assets/chemical-registry/')+source.path);
     if(!picture.isConnected)return;
     const geometry=isCrystal?assembleCellView(model,await cellVectors(model)):{atoms:model.atoms,bonds:(model.bonds||[]).map(b=>[b.a,b.b])};
     if(!picture.isConnected)return;

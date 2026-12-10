@@ -1,6 +1,8 @@
 """Attach already-public bibliography to figures without changing source records."""
 from collections import defaultdict
+from functools import lru_cache
 from hashlib import sha256
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -11,6 +13,23 @@ V1_BIBLIOGRAPHY_SHA256 = 'ce33ec84f93d61e52b14b76a1ae8db97b27ee40b163c296e9fccf9
 EXACT_BIBLIOGRAPHY_SHA256 = '16d5537c4e2fe0286f9c40cd4a866858200f81da3f62094bd5a1f05b9fb0a376'
 EXACT_DATES_SHA256 = 'df4f966c9ed72a6416479f038adc0e65754db56a28975bfcbff562d1c72f440e'
 EXACT_ORIGIN_SHA256 = '899f2e792271c32a6d23824669deb2889081ece6b232d5d838742f0dde734d8d'
+
+
+@lru_cache(maxsize=1)
+def _figure_asset_guard():
+    path = Path(__file__).resolve().parents[2]/'tools/mattersyn-release/public_release_guard.py'
+    spec = importlib.util.spec_from_file_location('_figure_citation_rights_decoder',path)
+    guard = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(guard)
+    return guard
+
+
+def _figure_assets(raw):
+    """Use the same exact decoding as release verification for packed Source controls."""
+    plain = json.loads(raw)
+    if plain.get('schema_version') == 'nanoxtalsyn-asset-rights-field-pool/1':
+        plain = _figure_asset_guard().decode_asset_rights_registry(raw)
+    return plain['assets']
 
 
 def clean(value):
@@ -141,7 +160,7 @@ def published_exact_crop_bibliography(root):
         raise ValueError('Cannot check exact figure crop DOI against unmatched rights registry')
     assets = defaultdict(set)
     needed = selected.keys() | audited_dates.keys() | {v['doi'].casefold() for v in audited_origins.values()}
-    for r in json.loads(registry_bytes)['assets']:
+    for r in _figure_assets(registry_bytes):
         if r.get('classification') != 'source_figure':
             continue
         dois = {clean(x.get('doi')).casefold() for x in r.get('source_bindings', []) if x.get('doi')}
@@ -191,7 +210,7 @@ def legacy_figure_citations(root, bibliography, exact_bibliography, audited_date
     if json.loads(policy.read_bytes())['asset_rights_registry_sha256'] != sha256(raw).hexdigest():
         raise ValueError('Legacy figure citation lookup requires the exact asset rights inventory')
     sources = defaultdict(set)
-    for row in json.loads(raw)['assets']:
+    for row in _figure_assets(raw):
         if row['classification'] == 'source_figure':
             dois = {clean(x.get('doi')).casefold() for x in row['source_bindings'] if x.get('doi')}
             for delivery in row['delivery_paths']:

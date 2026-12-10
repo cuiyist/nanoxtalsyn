@@ -141,7 +141,12 @@ def main():
                 before=json.loads(raw);after=project_display_json(copy.deepcopy(before),lookup,private,rel,pattern,replacements)
                 clean=json.dumps(after,ensure_ascii=False,indent=2)+'\n'if before!=after else raw
             else:clean=pattern.sub(lambda m:replacements[m.group()],raw)if pattern else raw
-            if path.suffix=='.html'and'source-figure-links.mjs'not in clean:
+            # The built progress landing page has no figures and immediately
+            # redirects to the Data page. Starting a module fetch during that
+            # navigation can reject at top level and fail a genuine phone QA.
+            progress_redirect=(rel=='progress.html' and '<meta http-equiv="refresh" content="0;url=dataset.html">' in clean
+                               and not re.search(r'<(?:img|picture)\b',clean,re.I))
+            if path.suffix=='.html'and'source-figure-links.mjs'not in clean and not progress_redirect:
                 prefix='../'*len(Path(rel).parent.parts);clean=clean.replace('</body>','<script type="module" src="'+prefix+'source-figure-links.mjs"></script></body>')
             if clean!=raw:path.write_text(clean,encoding='utf-8',newline='\n');changed.append(rel)
         for original in replacements:

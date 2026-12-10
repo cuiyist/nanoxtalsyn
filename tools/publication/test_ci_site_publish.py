@@ -62,7 +62,7 @@ class SitePublisherTest(unittest.TestCase):
         stage = {'source_commit': 'a' * 40, 'site_base_commit': self.base,
                  'preview_tree_sha256': publisher.rb.tree_digest(self.preview), 'new_papers': {},
                  'files_added': added, 'files_changed': changed, 'files_removed': removed,
-                 'entries': {p: rows[p] for p in added + changed}}
+                 'entries': {p: rows[p] for p in added + changed}, 'pages_budget': publisher.stage_budget(self.preview)}
         publisher.rb.write_json(self.work / 'stage.json', stage)
         return stage
 
@@ -100,6 +100,16 @@ class SitePublisherTest(unittest.TestCase):
                 self.push()
             objects.assert_not_called()
         self.assertFalse((self.work / 'push.json').exists())
+        self.assertEqual(sh('git', '-C', str(self.remote), 'rev-parse', 'main'), self.base)
+
+    def test_missing_or_oversized_pages_budget_cannot_reach_git_object_writes(self):
+        stage = self.stage()
+        for capacity in (None, {'published_bytes':900_000_001,'max_published_bytes':900_000_000,'published_files':1}):
+            stage['pages_budget'] = capacity
+            publisher.rb.write_json(self.work/'stage.json', stage)
+            with mock.patch.object(publisher, 'hash_objects') as objects, self.assertRaises(SystemExit):
+                self.push()
+            objects.assert_not_called()
         self.assertEqual(sh('git', '-C', str(self.remote), 'rev-parse', 'main'), self.base)
 
     def test_live_check_names_only_built_files(self):
@@ -186,7 +196,7 @@ class LiveReverificationScopeTests(unittest.TestCase):
         binding=publisher.carry_live_reverification_scope(source,work,{'old.html','new.css'},'b'*40)
         stage={'source_commit':'d'*40,'site_base_commit':'b'*40,'paper_routes':{},'material_routes':{},
                'files_added':[], 'files_changed':['new.css','.release-control/site-policy.json'],
-               'live_reverification_scope':binding}
+               'live_reverification_scope':binding,'pages_budget':publisher.stage_budget(dist)}
         self.put(work/'stage.json',stage);self.put(work/'push.json',{'pushed':True,'site_commit':'e'*40})
         return source,work,dist,stage,raw
 
@@ -248,7 +258,7 @@ class LiveReverificationScopeTests(unittest.TestCase):
             result={'passed':True,'checked_files':2,'checked_changed_files':['new.css','old.html'],
                     'checked_paper_routes':[],'checked_material_routes':[],'mismatched_files':[]}
             args=SimpleNamespace(work=work,source=source,site_repo='o/r',site_url='https://example.test/site/',pages_minutes=1)
-            with mock.patch.object(publisher,'wait_for_pages',return_value=(True,[(1,'success')])),mock.patch.object(publisher.rb,'verify_live',return_value=result)as verify,mock.patch.object(publisher,'scan_published_brand',return_value={'status':'synthetic_test'})as brand,redirect_stdout(io.StringIO()):
+            with mock.patch.object(publisher,'wait_for_pages',return_value=(True,[(1,'success')])),mock.patch.object(publisher,'measured_pages_deployment',return_value={'deployment_seconds':50}),mock.patch.object(publisher.rb,'verify_live',return_value=result)as verify,mock.patch.object(publisher,'scan_published_brand',return_value={'status':'synthetic_test'})as brand,redirect_stdout(io.StringIO()):
                 self.assertEqual(publisher.cmd_verify(args),0)
             self.assertEqual(verify.call_count,1)
             brand.assert_called_once()
@@ -258,6 +268,7 @@ class LiveReverificationScopeTests(unittest.TestCase):
             self.assertEqual(saved['reverification_scope']['required_files'],1)
             self.assertEqual(saved['reverification_scope']['checked_required_files'],1)
             self.assertEqual(saved['reverification_scope']['failed_required_paths'],[])
+            self.assertEqual(saved['pages_deployment']['deployment_seconds'],50)
 
     def test_failed_prior_path_still_fails_and_keeps_receipt_evidence(self):
         with tempfile.TemporaryDirectory() as t:

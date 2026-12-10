@@ -3,6 +3,7 @@ import {el,link,badge,recordURL,disclosure,siteURL} from './reader-utils.mjs?v=0
 import {particleShapeSVG,particleShapeInfo} from './particle-shapes.mjs?v=0.48.0';
 import {scopedProductArt} from './reader-scoped-product-art.mjs?v=0.48.0';
 import {productFactLabel} from './source-field-copy.mjs?v=0.45.0';
+import {readInternalIndex} from './internal-catalog-transport.mjs?v=0.56.0-index1';
 
 const knownStatus=new Set(['reported','author_derived','calculated','inherited']);
 const text=v=>v===null||v===undefined?'':typeof v==='object'?JSON.stringify(v):String(v);
@@ -142,7 +143,8 @@ function particleArt(descriptor){
 
 let interpretationsPromise;
 export async function mountParticleContext(panel,r,presentation={}){
- interpretationsPromise??=fetch(siteURL('data/reader-morphology-interpretations.json'),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Morphology interpretation file unavailable');return response.json();}).then(data=>data.entries);
+ const path='data/reader-morphology-interpretations.json';
+ interpretationsPromise??=fetch(siteURL(path),{cache:'no-store'}).then(response=>readInternalIndex(response,path)).then(data=>data.entries);
  let interpretations={};try{interpretations=await interpretationsPromise;}catch(error){console.warn(error.message);}
  if(!panel.isConnected)return;
  const groups=particleGroups(r,presentation),choose=el('select',undefined,'reader-method-select'),display=el('div');choose.setAttribute('aria-label','Particle specimen or reported context');

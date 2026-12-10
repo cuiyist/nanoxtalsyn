@@ -6,6 +6,7 @@ import {scopeKind} from '../static/reader-structures.mjs';
 import {particleGroups,particleDescriptor,mountParticleContext} from '../static/reader-particle.mjs';
 import {scopedProductArt,scopedProductArtIds} from '../static/reader-scoped-product-art.mjs';
 import {drawFiniteReference} from '../static/finite-crystal-reference.mjs';
+import {assembleCellView} from '../static/closed-cell-display.mjs';
 
 // Public reviewed record/binding metadata and invented fixtures only. No private source papers, model inputs, or HTTP.
 const priorArtIds=['ready-four-qd-core-shell','ready-four-lhd-composition','ready-four-qlhd-composition','ready-four-xie-composition','ready-four-zhu-composition','ready-four-pbs-powder-composition','ready-four-samplec-composition'];
@@ -88,14 +89,15 @@ const el=(...a)=>new Element(...a),flatten=n=>[n,...n.children.flatMap(flatten)]
 const rendererCode=readFileSync(new URL('../static/reader-structures.mjs',import.meta.url),'utf8');
 const drawStart=rendererCode.indexOf('async function drawReference('),drawEnd=rendererCode.indexOf('export function finiteReferencesForRecord');
 assert.ok(drawStart>=0&&drawEnd>drawStart);
-const drawReference=new Function('el','badge','link','disclosure','siteURL','colors','referenceCellVectors','drawFiniteReference','elementLegend','button','scopeKind','return ('+rendererCode.slice(drawStart,drawEnd)+');')(
- el,t=>el('span',t),t=>el('a',t),(t,n)=>{const d=el('details',t);d.append(n);return d;},x=>x,{},()=>[[1,0,0],[0,1,0],[0,0,1]],drawFiniteReference,()=>el('div','Fixture legend','element-legend'),(label,callback)=>{const b=el('button',label);b.onclick=callback;return b;},scopeKind);
+const drawReference=new Function('el','badge','link','disclosure','siteURL','colors','referenceCellVectors','drawFiniteReference','elementLegend','button','scopeKind','assembleCellView','return ('+rendererCode.slice(drawStart,drawEnd)+');')(
+ el,t=>el('span',t),t=>el('a',t),(t,n)=>{const d=el('details',t);d.append(n);return d;},x=>x,{},()=>[[1,0,0],[0,1,0],[0,0,1]],drawFiniteReference,()=>el('div','Fixture legend','element-legend'),(label,callback)=>{const b=el('button',label);b.onclick=callback;return b;},scopeKind,assembleCellView);
 async function cameraFixture(t,finite=false){
  let viewer;const prior={window:globalThis.window,$3Dmol:globalThis.$3Dmol,ResizeObserver:globalThis.ResizeObserver,fetch:globalThis.fetch};
  t.after(()=>Object.assign(globalThis,prior));
  const createViewer=()=>viewer={x:0,y:0,z:1,atoms:[],clear(){this.atoms=[];},getView(){return [0,0,0,this.z,this.x,this.y,0,1];},setView(v){this.z=v[3];this.x=v[4];this.y=v[5];},addModel(){return {addAtoms:a=>{this.atoms=a;}};},setStyle(){},addLine(){},zoomTo(){this.z=1;},rotate(n,axis){this[axis]+=n;},zoom(n){this.z*=n;},render(){},resize(){}};
  globalThis.window={$3Dmol:{createViewer}};globalThis.$3Dmol=window.$3Dmol;globalThis.ResizeObserver=class{observe(){}disconnect(){}};
- const model=freeze(finite?{periodic:false,representation:'finite_illustrative_particle',measured_sample_structure:false,training_eligible:false,atoms:[{serial:0,element:'X',x:0,y:0,z:0,bonds:[],bondOrder:[],properties:{}}],caption:'Invented finite fixture.'}:{cell:{a:1,b:1,c:1,alpha:90,beta:90,gamma:90},atoms:[{element:'X',x:0,y:0,z:0,occupancy:1}]});
+ // An interior atom avoids the boundary replicas (which are tested separately) in this camera-only fixture.
+ const model=freeze(finite?{periodic:false,representation:'finite_illustrative_particle',measured_sample_structure:false,training_eligible:false,atoms:[{serial:0,element:'X',x:0,y:0,z:0,bonds:[],bondOrder:[],properties:{}}],caption:'Invented finite fixture.'}:{cell:{a:1,b:1,c:1,alpha:90,beta:90,gamma:90},atoms:[{element:'X',x:.25,y:.25,z:.25,occupancy:1}]});
  const ref=freeze({id:'invented',name:'Invented software fixture',sourceType:'literature_bulk_reference',modelPath:'invented.json',finiteModelPath:'invented-finite.json',cifPath:'invented.cif',sourceUrl:'https://example.invalid/invented'}),before=JSON.stringify({model,ref});
  globalThis.fetch=async()=>({json:async()=>model});const host=el('article');await drawReference(host,ref,finite);const view=flatten(host).find(n=>n.className==='crystal-reference-view');
  return {viewer,host,key:key=>view.onkeydown({key,preventDefault(){}}),click:label=>{const b=flatten(host).find(n=>n.tagName==='button'&&n.textContent===label);assert.ok(b,label);b.onclick();},initial:viewer.getView(),stable:()=>assert.equal(JSON.stringify({model,ref}),before)};
@@ -124,7 +126,7 @@ test('the shared legend static-position rule covers structure panels outside Rea
 test('a conceptual composition drawing is labelled honestly and source text remains text',async t=>{
  const prior={document:globalThis.document,fetch:globalThis.fetch};t.after(()=>Object.assign(globalThis,prior));globalThis.document={createElement:tag=>el(tag),createTextNode:text=>el('#text',text)};
  const entry=freeze({record_id:'fixture-product',sample_id:'prepared',shape:'composition-schematic',display_kind:'composition_schematic',inline_art_id:expectedArtIds[1],label:'Conceptual fixture product',rationale:'Invented composition only; morphology is not reported.',evidence:[],limitations:['No inferred physical shape.']});
- globalThis.fetch=async url=>{assert.match(String(url),/reader-morphology-interpretations\.json$/);return {ok:true,json:async()=>({entries:{'fixture-product:prepared':entry}})};};
+ globalThis.fetch=async url=>{assert.match(String(url),/reader-morphology-interpretations\.json$/);return new Response(JSON.stringify({entries:{'fixture-product:prepared':entry}}),{headers:{'Content-Type':'application/json'}});};
  const r=freeze({record_id:'fixture-product',products:[{sample_id:'prepared',source_sample_label:'Prepared fixture',recipe_link:'explicit',composition:{value:'<img src=x onerror=fixture()>',status:'reported'},morphology:{value:null,status:'not_reported'}}]}),p=freeze({presentation_status:'pending',primary_product:{default_sample_id:'prepared'}}),before=JSON.stringify({r,p});
  const host=el('section');const mounted=await mountParticleContext(host,r,p);assert.equal(mounted.choose.value,'fixture-product:prepared');assert.match(host.textContent,/Conceptual product/);assert.doesNotMatch(host.textContent,/Inferred morphology|has not yet been assigned/);assert.match(host.textContent,/morphology is not reported/);assert.match(host.textContent,/<img src=x onerror=fixture\(\)>/);assert.equal(flatten(host).filter(n=>n.tagName==='img').length,0);assert.equal(flatten(host).filter(n=>n.innerHTML.startsWith('<svg')).length,1);assert.equal(JSON.stringify({r,p}),before);
 });
