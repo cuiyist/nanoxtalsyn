@@ -18425,3 +18425,108 @@ These are checked scope and thin-recipe dispositions, not new recipes or an inde
 | 10.7566/jpsj.93.024702 | Unclear | new X reading |
 | 10.7566/jpsjnc.22.10 | Unclear | new X reading |
 | 10.7860/jcdr/2022/52921.16498 | Unclear | new X reading |
+
+<!-- owner-x5-checked-dispositions-465-X22 -->
+## X intake: DOI-only skipped papers
+
+These are checked scope and thin-recipe dispositions, not new recipes or an independent audit. The saved passes and pairs remain local.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.21203/rs.3.rs-4575113/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-457550/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4589768/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-7946472/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-8327061/v1 | Unclear | new X reading |
+| 10.22541/au.176529685.59484231/v1 | Unclear | new X reading |
+| 10.26434/chemrxiv-2023-sx9lr | Unclear | new X reading |
+| 10.26434/chemrxiv.14110409.v1 | Unclear | new X reading |
+| 10.30919/esee8c434 | Unclear | new X reading |
+| 10.3103/s0027134919020115 | Unclear | new X reading |
+| 10.33552/gjes.2020.04.000591 | Unclear | new X reading |
+| 10.3389/fchem.2020.00265 | Unclear | new X reading |
+| 10.3389/fenrg.2021.737915 | Unclear | new X reading |
+| 10.3389/fmats.2019.00156 | Unclear | new X reading |
+| 10.3389/fmats.2019.00235 | Unclear | new X reading |
+| 10.3389/fmats.2021.687282 | Unclear | new X reading |
+| 10.3389/fmats.2021.773343 | Unclear | new X reading |
+| 10.3389/fphy.2021.750102 | Unclear | new X reading |
+| 10.3389/fphy.2022.1006255 | Unclear | new X reading |
+| 10.3390/app11073224 | Out of scope | new X reading |
+| 10.3390/app11199265 | Unclear | new X reading |
+| 10.3390/app12031244 | Unclear | new X reading |
+| 10.3390/buildings12020086 | Unclear | new X reading |
+| 10.3390/c6020028 | Unclear | new X reading |
+| 10.3390/catal14090599 | Out of scope | new X reading |
+| 10.3390/coatings11030332 | Unclear | new X reading |
+| 10.3390/coatings13030612 | Unclear | new X reading |
+| 10.3390/coatings16080900 | Unclear | new X reading |
+| 10.3390/condmat8030084 | Unclear | new X reading |
+| 10.3390/cryst10111003 | Unclear | new X reading |
+| 10.3390/cryst15080693 | Unclear | new X reading |
+| 10.3390/cryst16080540 | Out of scope | new X reading |
+| 10.3390/e25030498 | Unclear | new X reading |
+| 10.3390/e28040441 | Unclear | new X reading |
+| 10.3390/electronics11182880 | Unclear | new X reading |
+| 10.3390/electronics12183844 | Unclear | new X reading |
+| 10.3390/electronics5040083 | Unclear | new X reading |
+| 10.3390/electronics7090166 | Unclear | new X reading |
+| 10.3390/en14165178 | Unclear | new X reading |
+| 10.3390/en16155734 | Unclear | new X reading |
+| 10.3390/foods11182780 | Unclear | new X reading |
+| 10.3390/foods9060825 | Unclear | new X reading |
+| 10.3390/gels11080632 | Unclear | new X reading |
+| 10.3390/ijms10125239 | Unclear | new X reading |
+| 10.3390/ijms20071674 | Unclear | new X reading |
+| 10.3390/ijms20246217 | Unclear | new X reading |
+| 10.3390/ijms22116156 | Unclear | new X reading |
+| 10.3390/jcs5010024 | Unclear | new X reading |
+| 10.3390/jcs6100296 | Unclear | new X reading |
+| 10.3390/jcs7030104 | Unclear | new X reading |
+| 10.3390/jcs7030117 | Unclear | new X reading |
+| 10.3390/jcs7060235 | Unclear | new X reading |
+| 10.3390/jmmp9030098 | Unclear | new X reading |
+| 10.3390/lubricants12020052 | Unclear | new X reading |
+| 10.3390/lubricants13010003 | Out of scope | new X reading |
+| 10.3390/ma10111264 | Unclear | new X reading |
+| 10.3390/ma11122519 | Unclear | new X reading |
+| 10.3390/ma13214754 | Unclear | new X reading |
+| 10.3390/ma15030740 | Unclear | new X reading |
+| 10.3390/ma15041328 | Unclear | new X reading |
+| 10.3390/ma15113924 | Unclear | new X reading |
+| 10.3390/ma16114053 | Unclear | new X reading |
+| 10.3390/ma17010157 | Unclear | new X reading |
+| 10.3390/ma17194739 | Unclear | new X reading |
+| 10.3390/ma17225673 | Unclear | new X reading |
+| 10.3390/ma9060455 | Unclear | new X reading |
+| 10.3390/materproc2022008081 | Unclear | new X reading |
+| 10.3390/math12193060 | Unclear | new X reading |
+| 10.3390/mi12050502 | Unclear | new X reading |
+| 10.3390/mi13020269 | Unclear | new X reading |
+| 10.3390/mi14101933 | Unclear | new X reading |
+| 10.3390/mi15101225 | Unclear | new X reading |
+| 10.3390/mi15121518 | Unclear | new X reading |
+| 10.3390/molecules28227496 | Unclear | new X reading |
+| 10.3390/molecules29112708 | Unclear | new X reading |
+| 10.3390/molecules29122828 | Unclear | new X reading |
+| 10.3390/molecules29215178 | Unclear | new X reading |
+| 10.3390/nano10020351 | Unclear | new X reading |
+| 10.3390/nano10061129 | Unclear | new X reading |
+| 10.3390/nano10122423 | Unclear | new X reading |
+| 10.3390/nano10122425 | Unclear | new X reading |
+| 10.3390/nano11061468 | Unclear | new X reading |
+| 10.3390/nano11061606 | Unclear | new X reading |
+| 10.3390/nano11082100 | Unclear | new X reading |
+| 10.3390/nano11112796 | Unclear | new X reading |
+| 10.3390/nano11112878 | Unclear | new X reading |
+| 10.3390/nano12040603 | Unclear | new X reading |
+| 10.3390/nano12071097 | Unclear | new X reading |
+| 10.3390/nano12162846 | Unclear | new X reading |
+| 10.3390/nano12203590 | Unclear | new X reading |
+| 10.3390/nano12224031 | Thin | new X reading |
+| 10.3390/nano13020232 | Unclear | new X reading |
+| 10.3390/nano13081328 | Unclear | new X reading |
+| 10.3390/nano13081367 | Unclear | new X reading |
+| 10.3390/nano13111780 | Out of scope | new X reading |
+| 10.3390/nano13111809 | Unclear | new X reading |
+| 10.3390/nano13131997 | Unclear | new X reading |
