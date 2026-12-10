@@ -42,13 +42,21 @@ def main():
     build,stage,live = (load(p) for p in ('build.json','stage.json','receipts/live-verification.json'))
     brand = load('receipts/n-brand-published-scan.json')
     source,site = push['source_commit'],push['site_commit']
-    manifest_bytes=(args.work/'site-allowlist.json').read_bytes()
+    compact=stage.get('compact_transport')
+    manifest_path=Path('compact/control/site-allowlist.json' if compact else 'site-allowlist.json')
+    manifest_bytes=(args.work/manifest_path).read_bytes()
     manifest=json.loads(manifest_bytes)
+    expected_manifest=compact['allowlist']['sha256'] if compact else build['allowlist_sha256']
     if (not all(x['source_commit']==source for x in (build,stage,live,brand,manifest)) or
         not live.get('passed') or not live.get('anonymous') or not brand.get('passed') or
-        brand.get('site_commit')!=site or hashlib.sha256(manifest_bytes).hexdigest()!=build['allowlist_sha256']):
+        brand.get('site_commit')!=site or hashlib.sha256(manifest_bytes).hexdigest()!=expected_manifest):
         raise ValueError('Published size inventory needs the exact verified deployment and manifest')
     result=release_sizes(manifest,args.source_kib,args.site_kib)
+    if compact and (len(manifest_bytes)!=compact['allowlist']['bytes'] or
+        live.get('compact_inventory_sha256')!=compact['inventory_sha256'] or
+        result['site_bytes']!=stage['pages_budget']['published_bytes'] or
+        result['site_file_count']!=stage['pages_budget']['published_files']):
+        raise ValueError('Published size inventory differs from the actual gated compact tree')
     result['site_commit']=site
     with (args.work/'receipts/site-size.json').open('x',encoding='utf-8',newline='\n') as f:
         json.dump(result,f,ensure_ascii=False,indent=2); f.write('\n')

@@ -771,6 +771,7 @@ def cmd_verify(a):
         try:
             result['pages_deployment'] = measured_pages_deployment(
                 a.site_repo, push['site_commit'], runs, os.environ.get('GITHUB_TOKEN'))
+            result['verified_site_commit'] = push['site_commit']
         except (OSError, ValueError, RuntimeError) as exc:
             result.update(passed=False, pages_budget_error=str(exc))
     rb.write_json(work / 'receipts/live-verification.json', result)
@@ -780,9 +781,51 @@ def cmd_verify(a):
         fail(f'live check failed: {result.get("reason") or result.get("mismatched_files")[:10]}')
     log(f"live check passed: {result['checked_files']} files, {len(result['checked_paper_routes'])} paper routes, "
         f"{len(result['checked_material_routes'])} material routes")
-    scan_published_brand(a, work, stage, push)
+    if getattr(a, 'continue_brand_in_same_workflow', False):
+        if (os.environ.get('GITHUB_ACTIONS')!='true' or not binding or
+                not a.changed_plus_recovery_brand_scan):
+            fail('Only the gated compact workflow can continue branding in its next job')
+        index_path='receipts/live-benchmark-index.json'
+        shutil.copyfile(work/DIST/'data/materials-index.json', work/index_path)
+        rb.write_json(work/'receipts/verify-job-handoff.json', {
+            'schema':'nanoxtalsyn-compact-brand-job/1','source_commit':stage['source_commit'],
+            'site_commit':push['site_commit'],'run_id':os.environ['GITHUB_RUN_ID'],
+            'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'file_pins':{
+                p:rb.sha256(work/p) for p in [
+                    'build.json','stage.json','push.json','receipts/live-verification.json',index_path,
+                    compact.ALLOWLIST.as_posix(),
+                    *([LIVE_REVERIFICATION_RECEIPT.as_posix()] if stage.get('live_reverification_scope') else [])]}})
+    else:
+        scan_published_brand(a, work, stage, push)
     log(f"Pages budget: {capacity['published_bytes']:,} published bytes; "
         f"{result['pages_deployment']['deployment_seconds']:g} s to deploy")
+    return 0
+
+
+def cmd_brand_continuation(a):
+    work=a.work.resolve()
+    handoff=read_json(work/'receipts/verify-job-handoff.json')
+    stage=read_json(work/'stage.json')
+    push=read_json(work/'push.json')
+    live=read_json(work/'receipts/live-verification.json')
+    source=stage['source_commit']; site=push['site_commit']; checked=work/'site-preview'
+    paths={'build.json','stage.json','push.json','receipts/live-verification.json',
+           'receipts/live-benchmark-index.json',compact.ALLOWLIST.as_posix()}
+    if stage.get('live_reverification_scope'):
+        paths.add(LIVE_REVERIFICATION_RECEIPT.as_posix())
+    if (os.environ.get('GITHUB_ACTIONS')!='true' or handoff.get('schema')!='nanoxtalsyn-compact-brand-job/1' or
+        handoff['run_id']!=os.environ.get('GITHUB_RUN_ID') or handoff['attempt']!=os.environ.get('GITHUB_RUN_ATTEMPT') or
+        handoff['site_commit']!=site or handoff['source_commit']!=source or push['source_commit']!=source or
+        a.source_commit!=source or a.site_commit!=site or not stage.get('compact_transport') or
+        set(handoff['file_pins'])!=paths or any(rb.sha256(work/p)!=h for p,h in handoff['file_pins'].items()) or
+        not live.get('anonymous') or not live.get('passed') or not push.get('pushed') or
+        live.get('verified_site_commit')!=site or
+        not 0<live.get('pages_deployment',{}).get('deployment_seconds',0)<300 or
+        rb.git(checked,'rev-parse','HEAD')!=site or
+        rb.tree_digest(checked,skip_top={'.git'})!=stage['preview_tree_sha256']):
+        fail('Continue the same anonymous verification and branding on the exact pushed tree and release attempt')
+    a.site_repo=SITE_REPO; a.site_url=SITE_URL; a.changed_plus_recovery_brand_scan=True
+    scan_published_brand(a, work, stage, push)
     return 0
 
 
@@ -859,11 +902,18 @@ def main(argv=None):
     v.add_argument('--pages-minutes', type=float, default=45)
     v.add_argument('--changed-plus-recovery-brand-scan', action='store_true',
                    help='Owner S1: scope only the post-release branding scan; unchanged byte verification')
+    v.add_argument('--continue-brand-in-same-workflow', action='store_true',
+                   help='Pin the passed compact byte check for the unchanged separate branding job')
+    n = sub.add_parser('brand-continuation')
+    n.add_argument('--source',type=Path,required=True)
+    n.add_argument('--work',type=Path,required=True)
+    n.add_argument('--source-commit',required=True)
+    n.add_argument('--site-commit',required=True)
     m = sub.add_parser('summary')
     m.add_argument('--work', type=Path, required=True)
     a = p.parse_args(argv)
     return {'build': cmd_build, 'stage': cmd_stage, 'compare': cmd_compare, 'push': cmd_push,
-            'verify': cmd_verify, 'summary': cmd_summary}[a.command](a)
+            'verify': cmd_verify, 'brand-continuation':cmd_brand_continuation,'summary': cmd_summary}[a.command](a)
 
 
 if __name__ == '__main__':

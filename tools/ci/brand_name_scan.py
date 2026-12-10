@@ -815,7 +815,21 @@ def release_paths(args, manifest):
              'Recovery paths not ordinarily verified')
     else:
         need(args.recovery_receipt is None, 'Unbound recovery scope receipt')
-    required = changed | recovery
+    # Compact intake has its own exact native delivery list, including
+    # unchanged bytes from an earlier Site commit that Pages never served.
+    # They are not in git's changed list but still need both live checks.
+    compact = stage.get('compact_transport', {})
+    intake_binding = compact.get('intake_delivery')
+    intake = set()
+    if intake_binding:
+        paths = stage.get('compact_intake_verification_paths')
+        need(isinstance(paths, list), 'Compact intake needs the verified delivery scope')
+        intake = {canonical(path) for path in paths}
+        need(len(intake) == len(paths) == intake_binding['intake_files'] and intake <= built,
+             'Compact intake paths differ from the native delivery binding')
+    else:
+        need(not stage.get('compact_intake_verification_paths'), 'Unbound compact intake')
+    required = changed | recovery | intake
     checked = live['checked_changed_files']
     need(required and len(checked) == len(required) and set(checked) == required, 'S1 scope differs from ordinary exact-byte scope')
     return sorted(required)

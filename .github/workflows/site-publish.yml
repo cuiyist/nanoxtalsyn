@@ -54,7 +54,10 @@ jobs:
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 360
+    outputs:
+      final_source: ${{ steps.handoff.outputs.source }}
+      final_site: ${{ steps.handoff.outputs.site }}
     steps:
       - name: Free runner disk and choose the work directory
         run: |
@@ -238,41 +241,109 @@ jobs:
         if: env.SKIP != '1' && env.MODE == 'compact'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python driver/tools/publication/ci_site_publish.py verify --source "$WORK/source" --work "$WORK/w" --site-repo "$SITE_REPO" --site-url "$SITE_URL" --changed-plus-recovery-brand-scan
+        run: python driver/tools/publication/ci_site_publish.py verify --source "$WORK/source" --work "$WORK/w" --site-repo "$SITE_REPO" --site-url "$SITE_URL" --changed-plus-recovery-brand-scan --continue-brand-in-same-workflow
 
-      - name: Report exact published file and repository sizes
-        if: env.SKIP != '1' && env.MODE == 'compact'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python driver/tools/publication/site_size_report.py "$WORK/w" \
-            --source-kib "$(gh api "repos/$SOURCE_REPO" --jq .size)" \
-            --site-kib "$(gh api "repos/$SITE_REPO" --jq .size)"
-
-      - name: Screenshot the ten benchmark pages on the live site
+      - name: Bind the second verification job to the passed Pages check
+        id: handoff
         if: env.SKIP != '1' && env.MODE == 'compact'
         run: |
           if python -c 'import json,os,sys;sys.exit(0 if json.load(open(os.environ["WORK"]+"/w/push.json")).get("pushed") else 1)'; then
-            index="$WORK/w/site-preview/data/materials-index.json"
-            if [ "$MODE" = compact ]; then index="$WORK/w/final/project/recipe-atlas/dist/data/materials-index.json"; fi
-            node driver/tools/ci/site-pages-check.mjs --base "$SITE_URL" --index "$index" \
-              --out "$WORK/w/receipts/live-pages"
-          else
-            echo "Nothing was pushed; the staged-site screenshots are in receipts/browser."
+            python -c 'import json,os,re; d=json.load(open(os.environ["WORK"]+"/w/receipts/verify-job-handoff.json")); assert d["source_commit"]==os.environ["SOURCE_COMMIT"] and all(re.fullmatch("[a-f0-9]{40}",d[k]) for k in ("source_commit","site_commit")); print("source="+d["source_commit"]);print("site="+d["site_commit"])' >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Carry the exact results into the second verification job
+        if: steps.handoff.outputs.site != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-verification-handoff-${{ steps.handoff.outputs.source }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ env.WORK }}/w/build.json
+            ${{ env.WORK }}/w/stage.json
+            ${{ env.WORK }}/w/push.json
+            ${{ env.WORK }}/w/compact/control/site-allowlist.json
+            ${{ env.WORK }}/w/receipts/
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Summary
         if: always() && env.SKIP != '1'
         run: python driver/tools/publication/ci_site_publish.py summary --work "$WORK/w" || true
 
-      - name: Keep receipts and screenshots
-        if: always() && env.SKIP != '1'
+      - name: Preserve receipts for non-publication and failed attempts
+        if: always() && env.SKIP != '1' && steps.handoff.outputs.site == ''
         uses: actions/upload-artifact@v4
         with:
-          name: mattersyn-site-${{ env.MODE == 'compact' && 'publish' || env.MODE }}-${{ env.SOURCE_COMMIT }}
+          name: mattersyn-site-${{ env.MODE == 'compact' && 'held' || env.MODE }}-${{ env.SOURCE_COMMIT }}
           path: |
             ${{ env.WORK }}/w/build.json
             ${{ env.WORK }}/w/stage.json
             ${{ env.WORK }}/w/push.json
             ${{ env.WORK }}/w/receipts/
+          retention-days: 14
+
+  finish-verification:
+    needs: site
+    if: needs.site.outputs.final_source != '' && needs.site.outputs.final_site != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SOURCE_COMMIT: ${{ needs.site.outputs.final_source }}
+      SITE_COMMIT: ${{ needs.site.outputs.final_site }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.site.outputs.final_source }}
+          path: source
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-verification-handoff-${{ needs.site.outputs.final_source }}-attempt-${{ github.run_attempt }}
+          path: verified
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Mount the exact already published tree, without a second push
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(gh api "repos/$SITE_REPO/git/ref/heads/main" --jq .object.sha)" = "$SITE_COMMIT"
+          git init --quiet verified/site-preview
+          git -C verified/site-preview remote add origin "https://github.com/$SITE_REPO"
+          git -C verified/site-preview fetch --quiet --depth 1 origin "$SITE_COMMIT"
+          git -C verified/site-preview checkout --quiet --detach FETCH_HEAD
+      - name: Run the unchanged anonymous changed-plus-recovery brand check
+        run: |
+          python source/tools/publication/ci_site_publish.py brand-continuation --source source --work verified \
+            --source-commit "$SOURCE_COMMIT" --site-commit "$SITE_COMMIT"
+      - name: Report exact published file and repository sizes
+        run: |
+          python source/tools/publication/site_size_report.py verified \
+            --source-kib "$(gh api "repos/$SOURCE_REPO" --jq .size)" \
+            --site-kib "$(gh api "repos/$SITE_REPO" --jq .size)"
+      - name: Install Chromium for the live page review
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.48.2
+          npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps chromium >/dev/null
+          echo "PLAYWRIGHT_DIR=$RUNNER_TEMP/pw" >> "$GITHUB_ENV"
+      - name: Screenshot the ten benchmark pages on the live site
+        run: |
+          test "$(gh api "repos/$SITE_REPO/git/ref/heads/main" --jq .object.sha)" = "$SITE_COMMIT"
+          node source/tools/ci/site-pages-check.mjs --base "$SITE_URL" \
+            --index verified/receipts/live-benchmark-index.json --out verified/receipts/live-pages
+      - name: Summary
+        if: always()
+        run: python source/tools/publication/ci_site_publish.py summary --work verified || true
+      - name: Keep receipts and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mattersyn-site-publish-${{ env.SOURCE_COMMIT }}
+          path: |
+            verified/build.json
+            verified/stage.json
+            verified/push.json
+            verified/receipts/
           retention-days: 14
