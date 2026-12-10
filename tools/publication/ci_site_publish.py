@@ -47,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'ci'))
 import release_batch as rb  # noqa: E402  (same directory; reuses the local release helpers)
 from brand_name_scan import PacedAnonymousFetch
 import compact_pages_transport as compact
+import compact_served_predecessor as served
 from pages_budget import MAX_SITE_BYTES, deploy_seconds, stage_budget
 from repository_names import (SOURCE_REPO, SITE_REPO, SITE_URL, PAGES_WORKFLOW_NAME,
                               SITE_PUBLISH_WORKFLOW_NAME, LEGACY_SITE_PUBLISH_WORKFLOW_NAME)
@@ -280,6 +281,39 @@ def scan_complete_compact(src, work, payload, allowlist, binding):
     return hashlib.sha256(result.read_bytes()).hexdigest()
 
 
+def compact_new_paper_scope(site, full, work, site_base):
+    """Use the normal new-paper comparison plus the exact failed-tip recovery."""
+    normal=rb.new_papers(site,full)
+    scope_path=work/'compact/control/served-predecessor.json'
+    local=json.loads(subprocess.check_output(['git','-C',str(site),'show','HEAD:data/release-snapshot.json']))
+    url=served.SITE_URL+'data/release-snapshot.json?release='+site_base
+    request=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'NanoXtalSyn-compact-cutover'})
+    with urllib.request.urlopen(request,timeout=45) as response:
+        served.require(response.status==200 and response.geturl()==url,'Keep the exact normal anonymous Pages origin')
+        raw=response.read(2_000_001)
+    served.require(len(raw)<=2_000_000,'Invalid served snapshot size')
+    current=json.loads(raw)
+    if not scope_path.exists():
+        served.require(current['source_commit']==local['source_commit'],
+                       'Pages is not serving Site Git main; exact predecessor recovery is required')
+        return normal,None
+    served.require(current['source_commit']!=local['source_commit'],'Do not recover a currently served Site branch')
+    scope=json.loads(compact.read_file(work,Path('compact/control/served-predecessor.json')))
+    predecessor=subprocess.check_output(['git','-C',str(site),'rev-parse','HEAD^'],text=True).strip()
+    paths=subprocess.check_output(['git','-C',str(site),'diff','--name-only','--diff-filter=A','-z',predecessor,site_base,
+                                   '--','data/records/']).decode().split('\0')
+    run=scope['failed_pages_run']; served.require(type(run) is int and run>0,'Untrusted run identity')
+    metadata_url=f'https://api.github.com/repos/{SITE_REPO}/actions/runs/{run}'
+    headers={'Accept':'application/vnd.github+json'}
+    if token:=os.environ.get('GITHUB_TOKEN'):headers['Authorization']='Bearer '+token
+    metadata=json.loads(rb.http_get(metadata_url,headers))
+    withheld=served.checked_recovery_scope(scope,site_base,predecessor,raw,metadata,paths)
+    pins=json.loads(compact.read_file(work,compact.INTAKE_PINS))
+    recovered=served.merge_pending_records(withheld,normal,rb.papers_in(full),pins)
+    return recovered,{'last_verified_served_site':predecessor,'failed_tip':site_base,'failed_pages_run':run,
+                      'restored_exact_new_record_ids':len(withheld)}
+
+
 def cmd_stage(a):
     src, work, site = a.source.resolve(), a.work.resolve(), a.site.resolve()
     build = read_json(work / 'build.json')
@@ -297,15 +331,16 @@ def cmd_stage(a):
     payload = final
     allowlist = work / 'site-allowlist.json'
     compact_binding = None
+    served_recovery = None
     if getattr(a, 'compact', False):
         if getattr(a, 'replay_existing_site', False):
             fail('Do not use a prospective compact candidate to replay an existing Site')
-        added_papers = rb.new_papers(site, final)
         recovery_input = src / LIVE_REVERIFICATION_INPUT
         recovery_paths = (validate_live_reverification_scope(
             read_json(recovery_input), rb.tree_files(final), site_base)
             if recovery_input.is_file() else ())
         try:
+            added_papers,served_recovery=compact_new_paper_scope(site,final,work,site_base)
             payload, compact_binding = compact.select_at_stage(work, src, build, site_base,
                 rb.SITE_CONTROL, recovery_paths, {rid for ids in added_papers.values() for rid in ids})
             allowlist = work / compact.ALLOWLIST
@@ -374,6 +409,10 @@ def cmd_stage(a):
                 or stage['pages_budget']['published_files'] != compact_binding['files']):
             fail('Independently exported compact payload differs from the checked size/count')
         stage['compact_transport'] = compact_binding
+        if compact_binding.get('intake_delivery'):
+            stage['compact_intake_verification_paths']=[r['path'] for r in
+                json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']]
+        if served_recovery:stage['compact_served_predecessor']=served_recovery
     scope_base = site_base
     if getattr(a, 'replay_existing_site', False):
         snapshot = json.loads(subprocess.check_output(['git','-C',str(site),'show','HEAD:data/release-snapshot.json']))
@@ -606,7 +645,8 @@ def built_changed_paths(stage):
 
     The staged tree also carries the site control paths (rb.SITE_CONTROL); the site boundary gate
     checks those, and they are not part of the built site that the live check compares."""
-    return sorted({p for p in stage['files_added'] + stage['files_changed'] if p.split('/')[0] not in rb.SITE_CONTROL})
+    return sorted({p for p in stage['files_added'] + stage['files_changed'] + stage.get('compact_intake_verification_paths',[])
+                   if p.split('/')[0] not in rb.SITE_CONTROL})
 
 
 def scan_published_brand(a, work, stage, push):
@@ -696,6 +736,10 @@ def cmd_verify(a):
             recovery_paths, _ = read_live_reverification_scope(stage, work, rb.tree_files(payload))
             payload = compact.reopen_for_verify(work, a.source, read_json(work / 'build.json'),
                                                 stage, rb.SITE_CONTROL, recovery_paths)
+            if binding.get('intake_delivery'):
+                exact_paths=[r['path'] for r in json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']]
+                if stage.get('compact_intake_verification_paths')!=exact_paths:
+                    fail('The complete ordinary intake scope changed after staging')
         except (KeyError, OSError, TypeError, ValueError) as exc:
             fail(f'Compact anonymous verification input changed: {exc}')
     log(f'waiting for {PAGES_WORKFLOW} on {push["site_commit"][:12]}')

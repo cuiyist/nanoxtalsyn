@@ -109,7 +109,7 @@ class PublicReaderCacheRollout(unittest.TestCase):
 
     def test_actual_shell_pins_material_hub_and_paper_review_entry_versions(self):
         shell = self.functions()['shell']
-        for name, version in (('material-hub.mjs', PUBLIC_READER_VERSION), ('paper-review.mjs', PUBLIC_READER_VERSION), ('paper-app.mjs', '0.48.0'),
+        for name, version in (('material-hub.mjs', PUBLIC_READER_VERSION), ('paper-review.mjs', PUBLIC_READER_VERSION), ('paper-app.mjs', PUBLIC_READER_VERSION),
                               ('evidence-gallery.mjs', '0.41.9-v1'), ('library-app.mjs', '0.33.0-r2')):
             with self.subTest(entry=name):
                 self.assertEqual(module_entry(shell('Fixture', '<p>Fixture</p>', name)), name + '?v=' + version)

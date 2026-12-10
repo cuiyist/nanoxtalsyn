@@ -39,11 +39,11 @@ class BuildTestDependencies(unittest.TestCase):
             'tools/simple-pipeline/completeness_policy.py','tools/simple-pipeline/completeness_policy.json',
             'tools/simple-pipeline/chemical_name_card_identity.py','tools/simple-pipeline/starting_particle_roles.py',
             'tools/simple-pipeline/completeness_identity.py',
-            'tools/package-importer/importer.py','tools/package-importer/preflight.py'})
+            'tools/package-importer/importer.py','tools/package-importer/preflight.py','tools/ci/brand_name_scan.py'})
         self.copy()
         for relative in build_release.TEST_MODULE_INPUTS:
             self.assertEqual((self.work.parent/relative).read_bytes(),(self.source/relative).read_bytes())
-        self.assertEqual(len(list((self.work.parent/'tools').rglob('*.py'))),8)
+        self.assertEqual(len(list((self.work.parent/'tools').rglob('*.py'))),9)
         self.assertTrue((self.work.parent/'tools/simple-pipeline/completeness_policy.json').is_file())
         self.assertFalse((self.work/'dist/tools').exists())
 

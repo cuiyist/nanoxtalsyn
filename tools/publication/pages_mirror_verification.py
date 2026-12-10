@@ -43,7 +43,8 @@ def verification_groups(rows, limit=CAP):
     return groups
 
 
-def verify_mirror_inventory(rows, *, site_commit, source_commit, mirror_repo='mattersyn2', opener=None, sleep=time.sleep):
+def verify_mirror_inventory(rows, *, site_commit, source_commit, mirror_repo='mattersyn2', opener=None, sleep=time.sleep,
+                            on_group=None):
     """Return per-group exact anonymous receipts; no write or release authority."""
     if any(not re.fullmatch('[a-f0-9]{40}',v) for v in (source_commit,site_commit)):
         raise ValueError('Require the exact mirror and source commit identities')
@@ -72,11 +73,12 @@ def verify_mirror_inventory(rows, *, site_commit, source_commit, mirror_repo='ma
 
     results = []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        for paths,bytes_ in groups:
+        for ordinal,(paths,bytes_) in enumerate(groups,1):
             checks=list(pool.map(check,paths))
             results.append({'bytes':bytes_,'files':len(checks),'passed':all(r[1] for r in checks),
                             'checked_scope_sha256':sha256(('\n'.join(paths)+'\n').encode('utf-8')).hexdigest(),
                             'mismatched':[{'path':k,'details':d} for k,ok,d in checks if not ok]})
+            if on_group is not None:on_group(ordinal,len(groups),results[-1])
     return {'schema':'nanoxtalsyn-figure-mirror-verification/1','mirror_commit':site_commit,
             **({'mirror_repo':mirror_repo,'mirror_url':address} if mirror_repo!='mattersyn2' else {}),
             'source_commit':source_commit,'checked_files':sum(x['files'] for x in results),

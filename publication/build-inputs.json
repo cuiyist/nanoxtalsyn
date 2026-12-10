@@ -1,7 +1,7 @@
 {
   "published_baseline_commit": "5363bea2c1de410b75a3356fecc99731f7c9140f",
   "release_id": "s1-compact-three-hosts",
-  "updated_at": "2026-12-10T15:59:42.330062+00:00",
+  "updated_at": "2026-12-10T16:19:43.240554+00:00",
   "record_count": 7944,
   "input_files": [
     {
@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/site-publish.yml",
-      "sha256": "f00562d6cb654e046d779679267fdf7edf6897174db80e8a64d4efee13412052",
-      "bytes": 11739
+      "sha256": "dc2e13c4d0e01460d60d703178d9f140663f90bd6b4d794ba019c6ee0b435e8d",
+      "bytes": 13768
     },
     {
       "path": ".github/workflows/validate-project.yml",
@@ -56,12 +56,12 @@
     },
     {
       "path": "publication/asset-rights-registry.json",
-      "sha256": "7556116d205e9faf78eb410fe0655b3102d12cf229c5a4baa992cfeda960335d",
-      "bytes": 80939741
+      "sha256": "5a5df2cdd2481f144de2f8cb504ca6d769bf206256def2c0c251fca1968c32dc",
+      "bytes": 81219404
     },
     {
       "path": "publication/public-release-policy.json",
-      "sha256": "2b528cb78663e95e0ef246014dd86ded4c5b47ab3d69966234ce5f5624a8cac4",
+      "sha256": "f3d65d5e9322ff9f9154bbe82aa80a7691cc27a81fc0272357d2939327d3fc50",
       "bytes": 238335
     },
     {
@@ -41871,8 +41871,8 @@
     },
     {
       "path": "recipe-atlas/scripts/build_release.py",
-      "sha256": "ef60e26ea10363a40d41abf2520b5a9c2effad98775b15f4ed3e757f79077d4e",
-      "bytes": 9609
+      "sha256": "7f1f3e9b0fed4376738980257efe1f246bf937c210950d136746057d5c291f7a",
+      "bytes": 9660
     },
     {
       "path": "recipe-atlas/scripts/catalog_view.py",
@@ -41943,6 +41943,11 @@
       "path": "recipe-atlas/scripts/compact_dataset_table.py",
       "sha256": "0d985d196ec2ab18214798252f8c2ccb52a77c3cad34c4fdf6c5cba94bab766c",
       "bytes": 4481
+    },
+    {
+      "path": "recipe-atlas/scripts/compact_figure_inputs.py",
+      "sha256": "c9ffe56e99b504b7d8acd172354c0d3c8f46ce1b6f0d80ca22e78c04cce2b821",
+      "bytes": 6026
     },
     {
       "path": "recipe-atlas/scripts/compact_generated_json.py",
@@ -331931,8 +331936,8 @@
     },
     {
       "path": "recipe-atlas/tests/test_build_test_dependencies.py",
-      "sha256": "39b44ec67dfb94f08f4c05c6826a859f8bfd9224bfb8206a109a33d939c3d235",
-      "bytes": 9817
+      "sha256": "40858a39b88f0d79380c64048362c5d570e2b412b7cdadccf11fb52c7dda6370",
+      "bytes": 9847
     },
     {
       "path": "recipe-atlas/tests/test_candidate_comparison.py",
@@ -331998,6 +332003,11 @@
       "path": "recipe-atlas/tests/test_compact_dataset_table.py",
       "sha256": "09af71c00b874ea23a2c1d2014b34b54a3f68887f61177fba5a494c864b86ad5",
       "bytes": 3809
+    },
+    {
+      "path": "recipe-atlas/tests/test_compact_figure_inputs.py",
+      "sha256": "8027c3f077cae09a3e2b9868f4bea1c153986695c33ef554af3baafcdf2b7e70",
+      "bytes": 3727
     },
     {
       "path": "recipe-atlas/tests/test_compact_generated_json.py",
@@ -332186,8 +332196,8 @@
     },
     {
       "path": "recipe-atlas/tests/test_public_reader_cache_rollout.py",
-      "sha256": "8d057b38ebf763c371babff0531934540b87301bf14a2e12890e098acee3ad1a",
-      "bytes": 9865
+      "sha256": "c5c8619145d08e383725a719e6abee8e7c2eb6aed0d9d50f7ddee1020a3e7b89",
+      "bytes": 9878
     },
     {
       "path": "recipe-atlas/tests/test_public_reader_parts.py",
@@ -343696,8 +343706,8 @@
     },
     {
       "path": "tools/publication/ci_site_publish.py",
-      "sha256": "f3e2e2bfe448789409ebe2dd3d44a0cd1281055aaf89610b21bb3f16229dd8bc",
-      "bytes": 47363
+      "sha256": "c1bf866b6158286509ad86675aacc5bf1e29723087c3f2f010c3e5dcdd4882b6",
+      "bytes": 50570
     },
     {
       "path": "tools/publication/compact_pages_attachment.py",
@@ -343720,9 +343730,24 @@
       "bytes": 8349
     },
     {
+      "path": "tools/publication/compact_served_predecessor.py",
+      "sha256": "54b4d6a737e213817b5ce2e141673a3ec01d8cff4e6ad3b7bdcd6817b973fccc",
+      "bytes": 3354
+    },
+    {
+      "path": "tools/publication/compact_workflow_prepare.py",
+      "sha256": "ab6714db43186c387b5d9be2aab57ef2d8ac42024ebfe415e9b9c6068ee5f43c",
+      "bytes": 8054
+    },
+    {
       "path": "tools/publication/correct_source_links.py",
       "sha256": "c6da8a2e1185b5033258c9a0cfb2183aabf0a4f4dcece5bb16683d04e6df7cef",
       "bytes": 2633
+    },
+    {
+      "path": "tools/publication/fetch_compact_workflow_inputs.py",
+      "sha256": "b0696431892087fb36c66efc7d3b9e2d46087bf190eed69a1f98cf0c71ff0ffa",
+      "bytes": 3109
     },
     {
       "path": "tools/publication/figure_mirror_pages_workflow.yml",
@@ -343751,8 +343776,8 @@
     },
     {
       "path": "tools/publication/pages_mirror_verification.py",
-      "sha256": "ad98c40cba903780912b5331c6fa01638d4bee2a7ccb4601019252f2dd0fbaaa",
-      "bytes": 4195
+      "sha256": "a3beaa759e1839227b8f118ff196bae31f050f1b2f59b0a4620ed6e9312fd111",
+      "bytes": 4339
     },
     {
       "path": "tools/publication/prepare_allowlist.py",
@@ -343840,6 +343865,11 @@
       "bytes": 5316
     },
     {
+      "path": "tools/publication/test_compact_served_predecessor.py",
+      "sha256": "c5e11309978a155f19a77e68d001f70bd6609e6358fd9c0dfc9a6de8033a2d62",
+      "bytes": 2881
+    },
+    {
       "path": "tools/publication/test_display_projection.py",
       "sha256": "b58adb15b1b8ceffdcb450cfd9b75079683394e6cdc9c5fbf4a7fb8f8bde9d23",
       "bytes": 9959
@@ -343848,6 +343878,11 @@
       "path": "tools/publication/test_extracted_release_routes.py",
       "sha256": "0cf8155a3a778d5f3cdc7ba5ddbeb03f00f1bba9048f4775b34b95e07b9ea149",
       "bytes": 4592
+    },
+    {
+      "path": "tools/publication/test_fetch_compact_workflow_inputs.py",
+      "sha256": "c2512f202dde6e72175ae7613cc1455ffa0dc77a9178dcd5c2b916a99809ddba",
+      "bytes": 1338
     },
     {
       "path": "tools/publication/test_figure_mirror_workflow.py",

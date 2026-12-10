@@ -12,10 +12,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'publish: build the current main and publish it. check: build and check the current main without pushing. dry-run: rebuild the live site''s source commit and compare, without pushing.'
+        description: 'publish: normal publish. compact: publish an exact three-host compact build. check: validate main without pushing. dry-run: rebuild the served Source without pushing.'
         type: choice
-        options: [publish, check, dry-run]
+        options: [publish, compact, check, dry-run]
         default: publish
+      compact_input_sha256:
+        description: 'SHA-256 of the reviewed compact input index on the matching Site Data release (compact only)'
+        required: false
+        type: string
   pull_request:
     paths:
       - .github/workflows/site-publish.yml
@@ -152,8 +156,27 @@ jobs:
             --release-id "$RELEASE_ID" --reviewer "$REVIEWER" --expect-commit "$SOURCE_COMMIT"
           df -h "$WORK"
 
+      - name: Build and independently verify the compact publication attachment
+        if: env.SKIP != '1' && env.MODE == 'compact'
+        env:
+          INPUT_SHA: ${{ inputs.compact_input_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python driver/tools/publication/fetch_compact_workflow_inputs.py --source-commit "$SOURCE_COMMIT" \
+            --authorization-sha256 "$INPUT_SHA" --output "$WORK/compact-inputs"
+          git clone --quiet --depth 1 --branch main https://github.com/cuiyist/nanoxtalsyn2 "$WORK/mirror2"
+          git clone --quiet --depth 1 --branch main https://github.com/cuiyist/nanoxtalsyn3 "$WORK/mirror3"
+          npm install --silent --no-save --prefix "$WORK/pw" playwright@1.48.2
+          npx --prefix "$WORK/pw" playwright install --with-deps chromium >/dev/null
+          echo "PLAYWRIGHT_DIR=$WORK/pw" >> "$GITHUB_ENV"
+          python driver/tools/publication/compact_workflow_prepare.py --source "$WORK/source" --work "$WORK/w" \
+            --inputs "$WORK/compact-inputs" --mirror2 "$WORK/mirror2" --mirror3 "$WORK/mirror3" --playwright "$WORK/pw"
+
       - name: Stage the site tree and run the site boundary gate
         if: env.SKIP != '1'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           replay=()
           if [ "$MODE" = dry-run ]; then
@@ -162,6 +185,10 @@ jobs:
             git -C "$WORK/site" fetch --quiet --depth 2 origin "$SITE_BASE"
             replay+=(--replay-existing-site)
           fi
+          if [ "$MODE" = compact ]; then
+            git -C "$WORK/site" fetch --quiet --depth 2 origin "$SITE_BASE"
+            replay+=(--compact --sync-gate-tools)
+          fi
           python driver/tools/publication/ci_site_publish.py stage --source "$WORK/source" --work "$WORK/w" --site "$WORK/site" "${replay[@]}"
 
       - name: Compare with the live site (dry run)
@@ -169,7 +196,7 @@ jobs:
         run: python driver/tools/publication/ci_site_publish.py compare --work "$WORK/w" --site "$WORK/site"
 
       - name: Install Chromium for the page checks
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && env.MODE != 'compact'
         run: |
           npm install --silent --no-save --prefix "$WORK/pw" playwright@1.48.2
           npx --prefix "$WORK/pw" playwright install --with-deps chromium >/dev/null
@@ -182,12 +209,14 @@ jobs:
           (cd "$WORK/serve" && python -m http.server 8172 --bind 127.0.0.1 >/dev/null 2>&1 &)
           sleep 2
           strict=--strict; [ "$MODE" = dry-run ] && strict=
+          index="$WORK/w/site-preview/data/materials-index.json"
+          if [ "$MODE" = compact ]; then index="$WORK/w/final/project/recipe-atlas/dist/data/materials-index.json"; fi
           node driver/tools/ci/site-pages-check.mjs --base http://127.0.0.1:8172/nanoxtalsyn-site/ \
-            --index "$WORK/w/site-preview/data/materials-index.json" --routes "$WORK/w/receipts/review-routes.json" \
+            --index "$index" --routes "$WORK/w/receipts/review-routes.json" \
             --out "$WORK/w/receipts/browser" $strict
 
       - name: Publish to nanoxtalsyn-site
-        if: env.SKIP != '1' && env.MODE == 'publish'
+        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
         env:
           SITE_PUSH_TOKEN: ${{ secrets.SITE_PUSH_TOKEN }}
         run: |
@@ -195,13 +224,13 @@ jobs:
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       - name: Wait for the site's Pages run and check the live site anonymously
-        if: env.SKIP != '1' && env.MODE == 'publish'
+        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python driver/tools/publication/ci_site_publish.py verify --source "$WORK/source" --work "$WORK/w" --site-repo "$SITE_REPO" --site-url "$SITE_URL" --changed-plus-recovery-brand-scan
 
       - name: Report exact published file and repository sizes
-        if: env.SKIP != '1' && env.MODE == 'publish'
+        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -210,10 +239,12 @@ jobs:
             --site-kib "$(gh api "repos/$SITE_REPO" --jq .size)"
 
       - name: Screenshot the ten benchmark pages on the live site
-        if: env.SKIP != '1' && env.MODE == 'publish'
+        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
         run: |
           if python -c 'import json,os,sys;sys.exit(0 if json.load(open(os.environ["WORK"]+"/w/push.json")).get("pushed") else 1)'; then
-            node driver/tools/ci/site-pages-check.mjs --base "$SITE_URL" --index "$WORK/w/site-preview/data/materials-index.json" \
+            index="$WORK/w/site-preview/data/materials-index.json"
+            if [ "$MODE" = compact ]; then index="$WORK/w/final/project/recipe-atlas/dist/data/materials-index.json"; fi
+            node driver/tools/ci/site-pages-check.mjs --base "$SITE_URL" --index "$index" \
               --out "$WORK/w/receipts/live-pages"
           else
             echo "Nothing was pushed; the staged-site screenshots are in receipts/browser."
@@ -227,7 +258,7 @@ jobs:
         if: always() && env.SKIP != '1'
         uses: actions/upload-artifact@v4
         with:
-          name: mattersyn-site-${{ env.MODE }}-${{ env.SOURCE_COMMIT }}
+          name: mattersyn-site-${{ env.MODE == 'compact' && 'publish' || env.MODE }}-${{ env.SOURCE_COMMIT }}
           path: |
             ${{ env.WORK }}/w/build.json
             ${{ env.WORK }}/w/stage.json

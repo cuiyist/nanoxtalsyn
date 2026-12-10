@@ -20,7 +20,8 @@ TEST_MODULE_INPUTS=('tools/simple-pipeline/to_site.py','tools/simple-pipeline/lo
                     'tools/simple-pipeline/completeness_policy.py','tools/simple-pipeline/completeness_policy.json',
                     'tools/simple-pipeline/chemical_name_card_identity.py','tools/simple-pipeline/starting_particle_roles.py',
                     'tools/simple-pipeline/completeness_identity.py',
-                    'tools/package-importer/importer.py','tools/package-importer/preflight.py')
+                    'tools/package-importer/importer.py','tools/package-importer/preflight.py',
+                    'tools/ci/brand_name_scan.py')
 CITATION_CONTROL_INPUTS=('publication/public-release-policy.json','publication/asset-rights-registry.json',
                          'tools/mattersyn-release/public_release_guard.py')
 
