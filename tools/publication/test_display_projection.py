@@ -2,7 +2,7 @@ import copy,hashlib,io,json,re,tempfile,unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
-from source_link_artifacts import main,project_display_json,rows,SCRIPT,RETIRED_PUBLIC_ARTIFACTS
+from source_link_artifacts import display_guard,main,project_display_json,rows,SCRIPT,RETIRED_PUBLIC_ARTIFACTS
 
 def restored_asset(path,raw):
     digest=hashlib.sha256(raw).hexdigest()
@@ -73,7 +73,7 @@ class DisplayProjectionTests(unittest.TestCase):
             for rel in RETIRED_PUBLIC_ARTIFACTS:
                 retired=dist/rel;retired.parent.mkdir(parents=True,exist_ok=True)
                 retired.write_text('{"schema":"retired-fixture","entries":[]}' if rel.endswith('.json') else 'retired synthetic fixture',encoding='utf-8')
-            registry=Path(td)/'registry.json';registry.write_text(json.dumps({'assets':[asset]}),encoding='utf-8')
+            registry=Path(td)/'registry.json';registry.write_text(json.dumps({'schema_version':'mattersyn-public-asset-rights/1','assets':[asset]}),encoding='utf-8')
             with patch('sys.argv',['source_link_artifacts.py','--phase','postbuild','--root',str(dist),
                                    '--source-root',str(source),'--registry',str(registry)]),redirect_stdout(io.StringIO()):main()
             self.assertEqual(image.read_bytes(),raw);self.assertEqual(target.read_bytes(),payload)
@@ -88,5 +88,22 @@ class DisplayProjectionTests(unittest.TestCase):
             self.assertEqual(json.loads((dist/'data/source-figure-links.json').read_text())['assets'],{})
             report=json.loads((source/'private-build/source-link-transform-report.json').read_text())
             self.assertEqual(report['retired_public_artifacts_removed'],list(RETIRED_PUBLIC_ARTIFACTS))
+
+    def test_packed_source_rights_restore_bindings_without_projecting_derivatives(self):
+        raws=[b'first fixture',b'second fixture']
+        bases=[restored_asset(f'assets/figures/demo/figure-{i}.png',raw) for i,raw in enumerate(raws)]
+        for asset in bases:
+            asset['source_bindings'][0]['reference_urls']=['https://doi.org/10.1000/example-a-long-shared-binding']
+        derivative={'classification':'source_figure','asset_hash':'a'*64,'rights':{'status':'derived_for_display'},
+                    'delivery_paths':[{'repo':'mattersyn-site','path':'assets/figures/demo/figure-0.avif'}]}
+        packed=display_guard().encode_asset_rights_pool({'schema_version':'mattersyn-public-asset-rights/1',
+                                                        'assets':[*bases,derivative]})
+        self.assertIn(b'"source_bindings":{"pool":',packed)
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td);dist=base/'dist';dist.mkdir();registry=base/'registry.json';registry.write_bytes(packed)
+            with patch('sys.argv',['source_link_artifacts.py','--phase','prepare','--root',str(dist),
+                               '--source-root',str(base),'--registry',str(registry)]),redirect_stdout(io.StringIO()):main()
+            overrides=json.loads((base/'private-build/asset-display-overrides.json').read_text())
+            self.assertEqual(overrides['assets'],[])
 
 if __name__=='__main__':unittest.main()

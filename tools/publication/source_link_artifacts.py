@@ -29,14 +29,19 @@ def display_guard():
 
 def rows(registry):
     for asset in registry.get('assets',[]):
-        if asset.get('rights',{}).get('status')=='user_directed_display':
+        status=asset.get('rights',{}).get('status')
+        if status=='derived_for_display':
+            # This transform processes original stock images only. The separate
+            # compact projection and normal public export gate check each derivative.
+            continue
+        if status=='user_directed_display':
             locations=asset.get('delivery_paths',[])
             if not locations:raise RuntimeError('user_directed_display_delivery_missing_or_ambiguous')
             for location in locations:
                 reason=display_guard().user_directed_display_error(asset,location.get('repo'),location.get('path'))
                 if reason:raise RuntimeError(reason)
             continue
-        if asset.get('rights',{}).get('status') in {'not_source_derived','authored','license-cleared','license_cleared','permission-granted','permission_granted','approved','cleared'}:continue
+        if status in {'not_source_derived','authored','license-cleared','license_cleared','permission-granted','permission_granted','approved','cleared'}:continue
         for location in asset.get('delivery_paths',[]):
             if location.get('repo')=='mattersyn-site':yield asset,location
 def url_for(asset):
@@ -112,7 +117,7 @@ def project_display_json(value,lookup,private,metadata_path,pattern,replacements
     return value
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--phase',choices=['prepare','prebuild','postbuild'],required=True);p.add_argument('--root',required=True);p.add_argument('--source-root',required=True);p.add_argument('--registry',required=True);a=p.parse_args();source=preflight_tree(Path(a.source_root).absolute());root=checked_path(source,Path(a.root).absolute());registry=json.loads(Path(a.registry).read_text(encoding='utf-8'))
+    p=argparse.ArgumentParser();p.add_argument('--phase',choices=['prepare','prebuild','postbuild'],required=True);p.add_argument('--root',required=True);p.add_argument('--source-root',required=True);p.add_argument('--registry',required=True);a=p.parse_args();source=preflight_tree(Path(a.source_root).absolute());root=checked_path(source,Path(a.root).absolute());registry=display_guard().decode_asset_rights_registry(Path(a.registry).read_bytes())
     if root.name!='dist' or not root.is_relative_to(source):raise RuntimeError('Only a distinct build dist inside source root is supported')
     overrides=[];public={};replacements={};new_assets=[]
     for asset,location in rows(registry):
