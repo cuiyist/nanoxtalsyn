@@ -17,7 +17,7 @@ import json
 import sys
 from pathlib import Path
 
-from public_release_guard import BoundaryError, _is_within, _resolved_future_path, load_config, validate_stage
+from public_release_guard import REPOSITORIES, BoundaryError, _is_within, _resolved_future_path, load_config, validate_stage
 
 
 def main() -> int:
@@ -26,7 +26,7 @@ def main() -> int:
     parser.add_argument("--allowlist", required=True, help="exact path/hash manifest for staged files")
     parser.add_argument("--registry", required=True, help="figure rights registry from the independent inventory")
     parser.add_argument("--policy", required=True, help="reviewed path/class rules")
-    parser.add_argument("--repo", required=True, choices=["mattersyn", "mattersyn-site"])
+    parser.add_argument("--repo", required=True, choices=sorted(REPOSITORIES))
     parser.add_argument("--manifest-out", required=True, help="release manifest output outside --root")
     parser.add_argument("--report-out", required=True, help="diagnostic report output outside --root")
     args = parser.parse_args()

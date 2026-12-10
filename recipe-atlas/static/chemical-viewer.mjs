@@ -1,5 +1,8 @@
+import {readInternalIndex,readMolecularModel} from './internal-catalog-transport.mjs?v=0.56.0-index1';
 import {precursorReferencePicture} from './coordinate-still-loader.mjs?v=0.52.0';
 import {formulaFieldText} from './source-field-copy.mjs?v=0.45.0';
+import {expandChemicalSlice,makeSharedChemicalEntryLoader,makeChemicalOverlayLoader} from './chemical-slice-references.mjs?v=0.56.0';
+import {expandReaderJSON} from './reader-json-transport.mjs?v=0.56.0';
 import {hasReference3d, chemicalButtonLabel, viewerEntry, flatReferenceReason, chemicalDisplayCaption, chemicalModelCaption} from './chemical-reference-route.mjs?v=0.46.0';
 export {chemicalButtonLabel, chemicalDisplayCaption};
 const base=new URL('assets/chemical-registry/',import.meta.url);
@@ -11,13 +14,16 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefine
 // if that file is missing, the complete registry. Both caches are shared by every loaded
 // version of this module, so a page fetches each file once.
 const shared=globalThis.__mattersynChemicalRegistry??={full:null,records:new Map()};
+shared.entryTable??=makeSharedChemicalEntryLoader(base);
+shared.overlayTable??=makeChemicalOverlayLoader(new URL('../../data/reader/chemicals/',base));
 const asRegistry=({registry,bindings,solutionContexts})=>({registry,bindings,solutionContexts,entries:new Map(registry.entries.map(x=>[x.id,x]))});
 export function chemicalRegistry(recordId){
  if(typeof recordId==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(recordId)){
-  if(!shared.records.has(recordId))shared.records.set(recordId,fetch(new URL('../../data/reader/chemicals/'+recordId+'.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Chemical slice unavailable');return r.json();}).then(asRegistry).catch(()=>chemicalRegistry()));
+  const relative='data/reader/chemicals/'+recordId+'.json';
+  if(!shared.records.has(recordId))shared.records.set(recordId,fetch(new URL('../../'+relative,base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Chemical slice unavailable');return r.json();}).catch(()=>null).then(async slice=>slice?expandChemicalSlice(await expandReaderJSON(slice,relative),shared.entryTable,shared.overlayTable).then(asRegistry):chemicalRegistry()));
   return shared.records.get(recordId);
  }
- return registryPromise??=shared.full??=Promise.all(['registry.json','bindings.json'].map(async name=>{const r=await fetch(new URL(name,base),{cache:'no-store'});if(!r.ok)throw Error('Chemical registry unavailable');return r.json();})).then(([registry,bindings])=>asRegistry({registry,bindings}));
+ return registryPromise??=shared.full??=Promise.all(['registry.json','bindings.json'].map(async name=>{const r=await fetch(new URL(name,base),{cache:'no-store'});return readInternalIndex(r,'assets/chemical-registry/'+name);})).then(([registry,bindings])=>asRegistry({registry,bindings}));
 }
 export function chemicalEntry(data,recordId,materialId){
  const entry=data.entries.get(data.bindings.recordBindings[recordId]?.[materialId]);
@@ -30,7 +36,7 @@ export function chemicalImage(entry){const img=el('img',undefined,'chemical-prev
 export function chemicalCardPicture(entry,label,picture2d){
  const selected=viewerEntry(entry);
  return precursorReferencePicture(document,selected,{chemicalBase:base,crystalBase:new URL('assets/crystal-references/',import.meta.url),
-  cellVectors:async model=>(await import('./reader-structures.mjs?v=0.52.0')).referenceCellVectors(model),
+  cellVectors:async model=>(await import('./reader-structures.mjs?v=0.56.0')).referenceCellVectors(model),
   label},picture2d);
 }
 function atoms(model){const a=model.atoms.map((x,i)=>({index:i,serial:i,elem:x.element??x.elem,x:x.x,y:x.y,z:x.z,bonds:[],bondOrder:[]}));for(const b of model.bonds||[]){a[b.a].bonds.push(b.b);a[b.a].bondOrder.push(b.order);a[b.b].bonds.push(b.a);a[b.b].bondOrder.push(b.order);}return a;}
@@ -47,7 +53,7 @@ export async function openChemical(entry){
  const why=flatReferenceReason(entry);if(why)dialog.append(el('p',why,'chemical-caption'));
  try{
  if(entry.readerAmbientReference){
-  const {drawReference}=await import('./reader-structures.mjs?v=0.52.0');
+  const {drawReference}=await import('./reader-structures.mjs?v=0.56.0');
   if(!dialog.open||generation!==dialogGeneration)return;
   host.classList.remove('molecule-model');host.classList.add('reader-structure-panel');host.style.height='auto';
   const mounted=await drawReference(host,entry.readerAmbientReference,false);
@@ -55,7 +61,7 @@ export async function openChemical(entry){
   referenceCleanup=()=>mounted?.destroy?.();return;
  }
  if(entry.model3dPath&&window.$3Dmol){
-  const response=await fetch(new URL(entry.model3dPath+'?sha='+entry.assetHashes.model3dPath,base));if(!response.ok)throw Error('Coordinate file unavailable');const model=await response.json();if(!dialog.open||generation!==dialogGeneration)return;
+  const response=await fetch(new URL(entry.model3dPath+'?sha='+entry.assetHashes.model3dPath,base));if(!response.ok)throw Error('Coordinate file unavailable');const model=await readMolecularModel(response,'assets/chemical-registry/'+entry.model3dPath,entry.assetHashes.model3dPath);if(!dialog.open||generation!==dialogGeneration)return;
   viewer=$3Dmol.createViewer(host,{backgroundColor:'#f7faff'});viewer.addModel().addAtoms(atoms(model));
   let highlight=true;const redraw=()=>{if(!viewer)return;viewer.removeAllLabels();viewer.removeAllShapes();viewer.setStyle({},{stick:{radius:.13,colorfunc:a=>atomColors[a.elem]||'#8c91b0'},sphere:{scale:.25,colorfunc:a=>atomColors[a.elem]||'#8c91b0'}});
    if(highlight)for(const [i,g] of (model.functionalGroups||[]).entries())for(const index of g.atomIndices||[]){const a=model.atoms[index];if(a)viewer.addSphere({center:{x:a.x,y:a.y,z:a.z},radius:.52,color:['#d49737','#a174bc','#3aa7a2','#cf7182'][i%4],opacity:.19});}viewer.render();};
@@ -85,7 +91,7 @@ export function mountStockComponents(host,record,stock,data){
 }
 let solutionContextsPromise;
 export async function mountReagentComponents(host,record,data){
- solutionContextsPromise??=fetch(new URL('solution-components.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Solution component registry unavailable');return r.json();});
+ solutionContextsPromise??=fetch(new URL('solution-components.json',base),{cache:'no-store'}).then(r=>readInternalIndex(r,'assets/chemical-registry/solution-components.json'));
  const contexts=(await solutionContextsPromise).contexts.filter(c=>c.record_id===record.record_id);if(!host.isConnected)return;
  for(const c of contexts){const section=el('section',undefined,'stock-record');section.append(el('h4',c.label));componentSelector(section,c.label,c.components.map(x=>{const entry=data.entries.get(x.registry_id);return {entry:entry?{...entry,...x.viewOverrides,sourceBindingCaption:x.viewOverrides?.caption}:null,role:x.role};}),c.scope);host.append(section);}
 }

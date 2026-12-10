@@ -1,0 +1,124 @@
+# Install this only with a fully reviewed figure-mirror payload and the stock
+# boundary/branding tools. Until then it is a Source-side workflow template.
+name: NanoXtalSyn validated figure mirror
+
+on:
+  workflow_dispatch:
+    inputs:
+      checked_mirror_sha:
+        description: Exact already-reviewed mirror commit on main
+        required: true
+        type: string
+      checked_source_sha:
+        description: Exact Source commit bound by the reviewed allowlist
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nanoxtalsyn-validated-figure-mirror
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: (github.repository == 'cuiyist/nanoxtalsyn2' || github.repository == 'cuiyist/nanoxtalsyn3') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_REPO: ${{ github.repository == 'cuiyist/nanoxtalsyn3' && 'mattersyn3' || 'mattersyn2' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind this approved mirror commit and the exact Source and allowlist
+        env:
+          SOURCE_SHA: ${{ inputs.checked_source_sha }}
+          MIRROR_SHA: ${{ inputs.checked_mirror_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$MIRROR_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$MIRROR_SHA" && "$GITHUB_SHA" == "$MIRROR_SHA" ]]
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = json.loads(Path('.release-control/site-allowlist.json').read_bytes())
+          approved = {'cuiyist/nanoxtalsyn2': 'mattersyn2', 'cuiyist/nanoxtalsyn3': 'mattersyn3'}
+          if (approved.get(os.environ['GITHUB_REPOSITORY']) != os.environ['RELEASE_REPO'] or
+              p.get('repo') != os.environ['RELEASE_REPO'] or p.get('source_commit') != os.environ['SOURCE_SHA']):
+              raise SystemExit('Unbound mirror or Source approval')
+          PY
+      - name: Export through the exact stock public boundary
+        run: |
+          set -euo pipefail
+          python tools/mattersyn-release/export_release.py --source-root . \
+            --destination "$RUNNER_TEMP/nanoxtalsyn-mirror-stage" --repo "$RELEASE_REPO" \
+            --allowlist .release-control/site-allowlist.json \
+            --policy .release-control/site-policy.json --registry .release-control/asset-rights-registry.json \
+            --manifest-out "$RUNNER_TEMP/mirror-manifest.json" --report-out "$RUNNER_TEMP/mirror-boundary.json"
+      - name: Check complete candidate branding inventory
+        env:
+          SOURCE_SHA: ${{ inputs.checked_source_sha }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          base = Path(os.environ['RUNNER_TEMP'])
+          out = base / 'mirror-brand-candidate-input.json'
+          manifest = json.loads((base / 'mirror-manifest.json').read_bytes())
+          report = json.loads((base / 'mirror-boundary.json').read_bytes())
+          if report['status'] != 'passed' or report['checked_files'] != len(manifest['files']):
+              raise SystemExit('The complete mirror has not passed the boundary')
+          with out.open('x') as f:
+              json.dump({'schema':'mattersyn-unapproved-build-candidate/1',
+                         'source_commit':os.environ['SOURCE_SHA'],'files':manifest['files']},f)
+          PY
+          python tools/ci/brand_name_scan.py --scan --phase candidate \
+            --root "$RUNNER_TEMP/nanoxtalsyn-mirror-stage" --manifest "$RUNNER_TEMP/mirror-brand-candidate-input.json" \
+            --source-blueprint .release-control/source-build-inputs.json --identifiers tools/ci/brand-name-identifiers.json \
+            --source-commit "$SOURCE_SHA" --out "$RUNNER_TEMP/mirror-brand-candidate.json"
+      - name: Check exact mirror payload byte budget
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools/publication python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from pages_budget import stage_budget
+          base = Path(os.environ['RUNNER_TEMP'])
+          result = stage_budget(base/'nanoxtalsyn-mirror-stage')
+          with (base/'mirror-size.json').open('x') as f:
+              json.dump(result,f)
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-figure-mirror-receipts-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/mirror-boundary.json
+            ${{ runner.temp }}/mirror-manifest.json
+            ${{ runner.temp }}/mirror-brand-candidate.json
+            ${{ runner.temp }}/mirror-size.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/nanoxtalsyn-mirror-stage
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the validated Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 300000

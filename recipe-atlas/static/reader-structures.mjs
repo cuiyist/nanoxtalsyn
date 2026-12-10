@@ -1,16 +1,16 @@
 import {assembleCellView} from './closed-cell-display.mjs?v=0.52.0';
-import {mountFigureMorphology} from './reader-figure-morphology.mjs?v=0.48.0';
+import {mountFigureMorphology} from './reader-figure-morphology.mjs?v=0.56.0';
 import {mountParticleContext} from './reader-particle.mjs?v=0.48.0';
 import {el,button,link,badge,siteURL,disclosure,recordURL} from './reader-utils.mjs?v=0.41.9';
-import {elementLegend,atomColors} from './chemical-viewer.mjs?v=0.52.0';
+import {elementLegend,atomColors} from './chemical-viewer.mjs?v=0.56.0';
 import {drawFiniteReference} from './finite-crystal-reference.mjs';
 import {defaultCrystalReferences} from './crystal-defaults.mjs?v=0.45.0';
-let registry,roles,availability;
+import {crystalReferenceIndex,readCrystalModel} from './internal-catalog-transport.mjs?v=0.56.0-index2';
+let roles,availability;
 const colors=atomColors;
 export async function crystalReferences(r){
- registry??=fetch(siteURL('assets/crystal-references/registry.json'),{cache:'no-store'}).then(r=>r.json());
  roles??=fetch(siteURL('assets/crystal-references/component-roles.json'),{cache:'no-store'}).then(r=>r.ok?r.json():{entries:{}});
- const [data,labels]=await Promise.all([registry,roles]);
+ const [data,labels]=await Promise.all([crystalReferenceIndex(),roles]);
  const bound=data.entries.filter(x=>(x.record_ids||[]).includes(r.record_id)).map(original=>referenceForRecord(original,r.record_id,labels.entries?.[original.id]));
  // Routes without a hand-bound reference still get the bulk cell for their composition.
  return bound.length?bound:defaultCrystalReferences(data.entries,r,data.excluded_materials);
@@ -95,7 +95,8 @@ export async function drawReference(host,ref,finite=false){
  const details=disclosure('Reference provenance',el('p','Reference type: '+scopeKind(ref)+'. This asset is not a measured synthesis-sample reconstruction.'));
  if(phaseScope)details.append(el('p',phaseScope));if(ref.scope&&ref.scope!==phaseScope)details.append(el('p',ref.scope));host.append(details);
  if(!window.$3Dmol){view.textContent='The interactive viewer could not load. The structure download is available.';return;}
- const model=await(await fetch(siteURL('assets/crystal-references/'+(finite?ref.finiteModelPath:ref.modelPath)))).json();if(!view.isConnected)return;
+ const modelPath='assets/crystal-references/'+(finite?ref.finiteModelPath:ref.modelPath);
+ const model=await readCrystalModel(await fetch(siteURL(modelPath)),modelPath,finite?ref.finiteModelSha256:ref.modelSha256);if(!view.isConnected)return;
  const viewer=$3Dmol.createViewer(view,{backgroundColor:'#f7fafc'}),initialView=viewer.getView();let extent=1;
  function draw(n=1){viewer.clear();viewer.setView(initialView);extent=n;if(finite){drawFiniteReference(viewer,model);caption.textContent=ref.finiteCaption||'Illustrative finite particle · reference lattice cropped to a declared envelope.';return;}
   const v=referenceCellVectors(model),point=(i,j,k)=>({x:i*v[0][0]+j*v[1][0]+k*v[2][0],y:i*v[0][1]+j*v[1][1]+k*v[2][1],z:i*v[0][2]+j*v[1][2]+k*v[2][2]});const closed=assembleCellView(model,v,n),aa=closed.atoms;

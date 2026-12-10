@@ -16,6 +16,7 @@ _REPOSITORIES = {
     'mattersyn': SOURCE_REPO,
     'mattersyn-site': SITE_REPO,
     'mattersyn2': 'cuiyist/nanoxtalsyn2',
+    'mattersyn3': 'cuiyist/nanoxtalsyn3',
 }
 _POLICY_LABELS = {}
 for _label, _slug in _REPOSITORIES.items():
@@ -24,7 +25,7 @@ for _label, _slug in _REPOSITORIES.items():
 
 
 def policy_repo_label(repository):
-    """Accept only the six exact old/new names under the fixed owner."""
+    """Accept only the exact registered aliases under the fixed owner."""
     if not isinstance(repository, str) or repository not in _POLICY_LABELS:
         raise ValueError('Unknown repository identity')
     return _POLICY_LABELS[repository]

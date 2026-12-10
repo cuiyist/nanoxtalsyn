@@ -5,6 +5,24 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 from dataset_lib import ROOT,digest,OPTICAL_FEATURES
 
+PAGES_MOUNT = '/nanoxtalsyn-site/'
+
+
+def local_target(dist,page,url):
+    """Resolve a local browser URL against the built site, including its Pages mount."""
+    path=unquote(url.path)
+    if not path:
+        return page
+    if url.path.startswith(PAGES_MOUNT):
+        # GitHub serves the 404 document at the requested URL. Its script must
+        # be mount-relative rather than relative to a missing nested folder.
+        target=(dist/(path[len(PAGES_MOUNT):].lstrip('/') or 'index.html')).resolve()
+        if not target.is_relative_to(dist.resolve()):
+            return None
+        return target
+    return (dist/path.lstrip('/') if url.path.startswith('/') else page.parent/path).resolve()
+
+
 class Page(HTMLParser):
     def __init__(self,text):
         super().__init__();self.ids=[];self.links=[];self.body_attrs={};self.feed(text);self.id_set=set(self.ids)
@@ -25,8 +43,8 @@ def main():
         for href in page.links:
             u=urlsplit(href)
             if u.scheme or u.netloc:continue
-            target=(dist/unquote(u.path).lstrip('/') if u.path.startswith('/') else p.parent/unquote(u.path)).resolve() if u.path else p
-            if not target.exists():errors.append(str(p.relative_to(dist))+' missing '+href);continue
+            target=local_target(dist,p,u)
+            if target is None or not target.exists():errors.append(str(p.relative_to(dist))+' missing '+href);continue
             if u.fragment and target.suffix=='.html':
                 info=parsed.get(target) or Page(target.read_text(encoding='utf-8'))
                 fragment=unquote(u.fragment)

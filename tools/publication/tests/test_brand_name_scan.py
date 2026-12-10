@@ -1,5 +1,7 @@
 """Small offline fixtures only; no canonical corpus, browser, or network."""
 import argparse
+from base64 import b64encode
+from gzip import compress
 import importlib.util
 import json
 from pathlib import Path
@@ -51,6 +53,66 @@ class BrandScanTests(unittest.TestCase):
 
     def classify(self, text, path='index.html', records=None):
         return n.classify(path, text.encode(), records or {}, self.ids, n.technical_tokens(self.ids, set()))
+
+    def packed(self, body, record='fixture-a'):
+        value=b64encode(compress(body,mtime=0))
+        return (b'<html><script type="application/octet-stream" id="record-sections-data" data-record="' +
+                record.encode('ascii') + b'" data-sha256="' + n.digest(body).encode('ascii') +
+                b'" data-length="' + str(len(body)).encode('ascii') + b'">' + value + b'</script>' +
+                b'<script type="module" src="../record-section-pilot.mjs"></script></html>')
+
+    def test_record_section_transport_scans_the_actual_restored_markup(self):
+        key='records/fixture-a.html'
+        body=b'<section id="precursors">NanoXtalSyn</section>'
+        raw=self.packed(body)
+        self.assertEqual(n.packed_record_markup(key,raw),body)
+        report=n.scan(self.root,self.manifest([self.put(key,raw)]),self.blueprint,self.ids,'candidate',SOURCE)
+        self.assertTrue(report['passed'])
+        self.assertEqual(report['expanded_record_sections_scanned'],1)
+        old=b'<section id="precursors">MatterSyn</section>'
+        wrapped=self.packed(old)
+        self.assertNotIn(b'MatterSyn',wrapped)
+        report=n.scan(self.root,self.manifest([self.put(key,wrapped)]),self.blueprint,self.ids,'candidate',SOURCE)
+        self.assertFalse(report['passed'])
+        self.assertEqual(report['occurrences']['anything_else'],1)
+        sample=report['evidence_samples_no_source_text']['anything_else'][0]
+        self.assertEqual(sample['representation'],'expanded_record_sections')
+
+    def test_other_path_missing_loader_and_wrong_length_fail_closed(self):
+        body=b'<section id="precursors">NanoXtalSyn</section>'
+        raw=self.packed(body)
+        for key,data,message in [
+            ('records/another.html',raw,'path or size'),
+            ('records/fixture-a.html',raw.replace(b'record-section-pilot.mjs',b'other.mjs'),'exact authored loader'),
+            ('records/fixture-a.html',raw.replace(f'data-length="{len(body)}"'.encode(),
+                                                  f'data-length="{len(body)-1}"'.encode()),'one gzip payload'),
+        ]:
+            with self.subTest(reason=message),self.assertRaisesRegex(ValueError,message):
+                n.packed_record_markup(key,data)
+
+    def test_scoped_reader_transport_scans_restored_json_in_both_modes(self):
+        key='data/reader/records/a.json'
+        body=json.dumps({'label':'MatterSyn','unrelated':['keeps identity']*30}).encode()
+        wrapper={'schema':n.PACKED_READER_SCHEMA,'path':key,'length':len(body),'sha256':n.digest(body),
+                 'gzip':b64encode(compress(body,mtime=0)).decode('ascii')}
+        raw=json.dumps(wrapper).encode()
+        self.assertEqual(n.packed_reader_json(key,raw),body)
+        self.assertNotIn(b'MatterSyn',raw)
+        candidate=self.manifest([self.put(key,raw)])
+        for mode in ('candidate','published'):
+            result=n.scan(self.root,candidate,self.blueprint,self.ids,mode,SOURCE,
+                          fetch=lambda _url,_size:raw)
+            self.assertFalse(result['passed'])
+            self.assertEqual(result['expanded_reader_json_scanned'],1)
+            self.assertEqual(result['occurrences']['anything_else'],1)
+            self.assertEqual(result['evidence_samples_no_source_text']['anything_else'][0]['representation'],
+                             'expanded_reader_json')
+        for overrides in ({'sha256':'0'*64},{'length':len(body)-1},{'path':'data/reader/records/b.json'},
+                          {'gzip':b64encode(compress(body,mtime=0)+compress(b'{}',mtime=0)).decode('ascii')}):
+            with self.subTest(overrides=overrides),self.assertRaises(ValueError):
+                n.packed_reader_json(key,json.dumps({**wrapper,**overrides}).encode())
+        with self.assertRaises(ValueError):
+            n.packed_reader_json('data/records/a.json',raw)
 
     def test_scoped_published_only_fetches_exact_text_in_scope_and_full_modes_still_scan(self):
         raw = b'<p>NanoXtalSyn</p>'

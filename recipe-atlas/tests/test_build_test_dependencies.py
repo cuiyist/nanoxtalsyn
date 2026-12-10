@@ -39,11 +39,11 @@ class BuildTestDependencies(unittest.TestCase):
             'tools/simple-pipeline/completeness_policy.py','tools/simple-pipeline/completeness_policy.json',
             'tools/simple-pipeline/chemical_name_card_identity.py','tools/simple-pipeline/starting_particle_roles.py',
             'tools/simple-pipeline/completeness_identity.py',
-            'tools/package-importer/importer.py','tools/package-importer/preflight.py'})
+            'tools/package-importer/importer.py','tools/package-importer/preflight.py','tools/ci/brand_name_scan.py'})
         self.copy()
         for relative in build_release.TEST_MODULE_INPUTS:
             self.assertEqual((self.work.parent/relative).read_bytes(),(self.source/relative).read_bytes())
-        self.assertEqual(len(list((self.work.parent/'tools').rglob('*.py'))),8)
+        self.assertEqual(len(list((self.work.parent/'tools').rglob('*.py'))),9)
         self.assertTrue((self.work.parent/'tools/simple-pipeline/completeness_policy.json').is_file())
         self.assertFalse((self.work/'dist/tools').exists())
 
@@ -81,13 +81,14 @@ class BuildTestDependencies(unittest.TestCase):
         self.copy()
         self.assertEqual(record.read_bytes(),raw)
 
-    def test_figure_citation_build_gets_only_the_two_pinned_controls(self):
+    def test_figure_citation_build_gets_only_the_pinned_controls_and_decoder(self):
         wanted=set(build_release.CITATION_CONTROL_INPUTS)
-        self.assertEqual(wanted,{'publication/public-release-policy.json','publication/asset-rights-registry.json'})
+        decoder='tools/mattersyn-release/public_release_guard.py'
+        self.assertEqual(wanted,{'publication/public-release-policy.json','publication/asset-rights-registry.json',decoder})
         rows=[]
         for relative in wanted|{'publication/other.json'}:
             path=self.source/relative
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes((relative+'\n').encode())
             rows.append({'path':relative,'sha256':build_release.sha(path)})
         build_release.copy_figure_citation_controls(self.source,self.work,{'input_files':rows})
@@ -95,16 +96,19 @@ class BuildTestDependencies(unittest.TestCase):
         bibliography=self.work/'data/source-figure-exact-asset-bibliography-v1.json'
         bibliography.parent.mkdir()
         bibliography.touch()
-        with self.assertRaisesRegex(ValueError,'Missing or duplicate'):
-            build_release.copy_figure_citation_controls(self.source,self.work,
-                {'input_files':[r for r in rows if r['path']!='publication/public-release-policy.json']})
+        for absent in ('publication/public-release-policy.json',decoder):
+            with self.assertRaisesRegex(ValueError,'Missing or duplicate'):
+                build_release.copy_figure_citation_controls(self.source,self.work,
+                    {'input_files':[r for r in rows if r['path']!=absent]})
         self.assertFalse((self.work.parent/'publication').exists())
         build_release.copy_figure_citation_controls(self.source,self.work,{'input_files':rows})
-        copied={p.relative_to(self.work.parent).as_posix() for p in (self.work.parent/'publication').iterdir()}
+        copied={p.relative_to(self.work.parent).as_posix() for folder in ('publication','tools')
+                for p in (self.work.parent/folder).rglob('*') if p.is_file()}
         self.assertEqual(copied,wanted)
         for p in copied:
             self.assertEqual((self.work.parent/p).read_bytes(),(self.source/p).read_bytes())
         self.assertFalse((self.work/'dist/publication').exists())
+        self.assertFalse((self.work/'dist/tools').exists())
 
     def test_every_dependency_requires_its_own_unique_unchanged_snapshot_row(self):
         for relative in build_release.TEST_MODULE_INPUTS:
@@ -124,6 +128,7 @@ class BuildTestDependencies(unittest.TestCase):
         build_release.copy_test_dependencies(ROOT.parent,self.work,{'input_files':rows})
         paths=('scripts/reader_presentation_registry.py','scripts/reader_source_multipart.py',
                'scripts/public_reader_registry.py','static/reader-presentation-loader.mjs',
+               'static/reader-json-transport.mjs','static/internal-catalog-transport.mjs',
                'tests/test_source_reader_multipart.py','tests/test_source_reader_consumers.py')
         for relative in paths:
             target=self.work/relative;target.parent.mkdir(parents=True,exist_ok=True)

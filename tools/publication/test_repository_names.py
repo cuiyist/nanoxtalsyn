@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class RepositoryNamesTests(unittest.TestCase):
     def test_only_exact_known_new_names_map_to_unchanged_policy_labels(self):
         for old, new in [('mattersyn', 'nanoxtalsyn'), ('mattersyn-site', 'nanoxtalsyn-site'),
-                         ('mattersyn2', 'nanoxtalsyn2')]:
+                         ('mattersyn2', 'nanoxtalsyn2'), ('mattersyn3', 'nanoxtalsyn3')]:
             for value in (old, 'cuiyist/'+old, new, 'cuiyist/'+new):
                 self.assertEqual(names.policy_repo_label(value), old)
                 self.assertEqual(names.canonical_repository(value), 'cuiyist/'+new)
@@ -69,7 +69,10 @@ class RepositoryNamesTests(unittest.TestCase):
         validate = (ROOT/'.github/workflows/validate-project.yml').read_text(encoding='utf-8')
         self.assertIn('mattersyn-site-dry-run-', publish)
         self.assertIn("'mattersyn-site-publish'", publish)
-        self.assertIn('mattersyn-site-${{ env.MODE }}-${{ env.SOURCE_COMMIT }}', publish)
+        self.assertIn("name: mattersyn-site-${{ env.MODE == 'compact' && 'held' || env.MODE }}-${{ env.SOURCE_COMMIT }}", publish)
+        self.assertIn('name: mattersyn-site-publish-${{ env.SOURCE_COMMIT }}', publish)
+        self.assertIn('name: compact-verification-handoff-${{ steps.handoff.outputs.source }}-attempt-${{ github.run_attempt }}', publish)
+        self.assertIn('name: compact-verification-handoff-${{ needs.site.outputs.final_source }}-attempt-${{ github.run_attempt }}', publish)
         self.assertIn('mattersyn-validation-', validate)
         self.assertIn('  validate:', validate)
         self.assertIn('  compare-artifacts:', validate)

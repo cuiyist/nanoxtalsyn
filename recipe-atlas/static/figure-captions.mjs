@@ -1,3 +1,5 @@
+import {expandReaderJSON} from './reader-json-transport.mjs?v=0.56.0';
+
 /** Display only registered public figure metadata; never read private caption files. */
 export function figureCaptionTexts(figure={}) {
  const clean=value=>typeof value==='string'?value.trim():'';
@@ -52,9 +54,11 @@ const readerCitationRequests=new Map();
 export async function withReaderFigureCitations(recordId,presentation,load=fetch){
  if(!presentation?.figures?.length||typeof recordId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(recordId))return presentation;
  const prefix=recordId.slice(0,2).toLowerCase();
+ const relative='data/reader/figure-citations/'+prefix+'.json';
  if(!readerCitationRequests.has(prefix))readerCitationRequests.set(prefix,
-  Promise.resolve().then(()=>load(new URL('data/reader/figure-citations/'+prefix+'.json',import.meta.url)))
+  Promise.resolve().then(()=>load(new URL(relative,import.meta.url)))
    .then(response=>response.ok?response.json():null)
+   .then(part=>expandReaderJSON(part,relative))
    .then(part=>part?.schema==='nanoxtalsyn-reader-figure-citations/1'?part.records:null).catch(()=>null));
  const request=readerCitationRequests.get(prefix),records=await request;
  if(!records&&readerCitationRequests.get(prefix)===request)readerCitationRequests.delete(prefix);

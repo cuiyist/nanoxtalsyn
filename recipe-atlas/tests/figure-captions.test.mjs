@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {figureCaptionTexts,appendFigureCaptions,legacyFigureCaptionMetadata,figureSourceCitation,appendFigureCitation,paperFigureSource,withReaderFigureCitations} from '../static/figure-captions.mjs';
 
@@ -88,4 +90,24 @@ test('Reader credit sidecar selects the exact record and leaves its presentation
  assert.equal(await withReaderFigureCitations('../wrong',p,load),p);
  assert.equal(calls.length,1);assert.match(calls[0],/\/data\/reader\/figure-citations\/zz\.json$/);
  assert.deepEqual(p,{figures:[{id:'figure'}]});
+});
+
+test('packed citation sidecar verifies digest and route before attaching visible credit',async()=>{
+ const original={figures:[{id:'figure'}]};
+ const credit={paper:{authors:'Fixture Author',title:'Public figure example',
+  journal:'Fixture Journal',year:'2025',doi:'10.1234/test'}};
+ const part={schema:'nanoxtalsyn-reader-figure-citations/1',
+  records:{'q--test':{figure_citations:credit}}};
+ const raw=Buffer.from(JSON.stringify(part).padEnd(1200,' '));
+ const route='data/reader/figure-citations/q-.json';
+ const capsule={schema:'nanoxtalsyn-reader-json-transport/1',path:route,length:raw.length,
+  sha256:createHash('sha256').update(raw).digest('hex'),gzip:gzipSync(raw).toString('base64')};
+ const fetcher=payload=>async url=>{
+  assert.ok(url.pathname.endsWith(route));
+  return new Response(JSON.stringify(payload));
+ };
+ assert.equal(await withReaderFigureCitations('q--test',original,fetcher({...capsule,sha256:'0'.repeat(64)})),original);
+ assert.equal(await withReaderFigureCitations('q--test',original,fetcher({...capsule,path:'data/reader/figure-citations/w-.json'})),original);
+ assert.deepEqual((await withReaderFigureCitations('q--test',original,fetcher(capsule))).figure_citations,credit);
+ assert.deepEqual(original,{figures:[{id:'figure'}]});
 });

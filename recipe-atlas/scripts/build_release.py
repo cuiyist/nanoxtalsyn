@@ -20,8 +20,10 @@ TEST_MODULE_INPUTS=('tools/simple-pipeline/to_site.py','tools/simple-pipeline/lo
                     'tools/simple-pipeline/completeness_policy.py','tools/simple-pipeline/completeness_policy.json',
                     'tools/simple-pipeline/chemical_name_card_identity.py','tools/simple-pipeline/starting_particle_roles.py',
                     'tools/simple-pipeline/completeness_identity.py',
-                    'tools/package-importer/importer.py','tools/package-importer/preflight.py')
-CITATION_CONTROL_INPUTS=('publication/public-release-policy.json','publication/asset-rights-registry.json')
+                    'tools/package-importer/importer.py','tools/package-importer/preflight.py',
+                    'tools/ci/brand_name_scan.py')
+CITATION_CONTROL_INPUTS=('publication/public-release-policy.json','publication/asset-rights-registry.json',
+                         'tools/mattersyn-release/public_release_guard.py')
 
 def copy_bound_dependencies(source_root,work,snapshot,inputs):
     """Carry only explicitly selected, snapshot-bound dependencies outside dist."""
@@ -43,7 +45,8 @@ def copy_test_dependencies(source_root,work,snapshot):
 
 def copy_figure_citation_controls(source_root,work,snapshot):
     # The cite builders require the same rights-policy verification in the
-    # isolated artifact as in Source. Neither file is delivered as site data.
+    # isolated artifact as in Source, including the exact packed-registry
+    # decoder. These inputs stay outside dist and are not published as site data.
     if (work/'data/source-figure-exact-asset-bibliography-v1.json').is_file():
         copy_bound_dependencies(source_root,work,snapshot,CITATION_CONTROL_INPUTS)
 

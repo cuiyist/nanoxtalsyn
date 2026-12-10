@@ -205,4 +205,24 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(stable, (self.registry_path.read_bytes(), self.policy_path.read_bytes()))
 
 
+    def test_same_registration_keeps_pooled_preimage_and_replays_crop_checks(self):
+        original = helper.read(self.registry_path)
+        self.registry_path.write_bytes(guard.encode_asset_rights_pool(original))
+        self.policy['asset_rights_registry_sha256'] = helper.digest(self.registry_path.read_bytes())
+        self.put('publication/public-release-policy.json', self.policy)
+        preimage = self.registry_path.read_bytes(), self.policy_path.read_bytes()
+        self.run_registration(False)
+        self.assertEqual(preimage,(self.registry_path.read_bytes(),self.policy_path.read_bytes()))
+        receipt = self.run_registration()
+        registry = self.registry_path.read_bytes()
+        self.assertEqual(json.loads(registry)['schema_version'],guard.RIGHTS_POOL_SCHEMA)
+        config = guard.load_config(self.policy_path,self.registry_path)
+        expanded = config['asset_rights_registry']
+        self.assertEqual(expanded['assets'][0],self.old)
+        self.assertEqual(receipt['new_assets'],3)
+        self.assertEqual(receipt['asset_rights_registry_sha256'],helper.digest(registry))
+        result = guard.history_project('mattersyn-site', self.fig_path, self.fig_raw, config)
+        self.assertEqual((result['action'],result['content']),('allow',self.fig_raw))
+
+
 if __name__ == '__main__': unittest.main()

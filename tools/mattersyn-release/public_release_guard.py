@@ -12,6 +12,8 @@ import fnmatch
 import hashlib
 import json
 import re
+from collections import Counter
+from copy import deepcopy
 from functools import lru_cache
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -22,9 +24,19 @@ from urllib.parse import urlsplit
 POLICY_SCHEMA = "mattersyn-public-projection-policy/1"
 ALLOWLIST_SCHEMA = "mattersyn-public-release-allowlist/1"
 RIGHTS_SCHEMA = "mattersyn-public-asset-rights/1"
+RIGHTS_POOL_SCHEMA = "nanoxtalsyn-asset-rights-field-pool/1"
+RIGHTS_BLOB_MAX = 100 * 2**20
+_RIGHTS_EXPANDED_MAX = 256 * 2**20
+_RIGHTS_ROW_MAX = 200_000
+_RIGHTS_POOL_FIELDS = ("source_bindings", "provenance_bindings", "rights")
 MANIFEST_SCHEMA = "mattersyn-public-release-manifest/1"
 REPORT_SCHEMA = "mattersyn-public-boundary-report/1"
-REPOSITORIES = {"mattersyn", "mattersyn-site"}
+REPOSITORIES = {"mattersyn", "mattersyn-site", "mattersyn2", "mattersyn3"}
+FIGURE_MIRROR_REPO = "mattersyn2"
+FIGURE_MIRROR_REPOS = {FIGURE_MIRROR_REPO, "mattersyn3"}
+_MIRROR_FIGURE_PATH = re.compile(
+    r"assets/paper-reviews/(?:[a-zA-Z0-9_-][a-zA-Z0-9._-]*/)+[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:webp|avif|svg)"
+)
 
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".tif", ".tiff", ".bmp", ".svg"}
 SOURCE_DOCUMENT_SUFFIXES = {
@@ -195,6 +207,9 @@ def _enabled_rule_matches(repo: str, path: str, config: dict[str, Any]) -> list[
 
 
 def _approved_rule(repo: str, path: str, config: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+    if (repo in FIGURE_MIRROR_REPOS and path not in {"index.html", ".nojekyll"}
+            and not _MIRROR_FIGURE_PATH.fullmatch(path)):
+        return None, "figure_mirror_path_out_of_scope"
     matches = _enabled_rule_matches(repo, path, config)
     if not matches:
         return None, "path_not_allowlisted"
@@ -203,6 +218,10 @@ def _approved_rule(repo: str, path: str, config: dict[str, Any]) -> tuple[dict[s
         reason = str(denies[0].get("reason_code") or "reviewed_path_exclusion")
         return None, reason
     allows = [r for r in matches if r.get("decision") == "allow"]
+    if repo in FIGURE_MIRROR_REPOS:
+        # These are strictly figure-only mirrors; an allow on another host
+        # or a wildcard rule cannot authorize their content.
+        allows = [r for r in allows if r.get("repo") == repo]
     if not allows:
         return None, "path_not_allowlisted"
     signatures = {(r.get("content_class"), r.get("rule_id")) for r in allows}
@@ -455,14 +474,7 @@ def user_directed_display_error(asset: dict[str, Any], repo: str, path: str) -> 
     return None
 
 
-def _rights_result(path: str, raw: bytes, repo: str, registry: dict[str, Any], index=None) -> str | None:
-    digest = sha256(raw)
-    if index is None:
-        index = _build_asset_indexes(registry)[1]
-    matches = index.get((digest, repo, path), [])
-    if len(matches) != 1:
-        return "asset_rights_record_missing_or_ambiguous"
-    asset = matches[0]
+def _base_asset_rights(asset: dict[str, Any], repo: str, path: str) -> str | None:
     classification = asset.get("classification")
     rights = asset.get("rights")
     if not isinstance(rights, dict):
@@ -488,6 +500,67 @@ def _rights_result(path: str, raw: bytes, repo: str, registry: dict[str, Any], i
             return "vendor_asset_license_evidence_incomplete"
     else:
         return "asset_rights_status_not_approved"
+    return None
+
+
+def _display_derivative_rights(asset, path, raw, repo, index, digest):
+    """Only a reviewed display encoding of an exact previously allowed figure."""
+    proof = asset['rights'].get('figure_display_review')
+    needed = {'schema', 'source_site_commit', 'original_path', 'original_sha256', 'derivative_sha256',
+              'visual_receipt_sha256', 'reviewed_at', 'reviewer', 'whole_crop_preserved', 'reuse_approved'}
+    public_needed=(needed-{'original_path'})|{'public_figure_path'}
+    if (not isinstance(proof, dict) or set(proof) not in (needed,public_needed)
+            or proof['schema'] != 'nanoxtalsyn-reviewed-figure-display/1'):
+        return 'figure_display_review_incomplete'
+    if (repo not in {'mattersyn-site', *FIGURE_MIRROR_REPOS} or proof['whole_crop_preserved'] is not True or
+            proof['reuse_approved'] is not True or proof['derivative_sha256'] != digest or
+            not isinstance(proof['reviewer'], str) or not proof['reviewer'].strip() or
+            not re.fullmatch(r'[a-f0-9]{40}', str(proof['source_site_commit'])) or
+            any(not re.fullmatch(r'[a-f0-9]{64}', str(proof[k])) for k in ('visual_receipt_sha256', 'original_sha256'))):
+        return 'figure_display_review_not_bound_to_candidate'
+    try:
+        original = normalize_path(proof.get('public_figure_path',proof.get('original_path')))
+        when = datetime.fromisoformat(proof['reviewed_at'].replace('Z', '+00:00'))
+    except (BoundaryError, TypeError, ValueError, AttributeError):
+        return 'figure_display_review_not_bound_to_candidate'
+    if (when.tzinfo is None or _path_block_reason(original) or
+            not original.startswith(('assets/paper-reviews/', 'assets/figures/', 'assets/source-figures/')) or
+            (repo in FIGURE_MIRROR_REPOS and not _MIRROR_FIGURE_PATH.fullmatch(path))):
+        return 'figure_display_original_out_of_scope'
+    ext = PurePosixPath(original).suffix.casefold()
+    if ext == '.svg':
+        if original != path or proof['original_sha256'] != digest:
+            return 'figure_display_vector_bytes_must_stay_exact'
+    else:
+        output = PurePosixPath(path).suffix
+        webp = output == '.webp' and raw[:4] == b'RIFF' and raw[8:12] == b'WEBP'
+        avif = (output == '.avif' and len(raw) >= 16 and raw[4:12] == b'ftypavif'
+                and 16 <= int.from_bytes(raw[:4], 'big') <= len(raw))
+        if (ext not in {'.png', '.jpg', '.jpeg', '.webp'} or
+                str(PurePosixPath(original).with_suffix(output)) != path or not (webp or avif)):
+            return 'figure_display_format_or_path_mismatch'
+    previous = index.get((proof['original_sha256'], 'mattersyn-site', original), [])
+    if len(previous) != 1 or _base_asset_rights(previous[0], 'mattersyn-site', original):
+        return 'figure_display_original_rights_not_exactly_approved'
+    if any(asset.get(k) != previous[0].get(k) for k in ('classification', 'record_status', 'source_bindings', 'provenance_bindings')):
+        return 'figure_display_provenance_changed'
+    return None
+
+
+def _rights_result(path: str, raw: bytes, repo: str, registry: dict[str, Any], index=None) -> str | None:
+    digest = sha256(raw)
+    if index is None:
+        index = _build_asset_indexes(registry)[1]
+    matches = index.get((digest, repo, path), [])
+    if len(matches) != 1:
+        return "asset_rights_record_missing_or_ambiguous"
+    asset = matches[0]
+    rights = asset.get('rights')
+    reason = (_display_derivative_rights(asset, path, raw, repo, index, digest)
+              if isinstance(rights,dict) and rights.get('status')=='derived_for_display'
+              else _base_asset_rights(asset, repo, path))
+    if reason:
+        return reason
     for delivery in asset.get("delivery_paths", []):
         if delivery.get("repo") == repo and delivery.get("path") == path:
             if delivery.get("bytes") is not None and delivery["bytes"] != len(raw):
@@ -1149,19 +1222,142 @@ def load_json(path: str | Path, schema: str | None = None) -> dict[str, Any]:
     return obj
 
 
+def _rights_canonical(obj: Any) -> bytes:
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, allow_nan=False,
+                      separators=(",", ":")).encode("utf-8")
+
+
+def _no_duplicate_registry_keys(items):
+    output = {}
+    for k, v in items:
+        if k in output:
+            raise BoundaryError("asset_registry_transport_duplicate_key")
+        output[k] = v
+    return output
+
+
+def encode_asset_rights_pool(registry: dict[str, Any]) -> bytes:
+    """Share only identical metadata. The verifier still uses full original rows."""
+    assets = _registry_assets(registry)
+    original = _rights_canonical(registry)
+    if len(assets) >= _RIGHTS_ROW_MAX or not 0 < len(original) < _RIGHTS_EXPANDED_MAX:
+        raise BoundaryError("asset_registry_transport_expansion_out_of_bounds")
+    pools = {}
+    indexes = {}
+    for key in _RIGHTS_POOL_FIELDS:
+        occurrences = Counter(_rights_canonical(row[key]) for row in assets if key in row)
+        chosen = [body for body, count in sorted(occurrences.items())
+                  if count > 1 and (count - 1) * len(body) > 32 * count]
+        pools[key] = [json.loads(body) for body in chosen]
+        indexes[key] = {body: i for i, body in enumerate(chosen)}
+    packed = []
+    for row in assets:
+        copy = dict(row)
+        for key in (k for k in _RIGHTS_POOL_FIELDS if k in copy):
+            field = copy[key]
+            if isinstance(field, dict) and set(field) == {"pool"}:
+                raise BoundaryError("asset_registry_transport_reserved_pointer")
+            if (slot := indexes[key].get(_rights_canonical(field))) is not None:
+                copy[key] = {"pool": slot}
+        packed.append(copy)
+    body = _rights_canonical({
+        "schema_version": RIGHTS_POOL_SCHEMA, "decoded_bytes": len(original),
+        "decoded_sha256": sha256(original), "pools": pools, "assets": packed,
+        "header": {k: v for k, v in registry.items() if k != "assets"},
+    })
+    if len(body) >= RIGHTS_BLOB_MAX:
+        raise BoundaryError("asset_registry_transport_blob_too_large")
+    if _rights_canonical(decode_asset_rights_registry(body)) != original:
+        raise BoundaryError("asset_registry_transport_roundtrip_changed")
+    return body
+
+
+def decode_asset_rights_registry(raw: bytes) -> dict[str, Any]:
+    """Return independent full rights rows for either supported storage format."""
+    try:
+        stored = json.loads(raw.decode("utf-8"))
+    except (UnicodeError, ValueError):
+        raise BoundaryError("policy_or_manifest_unreadable") from None
+    if not isinstance(stored, dict):
+        raise BoundaryError("policy_or_manifest_schema_invalid")
+    if stored.get("schema_version") != RIGHTS_POOL_SCHEMA:
+        if stored.get("schema_version") != RIGHTS_SCHEMA:
+            raise BoundaryError("policy_or_manifest_schema_invalid")
+        return stored
+    if len(raw) >= RIGHTS_BLOB_MAX:
+        raise BoundaryError("asset_registry_transport_blob_too_large")
+    try:
+        stored = json.loads(raw.decode("utf-8"), object_pairs_hook=_no_duplicate_registry_keys)
+    except (UnicodeError, ValueError):
+        raise BoundaryError("asset_registry_transport_unreadable") from None
+    n = stored.get("decoded_bytes")
+    pin = stored.get("decoded_sha256")
+    header, pools, packed = (stored.get(k) for k in ("header", "pools", "assets"))
+    if (set(stored) != {"schema_version", "decoded_bytes", "decoded_sha256", "header", "pools", "assets"}
+            or type(n) is not int or not 0 < n < _RIGHTS_EXPANDED_MAX
+            or not isinstance(pin, str) or not re.fullmatch(r"[a-f0-9]{64}", pin)
+            or not isinstance(header, dict) or header.get("schema_version") != RIGHTS_SCHEMA or "assets" in header
+            or not isinstance(packed, list) or len(packed) >= _RIGHTS_ROW_MAX
+            or not isinstance(pools, dict) or set(pools) != set(_RIGHTS_POOL_FIELDS)
+            or any(not isinstance(x, list) or len(x) >= _RIGHTS_ROW_MAX for x in pools.values())):
+        raise BoundaryError("asset_registry_transport_header_invalid")
+    try:
+        lengths = {k: [len(_rights_canonical(x)) for x in values] for k, values in pools.items()}
+        usages = {k: Counter() for k in pools}
+        rows = []
+        budget = len(_rights_canonical({**header, "assets": []})) + max(0, len(packed) - 1)
+        for row in packed:
+            if not isinstance(row, dict):
+                raise BoundaryError("asset_registry_transport_row_invalid")
+            candidate = dict(row)
+            budget += len(_rights_canonical(row))
+            refs = []
+            for key in (k for k in _RIGHTS_POOL_FIELDS if k in row):
+                value = row[key]
+                if not isinstance(value, dict) or set(value) != {"pool"}:
+                    continue
+                i = value["pool"]
+                if type(i) is not int or not 0 <= i < len(pools[key]):
+                    raise BoundaryError("asset_registry_transport_pointer_invalid")
+                usages[key][i] += 1
+                budget += lengths[key][i] - len(_rights_canonical(value))
+                refs.append((key, i))
+            if budget > n:
+                raise BoundaryError("asset_registry_transport_expansion_out_of_bounds")
+            for key, i in refs:
+                # Writers can extend append-only bindings on one row only.
+                candidate[key] = deepcopy(pools[key][i])
+            rows.append(candidate)
+        if any(len(usages[k]) != len(pools[k]) or any(n < 2 for n in usages[k].values()) for k in pools):
+            raise BoundaryError("asset_registry_transport_pool_use_invalid")
+        decoded = {**header, "assets": rows}
+        plain = _rights_canonical(decoded)
+    except (OverflowError, RecursionError, TypeError):
+        raise BoundaryError("asset_registry_transport_unreadable") from None
+    if len(plain) != n or sha256(plain) != pin:
+        raise BoundaryError("asset_registry_transport_decoded_hash_mismatch")
+    _registry_assets(decoded)
+    return decoded
+
+
 def load_config(policy_path: str | Path, registry_path: str | Path) -> dict[str, Any]:
     policy = load_json(policy_path, POLICY_SCHEMA)
-    registry = load_json(registry_path, RIGHTS_SCHEMA)
+    try:
+        pinned_registry = Path(registry_path).read_bytes()
+    except OSError:
+        raise BoundaryError("policy_or_manifest_unreadable") from None
+    registry_hash = sha256(pinned_registry)
     if policy.get("approval_status") != "approved" or not str(policy.get("approved_by", "")).strip():
         raise BoundaryError("projection_policy_review_incomplete")
     if not isinstance(policy.get("path_rules"), list):
         raise BoundaryError("projection_policy_rules_missing")
     config = dict(policy)
-    config["asset_rights_registry"] = registry
     config["policy_sha256"] = sha256(Path(policy_path).read_bytes())
-    config["asset_rights_registry_sha256"] = sha256(Path(registry_path).read_bytes())
+    config["asset_rights_registry_sha256"] = registry_hash
     if policy.get("asset_rights_registry_sha256") != config["asset_rights_registry_sha256"]:
         raise BoundaryError("asset_registry_hash_not_pinned_by_policy")
+    registry = decode_asset_rights_registry(pinned_registry)
+    config["asset_rights_registry"] = registry
     if not isinstance(config.get("blob_approvals", []), list):
         raise BoundaryError("history_blob_approval_manifest_invalid")
     if not isinstance(config.get("exact_blob_approval_classes", []), list):
@@ -1193,7 +1389,7 @@ def _validate_release_bindings(allowlist: dict[str, Any], config: dict[str, Any]
         raise BoundaryError("source_commit_missing_or_invalid")
     if not isinstance(allowlist.get("files"), list) or not allowlist["files"]:
         raise BoundaryError("release_allowlist_empty")
-    if repo == "mattersyn-site" and not any(isinstance(item, dict) and item.get("path") == "index.html" for item in allowlist["files"]):
+    if repo in {"mattersyn-site", *FIGURE_MIRROR_REPOS} and not any(isinstance(item, dict) and item.get("path") == "index.html" for item in allowlist["files"]):
         raise BoundaryError("site_entrypoint_missing")
 
 

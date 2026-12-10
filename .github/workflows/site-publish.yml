@@ -1,7 +1,9 @@
 name: NanoXtalSyn site publish
 # Builds the public site from a main commit that passed "NanoXtalSyn source and build checks",
-# runs the release checks of tools/publication/release_batch.py, and pushes the result to
-# cuiyist/nanoxtalsyn-site as one ordinary commit. Pull requests that change this workflow
+# runs the release checks of tools/publication/release_batch.py, and pushes the compact
+# result to cuiyist/nanoxtalsyn-site as one ordinary commit. Main pushes prepare the ordinary
+# build only; publication requires an explicit, exact compact-input binding. Pull requests
+# that change this workflow
 # run a dry run instead: they rebuild the source commit the live site was published from
 # and compare the result with the site's main, file by file, without pushing.
 on:
@@ -12,10 +14,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'publish: build the current main and publish it. check: build and check the current main without pushing. dry-run: rebuild the live site''s source commit and compare, without pushing.'
+        description: 'compact: publish an exact three-host compact build. check: validate main without pushing. dry-run: rebuild the historical Site without pushing.'
         type: choice
-        options: [publish, check, dry-run]
-        default: publish
+        options: [compact, check, dry-run]
+        default: check
+      compact_input_sha256:
+        description: 'SHA-256 of the reviewed compact input index on the matching Site Data release (compact only)'
+        required: false
+        type: string
   pull_request:
     paths:
       - .github/workflows/site-publish.yml
@@ -48,7 +54,10 @@ jobs:
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 360
+    outputs:
+      final_source: ${{ steps.handoff.outputs.source }}
+      final_site: ${{ steps.handoff.outputs.site }}
     steps:
       - name: Free runner disk and choose the work directory
         run: |
@@ -94,7 +103,16 @@ jobs:
         run: |
           site_source=$(git -C "$WORK/site" show HEAD:data/release-snapshot.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["source_commit"])')
           echo "Live site was built from source $site_source"
-          if [ "$EVENT" = pull_request ]; then mode=dry-run; elif [ "$EVENT" = workflow_dispatch ]; then mode="$INPUT_MODE"; else mode=publish; fi
+          case "$EVENT" in
+            pull_request) mode=dry-run;;
+            workflow_run) mode=prepare;;
+            workflow_dispatch)
+              case "$INPUT_MODE" in
+                compact|check|dry-run) mode="$INPUT_MODE";;
+                *) echo "::error::The former full-site publish is held; use an exact reviewed compact attachment."; exit 1;;
+              esac;;
+            *) echo "::error::Unexpected publisher trigger."; exit 1;;
+          esac
           if [ "$mode" = dry-run ]; then
             message=$(git -C "$WORK/site" log -1 --format=%B)
             case "$message" in
@@ -152,8 +170,27 @@ jobs:
             --release-id "$RELEASE_ID" --reviewer "$REVIEWER" --expect-commit "$SOURCE_COMMIT"
           df -h "$WORK"
 
+      - name: Build and independently verify the compact publication attachment
+        if: env.SKIP != '1' && env.MODE == 'compact'
+        env:
+          INPUT_SHA: ${{ inputs.compact_input_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python driver/tools/publication/fetch_compact_workflow_inputs.py --source-commit "$SOURCE_COMMIT" \
+            --authorization-sha256 "$INPUT_SHA" --output "$WORK/compact-inputs"
+          git clone --quiet --depth 1 --branch main https://github.com/cuiyist/nanoxtalsyn2 "$WORK/mirror2"
+          git clone --quiet --depth 1 --branch main https://github.com/cuiyist/nanoxtalsyn3 "$WORK/mirror3"
+          npm install --silent --no-save --prefix "$WORK/pw" playwright@1.48.2
+          npx --prefix "$WORK/pw" playwright install --with-deps chromium >/dev/null
+          echo "PLAYWRIGHT_DIR=$WORK/pw" >> "$GITHUB_ENV"
+          python driver/tools/publication/compact_workflow_prepare.py --source "$WORK/source" --work "$WORK/w" \
+            --inputs "$WORK/compact-inputs" --mirror2 "$WORK/mirror2" --mirror3 "$WORK/mirror3" --playwright "$WORK/pw"
+
       - name: Stage the site tree and run the site boundary gate
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && env.MODE != 'prepare'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           replay=()
           if [ "$MODE" = dry-run ]; then
@@ -162,6 +199,10 @@ jobs:
             git -C "$WORK/site" fetch --quiet --depth 2 origin "$SITE_BASE"
             replay+=(--replay-existing-site)
           fi
+          if [ "$MODE" = compact ]; then
+            git -C "$WORK/site" fetch --quiet --depth 2 origin "$SITE_BASE"
+            replay+=(--compact --sync-gate-tools)
+          fi
           python driver/tools/publication/ci_site_publish.py stage --source "$WORK/source" --work "$WORK/w" --site "$WORK/site" "${replay[@]}"
 
       - name: Compare with the live site (dry run)
@@ -169,25 +210,27 @@ jobs:
         run: python driver/tools/publication/ci_site_publish.py compare --work "$WORK/w" --site "$WORK/site"
 
       - name: Install Chromium for the page checks
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && env.MODE != 'compact' && env.MODE != 'prepare'
         run: |
           npm install --silent --no-save --prefix "$WORK/pw" playwright@1.48.2
           npx --prefix "$WORK/pw" playwright install --with-deps chromium >/dev/null
           echo "PLAYWRIGHT_DIR=$WORK/pw" >> "$GITHUB_ENV"
 
       - name: Check the staged site in a browser (affected routes and the ten benchmark pages)
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && env.MODE != 'prepare'
         run: |
           mkdir -p "$WORK/serve" && ln -s "$WORK/w/site-preview" "$WORK/serve/nanoxtalsyn-site"
           (cd "$WORK/serve" && python -m http.server 8172 --bind 127.0.0.1 >/dev/null 2>&1 &)
           sleep 2
           strict=--strict; [ "$MODE" = dry-run ] && strict=
+          index="$WORK/w/site-preview/data/materials-index.json"
+          if [ "$MODE" = compact ]; then index="$WORK/w/final/project/recipe-atlas/dist/data/materials-index.json"; fi
           node driver/tools/ci/site-pages-check.mjs --base http://127.0.0.1:8172/nanoxtalsyn-site/ \
-            --index "$WORK/w/site-preview/data/materials-index.json" --routes "$WORK/w/receipts/review-routes.json" \
+            --index "$index" --routes "$WORK/w/receipts/review-routes.json" \
             --out "$WORK/w/receipts/browser" $strict
 
       - name: Publish to nanoxtalsyn-site
-        if: env.SKIP != '1' && env.MODE == 'publish'
+        if: env.SKIP != '1' && env.MODE == 'compact'
         env:
           SITE_PUSH_TOKEN: ${{ secrets.SITE_PUSH_TOKEN }}
         run: |
@@ -195,42 +238,112 @@ jobs:
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       - name: Wait for the site's Pages run and check the live site anonymously
-        if: env.SKIP != '1' && env.MODE == 'publish'
+        if: env.SKIP != '1' && env.MODE == 'compact'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python driver/tools/publication/ci_site_publish.py verify --source "$WORK/source" --work "$WORK/w" --site-repo "$SITE_REPO" --site-url "$SITE_URL" --changed-plus-recovery-brand-scan
+        run: python driver/tools/publication/ci_site_publish.py verify --source "$WORK/source" --work "$WORK/w" --site-repo "$SITE_REPO" --site-url "$SITE_URL" --changed-plus-recovery-brand-scan --continue-brand-in-same-workflow
 
-      - name: Report exact published file and repository sizes
-        if: env.SKIP != '1' && env.MODE == 'publish'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python driver/tools/publication/site_size_report.py "$WORK/w" \
-            --source-kib "$(gh api "repos/$SOURCE_REPO" --jq .size)" \
-            --site-kib "$(gh api "repos/$SITE_REPO" --jq .size)"
-
-      - name: Screenshot the ten benchmark pages on the live site
-        if: env.SKIP != '1' && env.MODE == 'publish'
+      - name: Bind the second verification job to the passed Pages check
+        id: handoff
+        if: env.SKIP != '1' && env.MODE == 'compact'
         run: |
           if python -c 'import json,os,sys;sys.exit(0 if json.load(open(os.environ["WORK"]+"/w/push.json")).get("pushed") else 1)'; then
-            node driver/tools/ci/site-pages-check.mjs --base "$SITE_URL" --index "$WORK/w/site-preview/data/materials-index.json" \
-              --out "$WORK/w/receipts/live-pages"
-          else
-            echo "Nothing was pushed; the staged-site screenshots are in receipts/browser."
+            python -c 'import json,os,re; d=json.load(open(os.environ["WORK"]+"/w/receipts/verify-job-handoff.json")); assert d["source_commit"]==os.environ["SOURCE_COMMIT"] and all(re.fullmatch("[a-f0-9]{40}",d[k]) for k in ("source_commit","site_commit")); print("source="+d["source_commit"]);print("site="+d["site_commit"])' >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Carry the exact results into the second verification job
+        if: steps.handoff.outputs.site != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-verification-handoff-${{ steps.handoff.outputs.source }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ env.WORK }}/w/build.json
+            ${{ env.WORK }}/w/stage.json
+            ${{ env.WORK }}/w/push.json
+            ${{ env.WORK }}/w/compact/control/site-allowlist.json
+            ${{ env.WORK }}/w/receipts/
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Summary
         if: always() && env.SKIP != '1'
         run: python driver/tools/publication/ci_site_publish.py summary --work "$WORK/w" || true
 
-      - name: Keep receipts and screenshots
-        if: always() && env.SKIP != '1'
+      - name: Preserve receipts for non-publication and failed attempts
+        if: always() && env.SKIP != '1' && steps.handoff.outputs.site == ''
         uses: actions/upload-artifact@v4
         with:
-          name: mattersyn-site-${{ env.MODE }}-${{ env.SOURCE_COMMIT }}
+          name: mattersyn-site-${{ env.MODE == 'compact' && 'held' || env.MODE }}-${{ env.SOURCE_COMMIT }}
           path: |
             ${{ env.WORK }}/w/build.json
             ${{ env.WORK }}/w/stage.json
             ${{ env.WORK }}/w/push.json
             ${{ env.WORK }}/w/receipts/
+          retention-days: 14
+
+  finish-verification:
+    needs: site
+    if: needs.site.outputs.final_source != '' && needs.site.outputs.final_site != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SOURCE_COMMIT: ${{ needs.site.outputs.final_source }}
+      SITE_COMMIT: ${{ needs.site.outputs.final_site }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.site.outputs.final_source }}
+          path: source
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-verification-handoff-${{ needs.site.outputs.final_source }}-attempt-${{ github.run_attempt }}
+          path: verified
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Mount the exact already published tree, without a second push
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(gh api "repos/$SITE_REPO/git/ref/heads/main" --jq .object.sha)" = "$SITE_COMMIT"
+          git init --quiet verified/site-preview
+          git -C verified/site-preview remote add origin "https://github.com/$SITE_REPO"
+          git -C verified/site-preview fetch --quiet --depth 1 origin "$SITE_COMMIT"
+          git -C verified/site-preview checkout --quiet --detach FETCH_HEAD
+      - name: Run the unchanged anonymous changed-plus-recovery brand check
+        run: |
+          python source/tools/publication/ci_site_publish.py brand-continuation --source source --work verified \
+            --source-commit "$SOURCE_COMMIT" --site-commit "$SITE_COMMIT"
+      - name: Report exact published file and repository sizes
+        run: |
+          python source/tools/publication/site_size_report.py verified \
+            --source-kib "$(gh api "repos/$SOURCE_REPO" --jq .size)" \
+            --site-kib "$(gh api "repos/$SITE_REPO" --jq .size)"
+      - name: Install Chromium for the live page review
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.48.2
+          npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps chromium >/dev/null
+          echo "PLAYWRIGHT_DIR=$RUNNER_TEMP/pw" >> "$GITHUB_ENV"
+      - name: Screenshot the ten benchmark pages on the live site
+        run: |
+          test "$(gh api "repos/$SITE_REPO/git/ref/heads/main" --jq .object.sha)" = "$SITE_COMMIT"
+          node source/tools/ci/site-pages-check.mjs --base "$SITE_URL" \
+            --index verified/receipts/live-benchmark-index.json --out verified/receipts/live-pages
+      - name: Summary
+        if: always()
+        run: python source/tools/publication/ci_site_publish.py summary --work verified || true
+      - name: Keep receipts and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mattersyn-site-publish-${{ env.SOURCE_COMMIT }}
+          path: |
+            verified/build.json
+            verified/stage.json
+            verified/push.json
+            verified/receipts/
           retention-days: 14

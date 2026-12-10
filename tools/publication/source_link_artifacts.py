@@ -29,14 +29,19 @@ def display_guard():
 
 def rows(registry):
     for asset in registry.get('assets',[]):
-        if asset.get('rights',{}).get('status')=='user_directed_display':
+        status=asset.get('rights',{}).get('status')
+        if status=='derived_for_display':
+            # This transform processes original stock images only. The separate
+            # compact projection and normal public export gate check each derivative.
+            continue
+        if status=='user_directed_display':
             locations=asset.get('delivery_paths',[])
             if not locations:raise RuntimeError('user_directed_display_delivery_missing_or_ambiguous')
             for location in locations:
                 reason=display_guard().user_directed_display_error(asset,location.get('repo'),location.get('path'))
                 if reason:raise RuntimeError(reason)
             continue
-        if asset.get('rights',{}).get('status') in {'not_source_derived','authored','license-cleared','license_cleared','permission-granted','permission_granted','approved','cleared'}:continue
+        if status in {'not_source_derived','authored','license-cleared','license_cleared','permission-granted','permission_granted','approved','cleared'}:continue
         for location in asset.get('delivery_paths',[]):
             if location.get('repo')=='mattersyn-site':yield asset,location
 def url_for(asset):
@@ -112,7 +117,7 @@ def project_display_json(value,lookup,private,metadata_path,pattern,replacements
     return value
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--phase',choices=['prepare','prebuild','postbuild'],required=True);p.add_argument('--root',required=True);p.add_argument('--source-root',required=True);p.add_argument('--registry',required=True);a=p.parse_args();source=preflight_tree(Path(a.source_root).absolute());root=checked_path(source,Path(a.root).absolute());registry=json.loads(Path(a.registry).read_text(encoding='utf-8'))
+    p=argparse.ArgumentParser();p.add_argument('--phase',choices=['prepare','prebuild','postbuild'],required=True);p.add_argument('--root',required=True);p.add_argument('--source-root',required=True);p.add_argument('--registry',required=True);a=p.parse_args();source=preflight_tree(Path(a.source_root).absolute());root=checked_path(source,Path(a.root).absolute());registry=display_guard().decode_asset_rights_registry(Path(a.registry).read_bytes())
     if root.name!='dist' or not root.is_relative_to(source):raise RuntimeError('Only a distinct build dist inside source root is supported')
     overrides=[];public={};replacements={};new_assets=[]
     for asset,location in rows(registry):
@@ -141,7 +146,12 @@ def main():
                 before=json.loads(raw);after=project_display_json(copy.deepcopy(before),lookup,private,rel,pattern,replacements)
                 clean=json.dumps(after,ensure_ascii=False,indent=2)+'\n'if before!=after else raw
             else:clean=pattern.sub(lambda m:replacements[m.group()],raw)if pattern else raw
-            if path.suffix=='.html'and'source-figure-links.mjs'not in clean:
+            # The built progress landing page has no figures and immediately
+            # redirects to the Data page. Starting a module fetch during that
+            # navigation can reject at top level and fail a genuine phone QA.
+            progress_redirect=(rel=='progress.html' and '<meta http-equiv="refresh" content="0;url=dataset.html">' in clean
+                               and not re.search(r'<(?:img|picture)\b',clean,re.I))
+            if path.suffix=='.html'and'source-figure-links.mjs'not in clean and not progress_redirect:
                 prefix='../'*len(Path(rel).parent.parts);clean=clean.replace('</body>','<script type="module" src="'+prefix+'source-figure-links.mjs"></script></body>')
             if clean!=raw:path.write_text(clean,encoding='utf-8',newline='\n');changed.append(rel)
         for original in replacements:

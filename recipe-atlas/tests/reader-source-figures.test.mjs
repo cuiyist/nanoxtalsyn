@@ -120,7 +120,7 @@ test('text-only figures remain disclosures and do not acquire fabricated image a
 test('source-extracted figure introduction stays neutral without changing source figures or status',async()=>{
  const {fallbackSources:neutralFallback}=await isolatedGuide('neutral-source-intro-fixture');
  const data=freeze({records:{'route-a':{figures:fixture}}});
- globalThis.fetch=async()=>presentationResponse(data);
+ globalThis.fetch=async url=>String(url).endsWith('/data/reader/records/route-a.json')?jsonResponse(data.records['route-a']):jsonResponse({});
  const r=freeze({...record,quality:{review_status:'source_extracted'},review_status:'source_reviewed'});
  const before=JSON.stringify({r,data}),h=host();
  assert.equal(await neutralFallback(h,r),true);
@@ -132,7 +132,7 @@ test('source-extracted figure introduction stays neutral without changing source
 test('all statuses share the neutral figure introduction and retain their exact gallery',async()=>{
  const {fallbackSources:legacyFallback}=await isolatedGuide('legacy-source-intro-fixture');
  const data=freeze({records:{'route-a':{figures:fixture}}});
- globalThis.fetch=async()=>presentationResponse(data);
+ globalThis.fetch=async url=>String(url).endsWith('/data/reader/records/route-a.json')?jsonResponse(data.records['route-a']):jsonResponse({});
  const before=JSON.stringify(data);
  for(const status of ['source_reviewed','audited','pending',undefined]){
   const r=freeze({...record,quality:{review_status:status},review_status:'source_extracted'}),rBefore=JSON.stringify(r),h=host();
@@ -147,14 +147,22 @@ test('all statuses share the neutral figure introduction and retain their exact 
 
 test('Data fallback reads only the exact record presentation without adding other paper or sample figures',async()=>{
  const data=freeze({records:{'route-a':{figures:fixture},'other-route':{figures:[figure('unrelated','protocol')]}}});
- const requests=[];globalThis.fetch=async url=>{requests.push(String(url));return presentationResponse(data);};
+ const requests=[];globalThis.fetch=async url=>{
+  const path=String(url);requests.push(path);
+  if(path.endsWith('/data/reader/records/route-a.json'))return jsonResponse(data.records['route-a']);
+  if(path.endsWith('/data/reader/records/unreviewed-record.json'))return new Response('',{status:404});
+  if(path.endsWith('/data/reader-presentation.json'))return presentationResponse({representation:'record_and_material_reader_shards'});
+  assert.ok(path.endsWith('/data/reader/figure-citations/ro.json'));return jsonResponse({});
+ };
  const h=host(),before=JSON.stringify(data);assert.equal(await fallbackSources(h,record),true);
  assert.equal(nodes(h,'button').filter(n=>n.attributes.role==='tab').length,7);
  assert.doesNotMatch(h.textContent,/unrelated/);assert.match(h.textContent,/does not establish the same physical batch/);
  const absent=host();assert.equal(await fallbackSources(absent,{...record,record_id:'unreviewed-record'}),false);
- assert.equal(absent.children.length,0);assert.equal(requests.length,2);
- assert.ok(requests[0].endsWith('/data/reader-presentation.json'));
- assert.ok(requests[1].endsWith('/data/reader/figure-citations/ro.json'));assert.equal(JSON.stringify(data),before);
+ assert.equal(absent.children.length,0);assert.equal(requests.length,4);
+ assert.ok(requests[0].endsWith('/data/reader/records/route-a.json'));
+ assert.ok(requests[1].endsWith('/data/reader/figure-citations/ro.json'));
+ assert.ok(requests[2].endsWith('/data/reader/records/unreviewed-record.json'));
+ assert.ok(requests[3].endsWith('/data/reader-presentation.json'));assert.equal(JSON.stringify(data),before);
 });
 
 test('the core-scoped Data entrypoint renders the fallback and retains existing context links',async()=>{
@@ -162,8 +170,10 @@ test('the core-scoped Data entrypoint renders the fallback and retains existing 
  const requests=[];globalThis.fetch=async url=>{const path=String(url);requests.push(path);
   if(path.endsWith('/data/paper-review-index.json'))return jsonResponse({papers:[]});
   if(path.endsWith('/data/reader/figure-citations/ro.json'))return jsonResponse({schema:'nanoxtalsyn-reader-figure-citations/1',records:{}});
+  if(path.endsWith('/data/reader/records/route-a.json'))return jsonResponse({figures:fixture});
+  if(path.endsWith('/data/reader/records/unreviewed-record.json'))return new Response('',{status:404});
   assert.ok(path.endsWith('/data/reader-presentation.json'));
-  return presentationResponse({records:{'route-a':{figures:fixture}}});
+  return presentationResponse({representation:'record_and_material_reader_shards'});
  };
  const h=host();await mountEvidence(h,{...record,context_links:[{label:'Reviewed source context',url:'data/fixture-context.json'}]});
  assert.equal(nodes(h,'button').filter(n=>n.attributes.role==='tab').length,7);

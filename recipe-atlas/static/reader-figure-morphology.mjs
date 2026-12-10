@@ -1,4 +1,5 @@
 // Figure-level interpretations stay separate from recipe/sample outcome data.
+import {figureDeliveryURL} from './figure-delivery.mjs?v=0.56.0';
 import {el,link,disclosure,siteURL} from './reader-utils.mjs?v=0.41.9';
 import {particleShapeSVG,PARTICLE_SHAPES} from './particle-shapes.mjs?v=0.48.0';
 
@@ -24,7 +25,7 @@ export async function mountFigureMorphology(host,record,presentation={}){
   if(e.svg_path){const img=el('img');img.src=siteURL(e.svg_path);img.alt=e.alt||e.title+' qualitative illustration';img.loading='lazy';img.style.width='100%';art.append(img);}else art.innerHTML=particleShapeSVG(e.shape);
   copy.append(el('p','Figure interpretation · not a recipe assignment','reader-reference-role'),el('h4',e.sample_label||e.title),el('p',e.rationale,'reader-note'));
   if(e.panel)copy.append(el('p','Source panel: '+e.panel,'reader-note'));
-  copy.append(link('View the source figure ↗',e.asset,'reader-data-link'));
+  copy.append(link('View the source figure ↗',figureDeliveryURL(e.asset).href,'reader-data-link'));
   const details=disclosure('Interpretation and limitations');
   for(const note of e.limitations||[])details.append(el('p',note));
   details.append(el('p','Illustrative outlines, orientations and colors do not establish particle dimensions, population fractions, interfaces or atomic coordinates.'));

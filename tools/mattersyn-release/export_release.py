@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from public_release_guard import BoundaryError, export_public_release, load_config
+from public_release_guard import REPOSITORIES, BoundaryError, export_public_release, load_config
 
 
 def main() -> int:
@@ -17,7 +17,7 @@ def main() -> int:
     parser.add_argument("--allowlist", required=True)
     parser.add_argument("--registry", required=True)
     parser.add_argument("--policy", required=True)
-    parser.add_argument("--repo", required=True, choices=["mattersyn", "mattersyn-site"])
+    parser.add_argument("--repo", required=True, choices=sorted(REPOSITORIES))
     parser.add_argument("--manifest-out", required=True, help="receipt path outside destination")
     parser.add_argument("--report-out", required=True, help="diagnostic path outside destination")
     args = parser.parse_args()

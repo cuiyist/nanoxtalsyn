@@ -46,6 +46,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'ci'))
 import release_batch as rb  # noqa: E402  (same directory; reuses the local release helpers)
 from brand_name_scan import PacedAnonymousFetch
+import compact_pages_transport as compact
+import compact_served_predecessor as served
+from pages_budget import MAX_SITE_BYTES, deploy_seconds, stage_budget
 from repository_names import (SOURCE_REPO, SITE_REPO, SITE_URL, PAGES_WORKFLOW_NAME,
                               SITE_PUBLISH_WORKFLOW_NAME, LEGACY_SITE_PUBLISH_WORKFLOW_NAME)
 
@@ -256,6 +259,61 @@ def check_git_blob_sizes(root, limit=100 * 1024 * 1024):
         fail('Site files exceed the Git blob limit: ' + ', '.join(f'{p} ({n} bytes)' for p, n in sorted(oversized)))
 
 
+def scan_complete_compact(src, work, payload, allowlist, binding):
+    """Run the same Actions-only full candidate scan on the compact delivery bytes."""
+    manifest = work / 'receipts/compact-candidate-brand-input.json'
+    result = work / 'receipts/compact-candidate-brand.json'
+    stock = read_json(allowlist)
+    rb.write_json(manifest, {'schema':'mattersyn-unapproved-build-candidate/1',
+                             'source_commit':binding['source_commit'],'files':stock['files']})
+    step('check complete compact candidate branding inventory', [
+        sys.executable, src / 'tools/ci/brand_name_scan.py', '--scan',
+        '--phase', 'candidate', '--root', payload, '--manifest', manifest,
+        '--source-blueprint', src / 'publication/build-inputs.json',
+        '--identifiers', src / 'tools/ci/brand-name-identifiers.json',
+        '--source-commit', binding['source_commit'], '--out', result], cwd=src)
+    report = read_json(result)
+    if (report.get('phase') != 'candidate' or report.get('scope') != 'full'
+            or report.get('passed') is not True or report.get('failure_count') != 0
+            or report.get('source_commit') != binding['source_commit']
+            or report.get('allowlisted_file_count') != binding['files']):
+        fail('Complete compact candidate brand scan did not cover the verified payload')
+    return hashlib.sha256(result.read_bytes()).hexdigest()
+
+
+def compact_new_paper_scope(site, full, work, site_base):
+    """Use the normal new-paper comparison plus the exact failed-tip recovery."""
+    normal=rb.new_papers(site,full)
+    scope_path=work/'compact/control/served-predecessor.json'
+    local=json.loads(subprocess.check_output(['git','-C',str(site),'show','HEAD:data/release-snapshot.json']))
+    url=served.SITE_URL+'data/release-snapshot.json?release='+site_base
+    request=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'NanoXtalSyn-compact-cutover'})
+    with urllib.request.urlopen(request,timeout=45) as response:
+        served.require(response.status==200 and response.geturl()==url,'Keep the exact normal anonymous Pages origin')
+        raw=response.read(2_000_001)
+    served.require(len(raw)<=2_000_000,'Invalid served snapshot size')
+    current=json.loads(raw)
+    if not scope_path.exists():
+        served.require(current['source_commit']==local['source_commit'],
+                       'Pages is not serving Site Git main; exact predecessor recovery is required')
+        return normal,None
+    served.require(current['source_commit']!=local['source_commit'],'Do not recover a currently served Site branch')
+    scope=json.loads(compact.read_file(work,Path('compact/control/served-predecessor.json')))
+    predecessor=subprocess.check_output(['git','-C',str(site),'rev-parse','HEAD^'],text=True).strip()
+    paths=subprocess.check_output(['git','-C',str(site),'diff','--name-only','--diff-filter=A','-z',predecessor,site_base,
+                                   '--','data/records/']).decode().split('\0')
+    run=scope['failed_pages_run']; served.require(type(run) is int and run>0,'Untrusted run identity')
+    metadata_url=f'https://api.github.com/repos/{SITE_REPO}/actions/runs/{run}'
+    headers={'Accept':'application/vnd.github+json'}
+    if token:=os.environ.get('GITHUB_TOKEN'):headers['Authorization']='Bearer '+token
+    metadata=json.loads(rb.http_get(metadata_url,headers))
+    withheld=served.checked_recovery_scope(scope,site_base,predecessor,raw,metadata,paths)
+    pins=json.loads(compact.read_file(work,compact.INTAKE_PINS))
+    recovered=served.merge_pending_records(withheld,normal,rb.papers_in(full),pins)
+    return recovered,{'last_verified_served_site':predecessor,'failed_tip':site_base,'failed_pages_run':run,
+                      'restored_exact_new_record_ids':len(withheld)}
+
+
 def cmd_stage(a):
     src, work, site = a.source.resolve(), a.work.resolve(), a.site.resolve()
     build = read_json(work / 'build.json')
@@ -269,11 +327,32 @@ def cmd_stage(a):
         fail('site preview already exists')
     site_base = rb.git(site, 'rev-parse', 'HEAD')
     head = ls_tree(site)
-    for rel in rb.tree_files(final):
+    added_papers = None
+    payload = final
+    allowlist = work / 'site-allowlist.json'
+    compact_binding = None
+    served_recovery = None
+    if getattr(a, 'compact', False):
+        if getattr(a, 'replay_existing_site', False):
+            fail('Do not use a prospective compact candidate to replay an existing Site')
+        recovery_input = src / LIVE_REVERIFICATION_INPUT
+        recovery_paths = (validate_live_reverification_scope(
+            read_json(recovery_input), rb.tree_files(final), site_base)
+            if recovery_input.is_file() else ())
+        try:
+            added_papers,served_recovery=compact_new_paper_scope(site,final,work,site_base)
+            payload, compact_binding = compact.select_at_stage(work, src, build, site_base,
+                rb.SITE_CONTROL, recovery_paths, {rid for ids in added_papers.values() for rid in ids})
+            allowlist = work / compact.ALLOWLIST
+        except (KeyError, OSError, TypeError, ValueError) as exc:
+            fail(f'Compact cutover preflight failed: {exc}')
+        compact_binding['complete_candidate_brand_sha256'] = scan_complete_compact(
+            src, work, payload, allowlist, compact_binding)
+    for rel in rb.tree_files(payload):
         if rel.split('/')[0] in rb.SITE_CONTROL:
             fail(f'build output must not contain site control path: {rel}')
-    log('assemble the site tree: final dist (hard links) + site control paths')
-    link_tree(final, preview)
+    log('assemble the site tree: checked payload (hard links) + site control paths')
+    link_tree(payload, preview)
     carried = []
     for path, (mode, oid) in sorted(head.items()):
         top = path.split('/')[0]
@@ -286,7 +365,7 @@ def cmd_stage(a):
         target.write_bytes(subprocess.run(['git', '-C', str(site), 'cat-file', 'blob', oid],
                                           capture_output=True, check=True).stdout)
         carried.append(path)
-    rb.stage_controls(src, preview, work / 'site-allowlist.json', a.sync_gate_tools)
+    rb.stage_controls(src, preview, allowlist, a.sync_gate_tools)
     check_git_blob_sizes(preview)
     rc = preview / '.release-control'
     started = time.monotonic()
@@ -299,12 +378,19 @@ def cmd_stage(a):
     boundary = read_json(work / 'receipts/site-boundary.json')
     if boundary.get('status') != 'passed':
         fail('site boundary gate did not pass')
+    capacity = None
+    if not getattr(a, 'replay_existing_site', False):
+        try:
+            capacity = stage_budget(work / 'site-stage')
+        except (OSError, ValueError) as exc:
+            fail(str(exc))
     stage_digest = rb.tree_digest(work / 'site-stage')
     shutil.rmtree(work / 'site-stage')  # the gate's copy; its digest is kept
     log(f'done: site boundary gate ({time.monotonic() - started:.0f} s, '
         f'{boundary.get("checked_files")} files checked)')
     rows, added, changed, removed = diff_trees(preview, site)
-    added_papers = rb.new_papers(site, final)
+    if added_papers is None:
+        added_papers = rb.new_papers(site, final)
     paper_routes = rb.new_paper_routes(final, added_papers)
     material_routes = rb.new_material_routes(final, added_papers)
     review_routes = sorted({b['route'] for b in paper_routes.values()} |
@@ -316,6 +402,17 @@ def cmd_stage(a):
              'paper_routes': paper_routes, 'material_routes': material_routes, 'review_routes': review_routes,
              'files_added': added, 'files_changed': changed, 'files_removed': removed,
              'entries': {p: rows[p] for p in added + changed}}
+    if capacity is not None:
+        stage['pages_budget'] = capacity
+    if compact_binding is not None:
+        if (stage['pages_budget']['published_bytes'] != compact_binding['bytes']
+                or stage['pages_budget']['published_files'] != compact_binding['files']):
+            fail('Independently exported compact payload differs from the checked size/count')
+        stage['compact_transport'] = compact_binding
+        if compact_binding.get('intake_delivery'):
+            stage['compact_intake_verification_paths']=[r['path'] for r in
+                json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']]
+        if served_recovery:stage['compact_served_predecessor']=served_recovery
     scope_base = site_base
     if getattr(a, 'replay_existing_site', False):
         snapshot = json.loads(subprocess.check_output(['git','-C',str(site),'show','HEAD:data/release-snapshot.json']))
@@ -444,7 +541,13 @@ def cmd_push(a):
     preview = work / 'site-preview'
     if rb.tree_digest(preview) != stage['preview_tree_sha256']:
         fail('staged site tree changed after its boundary gate')
+    if binding := stage.get('compact_transport'):
+        complete_brand = work / 'receipts/compact-candidate-brand.json'
+        if (not complete_brand.is_file()
+                or hashlib.sha256(complete_brand.read_bytes()).hexdigest() != binding.get('complete_candidate_brand_sha256')):
+            fail('Complete compact candidate branding receipt changed after staging')
     check_git_blob_sizes(preview)
+    check_staged_pages_budget(stage)
     base = stage['site_base_commit']
     remote = git(site, 'ls-remote', 'origin', 'refs/heads/main').split()
     if not remote or remote[0] != base:
@@ -486,6 +589,8 @@ def cmd_push(a):
     result.update(pushed=True, site_commit=commit, pushed_at=rb.now(),
                   files_added=len(stage['files_added']), files_changed=len(stage['files_changed']),
                   files_removed=len(stage['files_removed']))
+    if stage.get('compact_transport'):
+        result['compact_inventory_sha256'] = stage['compact_transport']['inventory_sha256']
     rb.write_json(work / 'push.json', result)
     log(f'pushed site commit {commit} ("Publish site from source {short}")')
     return 0
@@ -509,12 +614,39 @@ def wait_for_pages(site_repo, site_commit, minutes, token=None, sleep=time.sleep
         sleep(poll_s)
 
 
+def check_staged_pages_budget(stage):
+    value = stage.get('pages_budget')
+    if (not isinstance(value, dict) or value.get('max_published_bytes') != MAX_SITE_BYTES or
+            type(value.get('published_bytes')) is not int or not 0 <= value['published_bytes'] <= MAX_SITE_BYTES or
+            type(value.get('published_files')) is not int or value['published_files'] < 1):
+        fail('Missing or invalid exact validated Pages payload budget')
+    return value
+
+
+def measured_pages_deployment(site_repo, site_commit, runs, token):
+    successful = next((i for i,c in runs if c=='success'), None)
+    if type(successful) is not int:
+        raise ValueError('No successful exact Pages run to time')
+    prefix = f'https://api.github.com/repos/{site_repo}/actions/runs/{successful}'
+    headers = {'Accept':'application/vnd.github+json', **({'Authorization': f'Bearer {token}'} if token else {})}
+    run = json.loads(rb.http_get(prefix, headers))
+    if (run.get('id')!=successful or run.get('head_sha')!=site_commit or run.get('name')!=PAGES_WORKFLOW or
+            run.get('status')!='completed' or run.get('conclusion')!='success' or type(run.get('run_attempt')) is not int):
+        raise ValueError('Pages timing is not tied to the successful expected commit')
+    attempt = run['run_attempt']
+    jobs = json.loads(rb.http_get(f'{prefix}/attempts/{attempt}/jobs?per_page=100', headers))
+    if not isinstance(jobs.get('jobs'), list) or jobs.get('total_count')!=len(jobs['jobs']):
+        raise ValueError('Incomplete Pages timing job list')
+    return deploy_seconds(jobs['jobs'], run_id=successful, attempt=attempt, site_commit=site_commit)
+
+
 def built_changed_paths(stage):
     """The added or changed built site files, as release_batch.stage_dist lists them for verify_live.
 
     The staged tree also carries the site control paths (rb.SITE_CONTROL); the site boundary gate
     checks those, and they are not part of the built site that the live check compares."""
-    return sorted({p for p in stage['files_added'] + stage['files_changed'] if p.split('/')[0] not in rb.SITE_CONTROL})
+    return sorted({p for p in stage['files_added'] + stage['files_changed'] + stage.get('compact_intake_verification_paths',[])
+                   if p.split('/')[0] not in rb.SITE_CONTROL})
 
 
 def scan_published_brand(a, work, stage, push):
@@ -552,9 +684,10 @@ def scan_published_brand(a, work, stage, push):
         if stage.get('live_reverification_scope'):
             scope_args.extend(['--recovery-receipt', work / LIVE_REVERIFICATION_RECEIPT])
     scan_started = dt.datetime.now(dt.timezone.utc)
+    manifest = work / (compact.ALLOWLIST if stage.get('compact_transport') else 'site-allowlist.json')
     step('anonymous changed plus recovery brand inventory' if scoped else 'anonymous full published-brand inventory', [
         sys.executable, source / 'tools/ci/brand_name_scan.py', '--scan',
-        '--root', work / 'site-preview', '--manifest', work / 'site-allowlist.json',
+        '--root', work / 'site-preview', '--manifest', manifest,
         '--source-blueprint', blueprint, '--identifiers', source / 'tools/ci/brand-name-identifiers.json',
         '--phase', 'published', '--source-commit', expected, '--site-commit', push['site_commit'],
         '--build-receipt', work / 'build.json', '--stage-receipt', work / 'stage.json',
@@ -594,19 +727,34 @@ def cmd_verify(a):
     stage = read_json(work / 'stage.json')
     if stage.get('replay_existing_site'):
         fail('A historical dry-run replay cannot stand in for live verification')
+    capacity = check_staged_pages_budget(stage)
+    payload = work / DIST
+    if binding := stage.get('compact_transport'):
+        if push.get('compact_inventory_sha256') != binding.get('inventory_sha256'):
+            fail('Push receipt does not name the same exact compact payload')
+        try:
+            recovery_paths, _ = read_live_reverification_scope(stage, work, rb.tree_files(payload))
+            payload = compact.reopen_for_verify(work, a.source, read_json(work / 'build.json'),
+                                                stage, rb.SITE_CONTROL, recovery_paths)
+            if binding.get('intake_delivery'):
+                exact_paths=[r['path'] for r in json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']]
+                if stage.get('compact_intake_verification_paths')!=exact_paths:
+                    fail('The complete ordinary intake scope changed after staging')
+        except (KeyError, OSError, TypeError, ValueError) as exc:
+            fail(f'Compact anonymous verification input changed: {exc}')
     log(f'waiting for {PAGES_WORKFLOW} on {push["site_commit"][:12]}')
     ok, runs = wait_for_pages(a.site_repo, push['site_commit'], a.pages_minutes, os.environ.get('GITHUB_TOKEN'))
     if not ok:
         rb.write_json(work / 'receipts/live-verification.json', {'passed': False, 'pages_runs': runs})
         fail(f'the site Pages workflow did not succeed for {push["site_commit"]}: {runs}')
     log(f'Pages run finished: {runs}; anonymous live check')
-    required_paths, recovery = read_live_reverification_scope(stage, work, rb.tree_files(work / DIST))
+    required_paths, recovery = read_live_reverification_scope(stage, work, rb.tree_files(payload))
     paths = sorted(set(built_changed_paths(stage)) | set(required_paths))
     # Same mandatory paths, three attempts and exact SHA-256 decisions. Pace
     # requests across all native workers and honor a Pages 429's Retry-After.
     transport = PacedAnonymousFetch(fetch=lambda request, timeout: urllib.request.urlopen(request, timeout=timeout),
                                     initial_rps=4, throttled_rps=2)
-    result = rb.verify_live(a.site_url, work / DIST, stage['source_commit'], stage['paper_routes'],
+    result = rb.verify_live(a.site_url, payload, stage['source_commit'], stage['paper_routes'],
                             stage['material_routes'], changed_paths=paths,
                             opener=lambda request, timeout: transport(request, timeout))
     result['anonymous_transport'] = transport.receipt()
@@ -616,11 +764,67 @@ def cmd_verify(a):
                                          'checked_required_files': len(set(required_paths) & checked),
                                          'failed_required_paths': sorted(set(required_paths) - checked)}
     result['pages_runs'] = runs
+    result['pages_budget'] = capacity
+    if stage.get('compact_transport'):
+        result['compact_inventory_sha256'] = stage['compact_transport']['inventory_sha256']
+    if result['passed']:
+        try:
+            result['pages_deployment'] = measured_pages_deployment(
+                a.site_repo, push['site_commit'], runs, os.environ.get('GITHUB_TOKEN'))
+            result['verified_site_commit'] = push['site_commit']
+        except (OSError, ValueError, RuntimeError) as exc:
+            result.update(passed=False, pages_budget_error=str(exc))
     rb.write_json(work / 'receipts/live-verification.json', result)
+    if result.get('pages_budget_error'):
+        fail(f"Pages deployment budget failed: {result['pages_budget_error']}")
     if not result['passed']:
         fail(f'live check failed: {result.get("reason") or result.get("mismatched_files")[:10]}')
     log(f"live check passed: {result['checked_files']} files, {len(result['checked_paper_routes'])} paper routes, "
         f"{len(result['checked_material_routes'])} material routes")
+    if getattr(a, 'continue_brand_in_same_workflow', False):
+        if (os.environ.get('GITHUB_ACTIONS')!='true' or not binding or
+                not a.changed_plus_recovery_brand_scan):
+            fail('Only the gated compact workflow can continue branding in its next job')
+        index_path='receipts/live-benchmark-index.json'
+        shutil.copyfile(work/DIST/'data/materials-index.json', work/index_path)
+        rb.write_json(work/'receipts/verify-job-handoff.json', {
+            'schema':'nanoxtalsyn-compact-brand-job/1','source_commit':stage['source_commit'],
+            'site_commit':push['site_commit'],'run_id':os.environ['GITHUB_RUN_ID'],
+            'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'file_pins':{
+                p:rb.sha256(work/p) for p in [
+                    'build.json','stage.json','push.json','receipts/live-verification.json',index_path,
+                    compact.ALLOWLIST.as_posix(),
+                    *([LIVE_REVERIFICATION_RECEIPT.as_posix()] if stage.get('live_reverification_scope') else [])]}})
+    else:
+        scan_published_brand(a, work, stage, push)
+    log(f"Pages budget: {capacity['published_bytes']:,} published bytes; "
+        f"{result['pages_deployment']['deployment_seconds']:g} s to deploy")
+    return 0
+
+
+def cmd_brand_continuation(a):
+    work=a.work.resolve()
+    handoff=read_json(work/'receipts/verify-job-handoff.json')
+    stage=read_json(work/'stage.json')
+    push=read_json(work/'push.json')
+    live=read_json(work/'receipts/live-verification.json')
+    source=stage['source_commit']; site=push['site_commit']; checked=work/'site-preview'
+    paths={'build.json','stage.json','push.json','receipts/live-verification.json',
+           'receipts/live-benchmark-index.json',compact.ALLOWLIST.as_posix()}
+    if stage.get('live_reverification_scope'):
+        paths.add(LIVE_REVERIFICATION_RECEIPT.as_posix())
+    if (os.environ.get('GITHUB_ACTIONS')!='true' or handoff.get('schema')!='nanoxtalsyn-compact-brand-job/1' or
+        handoff['run_id']!=os.environ.get('GITHUB_RUN_ID') or handoff['attempt']!=os.environ.get('GITHUB_RUN_ATTEMPT') or
+        handoff['site_commit']!=site or handoff['source_commit']!=source or push['source_commit']!=source or
+        a.source_commit!=source or a.site_commit!=site or not stage.get('compact_transport') or
+        set(handoff['file_pins'])!=paths or any(rb.sha256(work/p)!=h for p,h in handoff['file_pins'].items()) or
+        not live.get('anonymous') or not live.get('passed') or not push.get('pushed') or
+        live.get('verified_site_commit')!=site or
+        not 0<live.get('pages_deployment',{}).get('deployment_seconds',0)<300 or
+        rb.git(checked,'rev-parse','HEAD')!=site or
+        rb.tree_digest(checked,skip_top={'.git'})!=stage['preview_tree_sha256']):
+        fail('Continue the same anonymous verification and branding on the exact pushed tree and release attempt')
+    a.site_repo=SITE_REPO; a.site_url=SITE_URL; a.changed_plus_recovery_brand_scan=True
     scan_published_brand(a, work, stage, push)
     return 0
 
@@ -650,6 +854,9 @@ def cmd_summary(a):
                          f"matches apart from timestamps and allowlist review stamps: **{data['build_only_matches_site']}**")
         elif name.endswith('live-verification.json'):
             lines.append(f"- {label}: passed **{data.get('passed')}**, {data.get('checked_files')} files")
+            if data.get('pages_deployment') and data.get('pages_budget'):
+                lines.append(f"- Pages budget: {data['pages_budget']['published_bytes']:,} bytes; "
+                             f"{data['pages_deployment']['deployment_seconds']:g} s deployment")
         else:
             lines.append(f"- {label}: {data.get('summary')}")
     text = '\n'.join(lines) + '\n'
@@ -674,6 +881,8 @@ def main(argv=None):
     s.add_argument('--work', type=Path, required=True)
     s.add_argument('--site', type=Path, required=True, help='blobless nanoxtalsyn-site clone on main')
     s.add_argument('--sync-gate-tools', action='store_true')
+    s.add_argument('--compact', action='store_true',
+                   help='Require an already independently gated compact layout with exact receipt bindings')
     s.add_argument('--replay-existing-site', action='store_true',
                    help='Read-only rebuild of the current Site for dry-run comparison; prohibits push')
     c = sub.add_parser('compare')
@@ -693,11 +902,18 @@ def main(argv=None):
     v.add_argument('--pages-minutes', type=float, default=45)
     v.add_argument('--changed-plus-recovery-brand-scan', action='store_true',
                    help='Owner S1: scope only the post-release branding scan; unchanged byte verification')
+    v.add_argument('--continue-brand-in-same-workflow', action='store_true',
+                   help='Pin the passed compact byte check for the unchanged separate branding job')
+    n = sub.add_parser('brand-continuation')
+    n.add_argument('--source',type=Path,required=True)
+    n.add_argument('--work',type=Path,required=True)
+    n.add_argument('--source-commit',required=True)
+    n.add_argument('--site-commit',required=True)
     m = sub.add_parser('summary')
     m.add_argument('--work', type=Path, required=True)
     a = p.parse_args(argv)
     return {'build': cmd_build, 'stage': cmd_stage, 'compare': cmd_compare, 'push': cmd_push,
-            'verify': cmd_verify, 'summary': cmd_summary}[a.command](a)
+            'verify': cmd_verify, 'brand-continuation':cmd_brand_continuation,'summary': cmd_summary}[a.command](a)
 
 
 if __name__ == '__main__':
