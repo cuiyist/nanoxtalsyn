@@ -70,7 +70,7 @@ class InternalIndexTransportTest(unittest.TestCase):
 
     def test_exact_runtime_paths_and_unchanged_download(self):
         with TemporaryDirectory() as temp:
-            root=Path(temp)
+            root=Path(temp).resolve(strict=True)
             original,files=self.specimen(root)
             library=encoded(json.loads(original[LIBRARY]))
             changes,desc=project(root,files,{LIBRARY:library},set())
@@ -89,7 +89,7 @@ class InternalIndexTransportTest(unittest.TestCase):
 
     def test_fail_closed_on_raw_download_overlap_and_wrong_pins(self):
         with TemporaryDirectory() as temp:
-            root=Path(temp)
+            root=Path(temp).resolve(strict=True)
             _,files=self.specimen(root,{'link.html':b'<a href="data/library-index.json?exact=1" download>json</a>'})
             with self.assertRaisesRegex(ValueError,'linked raw JSON'):
                 project(root,files,{},set())
@@ -99,9 +99,18 @@ class InternalIndexTransportTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'differs from original'):
                 project(root,files,{},set())
 
+    def test_refuses_a_noncanonical_input_root(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp).resolve(strict=True)
+            _,files=self.specimen(root)
+            alias=root/'..'/root.name
+            self.assertEqual(alias.resolve(strict=True),root)
+            with self.assertRaisesRegex(ValueError,'Out-of-tree fetched index or caller'):
+                project(alias,files,{},set())
+
     def test_n6_rejects_corrupted_index_and_scans_complete_expansion(self):
         with TemporaryDirectory() as temp:
-            root=Path(temp)
+            root=Path(temp).resolve(strict=True)
             original,files=self.specimen(root)
             updates,_=project(root,files,{},set())
         a=json.loads(updates[REGISTRY])
@@ -118,7 +127,7 @@ class InternalIndexTransportTest(unittest.TestCase):
 
     def test_never_replace_a_raw_chemical_overlay_link(self):
         with TemporaryDirectory() as temp:
-            root=Path(temp)
+            root=Path(temp).resolve(strict=True)
             _,files=self.specimen(root,{'links.html':('<a href="/nanoxtalsyn-site/'+OVERLAY+
                 '?download=1">Raw reference overlay</a>').encode()})
             with self.assertRaisesRegex(ValueError,'linked raw JSON'):
@@ -126,14 +135,14 @@ class InternalIndexTransportTest(unittest.TestCase):
 
     def test_never_pack_build_overlay_if_new_browser_code_fetches_its_raw_url(self):
         with TemporaryDirectory() as temp:
-            root=Path(temp)
+            root=Path(temp).resolve(strict=True)
             _,files=self.specimen(root,{'worker/nested.js':b"fetch('../assets/chemical-registry/reader-3d-reference-overrides.json')"})
             with self.assertRaisesRegex(ValueError,'browser script references'):
                 project(root,files,{},set())
 
     def test_overlay_requires_its_typed_schema_and_two_input_pins(self):
         with TemporaryDirectory() as temp:
-            root=Path(temp)
+            root=Path(temp).resolve(strict=True)
             malformed=encoded({'schema':OVERLAY_SCHEMA,'entries':{'reference':'example'*1000},
                                'originalRegistrySha256':'A'*64,'originalBindingsSha256':'b'*64})
             _,files=self.specimen(root,{OVERLAY:malformed})
@@ -147,7 +156,7 @@ class InternalIndexTransportTest(unittest.TestCase):
     def test_guard_finite_illustration_and_no_dynamic_raw_download_rewrite(self):
         for mode in ('new_raw_link','different_digest','misstated_source'):
             with self.subTest(mode=mode), TemporaryDirectory() as where:
-                root=Path(where)
+                root=Path(where).resolve(strict=True)
                 original,files=self.specimen(root)
                 registry=json.loads(original[CRYSTAL_REGISTRY])
                 finite=json.loads(original[FINITE_PBSE])
@@ -172,7 +181,7 @@ class InternalIndexTransportTest(unittest.TestCase):
                         'bonds':[],'has3D':True,'allowRotation':True,'coordinateUnits':'angstrom'})
         binding=encoded({'record_id':'sample','source_record_sha256':pin(record)['sha256'],'bindings':[{'scope':'drawn'}]*180})
         with TemporaryDirectory() as where:
-            root=Path(where)
+            root=Path(where).resolve(strict=True)
             _,files=self.specimen(root,{model:values,linked:values,protected:values,protocol:binding,
                 MOLECULE_READER:f"import './{LOADER}';".encode(),
                 'external.html':b'<a href="/nanoxtalsyn-site/assets/chemical-registry/models/raw%2Ddownload.json?raw=yes">Raw</a>'})
@@ -191,7 +200,7 @@ class InternalIndexTransportTest(unittest.TestCase):
 
     def test_keep_raw_on_unhandled_dynamic_reader(self):
         with TemporaryDirectory() as where:
-            root=Path(where)
+            root=Path(where).resolve(strict=True)
             model='assets/chemical-registry/models/raw-only.json'
             protocol='data/protocol-art-bindings/sample.json'
             val=encoded({'id':'unknown','atoms':[{'x':0}]*400,'bonds':[],'has3D':True,
