@@ -1,7 +1,9 @@
 name: NanoXtalSyn site publish
 # Builds the public site from a main commit that passed "NanoXtalSyn source and build checks",
-# runs the release checks of tools/publication/release_batch.py, and pushes the result to
-# cuiyist/nanoxtalsyn-site as one ordinary commit. Pull requests that change this workflow
+# runs the release checks of tools/publication/release_batch.py, and pushes the compact
+# result to cuiyist/nanoxtalsyn-site as one ordinary commit. Main pushes prepare the ordinary
+# build only; publication requires an explicit, exact compact-input binding. Pull requests
+# that change this workflow
 # run a dry run instead: they rebuild the source commit the live site was published from
 # and compare the result with the site's main, file by file, without pushing.
 on:
@@ -12,10 +14,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'publish: normal publish. compact: publish an exact three-host compact build. check: validate main without pushing. dry-run: rebuild the served Source without pushing.'
+        description: 'compact: publish an exact three-host compact build. check: validate main without pushing. dry-run: rebuild the historical Site without pushing.'
         type: choice
-        options: [publish, compact, check, dry-run]
-        default: publish
+        options: [compact, check, dry-run]
+        default: check
       compact_input_sha256:
         description: 'SHA-256 of the reviewed compact input index on the matching Site Data release (compact only)'
         required: false
@@ -98,7 +100,16 @@ jobs:
         run: |
           site_source=$(git -C "$WORK/site" show HEAD:data/release-snapshot.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["source_commit"])')
           echo "Live site was built from source $site_source"
-          if [ "$EVENT" = pull_request ]; then mode=dry-run; elif [ "$EVENT" = workflow_dispatch ]; then mode="$INPUT_MODE"; else mode=publish; fi
+          case "$EVENT" in
+            pull_request) mode=dry-run;;
+            workflow_run) mode=prepare;;
+            workflow_dispatch)
+              case "$INPUT_MODE" in
+                compact|check|dry-run) mode="$INPUT_MODE";;
+                *) echo "::error::The former full-site publish is held; use an exact reviewed compact attachment."; exit 1;;
+              esac;;
+            *) echo "::error::Unexpected publisher trigger."; exit 1;;
+          esac
           if [ "$mode" = dry-run ]; then
             message=$(git -C "$WORK/site" log -1 --format=%B)
             case "$message" in
@@ -174,7 +185,7 @@ jobs:
             --inputs "$WORK/compact-inputs" --mirror2 "$WORK/mirror2" --mirror3 "$WORK/mirror3" --playwright "$WORK/pw"
 
       - name: Stage the site tree and run the site boundary gate
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && env.MODE != 'prepare'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -196,14 +207,14 @@ jobs:
         run: python driver/tools/publication/ci_site_publish.py compare --work "$WORK/w" --site "$WORK/site"
 
       - name: Install Chromium for the page checks
-        if: env.SKIP != '1' && env.MODE != 'compact'
+        if: env.SKIP != '1' && env.MODE != 'compact' && env.MODE != 'prepare'
         run: |
           npm install --silent --no-save --prefix "$WORK/pw" playwright@1.48.2
           npx --prefix "$WORK/pw" playwright install --with-deps chromium >/dev/null
           echo "PLAYWRIGHT_DIR=$WORK/pw" >> "$GITHUB_ENV"
 
       - name: Check the staged site in a browser (affected routes and the ten benchmark pages)
-        if: env.SKIP != '1'
+        if: env.SKIP != '1' && env.MODE != 'prepare'
         run: |
           mkdir -p "$WORK/serve" && ln -s "$WORK/w/site-preview" "$WORK/serve/nanoxtalsyn-site"
           (cd "$WORK/serve" && python -m http.server 8172 --bind 127.0.0.1 >/dev/null 2>&1 &)
@@ -216,7 +227,7 @@ jobs:
             --out "$WORK/w/receipts/browser" $strict
 
       - name: Publish to nanoxtalsyn-site
-        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
+        if: env.SKIP != '1' && env.MODE == 'compact'
         env:
           SITE_PUSH_TOKEN: ${{ secrets.SITE_PUSH_TOKEN }}
         run: |
@@ -224,13 +235,13 @@ jobs:
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       - name: Wait for the site's Pages run and check the live site anonymously
-        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
+        if: env.SKIP != '1' && env.MODE == 'compact'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python driver/tools/publication/ci_site_publish.py verify --source "$WORK/source" --work "$WORK/w" --site-repo "$SITE_REPO" --site-url "$SITE_URL" --changed-plus-recovery-brand-scan
 
       - name: Report exact published file and repository sizes
-        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
+        if: env.SKIP != '1' && env.MODE == 'compact'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -239,7 +250,7 @@ jobs:
             --site-kib "$(gh api "repos/$SITE_REPO" --jq .size)"
 
       - name: Screenshot the ten benchmark pages on the live site
-        if: env.SKIP != '1' && (env.MODE == 'publish' || env.MODE == 'compact')
+        if: env.SKIP != '1' && env.MODE == 'compact'
         run: |
           if python -c 'import json,os,sys;sys.exit(0 if json.load(open(os.environ["WORK"]+"/w/push.json")).get("pushed") else 1)'; then
             index="$WORK/w/site-preview/data/materials-index.json"

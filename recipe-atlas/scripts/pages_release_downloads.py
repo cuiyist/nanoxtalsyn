@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -55,10 +55,14 @@ def archive_checked(root, out, names, approved):
         require(src.resolve(strict=True).is_relative_to(root.resolve()) and not src.is_symlink(), 'Unsafe download entry')
         expected[rel] = fingerprint(src)
         require(approved.get(rel)==expected[rel], f'Archive member not in the exact checked build: {rel}')
-    with ZipFile(out,'x',compression=ZIP_DEFLATED,compresslevel=7) as bundle:
+    # The checked attachment is built on the workstation and independently
+    # reproduced on GitHub. Avoid platform ZIP metadata and zlib-dependent bytes.
+    # These attachments do not count toward the Pages payload limit.
+    with ZipFile(out,'x',compression=ZIP_STORED) as bundle:
         for rel in names:
             info = ZipInfo(rel,date_time=(1980,1,1,0,0,0))
-            info.compress_type = ZIP_DEFLATED
+            info.create_system = 3
+            info.compress_type = ZIP_STORED
             info.external_attr = 0o100644 << 16
             with (root/rel).open('rb') as src, bundle.open(info,'w',force_zip64=True) as target:
                 shutil.copyfileobj(src,target,1024*1024)

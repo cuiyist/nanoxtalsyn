@@ -1,19 +1,19 @@
 {
   "schema_version": "mattersyn-public-release-allowlist/1",
-  "release_id": "s1-compact-three-hosts",
+  "release_id": "s1-three-host-transport-guard",
   "repo": "mattersyn",
-  "source_commit": "5392f979f485beadc8784bf6d38539a6867285a3",
+  "source_commit": "90d1ad95f9f0b967eadc70192ca641eacf80d81b",
   "source_commit_role": "preparation_base",
   "source_payload_binding": {
     "schema": "mattersyn-source-payload-binding/1",
-    "sha256": "695e4ff4c7415b03ead4ac3bf0d11de4a668ffcae1f5f7663029ec43a4201fdf",
-    "file_count": 68912,
+    "sha256": "e79f3a654b1e13aa35c257302f846ef25b79c061e93892621f7bfb22a2c0e0ba",
+    "file_count": 68922,
     "excludes": [
       "publication/project-allowlist.json"
     ]
   },
-  "policy_sha256": "f3d65d5e9322ff9f9154bbe82aa80a7691cc27a81fc0272357d2939327d3fc50",
-  "asset_rights_registry_sha256": "5a5df2cdd2481f144de2f8cb504ca6d769bf206256def2c0c251fca1968c32dc",
+  "policy_sha256": "882f8f7637b4c1148d0211a2e90d2252fb098a58d5f71145cb2799bfc4b16a09",
+  "asset_rights_registry_sha256": "676057062963c834d16907261db8df8e8fae9faf81dacecb505a3393707c83c3",
   "review_scope": "Exact staged payload identities. Scientific review remains separately bound to paper content.",
   "files": [
     {
@@ -30,13 +30,13 @@
     },
     {
       "path": ".github/workflows/site-publish.yml",
-      "sha256": "dc2e13c4d0e01460d60d703178d9f140663f90bd6b4d794ba019c6ee0b435e8d",
-      "bytes": 13768,
+      "sha256": "b4aa58e2fbbb1d8b3523685173590a0d6e14acd8b88810959dd4bb5fd27cbe4b",
+      "bytes": 14142,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Already-public #237 display variant rights and exact policy checksum",
-      "reviewed_at": "2026-12-10T16:18:45+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
@@ -138,38 +138,38 @@
     },
     {
       "path": "publication/asset-rights-registry.json",
-      "sha256": "5a5df2cdd2481f144de2f8cb504ca6d769bf206256def2c0c251fca1968c32dc",
-      "bytes": 81219404,
+      "sha256": "676057062963c834d16907261db8df8e8fae9faf81dacecb505a3393707c83c3",
+      "bytes": 81518994,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Already-public #237 display variant rights and exact policy checksum",
-      "reviewed_at": "2026-12-10T16:18:45+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "audit_summary",
       "source_refs": []
     },
     {
       "path": "publication/build-inputs.json",
-      "sha256": "0a2b7ed713d2d1a4a280810bb2c61dd9c2d09470b212418b2b887a8d1519f5ab",
-      "bytes": 15903524,
+      "sha256": "01219aadb2b084ae7ca1ff701ea00bbc1418aede24626d29cfc274554fcfc2ab",
+      "bytes": 15905786,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
       "reviewer": "deterministic-source-control-generator",
-      "reviewed_at": "2026-12-10T16:19:43.240554+00:00",
+      "reviewed_at": "2026-12-10T17:38:57.124707+00:00",
       "content_class": "audit_summary",
       "source_refs": [],
       "approval_scope": "Derived source control only; no scientific or eligibility approval"
     },
     {
       "path": "publication/public-release-policy.json",
-      "sha256": "f3d65d5e9322ff9f9154bbe82aa80a7691cc27a81fc0272357d2939327d3fc50",
+      "sha256": "882f8f7637b4c1148d0211a2e90d2252fb098a58d5f71145cb2799bfc4b16a09",
       "bytes": 238335,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Already-public #237 display variant rights and exact policy checksum",
-      "reviewed_at": "2026-12-10T16:18:45+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "audit_summary",
       "source_refs": []
     },
@@ -223,13 +223,13 @@
     },
     {
       "path": "recipe-atlas/data/inventory-evidence.json",
-      "sha256": "8a76a0f514b3f797949c28b19b82dc9160b4fb02c98eac080bf3d558b6f1c5b9",
-      "bytes": 6572267,
+      "sha256": "a10aca9a6f7701fbeb958c8f580bf0928201a84bb8fa4f5e3265d1fc3e8176a8",
+      "bytes": 6574768,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "site_data",
       "source_refs": []
     },
@@ -3014,13 +3014,13 @@
     },
     {
       "path": "recipe-atlas/data/reader-presentation-reviewed.json",
-      "sha256": "b6ba3e8a7a279fe9d0a8f5f0865b73277078a2187d4ea04b43fa26d87e2433b2",
+      "sha256": "1a35874d2d60236588094e7ce95b18173aaead2755af0ecc1517331886a33212",
       "bytes": 1110,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "site_data",
       "source_refs": []
     },
@@ -3038,25 +3038,25 @@
     },
     {
       "path": "recipe-atlas/data/reader-presentation-reviewed.part3.json",
-      "sha256": "6fbe148983b488e006c90ddcaf1ea328bcf74a5e201ed2f33690d490963f0871",
-      "bytes": 83879423,
+      "sha256": "c49bacb33b1954797618e33e9109e9e9c1770672b9dca24a4f01172dab6944e1",
+      "bytes": 83883056,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "site_data",
       "source_refs": []
     },
     {
       "path": "recipe-atlas/data/reader-presentation-reviewed.part4.json",
-      "sha256": "6ec9eac6edc6b2832cde59a12058fdb653a4be3a51b9cd039fc1e6330bdbbd6f",
-      "bytes": 12235769,
+      "sha256": "bfb29e7e6baa9c5dba6dbcfee594e490a89549b44477656045dea9a6d9432421",
+      "bytes": 12247462,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "site_data",
       "source_refs": []
     },
@@ -105693,6 +105693,22 @@
       ]
     },
     {
+      "path": "recipe-atlas/data/records/tenne2016-c6cp01177b-cdsete-nanoplatelets-3-ml-thick-1.json",
+      "sha256": "0f02148ad5484961c6b4f4cb02f239350315498597f4d0f1a58b006a9e371ed3",
+      "bytes": 19234,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_data",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
       "path": "recipe-atlas/data/records/tenney2022-acs-chemmater-2c01144-3-ml-cdte-npls-after-seeded-growth-1.json",
       "sha256": "d28208730aa4ad1b4c6d334702c9da40efd3268181b3d59cad09161487ed7ef1",
       "bytes": 18679,
@@ -132090,13 +132106,13 @@
     },
     {
       "path": "recipe-atlas/data/release-baseline-manifest.json",
-      "sha256": "ad41a0d26aa8785660a2d945b71fa2455a7816d9ede7a8104ea96202ea4eec80",
-      "bytes": 27885741,
+      "sha256": "27f7e5ea4f962ed321ae3003aa2ff5fa7ae8501555bbc8086f5d59aa408e80f6",
+      "bytes": 27889428,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
       "reviewer": "deterministic-source-control-generator",
-      "reviewed_at": "2026-12-10T16:19:43.240554+00:00",
+      "reviewed_at": "2026-12-10T17:38:57.124707+00:00",
       "content_class": "site_data",
       "source_refs": [],
       "approval_scope": "Derived source control only; no scientific or eligibility approval"
@@ -139896,6 +139912,22 @@
       ]
     },
     {
+      "path": "recipe-atlas/data/simple-pipeline-batches/compact-mattersyn-b230-pairs.json",
+      "sha256": "e94cae51b042d54adabda273320c2993d34eef9cd65f3550ba425577099a90df",
+      "bytes": 2870,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_data",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
       "path": "recipe-atlas/data/simple-pipeline-batches/particles01-pairs.json",
       "sha256": "2af2cab34db4b7b6836d061b7bd4a23fc0f4eb1db495327d07200be879be1024",
       "bytes": 87108,
@@ -144651,13 +144683,13 @@
     },
     {
       "path": "recipe-atlas/scripts/compact_pages_stage.py",
-      "sha256": "2762591f847de6461fe642129e4ac8a4612a6cea1e39358dd2907fcf76288075",
-      "bytes": 17560,
+      "sha256": "6632e6e4a5c9049c8ff0048afc00c3366e212d78df240bc076f13c5985078b6c",
+      "bytes": 17882,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
@@ -144929,13 +144961,13 @@
     },
     {
       "path": "recipe-atlas/scripts/pages_release_downloads.py",
-      "sha256": "8ab086b45d7ec76a81b71e0f3e91ac96e371028b4a6e2e5f49cdd0ddad228500",
-      "bytes": 7543,
+      "sha256": "a4e202ca4ddae8e3532e8f45c11c970bf24c4da9856b04b56831f795ea8c12af",
+      "bytes": 7782,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
@@ -146336,13 +146368,13 @@
     },
     {
       "path": "recipe-atlas/static/assets/chemical-registry/bindings.json",
-      "sha256": "eb606f7e3d8bec0d9960ffbb49430b882527f1713e2d273e12e91510a38c6567",
-      "bytes": 11194095,
+      "sha256": "a27d699c7a32317ab2424ee007622f51d1b73f0f2c4a5b0064adece4b5dee7d2",
+      "bytes": 11194971,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "site_data",
       "source_refs": []
     },
@@ -177629,13 +177661,13 @@
     },
     {
       "path": "recipe-atlas/static/assets/chemical-registry/registry.json",
-      "sha256": "51b5d8a19c7b81eeab30620d6780571440b8f0db07c6295a5e6101fa3fc14e6c",
-      "bytes": 13264210,
+      "sha256": "2969d53f0fd0547c6cdbee060437302d00dca10bb401e5a6201c3dc7ec6883d4",
+      "bytes": 13266110,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "site_data",
       "source_refs": []
     },
@@ -224101,6 +224133,22 @@
       ]
     },
     {
+      "path": "recipe-atlas/static/assets/chemical-registry/svg/name-card-cd-myr-2.svg",
+      "sha256": "b3196424bc7f52d5f97062ae892c609c0d49b064dc560ec0c482669edd2e09d0",
+      "bytes": 608,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_asset",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
       "path": "recipe-atlas/static/assets/chemical-registry/svg/name-card-cd-no3-2-6h2o.svg",
       "sha256": "57b9cb5ff747756a6bc714e686e5baa66fa157e0aa092caf4c9ed80a237726bd",
       "bytes": 618,
@@ -224351,6 +224399,22 @@
       "source_refs": [
         {
           "url": "https://doi.org/10.1021/jacs.3c14115"
+        }
+      ]
+    },
+    {
+      "path": "recipe-atlas/static/assets/chemical-registry/svg/name-card-cd-prop-2.svg",
+      "sha256": "df1a6aadd5fa323a88a1d4be9f594ac706361b500c4b867da0f9f9c34d440569",
+      "bytes": 610,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_asset",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
         }
       ]
     },
@@ -558803,6 +558867,22 @@
       "source_refs": [
         {
           "url": "https://doi.org/10.1021/jacsau.5c00651"
+        }
+      ]
+    },
+    {
+      "path": "recipe-atlas/static/assets/paper-reviews/tenne2016-c6cp01177b/figure-2.png",
+      "sha256": "e895187441732afada170c51dce1d50cdc61d32cada2b9b889aa568b38920686",
+      "bytes": 1615238,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_asset",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
         }
       ]
     },
@@ -915212,6 +915292,70 @@
       ]
     },
     {
+      "path": "recipe-atlas/static/assets/protocol/tenne2016-c6cp01177b-cdsete-nanoplatelets-3-ml-thick-1-s01-heat.svg",
+      "sha256": "cb92ca2fd9707668d7f62264796b7dc5f26e125e8691e4edd0715e96443ed902",
+      "bytes": 1458,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_asset",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
+      "path": "recipe-atlas/static/assets/protocol/tenne2016-c6cp01177b-cdsete-nanoplatelets-3-ml-thick-1-s02-inject.svg",
+      "sha256": "08c34c8d038b38908ab0a8fff2826d75f6df7ce8646898222e37f97784e0a933",
+      "bytes": 1476,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_asset",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
+      "path": "recipe-atlas/static/assets/protocol/tenne2016-c6cp01177b-cdsete-nanoplatelets-3-ml-thick-1-s03-cool.svg",
+      "sha256": "5c85c62f6e72b99764bc85809085fbbb30c2a425410c7b5ccde30769cfa798f6",
+      "bytes": 1416,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_asset",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
+      "path": "recipe-atlas/static/assets/protocol/tenne2016-c6cp01177b-cdsete-nanoplatelets-3-ml-thick-1-s04-redisperse.svg",
+      "sha256": "76dd11ccac663ff61fdd8f7c9894b51b254b66251f2a8cc6d1d65e4d96c73f35",
+      "bytes": 1327,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_asset",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
       "path": "recipe-atlas/static/assets/protocol/tenney2022-acs-chemmater-2c01144-3-ml-cdte-npls-after-seeded-growth-1-s01-degas.svg",
       "sha256": "b648f201c5e70fe235d723fa2adc8397512d5e96e4e9582a59afdf8e2aca03da",
       "bytes": 1433,
@@ -1119879,6 +1120023,22 @@
       ]
     },
     {
+      "path": "recipe-atlas/static/data/protocol-art-bindings/tenne2016-c6cp01177b-cdsete-nanoplatelets-3-ml-thick-1.json",
+      "sha256": "d8573667b921867d2b09c68b81c1837cbdcefee836087aa787d50c9f680b7538",
+      "bytes": 2345,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "content_class": "site_data",
+      "source_refs": [
+        {
+          "url": "https://doi.org/10.1039/c6cp01177b"
+        }
+      ]
+    },
+    {
       "path": "recipe-atlas/static/data/protocol-art-bindings/tenney2022-acs-chemmater-2c01144-3-ml-cdte-npls-after-seeded-growth-1.json",
       "sha256": "3da32de4fc010aaeba94ff9f9598be390e97d0b606381cdf93e234719f0344b1",
       "bytes": 1302,
@@ -1154154,13 +1154314,13 @@
     },
     {
       "path": "recipe-atlas/tests/test_pages_release_downloads.py",
-      "sha256": "5babdd140dabc8cdd4876a7cf7f2cb175d5433530e38f504f524452a95d1b32c",
-      "bytes": 11764,
+      "sha256": "3b85bb32750a888b37f0df781960978c032ab5390c084896d1f15121ba63745d",
+      "bytes": 12613,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
@@ -1181272,25 +1181432,25 @@
     },
     {
       "path": "tools/ci/check_compact_release_routes.mjs",
-      "sha256": "e34731dd28cabd06ec24af7a8530412a34e1c4104526125b9a53c6ede4e41e5d",
-      "bytes": 11267,
+      "sha256": "f386f33c1a6d8c86f80fdb02d92a257439e44821f7b460cf0abc9fc8e0afbb7b",
+      "bytes": 12007,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
     {
       "path": "tools/ci/check_compact_release_routes.test.mjs",
-      "sha256": "2351352084cc6482c95a5416ba4c5ae78e903d78c7aa35ea1e7742515e73aa03",
-      "bytes": 3609,
+      "sha256": "9dfc1e7202312f24f18a633ef269eab1c21d134f39a19caeed5fdc30b13eed3a",
+      "bytes": 4259,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
+      "reviewed_at": "2026-12-10T17:38:06+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },

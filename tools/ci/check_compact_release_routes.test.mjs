@@ -18,6 +18,15 @@ test('Y4 exact routes cannot switch to a different host or a parent address',()=
   assert.throws(()=>validatePlan({...plan,routes:plan.routes.map(r=>r.kind==='home'?{...r,path}:r)}));
 });
 
+test('the historical progress entry must reach a ready dataset, never an arbitrary redirect',()=>{
+ const progress={kind:'compatibility',path:'progress.html',previousRedirect:'dataset.html',ready:'#catalog-results'};
+ const full={...plan,routes:[...plan.routes,progress]};
+ assert.equal(validatePlan(full),full);
+ for(const changes of [{previousRedirect:null},{previousRedirect:'inventory.html'},{ready:'body'}])
+  assert.throws(()=>validatePlan({...plan,routes:[...plan.routes,{...progress,...changes}]}),/known legacy progress address/);
+ assert.throws(()=>validatePlan({...plan,routes:[...plan.routes,{...progress,path:'different.html'}]}));
+});
+
 test('the assembled inventory requires each additional historic HTML page',()=>{
  const routes=plan.routes.map(r=>r.kind==='home'?{...r,path:'index.html'}:r.kind==='record'?{...r,path:'records/example.html'}:r);
  const made={...plan,routes};

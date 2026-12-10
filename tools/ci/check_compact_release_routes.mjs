@@ -31,7 +31,10 @@ export function validatePlan(plan, stage) {
  for(const r of plan.routes) {
   assert.ok(ROUTE_TYPES.includes(r.kind)||ADDITIONAL_TYPES.includes(r.kind));types.add(r.kind);
   assert.ok(safeRelative.test(r.path)&&!r.path.split(/[/?#]/).includes('..'));
-  if(r.previousRedirect) {
+  if(r.path==='progress.html') {
+   assert.ok(r.kind==='compatibility'&&r.previousRedirect==='dataset.html'&&r.ready==='#catalog-results',
+    'The known legacy progress address must reach the existing dataset');
+  } else if(r.previousRedirect) {
    assert.ok(r.kind==='legacy-landing'&&safeRelative.test(r.previousRedirect)&&!r.previousRedirect.split(/[/?#]/).includes('..'));
   }
   assert.ok(typeof r.ready==='string'&&r.ready.length>0);
@@ -143,10 +146,17 @@ export async function checkRoutes(chromium, plan, {base, mirror, mirror3, output
      const errors=[];page.on('pageerror',e=>errors.push(e.message));
      try {
       const response=await page.goto(target(pageBase,spec.path),{waitUntil:'domcontentloaded',timeout:90000});
-      assert.ok(response?.ok(),`${spec.kind} unavailable at ${spec.path}`);
+      if(!preview&&spec.path==='404.html') assert.equal(response?.status(),404,'Preserve the existing public not-found page');
+      else assert.ok(response?.ok(),`${spec.kind} unavailable at ${spec.path}`);
       await page.locator(spec.ready).first().waitFor({state:'visible',timeout:45000});
       const route=await page.evaluate(()=>location.pathname);
       assert.equal(route,new URL(spec.previousRedirect||spec.path,pageBase).pathname,'Existing page address changed behavior');
+      if(spec.path==='progress.html') {
+       const entry=await context.request.get(target(pageBase,spec.path),{maxRedirects:0});
+       const bytes=await entry.body(),pin=stage.main_inventory[spec.path];
+       assert.ok(entry.ok()&&pin&&bytes.length===pin.bytes&&digest(bytes)===pin.sha256,
+        'The existing progress entry itself must serve the exact checked link page');
+      }
       const asset=spec.figure?await checkFigure(page,spec.figure):null;
       if(asset&&stage.mirror3_inventory) {
        for(const [origin,location,inventory] of [[MIRROR,mirrorBase,stage.mirror_inventory],[MIRROR3,mirror3Base,stage.mirror3_inventory]]) {

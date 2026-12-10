@@ -254,9 +254,13 @@ def stage_projection(full, checked, spec, derivative_roots, downloads, dataset_r
         main_sizes[key] = store(main,key,body)
     origins=[('main',main,main_sizes),('mirror',mirror,mirror_sizes)]
     if extra:origins.append(('mirror3',mirror3,mirror3_sizes))
+    # The path grammar for the checked originals deliberately excludes AVIF.
+    # route_plan separately validates delivery codecs, names, scopes and hashes.
+    family_by_delivery={(row['host'],row['derivative_path']):PATH.fullmatch(row['current_site_path'])[1]
+                        for row in spec['assets']}
     for origin,root,out_sizes in origins:
         for key,meta in plan['origins'][origin].items():
-            family = PATH.fullmatch(key)[1]
+            family = family_by_delivery[origin,key]
             source = Path(derivative_roots[family])/key
             actual = store(root,key,source.read_bytes())
             require(actual==meta, 'Optimized figure changed after checking')

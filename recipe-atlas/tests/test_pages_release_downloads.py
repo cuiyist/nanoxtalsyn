@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from zipfile import ZipFile
+from unittest.mock import patch
+from zipfile import ZIP_STORED, ZipFile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from pages_release_downloads import TASKS, prepare_downloads, release_download_redirect, verify_anonymous_downloads
@@ -59,8 +60,10 @@ class ReleaseDownloadsTest(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             dist,proof = self.fixture(root)
-            a = prepare_downloads(dist,proof,root/'one')
-            b = prepare_downloads(dist,proof,root/'two')
+            with patch('zipfile.sys.platform','win32'):
+                a = prepare_downloads(dist,proof,root/'one')
+            with patch('zipfile.sys.platform','linux'):
+                b = prepare_downloads(dist,proof,root/'two')
             self.assertEqual(a,b)
             self.assertEqual(a['record_count'],2)
             self.assertEqual(a['reader_counts']['records'],2)
@@ -74,6 +77,8 @@ class ReleaseDownloadsTest(unittest.TestCase):
                     self.assertEqual(set(archive.namelist()),set(row['members']))
                     self.assertNotIn('index.html',archive.namelist())
                     for member in archive.namelist():
+                        self.assertEqual(archive.getinfo(member).create_system,3)
+                        self.assertEqual(archive.getinfo(member).compress_type,ZIP_STORED)
                         self.assertEqual(archive.read(member),(dist/member).read_bytes())
             a['assets']['synthesis-records.zip']['url']='https://example.invalid/outside.zip'
             with self.assertRaisesRegex(ValueError,'Unbound NanoXtalSyn download attachment'):
@@ -134,11 +139,18 @@ class ReleaseDownloadsTest(unittest.TestCase):
             self.assertTrue(report['requires_fresh_compact_boundary_and_browser_check'])
 
     def test_two_origin_stage_retains_pages_records_citation_labels_and_active_links(self):
+        self.check_stage_preserves_routes('mirror','.webp',
+            bytes.fromhex('524946461a000000574542505650384c0e0000002f000000000710fd8ffe07000000'))
+
+    def test_third_origin_stage_materializes_checked_avif_bytes(self):
+        self.check_stage_preserves_routes('mirror3','.avif',b'\x00\x00\x00\x18ftypavif\x00\x00\x00\x00avifmif1')
+
+    def check_stage_preserves_routes(self, host, extension, new):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             dist,proof = self.fixture(root)
             original = 'assets/paper-reviews/paper/figure-2.png'
-            target = original.removesuffix('.png')+'.webp'
+            target = original.removesuffix('.png')+extension
             canonical = (dist/'data/records/a.json').read_bytes()
             body = b'<figure><img src="../'+original.encode()+b'?sha=old#panel"><figcaption>Exactly this authorship and DOI</figcaption></figure>'
             snapshot = {'source_commit':proof['source_commit'],
@@ -150,11 +162,10 @@ class ReleaseDownloadsTest(unittest.TestCase):
                 p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_bytes(raw)
                 proof['files'].append({'path':key,'bytes':len(raw),'sha256':sha256(raw).hexdigest()})
-            new = bytes.fromhex('524946461a000000574542505650384c0e0000002f000000000710fd8ffe07000000')
             derivative = root/'derivatives'/target
             derivative.parent.mkdir(parents=True)
             derivative.write_bytes(new)
-            row = {'current_site_path':original,'derivative_path':target,'host':'mirror',
+            row = {'current_site_path':original,'derivative_path':target,'host':host,
                    'private_original_sha256':sha256(updates[original]).hexdigest(),'old_bytes':len(updates[original]),
                    'derivative_bytes':len(new),'derivative_sha256':sha256(new).hexdigest()}
             downloads = prepare_downloads(dist,proof,root/'archives')
@@ -162,12 +173,15 @@ class ReleaseDownloadsTest(unittest.TestCase):
                 return '<main>'+' '.join(release_download_urls(report).values())+'</main>'
             result = stage_projection(dist,proof,{'assets':[row],'families':{'paper-reviews'}},
                        {'paper-reviews':root/'derivatives'},downloads,render,root/'candidate')
-            main,mirror = root/'candidate/main',root/'candidate/mirror'
+            main,mirror = root/'candidate/main',root/'candidate'/host
             after = (main/'records/a.html').read_bytes()
             self.assertEqual(result['links_relocated_in_html'],[original])
-            self.assertIn(b'https://cuiyist.github.io/nanoxtalsyn2/'+target.encode()+b'?sha=',after)
+            suffix=b'3' if host=='mirror3' else b'2'
+            self.assertIn(b'https://cuiyist.github.io/nanoxtalsyn'+suffix+b'/'+target.encode()+b'?sha=',after)
             self.assertIn(b'#panel"><figcaption>Exactly this authorship and DOI',after)
             self.assertEqual((mirror/target).read_bytes(),new)
+            self.assertEqual(result[host+'_inventory'][target],
+                             {'bytes':len(new),'sha256':sha256(new).hexdigest()})
             self.assertEqual((main/'data/records/a.json').read_bytes(),canonical)
             self.assertEqual((dist/'records/a.html').read_bytes(),body)
             self.assertFalse((main/original).exists())
