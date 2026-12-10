@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from compact_pages_attachment import bind_attachment, inventory, stock_tree_digest
 from compact_pages_cutover_checks import DOWNLOAD_NAMES, PAGE_TYPES, RELEASES, validate_cutover_prerequisites
@@ -123,7 +124,11 @@ class CutoverPrerequisitesTest(unittest.TestCase):
             validate_cutover_prerequisites(stage,**proof)
 
     def stock_attachment(self, temp, extra_stock=None):
-        stock, primary = Path(temp)/'stock', Path(temp)/'primary'
+        # A Windows runner may give us a drive/temporary-directory alias.
+        # Build the fixture under its real path; the publisher must still
+        # reject aliased paths rather than resolving an untrusted input.
+        root = Path(temp).resolve(strict=True)
+        stock, primary = root/'stock', root/'primary'
         final = stock/'project/recipe-atlas/dist'
         for path in self.stage['main_inventory']:
             for root in (final,primary):
@@ -166,6 +171,19 @@ class CutoverPrerequisitesTest(unittest.TestCase):
             (args['stock']/'project/recipe-atlas/dist/index.html').write_bytes(b'different stock')
             with self.assertRaisesRegex(ValueError,'recorded final tree'):
                 bind_attachment(**args)
+
+    def test_attachment_inventory_rejects_noncanonical_directory(self):
+        with TemporaryDirectory() as d:
+            root = Path(d).resolve(strict=True)
+            child = root/'publication'
+            child.mkdir()
+            (child/'index.html').write_bytes(b'fixture')
+            self.assertEqual(set(inventory(child)), {'index.html'})
+            # Simulate a resolver returning a different underlying path, even
+            # on hosts where creating a real junction requires extra rights.
+            with patch.object(Path, 'resolve', return_value=root/'elsewhere'):
+                with self.assertRaisesRegex(ValueError, 'real directory'):
+                    inventory(child)
 
     def test_attachment_rejects_missing_html_or_canonical_record(self):
         for path,reason in [('old-page.html','HTML address'),('data/records/demo.json','canonical record')]:
