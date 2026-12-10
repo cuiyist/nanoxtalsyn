@@ -16390,3 +16390,2038 @@ Scope and thin-recipe dispositions from the checked extraction. These are not ne
 | 10.21203/rs.3.rs-1622061/v1 | Unclear | new X reading |
 | 10.21203/rs.3.rs-1644640/v1 | Unclear | new X reading |
 | 10.21203/rs.3.rs-1667853/v1 | Out of scope | new X reading |
+
+<!-- owner-x5-checked-dispositions-462-X22 -->
+## X intake: DOI-only skipped papers
+
+These are checked scope and thin-recipe dispositions, not new recipes or an independent audit. The saved passes and pairs remain local.
+
+| DOI | Reason | Basis |
+|---|---|---|
+| 10.1002/(sici)1521-3951(199911)216:1&lt;461::aid-pssb461&gt;3.0.co;2-s | Unclear | new X reading |
+| 10.1002/adem.202100827 | Out of scope | new X reading |
+| 10.1002/adem.202501392 | Out of scope | new X reading |
+| 10.1002/adfm.200901721 | Unclear | new X reading |
+| 10.1002/adma.201301796 | Unclear | new X reading |
+| 10.1002/adma.202415569 | Unclear | new X reading |
+| 10.1002/admi.201500085 | Unclear | new X reading |
+| 10.1002/adom.202503857 | Unclear | new X reading |
+| 10.1002/advs.202207653 | Unclear | new X reading |
+| 10.1002/advs.202409933 | Unclear | new X reading |
+| 10.1002/app.35096 | Unclear | new X reading |
+| 10.1002/app.35276 | Unclear | new X reading |
+| 10.1002/app.38237 | Unclear | new X reading |
+| 10.1002/app.38439 | Unclear | new X reading |
+| 10.1002/app.38645 | Unclear | new X reading |
+| 10.1002/app.39678 | Unclear | new X reading |
+| 10.1002/app.43620 | Unclear | new X reading |
+| 10.1002/app.45340 | Unclear | new X reading |
+| 10.1002/app.46724 | Unclear | new X reading |
+| 10.1002/app.51212 | Unclear | new X reading |
+| 10.1002/app.51733 | Unclear | new X reading |
+| 10.1002/app.52069 | Unclear | new X reading |
+| 10.1002/app.70175 | Unclear | new X reading |
+| 10.1002/app.70515 | Unclear | new X reading |
+| 10.1002/apxr.202400045 | Unclear | new X reading |
+| 10.1002/cjce.25469 | Unclear | new X reading |
+| 10.1002/er.5311 | Unclear | new X reading |
+| 10.1002/er.7147 | Unclear | new X reading |
+| 10.1002/ese3.1880 | Unclear | new X reading |
+| 10.1002/est2.422 | Unclear | new X reading |
+| 10.1002/macp.201100263 | Unclear | new X reading |
+| 10.1002/mame.202000248 | Unclear | new X reading |
+| 10.1002/mame.202200561 | Out of scope | new X reading |
+| 10.1002/marc.202500657 | Unclear | new X reading |
+| 10.1002/pat.3741 | Out of scope | new X reading |
+| 10.1002/pat.6399 | Unclear | new X reading |
+| 10.1002/pc.22425 | Unclear | new X reading |
+| 10.1002/pc.22624 | Unclear | new X reading |
+| 10.1002/pc.22674 | Unclear | new X reading |
+| 10.1002/pc.24137 | Unclear | new X reading |
+| 10.1002/pc.24666 | Unclear | new X reading |
+| 10.1002/pc.25423 | Unclear | new X reading |
+| 10.1002/pc.25718 | Unclear | new X reading |
+| 10.1002/pc.25896 | Unclear | new X reading |
+| 10.1002/pc.26616 | Unclear | new X reading |
+| 10.1002/pc.27049 | Unclear | new X reading |
+| 10.1002/pc.27460 | Unclear | new X reading |
+| 10.1002/pc.27480 | Unclear | new X reading |
+| 10.1002/pc.28606 | Unclear | new X reading |
+| 10.1002/pc.28692 | Unclear | new X reading |
+| 10.1002/pc.70257 | Unclear | new X reading |
+| 10.1002/pc.71360 | Unclear | new X reading |
+| 10.1002/pcr2.10041 | Unclear | new X reading |
+| 10.1002/pen.25955 | Unclear | new X reading |
+| 10.1002/pen.26154 | Unclear | new X reading |
+| 10.1002/pen.26635 | Unclear | new X reading |
+| 10.1002/pi.3013 | Unclear | new X reading |
+| 10.1002/pi.4336 | Unclear | new X reading |
+| 10.1002/pi.4705 | Unclear | new X reading |
+| 10.1002/pi.5502 | Unclear | new X reading |
+| 10.1002/pi.6765 | Unclear | new X reading |
+| 10.1002/pip.3672 | Out of scope | new X reading |
+| 10.1002/pol.20250900 | Unclear | new X reading |
+| 10.1002/pssa.201228066 | Unclear | new X reading |
+| 10.1002/pssa.201330476 | Out of scope | new X reading |
+| 10.1002/pssa.202500071 | Unclear | new X reading |
+| 10.1002/pssb.201200715 | Unclear | new X reading |
+| 10.1002/qute.202100002 | Unclear | new X reading |
+| 10.1002/vnl.70014 | Unclear | new X reading |
+| 10.1007/s00170-023-12270-8 | Out of scope | new X reading |
+| 10.1007/s00170-026-18403-z | Unclear | new X reading |
+| 10.1007/s00216-016-0058-z | Unclear | new X reading |
+| 10.1007/s00216-022-04297-9 | Unclear | new X reading |
+| 10.1007/s00289-022-04156-8 | Unclear | new X reading |
+| 10.1007/s00339-017-1116-x | Out of scope | new X reading |
+| 10.1007/s00339-017-1495-z | Unclear | new X reading |
+| 10.1007/s00339-018-1678-2 | Unclear | new X reading |
+| 10.1007/s00339-018-1688-0 | Out of scope | new X reading |
+| 10.1007/s00339-019-2725-3 | Unclear | new X reading |
+| 10.1007/s00339-020-03779-w | Out of scope | new X reading |
+| 10.1007/s00339-022-05346-x | Unclear | new X reading |
+| 10.1007/s00339-022-05644-4 | Unclear | new X reading |
+| 10.1007/s00339-023-06985-4 | Unclear | new X reading |
+| 10.1007/s00340-011-4418-2 | Unclear | new X reading |
+| 10.1007/s00340-014-5778-1 | Unclear | new X reading |
+| 10.1007/s00340-023-08001-2 | Unclear | new X reading |
+| 10.1007/s00340-023-08146-0 | Unclear | new X reading |
+| 10.1007/s00396-013-3016-8 | Thin | new X reading |
+| 10.1007/s00396-019-04507-4 | Unclear | new X reading |
+| 10.1007/s00542-018-4277-4 | Unclear | new X reading |
+| 10.1007/s00542-019-04359-6 | Unclear | new X reading |
+| 10.1007/s00604-019-3232-0 | Unclear | new X reading |
+| 10.1007/s00604-020-04470-w | Unclear | new X reading |
+| 10.1007/s00707-026-04646-0 | Unclear | new X reading |
+| 10.1007/s10008-021-04944-8 | Unclear | new X reading |
+| 10.1007/s10404-012-1009-4 | Out of scope | new X reading |
+| 10.1007/s10443-024-10243-y | Unclear | new X reading |
+| 10.1007/s10470-025-02337-9 | Unclear | new X reading |
+| 10.1007/s10483-022-2821-8 | Unclear | new X reading |
+| 10.1007/s10562-022-04252-4 | Unclear | new X reading |
+| 10.1007/s10570-015-0702-3 | Unclear | new X reading |
+| 10.1007/s10570-023-05155-2 | Unclear | new X reading |
+| 10.1007/s10765-026-03778-8 | Unclear | new X reading |
+| 10.1007/s10773-012-1173-z | Unclear | new X reading |
+| 10.1007/s10773-013-1699-8 | Unclear | new X reading |
+| 10.1007/s10773-014-2030-z | Unclear | new X reading |
+| 10.1007/s10773-014-2051-7 | Unclear | new X reading |
+| 10.1007/s10773-020-04658-z | Unclear | new X reading |
+| 10.1007/s10773-021-04738-8 | Unclear | new X reading |
+| 10.1007/s10800-019-01289-z | Unclear | new X reading |
+| 10.1007/s10812-016-0255-8 | Unclear | new X reading |
+| 10.1007/s10825-013-0463-x | Unclear | new X reading |
+| 10.1007/s10825-014-0567-y | Unclear | new X reading |
+| 10.1007/s10825-014-0632-6 | Unclear | new X reading |
+| 10.1007/s10825-019-01329-z | Unclear | new X reading |
+| 10.1007/s10825-021-01712-9 | Unclear | new X reading |
+| 10.1007/s10853-011-5895-8 | Unclear | new X reading |
+| 10.1007/s10853-014-8665-6 | Unclear | new X reading |
+| 10.1007/s10853-015-9609-5 | Unclear | new X reading |
+| 10.1007/s10853-016-0275-z | Unclear | new X reading |
+| 10.1007/s10853-016-0728-4 | Unclear | new X reading |
+| 10.1007/s10853-017-0776-4 | Unclear | new X reading |
+| 10.1007/s10853-020-04672-w | Out of scope | new X reading |
+| 10.1007/s10853-020-05137-w | Unclear | new X reading |
+| 10.1007/s10853-020-05343-6 | Unclear | new X reading |
+| 10.1007/s10854-011-0499-2 | Unclear | new X reading |
+| 10.1007/s10854-012-0674-0 | Unclear | new X reading |
+| 10.1007/s10854-016-5099-8 | Unclear | new X reading |
+| 10.1007/s10854-017-7132-y | Unclear | new X reading |
+| 10.1007/s10854-018-0458-2 | Unclear | new X reading |
+| 10.1007/s10854-018-8900-z | Unclear | new X reading |
+| 10.1007/s10854-018-9277-8 | Unclear | new X reading |
+| 10.1007/s10854-019-02695-x | Unclear | new X reading |
+| 10.1007/s10854-019-02792-x | Unclear | new X reading |
+| 10.1007/s10854-020-04393-5 | Unclear | new X reading |
+| 10.1007/s10854-021-07052-5 | Unclear | new X reading |
+| 10.1007/s10854-023-10488-6 | Unclear | new X reading |
+| 10.1007/s10854-023-11412-8 | Thin | new X reading |
+| 10.1007/s10854-024-12556-x | Unclear | new X reading |
+| 10.1007/s10854-026-17284-y | Unclear | new X reading |
+| 10.1007/s10895-011-0840-4 | Unclear | new X reading |
+| 10.1007/s10904-023-02610-2 | Unclear | new X reading |
+| 10.1007/s10904-024-03553-y | Out of scope | new X reading |
+| 10.1007/s10946-020-09851-3 | Out of scope | new X reading |
+| 10.1007/s10946-020-09869-7 | Unclear | new X reading |
+| 10.1007/s10965-014-0563-8 | Unclear | new X reading |
+| 10.1007/s10965-024-03972-y | Unclear | new X reading |
+| 10.1007/s10973-021-11085-7 | Unclear | new X reading |
+| 10.1007/s10973-025-14002-4 | Unclear | new X reading |
+| 10.1007/s11051-012-0919-0 | Out of scope | new X reading |
+| 10.1007/s11051-012-0952-z | Unclear | new X reading |
+| 10.1007/s11051-014-2307-4 | Unclear | new X reading |
+| 10.1007/s11051-017-3878-7 | Unclear | new X reading |
+| 10.1007/s11051-018-4300-9 | Unclear | new X reading |
+| 10.1007/s11051-018-4446-5 | Unclear | new X reading |
+| 10.1007/s11082-013-9746-5 | Unclear | new X reading |
+| 10.1007/s11082-013-9813-y | Unclear | new X reading |
+| 10.1007/s11082-014-9878-2 | Unclear | new X reading |
+| 10.1007/s11082-015-0154-x | Unclear | new X reading |
+| 10.1007/s11082-017-0949-z | Unclear | new X reading |
+| 10.1007/s11082-018-1333-3 | Unclear | new X reading |
+| 10.1007/s11082-018-1380-9 | Unclear | new X reading |
+| 10.1007/s11082-018-1384-5 | Unclear | new X reading |
+| 10.1007/s11082-019-1756-5 | Unclear | new X reading |
+| 10.1007/s11082-019-2071-x | Unclear | new X reading |
+| 10.1007/s11082-019-2142-z | Unclear | new X reading |
+| 10.1007/s11082-019-2174-4 | Unclear | new X reading |
+| 10.1007/s11082-021-02763-9 | Unclear | new X reading |
+| 10.1007/s11082-022-03807-4 | Unclear | new X reading |
+| 10.1007/s11082-023-05543-9 | Unclear | new X reading |
+| 10.1007/s11082-024-07297-4 | Unclear | new X reading |
+| 10.1007/s11106-018-9978-9 | Out of scope | new X reading |
+| 10.1007/s11128-012-0397-4 | Unclear | new X reading |
+| 10.1007/s11128-014-0823-x | Unclear | new X reading |
+| 10.1007/s11128-016-1496-4 | Unclear | new X reading |
+| 10.1007/s11128-019-2185-x | Unclear | new X reading |
+| 10.1007/s11128-021-03032-0 | Unclear | new X reading |
+| 10.1007/s11128-021-03371-y | Unclear | new X reading |
+| 10.1007/s11128-024-04324-x | Unclear | new X reading |
+| 10.1007/s11141-018-9855-x | Unclear | new X reading |
+| 10.1007/s11227-025-07020-4 | Unclear | new X reading |
+| 10.1007/s11227-025-08180-z | Unclear | new X reading |
+| 10.1007/s11227-025-08220-8 | Unclear | new X reading |
+| 10.1007/s11249-018-1108-9 | Unclear | new X reading |
+| 10.1007/s11426-017-9107-2 | Unclear | new X reading |
+| 10.1007/s11431-020-1670-4 | Out of scope | new X reading |
+| 10.1007/s11433-017-9145-6 | Unclear | new X reading |
+| 10.1007/s11433-018-9338-8 | Unclear | new X reading |
+| 10.1007/s11467-022-1178-x | Unclear | new X reading |
+| 10.1007/s11581-014-1223-z | Unclear | new X reading |
+| 10.1007/s11595-023-2762-9 | Unclear | new X reading |
+| 10.1007/s11630-022-1660-3 | Unclear | new X reading |
+| 10.1007/s11661-026-08341-6 | Unclear | new X reading |
+| 10.1007/s11664-013-2651-7 | Unclear | new X reading |
+| 10.1007/s11664-015-4172-z | Unclear | new X reading |
+| 10.1007/s11664-016-4505-6 | Unclear | new X reading |
+| 10.1007/s11664-016-4935-1 | Unclear | new X reading |
+| 10.1007/s11664-020-08542-8 | Unclear | new X reading |
+| 10.1007/s11664-021-08795-x | Out of scope | new X reading |
+| 10.1007/s11664-022-09763-9 | Unclear | new X reading |
+| 10.1007/s11664-024-11359-4 | Unclear | new X reading |
+| 10.1007/s11664-025-12080-6 | Unclear | new X reading |
+| 10.1007/s11665-018-3391-x | Out of scope | new X reading |
+| 10.1007/s11665-021-06364-1 | Out of scope | new X reading |
+| 10.1007/s11665-022-06723-6 | Out of scope | new X reading |
+| 10.1007/s11665-022-07501-0 | Out of scope | new X reading |
+| 10.1007/s11665-022-07775-4 | Out of scope | new X reading |
+| 10.1007/s11665-023-08804-6 | Out of scope | new X reading |
+| 10.1007/s11665-023-08993-0 | Out of scope | new X reading |
+| 10.1007/s11665-024-10544-0 | Unclear | new X reading |
+| 10.1007/s11665-024-10599-z | Out of scope | new X reading |
+| 10.1007/s11666-023-01645-8 | Out of scope | new X reading |
+| 10.1007/s11837-020-04139-y | Out of scope | new X reading |
+| 10.1007/s11998-020-00414-4 | Unclear | new X reading |
+| 10.1007/s12043-022-02329-8 | Unclear | new X reading |
+| 10.1007/s12046-025-02954-0 | Unclear | new X reading |
+| 10.1007/s12200-012-0288-4 | Unclear | new X reading |
+| 10.1007/s12200-012-0289-3 | Unclear | new X reading |
+| 10.1007/s12200-016-0565-8 | Out of scope | new X reading |
+| 10.1007/s12217-020-09854-4 | Unclear | new X reading |
+| 10.1007/s12221-021-0561-5 | Unclear | new X reading |
+| 10.1007/s12221-022-4215-z | Unclear | new X reading |
+| 10.1007/s12221-025-01014-y | Unclear | new X reading |
+| 10.1007/s12274-013-0381-z | Unclear | new X reading |
+| 10.1007/s12274-015-0940-6 | Unclear | new X reading |
+| 10.1007/s12274-016-1082-1 | Unclear | new X reading |
+| 10.1007/s12274-020-3091-3 | Unclear | new X reading |
+| 10.1007/s12274-021-3354-7 | Unclear | new X reading |
+| 10.1007/s12274-024-6541-5 | Unclear | new X reading |
+| 10.1007/s12541-013-0146-3 | Unclear | new X reading |
+| 10.1007/s12541-025-01290-x | Unclear | new X reading |
+| 10.1007/s12596-022-00964-3 | Unclear | new X reading |
+| 10.1007/s12596-023-01374-9 | Unclear | new X reading |
+| 10.1007/s12648-014-0447-0 | Unclear | new X reading |
+| 10.1007/s12648-020-01683-w | Unclear | new X reading |
+| 10.1007/s12648-025-03693-y | Unclear | new X reading |
+| 10.1007/s12666-026-03896-9 | Out of scope | new X reading |
+| 10.1007/s13204-013-0204-2 | Unclear | new X reading |
+| 10.1007/s13204-013-0208-y | Unclear | new X reading |
+| 10.1007/s13204-018-0893-7 | Out of scope | new X reading |
+| 10.1007/s13204-021-01780-0 | Unclear | new X reading |
+| 10.1007/s13233-020-8144-7 | Unclear | new X reading |
+| 10.1007/s13538-015-0312-4 | Unclear | new X reading |
+| 10.1007/s13726-016-0481-1 | Unclear | new X reading |
+| 10.1007/s40042-021-00072-8 | Unclear | new X reading |
+| 10.1007/s40042-022-00405-1 | Unclear | new X reading |
+| 10.1007/s40042-024-01065-z | Unclear | new X reading |
+| 10.1007/s40195-025-01917-y | Out of scope | new X reading |
+| 10.1007/s40684-016-0032-4 | Out of scope | new X reading |
+| 10.1007/s40843-025-3513-6 | Out of scope | new X reading |
+| 10.1007/s40995-019-00706-4 | Unclear | new X reading |
+| 10.1007/s41779-019-00356-0 | Out of scope | new X reading |
+| 10.1007/s42452-019-0200-6 | Unclear | new X reading |
+| 10.1007/s42452-026-08909-2 | Unclear | new X reading |
+| 10.1007/s42765-022-00205-z | Out of scope | new X reading |
+| 10.1007/s42823-019-00003-5 | Unclear | new X reading |
+| 10.1016/j.nanoen.2018.06.053 | Out of scope | new X reading |
+| 10.1021/acs.analchem.0c04409 | Unclear | new X reading |
+| 10.1021/acs.analchem.2c03120 | Unclear | new X reading |
+| 10.1021/acs.analchem.3c02149 | Unclear | new X reading |
+| 10.1021/acs.analchem.5b00199 | Unclear | new X reading |
+| 10.1021/acs.analchem.5c06196 | Unclear | new X reading |
+| 10.1021/acs.analchem.6b00664 | Unclear | new X reading |
+| 10.1021/acs.chemmater.6b03882 | Unclear | new X reading |
+| 10.1021/acs.chemmater.7b03075 | Unclear | new X reading |
+| 10.1021/acs.energyfuels.5c04806 | Unclear | new X reading |
+| 10.1021/acs.energyfuels.8b00889 | Unclear | new X reading |
+| 10.1021/acs.estlett.6c00171 | Unclear | new X reading |
+| 10.1021/acs.inorgchem.3c03399 | Unclear | new X reading |
+| 10.1021/acs.jafc.7b03981 | Unclear | new X reading |
+| 10.1021/acs.jpcc.0c02277 | Unclear | new X reading |
+| 10.1021/acs.jpcc.0c07209 | Unclear | new X reading |
+| 10.1021/acs.jpcc.1c09673 | Unclear | new X reading |
+| 10.1021/acs.jpcc.2c05346 | Unclear | new X reading |
+| 10.1021/acs.jpcc.2c08645 | Unclear | new X reading |
+| 10.1021/acs.jpcc.5b05447 | Unclear | new X reading |
+| 10.1021/acs.jpcc.5b12016 | Unclear | new X reading |
+| 10.1021/acs.jpcc.6b04765 | Unclear | new X reading |
+| 10.1021/acs.jpcc.6b07357 | Unclear | new X reading |
+| 10.1021/acs.jpcc.8b12041 | Unclear | new X reading |
+| 10.1021/acs.jpcc.9b01181 | Unclear | new X reading |
+| 10.1021/acs.jpcc.9b07889 | Unclear | new X reading |
+| 10.1021/acs.jpclett.0c01323 | Unclear | new X reading |
+| 10.1021/acs.jpclett.0c02911 | Unclear | new X reading |
+| 10.1021/acs.jpclett.0c03267 | Unclear | new X reading |
+| 10.1021/acs.jpclett.1c00624 | Unclear | new X reading |
+| 10.1021/acs.jpclett.1c01560 | Unclear | new X reading |
+| 10.1021/acs.jpclett.2c00357 | Unclear | new X reading |
+| 10.1021/acs.jpclett.2c02633 | Unclear | new X reading |
+| 10.1021/acs.jpclett.3c00853 | Unclear | new X reading |
+| 10.1021/acs.jpclett.3c01465 | Unclear | new X reading |
+| 10.1021/acs.jpclett.3c02581 | Unclear | new X reading |
+| 10.1021/acs.jpclett.3c03510 | Unclear | new X reading |
+| 10.1021/acs.jpclett.4c02127 | Unclear | new X reading |
+| 10.1021/acs.jpclett.4c02868 | Unclear | new X reading |
+| 10.1021/acs.jpclett.5c03989 | Unclear | new X reading |
+| 10.1021/acs.jpclett.6b01356 | Unclear | new X reading |
+| 10.1021/acs.jpclett.7b00909 | Unclear | new X reading |
+| 10.1021/acs.langmuir.3c00278 | Unclear | new X reading |
+| 10.1021/acs.langmuir.3c00933 | Thin | new X reading |
+| 10.1021/acs.langmuir.5c01572 | Unclear | new X reading |
+| 10.1021/acs.langmuir.7b01665 | Unclear | new X reading |
+| 10.1021/acs.nanolett.0c02393 | Unclear | new X reading |
+| 10.1021/acs.nanolett.0c04771 | Unclear | new X reading |
+| 10.1021/acs.nanolett.1c02022 | Unclear | new X reading |
+| 10.1021/acs.nanolett.1c03696 | Unclear | new X reading |
+| 10.1021/acs.nanolett.2c04144 | Unclear | new X reading |
+| 10.1021/acs.nanolett.2c04670 | Unclear | new X reading |
+| 10.1021/acs.nanolett.3c00652 | Thin | new X reading |
+| 10.1021/acs.nanolett.4c00727 | Unclear | new X reading |
+| 10.1021/acs.nanolett.4c01272 | Unclear | new X reading |
+| 10.1021/acs.nanolett.4c01786 | Out of scope | new X reading |
+| 10.1021/acs.nanolett.4c02021 | Unclear | new X reading |
+| 10.1021/acs.nanolett.4c03673 | Out of scope | new X reading |
+| 10.1021/acs.nanolett.4c03967 | Unclear | new X reading |
+| 10.1021/acs.nanolett.5c01227 | Unclear | new X reading |
+| 10.1021/acs.nanolett.5c01560 | Unclear | new X reading |
+| 10.1021/acs.nanolett.6c00838 | Unclear | new X reading |
+| 10.1021/acs.nanolett.6c02367 | Unclear | new X reading |
+| 10.1021/acs.nanolett.6c02418 | Unclear | new X reading |
+| 10.1021/acs.nanolett.6c03035 | Unclear | new X reading |
+| 10.1021/acs.nanolett.7b05016 | Unclear | new X reading |
+| 10.1021/acs.nanolett.8b00199 | Unclear | new X reading |
+| 10.1021/acs.nanolett.8b00456 | Unclear | new X reading |
+| 10.1021/acs.nanolett.8b04398 | Unclear | new X reading |
+| 10.1021/acs.nanolett.9b00641 | Unclear | new X reading |
+| 10.1021/acs.nanolett.9b02232 | Unclear | new X reading |
+| 10.1021/acs.nanolett.9b02544 | Unclear | new X reading |
+| 10.1021/acsaelm.2c00858 | Unclear | new X reading |
+| 10.1021/acsaelm.6c00863 | Unclear | new X reading |
+| 10.1021/acsaem.0c01177 | Unclear | new X reading |
+| 10.1021/acsaem.8b00341 | Out of scope | new X reading |
+| 10.1021/acsami.0c22814 | Unclear | new X reading |
+| 10.1021/acsami.1c14147 | Unclear | new X reading |
+| 10.1021/acsami.2c00910 | Unclear | new X reading |
+| 10.1021/acsami.2c06670 | Unclear | new X reading |
+| 10.1021/acsami.2c13277 | Unclear | new X reading |
+| 10.1021/acsami.3c17141 | Unclear | new X reading |
+| 10.1021/acsami.3c17623 | Unclear | new X reading |
+| 10.1021/acsami.4c03997 | Unclear | new X reading |
+| 10.1021/acsami.4c05388 | Unclear | new X reading |
+| 10.1021/acsami.4c06961 | Out of scope | new X reading |
+| 10.1021/acsami.4c07049 | Unclear | new X reading |
+| 10.1021/acsami.4c10646 | Unclear | new X reading |
+| 10.1021/acsami.4c13899 | Unclear | new X reading |
+| 10.1021/acsami.5b01413 | Unclear | new X reading |
+| 10.1021/acsami.5b10484 | Unclear | new X reading |
+| 10.1021/acsami.5b12737 | Unclear | new X reading |
+| 10.1021/acsami.5c03725 | Unclear | new X reading |
+| 10.1021/acsami.5c17268 | Unclear | new X reading |
+| 10.1021/acsami.6b04176 | Unclear | new X reading |
+| 10.1021/acsami.6b09246 | Unclear | new X reading |
+| 10.1021/acsami.6b10314 | Unclear | new X reading |
+| 10.1021/acsami.7b03382 | Unclear | new X reading |
+| 10.1021/acsami.7b10316 | Unclear | new X reading |
+| 10.1021/acsami.7b10474 | Unclear | new X reading |
+| 10.1021/acsami.7b10748 | Out of scope | new X reading |
+| 10.1021/acsami.7b16579 | Unclear | new X reading |
+| 10.1021/acsami.7b19333 | Unclear | new X reading |
+| 10.1021/acsami.8b08470 | Unclear | new X reading |
+| 10.1021/acsami.8b10745 | Unclear | new X reading |
+| 10.1021/acsami.8b18940 | Unclear | new X reading |
+| 10.1021/acsami.8b21820 | Unclear | new X reading |
+| 10.1021/acsami.8b22298 | Unclear | new X reading |
+| 10.1021/acsami.9b01742 | Out of scope | new X reading |
+| 10.1021/acsami.9b08258 | Unclear | new X reading |
+| 10.1021/acsami.9b11198 | Unclear | new X reading |
+| 10.1021/acsanm.1c01729 | Unclear | new X reading |
+| 10.1021/acsanm.1c04517 | Unclear | new X reading |
+| 10.1021/acsanm.2c01126 | Unclear | new X reading |
+| 10.1021/acsanm.3c03979 | Unclear | new X reading |
+| 10.1021/acsanm.4c00634 | Unclear | new X reading |
+| 10.1021/acsanm.4c04386 | Unclear | new X reading |
+| 10.1021/acsanm.4c05636 | Unclear | new X reading |
+| 10.1021/acsanm.7b00067 | Unclear | new X reading |
+| 10.1021/acsanm.8b00810 | Unclear | new X reading |
+| 10.1021/acsanm.8b01983 | Out of scope | new X reading |
+| 10.1021/acsanm.8b02185 | Unclear | new X reading |
+| 10.1021/acsanm.9b01035 | Unclear | new X reading |
+| 10.1021/acsaom.4c00001 | Unclear | new X reading |
+| 10.1021/acsapm.1c01022 | Unclear | new X reading |
+| 10.1021/acsenergylett.9b00571 | Unclear | new X reading |
+| 10.1021/acsmaterialslett.5c00014 | Unclear | new X reading |
+| 10.1021/acsnano.1c08208 | Unclear | new X reading |
+| 10.1021/acsnano.3c10239 | Unclear | new X reading |
+| 10.1021/acsnano.3c12840 | Unclear | new X reading |
+| 10.1021/acsnano.4c03260 | Unclear | new X reading |
+| 10.1021/acsnano.4c03458 | Unclear | new X reading |
+| 10.1021/acsnano.4c09811 | Unclear | new X reading |
+| 10.1021/acsnano.4c11367 | Unclear | new X reading |
+| 10.1021/acsnano.5b01387 | Unclear | new X reading |
+| 10.1021/acsnano.5b02303 | Unclear | new X reading |
+| 10.1021/acsnano.5b05617 | Unclear | new X reading |
+| 10.1021/acsnano.6c00522 | Unclear | new X reading |
+| 10.1021/acsnano.7b07867 | Unclear | new X reading |
+| 10.1021/acsnano.8b01413 | Unclear | new X reading |
+| 10.1021/acsnano.8b02289 | Unclear | new X reading |
+| 10.1021/acsnano.9b03507 | Unclear | new X reading |
+| 10.1021/acsnano.9b04879 | Unclear | new X reading |
+| 10.1021/acsnano.9b04989 | Unclear | new X reading |
+| 10.1021/acsomega.1c03126 | Unclear | new X reading |
+| 10.1021/acsomega.2c02802 | Unclear | new X reading |
+| 10.1021/acsomega.2c04971 | Unclear | new X reading |
+| 10.1021/acsomega.2c06613 | Unclear | new X reading |
+| 10.1021/acsomega.3c04601 | Unclear | new X reading |
+| 10.1021/acsomega.4c00214 | Unclear | new X reading |
+| 10.1021/acsomega.6c04462 | Unclear | new X reading |
+| 10.1021/acsomega.8b02752 | Unclear | new X reading |
+| 10.1021/acsomega.9b03012 | Unclear | new X reading |
+| 10.1021/acsomega.9b03173 | Unclear | new X reading |
+| 10.1021/acsphotonics.0c01066 | Thin | new X reading |
+| 10.1021/acsphotonics.1c00596 | Unclear | new X reading |
+| 10.1021/acsphotonics.2c00863 | Out of scope | new X reading |
+| 10.1021/acsphotonics.3c00738 | Unclear | new X reading |
+| 10.1021/acsphotonics.3c01070 | Unclear | new X reading |
+| 10.1021/acsphotonics.4c01937 | Unclear | new X reading |
+| 10.1021/acsphotonics.4c02542 | Unclear | new X reading |
+| 10.1021/acsphotonics.5c01145 | Unclear | new X reading |
+| 10.1021/acsphotonics.7b00216 | Unclear | new X reading |
+| 10.1021/acsphotonics.7b00416 | Unclear | new X reading |
+| 10.1021/acsphotonics.7b01195 | Unclear | new X reading |
+| 10.1021/acsphotonics.9b00903 | Unclear | new X reading |
+| 10.1021/acsphyschemau.4c00051 | Unclear | new X reading |
+| 10.1021/acssensors.7b00550 | Unclear | new X reading |
+| 10.1021/cn500202c | Unclear | new X reading |
+| 10.1021/jacs.4c00125 | Unclear | new X reading |
+| 10.1021/jacs.4c02307 | Unclear | new X reading |
+| 10.1021/jacs.5b01946 | Unclear | new X reading |
+| 10.1021/jacs.9b12073 | Unclear | new X reading |
+| 10.1021/jp309967w | Out of scope | new X reading |
+| 10.1021/nl504328f | Unclear | new X reading |
+| 10.1021/nn1010232 | Unclear | new X reading |
+| 10.1021/nn2031353 | Unclear | new X reading |
+| 10.1021/nn203416d | Out of scope | new X reading |
+| 10.1021/nn506598t | Unclear | new X reading |
+| 10.1021/polymscitech.6c00075 | Unclear | new X reading |
+| 10.1038/am.2015.137 | Unclear | new X reading |
+| 10.1038/am.2017.133 | Out of scope | new X reading |
+| 10.1038/lsa.2017.30 | Unclear | new X reading |
+| 10.1038/nature11577 | Unclear | new X reading |
+| 10.1038/ncomms11540 | Unclear | new X reading |
+| 10.1038/ncomms1370 | Unclear | new X reading |
+| 10.1038/ncomms14757 | Unclear | new X reading |
+| 10.1038/ncomms1966 | Unclear | new X reading |
+| 10.1038/ncomms2412 | Unclear | new X reading |
+| 10.1038/ncomms3329 | Unclear | new X reading |
+| 10.1038/ncomms3360 | Unclear | new X reading |
+| 10.1038/ncomms3661 | Unclear | new X reading |
+| 10.1038/ncomms5949 | Unclear | new X reading |
+| 10.1038/ncomms8662 | Unclear | new X reading |
+| 10.1038/nmat2717 | Unclear | new X reading |
+| 10.1038/nmat3133 | Thin | new X reading |
+| 10.1038/nmeth.1441 | Unclear | new X reading |
+| 10.1038/nnano.2016.268 | Unclear | new X reading |
+| 10.1038/nphoton.2011.120 | Out of scope | new X reading |
+| 10.1038/nphoton.2011.51 | Out of scope | new X reading |
+| 10.1038/nphoton.2013.128 | Out of scope | new X reading |
+| 10.1038/nphys1863 | Unclear | new X reading |
+| 10.1038/nphys2326 | Unclear | new X reading |
+| 10.1038/s41377-019-0214-2 | Out of scope | new X reading |
+| 10.1038/s41377-021-00604-8 | Unclear | new X reading |
+| 10.1038/s41377-022-00982-7 | Out of scope | new X reading |
+| 10.1038/s41377-023-01225-z | Unclear | new X reading |
+| 10.1038/s41377-025-01835-9 | Unclear | new X reading |
+| 10.1038/s41377-025-01867-1 | Unclear | new X reading |
+| 10.1038/s41467-017-01362-1 | Unclear | new X reading |
+| 10.1038/s41467-019-08749-2 | Unclear | new X reading |
+| 10.1038/s41467-020-15944-z | Unclear | new X reading |
+| 10.1038/s41467-020-16659-x | Unclear | new X reading |
+| 10.1038/s41467-020-16745-0 | Unclear | new X reading |
+| 10.1038/s41467-020-17225-1 | Unclear | new X reading |
+| 10.1038/s41467-022-28328-2 | Unclear | new X reading |
+| 10.1038/s41467-024-47891-4 | Unclear | new X reading |
+| 10.1038/s41528-021-00106-y | Unclear | new X reading |
+| 10.1038/s41528-022-00231-2 | Unclear | new X reading |
+| 10.1038/s41528-023-00248-1 | Unclear | new X reading |
+| 10.1038/s41534-016-0003-1 | Unclear | new X reading |
+| 10.1038/s41534-019-0146-y | Unclear | new X reading |
+| 10.1038/s41534-020-0256-6 | Unclear | new X reading |
+| 10.1038/s41534-025-00962-w | Unclear | new X reading |
+| 10.1038/s41563-019-0418-0 | Unclear | new X reading |
+| 10.1038/s41565-017-0014-x | Unclear | new X reading |
+| 10.1038/s41565-018-0200-5 | Unclear | new X reading |
+| 10.1038/s41565-019-0587-7 | Unclear | new X reading |
+| 10.1038/s41566-022-00960-w | Unclear | new X reading |
+| 10.1038/s41566-022-00999-9 | Unclear | new X reading |
+| 10.1038/s41566-024-01413-2 | Unclear | new X reading |
+| 10.1038/s41598-018-21034-4 | Unclear | new X reading |
+| 10.1038/s41598-018-25692-2 | Unclear | new X reading |
+| 10.1038/s41598-018-28822-y | Unclear | new X reading |
+| 10.1038/s41598-018-30742-w | Unclear | new X reading |
+| 10.1038/s41598-018-30758-2 | Unclear | new X reading |
+| 10.1038/s41598-018-34108-0 | Unclear | new X reading |
+| 10.1038/s41598-018-36599-3 | Unclear | new X reading |
+| 10.1038/s41598-019-38958-0 | Unclear | new X reading |
+| 10.1038/s41598-019-39127-z | Unclear | new X reading |
+| 10.1038/s41598-019-46226-4 | Unclear | new X reading |
+| 10.1038/s41598-019-46858-6 | Unclear | new X reading |
+| 10.1038/s41598-020-72468-8 | Unclear | new X reading |
+| 10.1038/s41598-021-01560-4 | Unclear | new X reading |
+| 10.1038/s41598-021-83407-6 | Unclear | new X reading |
+| 10.1038/s41598-022-14324-5 | Out of scope | new X reading |
+| 10.1038/s41598-023-41582-8 | Out of scope | new X reading |
+| 10.1038/s41598-024-53609-9 | Unclear | new X reading |
+| 10.1038/s41598-025-04572-6 | Unclear | new X reading |
+| 10.1038/s41598-025-12009-3 | Unclear | new X reading |
+| 10.1038/s41598-025-96345-4 | Unclear | new X reading |
+| 10.1038/s41598-026-56946-z | Unclear | new X reading |
+| 10.1038/s41699-024-00451-2 | Unclear | new X reading |
+| 10.1038/s42005-024-01715-5 | Unclear | new X reading |
+| 10.1038/s42005-025-02177-z | Unclear | new X reading |
+| 10.1038/srep01710 | Unclear | new X reading |
+| 10.1038/srep01727 | Unclear | new X reading |
+| 10.1038/srep04125 | Unclear | new X reading |
+| 10.1038/srep05603 | Out of scope | new X reading |
+| 10.1038/srep08472 | Unclear | new X reading |
+| 10.1038/srep12790 | Unclear | new X reading |
+| 10.1038/srep13108 | Unclear | new X reading |
+| 10.1038/srep23094 | Unclear | new X reading |
+| 10.1038/srep23563 | Unclear | new X reading |
+| 10.1038/srep25829 | Unclear | new X reading |
+| 10.1038/srep27609 | Out of scope | new X reading |
+| 10.1038/srep30669 | Out of scope | new X reading |
+| 10.1038/srep37514 | Unclear | new X reading |
+| 10.1038/srep44668 | Unclear | new X reading |
+| 10.1038/srep45582 | Unclear | new X reading |
+| 10.1039/c1cc00040c | Unclear | new X reading |
+| 10.1039/c1cc10648a | Unclear | new X reading |
+| 10.1039/c1cp20648f | Unclear | new X reading |
+| 10.1039/c1jm12860d | Unclear | new X reading |
+| 10.1039/c1nr10802f | Unclear | new X reading |
+| 10.1039/c1sm05670k | Unclear | new X reading |
+| 10.1039/c2an15894a | Unclear | new X reading |
+| 10.1039/c2cp43534a | Unclear | new X reading |
+| 10.1039/c2jm15210j | Thin | new X reading |
+| 10.1039/c2jm34196d | Unclear | new X reading |
+| 10.1039/c2jm35112a | Unclear | new X reading |
+| 10.1039/c2tc00339b | Unclear | new X reading |
+| 10.1039/c3ay41793j | Unclear | new X reading |
+| 10.1039/c3cc47008c | Unclear | new X reading |
+| 10.1039/c3ta00059a | Unclear | new X reading |
+| 10.1039/c3ta01384g | Unclear | new X reading |
+| 10.1039/c3tc30505h | Unclear | new X reading |
+| 10.1039/c3tc31932f | Unclear | new X reading |
+| 10.1039/c4cc07019d | Unclear | new X reading |
+| 10.1039/c4ra15674a | Unclear | new X reading |
+| 10.1039/c5cc09539e | Unclear | new X reading |
+| 10.1039/c5dt01783a | Unclear | new X reading |
+| 10.1039/c5nr03201f | Unclear | new X reading |
+| 10.1039/c5ra03284a | Out of scope | new X reading |
+| 10.1039/c5ra08509h | Unclear | new X reading |
+| 10.1039/c5ra11566c | Unclear | new X reading |
+| 10.1039/c5ra23281c | Unclear | new X reading |
+| 10.1039/c5ra23647a | Unclear | new X reading |
+| 10.1039/c5ta10260j | Unclear | new X reading |
+| 10.1039/c5tc04223b | Unclear | new X reading |
+| 10.1039/c6cc01664b | Unclear | new X reading |
+| 10.1039/c6nj03510h | Unclear | new X reading |
+| 10.1039/c6nr05168e | Out of scope | new X reading |
+| 10.1039/c6nr09916e | Out of scope | new X reading |
+| 10.1039/c6ra13301k | Unclear | new X reading |
+| 10.1039/c6ra19540g | Unclear | new X reading |
+| 10.1039/c6ta05307f | Thin | new X reading |
+| 10.1039/c6tc04050k | Unclear | new X reading |
+| 10.1039/c6tc04310k | Unclear | new X reading |
+| 10.1039/c7cp02391j | Unclear | new X reading |
+| 10.1039/c7nr05723g | Unclear | new X reading |
+| 10.1039/c7nr08078f | Unclear | new X reading |
+| 10.1039/c7nr09175c | Unclear | new X reading |
+| 10.1039/c7nr09671b | Unclear | new X reading |
+| 10.1039/c7ra00195a | Unclear | new X reading |
+| 10.1039/c7ra04770c | Unclear | new X reading |
+| 10.1039/c7ta06023h | Unclear | new X reading |
+| 10.1039/c7tc00514h | Unclear | new X reading |
+| 10.1039/c7tc01405h | Unclear | new X reading |
+| 10.1039/c7tc02945d | Unclear | new X reading |
+| 10.1039/c7tc03700g | Unclear | new X reading |
+| 10.1039/c7tc04647b | Out of scope | new X reading |
+| 10.1039/c7tc05621d | Unclear | new X reading |
+| 10.1039/c8cp04724c | Unclear | new X reading |
+| 10.1039/c8cp06426a | Unclear | new X reading |
+| 10.1039/c8nj01409d | Unclear | new X reading |
+| 10.1039/c8nj02379d | Unclear | new X reading |
+| 10.1039/c8nj06106h | Thin | new X reading |
+| 10.1039/c8nr01460d | Unclear | new X reading |
+| 10.1039/c8nr04896g | Unclear | new X reading |
+| 10.1039/c8nr05678a | Unclear | new X reading |
+| 10.1039/c8nr10461a | Unclear | new X reading |
+| 10.1039/c8ra07448h | Unclear | new X reading |
+| 10.1039/c8tb00946e | Thin | new X reading |
+| 10.1039/c8tc02067a | Out of scope | new X reading |
+| 10.1039/c8tc02221f | Unclear | new X reading |
+| 10.1039/c8tc03714k | Unclear | new X reading |
+| 10.1039/c9cp00281b | Unclear | new X reading |
+| 10.1039/c9nr00324j | Unclear | new X reading |
+| 10.1039/c9nr10070a | Unclear | new X reading |
+| 10.1039/c9qm00411d | Unclear | new X reading |
+| 10.1039/c9ra01680e | Thin | new X reading |
+| 10.1039/c9ra08411h | Unclear | new X reading |
+| 10.1039/c9ta00673g | Unclear | new X reading |
+| 10.1039/c9tc01608b | Unclear | new X reading |
+| 10.1039/c9tc02321f | Unclear | new X reading |
+| 10.1039/c9tc02683e | Unclear | new X reading |
+| 10.1039/c9tc05541j | Unclear | new X reading |
+| 10.1039/d0cc03053h | Unclear | new X reading |
+| 10.1039/d0ma00986e | Unclear | new X reading |
+| 10.1039/d0mh00951b | Out of scope | new X reading |
+| 10.1039/d0nr03123b | Unclear | new X reading |
+| 10.1039/d0nr08691f | Out of scope | new X reading |
+| 10.1039/d0ra02705g | Unclear | new X reading |
+| 10.1039/d0ra03776a | Out of scope | new X reading |
+| 10.1039/d0ra03846f | Unclear | new X reading |
+| 10.1039/d0ra08021g | Unclear | new X reading |
+| 10.1039/d0ra10422a | Unclear | new X reading |
+| 10.1039/d0ta05904h | Unclear | new X reading |
+| 10.1039/d0ta11040j | Unclear | new X reading |
+| 10.1039/d0ta12418d | Unclear | new X reading |
+| 10.1039/d0tc00661k | Unclear | new X reading |
+| 10.1039/d0tc01942a | Unclear | new X reading |
+| 10.1039/d0tc03353g | Unclear | new X reading |
+| 10.1039/d1ce00396h | Unclear | new X reading |
+| 10.1039/d1dt01066b | Unclear | new X reading |
+| 10.1039/d1na00561h | Unclear | new X reading |
+| 10.1039/d1nr04630f | Unclear | new X reading |
+| 10.1039/d1ra03310g | Unclear | new X reading |
+| 10.1039/d1sc03646g | Unclear | new X reading |
+| 10.1039/d1tc02595c | Out of scope | new X reading |
+| 10.1039/d1tc03167h | Unclear | new X reading |
+| 10.1039/d1tc06117h | Unclear | new X reading |
+| 10.1039/d2cc06204f | Unclear | new X reading |
+| 10.1039/d2cp01777f | Unclear | new X reading |
+| 10.1039/d2cp03360g | Unclear | new X reading |
+| 10.1039/d2ma00816e | Unclear | new X reading |
+| 10.1039/d2na00852a | Unclear | new X reading |
+| 10.1039/d2nj00678b | Unclear | new X reading |
+| 10.1039/d2nr04244d | Unclear | new X reading |
+| 10.1039/d2nr05808a | Unclear | new X reading |
+| 10.1039/d2ra05116h | Unclear | new X reading |
+| 10.1039/d2ra05657g | Unclear | new X reading |
+| 10.1039/d2sm01558g | Unclear | new X reading |
+| 10.1039/d2tc00678b | Unclear | new X reading |
+| 10.1039/d2tc01060g | Unclear | new X reading |
+| 10.1039/d2tc01355j | Unclear | new X reading |
+| 10.1039/d2tc03138h | Unclear | new X reading |
+| 10.1039/d3cc04104b | Unclear | new X reading |
+| 10.1039/d3nh00495c | Unclear | new X reading |
+| 10.1039/d3qm00130j | Unclear | new X reading |
+| 10.1039/d4nj05479b | Unclear | new X reading |
+| 10.1039/d4nr03403a | Unclear | new X reading |
+| 10.1039/d4nr03461a | Unclear | new X reading |
+| 10.1039/d4ra05658b | Unclear | new X reading |
+| 10.1039/d4sm01319k | Unclear | new X reading |
+| 10.1039/d4tb01610f | Unclear | new X reading |
+| 10.1039/d4tc02404d | Unclear | new X reading |
+| 10.1039/d4tc03359k | Unclear | new X reading |
+| 10.1039/d4tc03931a | Unclear | new X reading |
+| 10.1039/d4tc04183f | Unclear | new X reading |
+| 10.1039/d5ce00591d | Out of scope | new X reading |
+| 10.1039/d5sd00046g | Unclear | new X reading |
+| 10.1039/d5tc00847f | Unclear | new X reading |
+| 10.1039/d5tc01562f | Unclear | new X reading |
+| 10.1039/d5tc02257f | Unclear | new X reading |
+| 10.1039/d6ay00049e | Unclear | new X reading |
+| 10.1039/d6ra01781a | Unclear | new X reading |
+| 10.1039/d6tc00872k | Thin | new X reading |
+| 10.1063/1.1728318 | Out of scope | new X reading |
+| 10.1063/1.2146063 | Out of scope | new X reading |
+| 10.1063/1.2186110 | Unclear | new X reading |
+| 10.1063/1.3295512 | Unclear | new X reading |
+| 10.1063/1.3361376 | Unclear | new X reading |
+| 10.1063/1.3489104 | Unclear | new X reading |
+| 10.1063/1.3518715 | Unclear | new X reading |
+| 10.1063/1.3530842 | Unclear | new X reading |
+| 10.1063/1.3544579 | Unclear | new X reading |
+| 10.1063/1.3611398 | Unclear | new X reading |
+| 10.1063/1.3638488 | Unclear | new X reading |
+| 10.1063/1.3653231 | Unclear | new X reading |
+| 10.1063/1.3654154 | Unclear | new X reading |
+| 10.1063/1.3658332 | Unclear | new X reading |
+| 10.1063/1.3665955 | Unclear | new X reading |
+| 10.1063/1.3666445 | Unclear | new X reading |
+| 10.1063/1.3666458 | Unclear | new X reading |
+| 10.1063/1.3666509 | Out of scope | new X reading |
+| 10.1063/1.3666563 | Unclear | new X reading |
+| 10.1063/1.3666719 | Unclear | new X reading |
+| 10.1063/1.3666726 | Unclear | new X reading |
+| 10.1063/1.3671650 | Unclear | new X reading |
+| 10.1063/1.3672441 | Out of scope | new X reading |
+| 10.1063/1.3684603 | Unclear | new X reading |
+| 10.1063/1.3693539 | Unclear | new X reading |
+| 10.1063/1.3697702 | Unclear | new X reading |
+| 10.1063/1.4723000 | Unclear | new X reading |
+| 10.1063/1.4724327 | Unclear | new X reading |
+| 10.1063/1.4731208 | Out of scope | new X reading |
+| 10.1063/1.4739717 | Out of scope | new X reading |
+| 10.1063/1.4745052 | Unclear | new X reading |
+| 10.1063/1.4745886 | Unclear | new X reading |
+| 10.1063/1.4746266 | Unclear | new X reading |
+| 10.1063/1.4747724 | Unclear | new X reading |
+| 10.1063/1.4751034 | Unclear | new X reading |
+| 10.1063/1.4754588 | Unclear | new X reading |
+| 10.1063/1.4763352 | Unclear | new X reading |
+| 10.1063/1.4766288 | Out of scope | new X reading |
+| 10.1063/1.4768937 | Unclear | new X reading |
+| 10.1063/1.4771925 | Unclear | new X reading |
+| 10.1063/1.4804149 | Unclear | new X reading |
+| 10.1063/1.4808337 | Unclear | new X reading |
+| 10.1063/1.4809574 | Unclear | new X reading |
+| 10.1063/1.4812343 | Unclear | new X reading |
+| 10.1063/1.4813229 | Unclear | new X reading |
+| 10.1063/1.4818892 | Unclear | new X reading |
+| 10.1063/1.4820517 | Out of scope | new X reading |
+| 10.1063/1.4825255 | Unclear | new X reading |
+| 10.1063/1.4827177 | Unclear | new X reading |
+| 10.1063/1.4837716 | Unclear | new X reading |
+| 10.1063/1.4861604 | Unclear | new X reading |
+| 10.1063/1.4863687 | Unclear | new X reading |
+| 10.1063/1.4869489 | Unclear | new X reading |
+| 10.1063/1.4870450 | Unclear | new X reading |
+| 10.1063/1.4875238 | Unclear | new X reading |
+| 10.1063/1.4881528 | Unclear | new X reading |
+| 10.1063/1.4882186 | Unclear | new X reading |
+| 10.1063/1.4884296 | Unclear | new X reading |
+| 10.1063/1.4892674 | Unclear | new X reading |
+| 10.1063/1.4893878 | Unclear | new X reading |
+| 10.1063/1.4896255 | Unclear | new X reading |
+| 10.1063/1.4901051 | Unclear | new X reading |
+| 10.1063/1.4901258 | Unclear | new X reading |
+| 10.1063/1.4905258 | Unclear | new X reading |
+| 10.1063/1.4906451 | Unclear | new X reading |
+| 10.1063/1.4907799 | Unclear | new X reading |
+| 10.1063/1.4914041 | Out of scope | new X reading |
+| 10.1063/1.4914306 | Out of scope | new X reading |
+| 10.1063/1.4921173 | Unclear | new X reading |
+| 10.1063/1.4921785 | Unclear | new X reading |
+| 10.1063/1.4927429 | Unclear | new X reading |
+| 10.1063/1.4934838 | Unclear | new X reading |
+| 10.1063/1.4935796 | Unclear | new X reading |
+| 10.1063/1.4939264 | Unclear | new X reading |
+| 10.1063/1.4943631 | Out of scope | new X reading |
+| 10.1063/1.4943977 | Out of scope | new X reading |
+| 10.1063/1.4949328 | Unclear | new X reading |
+| 10.1063/1.4953214 | Unclear | new X reading |
+| 10.1063/1.4954397 | Unclear | new X reading |
+| 10.1063/1.4959183 | Unclear | new X reading |
+| 10.1063/1.4964446 | Unclear | new X reading |
+| 10.1063/1.4965846 | Unclear | new X reading |
+| 10.1063/1.4966803 | Unclear | new X reading |
+| 10.1063/1.4971271 | Unclear | new X reading |
+| 10.1063/1.4973335 | Unclear | new X reading |
+| 10.1063/1.4979120 | Unclear | new X reading |
+| 10.1063/1.4979977 | Unclear | new X reading |
+| 10.1063/1.4981130 | Unclear | new X reading |
+| 10.1063/1.5004147 | Unclear | new X reading |
+| 10.1063/1.5013038 | Unclear | new X reading |
+| 10.1063/1.5016691 | Unclear | new X reading |
+| 10.1063/1.5029348 | Unclear | new X reading |
+| 10.1063/1.5040099 | Unclear | new X reading |
+| 10.1063/1.5045860 | Unclear | new X reading |
+| 10.1063/1.5048349 | Unclear | new X reading |
+| 10.1063/1.5055803 | Unclear | new X reading |
+| 10.1063/1.5065527 | Out of scope | new X reading |
+| 10.1063/1.5087263 | Unclear | new X reading |
+| 10.1063/1.5108556 | Unclear | new X reading |
+| 10.1063/1.5113156 | Unclear | new X reading |
+| 10.1063/1.5121675 | Unclear | new X reading |
+| 10.1063/1.5124552 | Unclear | new X reading |
+| 10.1063/1.5129325 | Unclear | new X reading |
+| 10.1063/1.5133075 | Unclear | new X reading |
+| 10.1063/10.0006339 | Unclear | new X reading |
+| 10.1063/5.0010754 | Unclear | new X reading |
+| 10.1063/5.0019790 | Unclear | new X reading |
+| 10.1063/5.0039300 | Unclear | new X reading |
+| 10.1063/5.0046065 | Unclear | new X reading |
+| 10.1063/5.0063697 | Unclear | new X reading |
+| 10.1063/5.0066864 | Unclear | new X reading |
+| 10.1063/5.0080328 | Thin | new X reading |
+| 10.1063/5.0093596 | Unclear | new X reading |
+| 10.1063/5.0101613 | Unclear | new X reading |
+| 10.1063/5.0132161 | Unclear | new X reading |
+| 10.1063/5.0132815 | Out of scope | new X reading |
+| 10.1063/5.0138101 | Unclear | new X reading |
+| 10.1063/5.0185626 | Unclear | new X reading |
+| 10.1063/5.0194677 | Unclear | new X reading |
+| 10.1063/5.0228411 | Unclear | new X reading |
+| 10.1063/5.0241073 | Unclear | new X reading |
+| 10.1063/5.0246824 | Unclear | new X reading |
+| 10.1063/5.0249013 | Unclear | new X reading |
+| 10.1063/5.0252308 | Out of scope | new X reading |
+| 10.1063/5.0260625 | Unclear | new X reading |
+| 10.1063/5.0272688 | Unclear | new X reading |
+| 10.1063/5.0284362 | Unclear | new X reading |
+| 10.1063/5.0299263 | Unclear | new X reading |
+| 10.1063/5.0305514 | Unclear | new X reading |
+| 10.1063/5.0307943 | Unclear | new X reading |
+| 10.1063/5.0334223 | Unclear | new X reading |
+| 10.1063/5.0341041 | Unclear | new X reading |
+| 10.1063/5.0346048 | Unclear | new X reading |
+| 10.1080/09500340.2013.794392 | Unclear | new X reading |
+| 10.1080/20550324.2016.1236535 | Unclear | new X reading |
+| 10.1093/nsr/nwaf552 | Unclear | new X reading |
+| 10.1101/2020.09.16.20194316 | Unclear | new X reading |
+| 10.1103/365l-78j1 | Unclear | new X reading |
+| 10.1103/b9qq-3bnx | Unclear | new X reading |
+| 10.1103/c662-qdr7 | Unclear | new X reading |
+| 10.1103/g8t7-my5q | Unclear | new X reading |
+| 10.1103/l5k6-csy3 | Unclear | new X reading |
+| 10.1103/mbgq-5yhc | Unclear | new X reading |
+| 10.1103/physics.15.s92 | Unclear | new X reading |
+| 10.1103/physics.18.88 | Unclear | new X reading |
+| 10.1103/physreva.100.063837 | Unclear | new X reading |
+| 10.1103/physreva.101.023821 | Unclear | new X reading |
+| 10.1103/physreva.101.053811 | Unclear | new X reading |
+| 10.1103/physreva.101.063811 | Unclear | new X reading |
+| 10.1103/physreva.103.033509 | Unclear | new X reading |
+| 10.1103/physreva.103.063521 | Unclear | new X reading |
+| 10.1103/physreva.108.013507 | Unclear | new X reading |
+| 10.1103/physreva.108.013701 | Unclear | new X reading |
+| 10.1103/physreva.108.053711 | Unclear | new X reading |
+| 10.1103/physreva.110.053709 | Unclear | new X reading |
+| 10.1103/physreva.83.014301 | Unclear | new X reading |
+| 10.1103/physreva.84.011803 | Unclear | new X reading |
+| 10.1103/physreva.84.032307 | Unclear | new X reading |
+| 10.1103/physreva.84.043828 | Unclear | new X reading |
+| 10.1103/physreva.84.053850 | Unclear | new X reading |
+| 10.1103/physreva.85.032323 | Unclear | new X reading |
+| 10.1103/physreva.85.033802 | Unclear | new X reading |
+| 10.1103/physreva.85.041801 | Unclear | new X reading |
+| 10.1103/physreva.85.062311 | Unclear | new X reading |
+| 10.1103/physreva.86.012323 | Unclear | new X reading |
+| 10.1103/physreva.86.032301 | Unclear | new X reading |
+| 10.1103/physreva.86.042337 | Unclear | new X reading |
+| 10.1103/physreva.86.063803 | Unclear | new X reading |
+| 10.1103/physreva.87.053819 | Unclear | new X reading |
+| 10.1103/physreva.87.062308 | Unclear | new X reading |
+| 10.1103/physreva.87.062337 | Unclear | new X reading |
+| 10.1103/physreva.88.015803 | Unclear | new X reading |
+| 10.1103/physreva.89.043832 | Unclear | new X reading |
+| 10.1103/physreva.89.062318 | Unclear | new X reading |
+| 10.1103/physreva.90.042322 | Unclear | new X reading |
+| 10.1103/physreva.90.042323 | Unclear | new X reading |
+| 10.1103/physreva.90.042327 | Unclear | new X reading |
+| 10.1103/physreva.91.032118 | Unclear | new X reading |
+| 10.1103/physreva.91.033817 | Unclear | new X reading |
+| 10.1103/physreva.91.043840 | Unclear | new X reading |
+| 10.1103/physreva.91.059904 | Unclear | new X reading |
+| 10.1103/physreva.92.043811 | Unclear | new X reading |
+| 10.1103/physreva.92.043840 | Unclear | new X reading |
+| 10.1103/physreva.92.053802 | Unclear | new X reading |
+| 10.1103/physreva.94.032311 | Unclear | new X reading |
+| 10.1103/physreva.94.043814 | Unclear | new X reading |
+| 10.1103/physreva.95.062123 | Unclear | new X reading |
+| 10.1103/physreva.96.033816 | Unclear | new X reading |
+| 10.1103/physreva.96.033836 | Unclear | new X reading |
+| 10.1103/physreva.96.053816 | Unclear | new X reading |
+| 10.1103/physreva.96.062133 | Unclear | new X reading |
+| 10.1103/physreva.97.012318 | Unclear | new X reading |
+| 10.1103/physreva.97.042326 | Unclear | new X reading |
+| 10.1103/physreva.99.032119 | Unclear | new X reading |
+| 10.1103/physreva.99.032339 | Unclear | new X reading |
+| 10.1103/physreva.99.042310 | Unclear | new X reading |
+| 10.1103/physreva.99.053853 | Unclear | new X reading |
+| 10.1103/physrevapplied.1.051003 | Unclear | new X reading |
+| 10.1103/physrevapplied.10.034015 | Out of scope | new X reading |
+| 10.1103/physrevapplied.11.024071 | Unclear | new X reading |
+| 10.1103/physrevapplied.11.031002 | Unclear | new X reading |
+| 10.1103/physrevapplied.11.044094 | Unclear | new X reading |
+| 10.1103/physrevapplied.12.064049 | Unclear | new X reading |
+| 10.1103/physrevapplied.13.044035 | Unclear | new X reading |
+| 10.1103/physrevapplied.15.054060 | Out of scope | new X reading |
+| 10.1103/physrevapplied.16.064019 | Unclear | new X reading |
+| 10.1103/physrevapplied.19.024010 | Unclear | new X reading |
+| 10.1103/physrevapplied.19.064082 | Unclear | new X reading |
+| 10.1103/physrevapplied.20.014026 | Unclear | new X reading |
+| 10.1103/physrevapplied.4.014011 | Unclear | new X reading |
+| 10.1103/physrevapplied.4.044008 | Unclear | new X reading |
+| 10.1103/physrevapplied.5.024010 | Unclear | new X reading |
+| 10.1103/physrevapplied.6.044023 | Unclear | new X reading |
+| 10.1103/physrevapplied.7.054008 | Unclear | new X reading |
+| 10.1103/physrevapplied.8.024007 | Unclear | new X reading |
+| 10.1103/physrevapplied.9.014030 | Unclear | new X reading |
+| 10.1103/physrevb.100.035309 | Unclear | new X reading |
+| 10.1103/physrevb.101.041401 | Unclear | new X reading |
+| 10.1103/physrevb.101.081408 | Unclear | new X reading |
+| 10.1103/physrevb.101.205304 | Unclear | new X reading |
+| 10.1103/physrevb.102.045404 | Unclear | new X reading |
+| 10.1103/physrevb.102.085418 | Unclear | new X reading |
+| 10.1103/physrevb.102.165104 | Unclear | new X reading |
+| 10.1103/physrevb.102.195402 | Unclear | new X reading |
+| 10.1103/physrevb.102.214507 | Unclear | new X reading |
+| 10.1103/physrevb.103.045414 | Unclear | new X reading |
+| 10.1103/physrevb.103.094518 | Unclear | new X reading |
+| 10.1103/physrevb.103.125413 | Unclear | new X reading |
+| 10.1103/physrevb.105.125418 | Unclear | new X reading |
+| 10.1103/physrevb.107.l241405 | Unclear | new X reading |
+| 10.1103/physrevb.108.235301 | Unclear | new X reading |
+| 10.1103/physrevb.108.235308 | Unclear | new X reading |
+| 10.1103/physrevb.109.075117 | Unclear | new X reading |
+| 10.1103/physrevb.109.075416 | Unclear | new X reading |
+| 10.1103/physrevb.109.125131 | Unclear | new X reading |
+| 10.1103/physrevb.110.115302 | Unclear | new X reading |
+| 10.1103/physrevb.81.165314 | Unclear | new X reading |
+| 10.1103/physrevb.83.115303 | Unclear | new X reading |
+| 10.1103/physrevb.83.161301 | Unclear | new X reading |
+| 10.1103/physrevb.83.165306 | Unclear | new X reading |
+| 10.1103/physrevb.83.165313 | Unclear | new X reading |
+| 10.1103/physrevb.83.195308 | Unclear | new X reading |
+| 10.1103/physrevb.84.035322 | Unclear | new X reading |
+| 10.1103/physrevb.84.165415 | Unclear | new X reading |
+| 10.1103/physrevb.85.195306 | Unclear | new X reading |
+| 10.1103/physrevb.85.235321 | Unclear | new X reading |
+| 10.1103/physrevb.85.241309 | Unclear | new X reading |
+| 10.1103/physrevb.86.035319 | Unclear | new X reading |
+| 10.1103/physrevb.86.085447 | Unclear | new X reading |
+| 10.1103/physrevb.86.115326 | Unclear | new X reading |
+| 10.1103/physrevb.87.035301 | Unclear | new X reading |
+| 10.1103/physrevb.87.195306 | Unclear | new X reading |
+| 10.1103/physrevb.87.195442 | Unclear | new X reading |
+| 10.1103/physrevb.89.245413 | Unclear | new X reading |
+| 10.1103/physrevb.89.245418 | Unclear | new X reading |
+| 10.1103/physrevb.89.245433 | Unclear | new X reading |
+| 10.1103/physrevb.90.121301 | Unclear | new X reading |
+| 10.1103/physrevb.90.144202 | Unclear | new X reading |
+| 10.1103/physrevb.90.155315 | Unclear | new X reading |
+| 10.1103/physrevb.90.155421 | Unclear | new X reading |
+| 10.1103/physrevb.90.241303 | Unclear | new X reading |
+| 10.1103/physrevb.90.241411 | Unclear | new X reading |
+| 10.1103/physrevb.91.081405 | Unclear | new X reading |
+| 10.1103/physrevb.91.201303 | Unclear | new X reading |
+| 10.1103/physrevb.92.125409 | Unclear | new X reading |
+| 10.1103/physrevb.92.125434 | Unclear | new X reading |
+| 10.1103/physrevb.92.245307 | Unclear | new X reading |
+| 10.1103/physrevb.93.045316 | Unclear | new X reading |
+| 10.1103/physrevb.94.035442 | Unclear | new X reading |
+| 10.1103/physrevb.94.155445 | Unclear | new X reading |
+| 10.1103/physrevb.94.165310 | Unclear | new X reading |
+| 10.1103/physrevb.94.165416 | Unclear | new X reading |
+| 10.1103/physrevb.94.165422 | Unclear | new X reading |
+| 10.1103/physrevb.94.235301 | Unclear | new X reading |
+| 10.1103/physrevb.95.035411 | Unclear | new X reading |
+| 10.1103/physrevb.95.115110 | Unclear | new X reading |
+| 10.1103/physrevb.95.125410 | Unclear | new X reading |
+| 10.1103/physrevb.95.245306 | Unclear | new X reading |
+| 10.1103/physrevb.96.125303 | Unclear | new X reading |
+| 10.1103/physrevb.96.125408 | Unclear | new X reading |
+| 10.1103/physrevb.97.165407 | Unclear | new X reading |
+| 10.1103/physrevb.97.195442 | Unclear | new X reading |
+| 10.1103/physrevb.97.195443 | Unclear | new X reading |
+| 10.1103/physrevb.97.235448 | Unclear | new X reading |
+| 10.1103/physrevb.97.241117 | Unclear | new X reading |
+| 10.1103/physrevb.97.241413 | Unclear | new X reading |
+| 10.1103/physrevb.98.035438 | Unclear | new X reading |
+| 10.1103/physrevb.98.075142 | Unclear | new X reading |
+| 10.1103/physrevb.98.155306 | Unclear | new X reading |
+| 10.1103/physrevb.98.155313 | Unclear | new X reading |
+| 10.1103/physrevb.98.165438 | Unclear | new X reading |
+| 10.1103/physrevb.99.035129 | Unclear | new X reading |
+| 10.1103/physrevb.99.035311 | Unclear | new X reading |
+| 10.1103/physrevb.99.115433 | Unclear | new X reading |
+| 10.1103/physrevb.99.195424 | Unclear | new X reading |
+| 10.1103/physrevb.99.195457 | Unclear | new X reading |
+| 10.1103/physreve.104.014149 | Unclear | new X reading |
+| 10.1103/physreve.83.026207 | Unclear | new X reading |
+| 10.1103/physreve.86.046201 | Unclear | new X reading |
+| 10.1103/physreve.86.065201 | Unclear | new X reading |
+| 10.1103/physreve.90.052914 | Unclear | new X reading |
+| 10.1103/physreve.91.052118 | Unclear | new X reading |
+| 10.1103/physrevlett.124.017002 | Unclear | new X reading |
+| 10.1103/physrevlett.125.237701 | Unclear | new X reading |
+| 10.1103/physrevlett.126.017701 | Unclear | new X reading |
+| 10.1103/physrevlett.132.126505 | Unclear | new X reading |
+| 10.1103/physrevmaterials.4.056005 | Unclear | new X reading |
+| 10.1103/physrevmaterials.4.124603 | Unclear | new X reading |
+| 10.1103/physrevresearch.2.013259 | Unclear | new X reading |
+| 10.1103/physrevresearch.2.033489 | Unclear | new X reading |
+| 10.1103/physrevresearch.3.023088 | Unclear | new X reading |
+| 10.1103/physrevresearch.4.l032034 | Unclear | new X reading |
+| 10.1103/physrevresearch.5.l022060 | Unclear | new X reading |
+| 10.1103/physrevx.10.031006 | Unclear | new X reading |
+| 10.1103/v9cd-r1ns | Unclear | new X reading |
+| 10.1103/y554-z6hg | Unclear | new X reading |
+| 10.1103/yg8s-77tw | Unclear | new X reading |
+| 10.1111/jace.20094 | Out of scope | new X reading |
+| 10.1116/1.3368607 | Unclear | new X reading |
+| 10.1116/1.4932542 | Unclear | new X reading |
+| 10.1116/1.4964352 | Unclear | new X reading |
+| 10.1116/1.4998570 | Unclear | new X reading |
+| 10.1122/1.4975335 | Unclear | new X reading |
+| 10.1134/s0021364015170117 | Unclear | new X reading |
+| 10.1134/s0021364018080027 | Unclear | new X reading |
+| 10.1134/s0021364024603294 | Unclear | new X reading |
+| 10.1134/s0030400x12020075 | Unclear | new X reading |
+| 10.1134/s0030400x16090071 | Unclear | new X reading |
+| 10.1134/s0030400x17010039 | Unclear | new X reading |
+| 10.1134/s0030400x20010208 | Unclear | new X reading |
+| 10.1134/s0030400x20080342 | Thin | new X reading |
+| 10.1134/s0965545x22700328 | Unclear | new X reading |
+| 10.1134/s1028335815040047 | Unclear | new X reading |
+| 10.1134/s1054660x12040147 | Unclear | new X reading |
+| 10.1134/s1054660x12090149 | Unclear | new X reading |
+| 10.1134/s1061934825701473 | Unclear | new X reading |
+| 10.1134/s1063739726600093 | Unclear | new X reading |
+| 10.1134/s1063782611080203 | Unclear | new X reading |
+| 10.1134/s1063782612100132 | Unclear | new X reading |
+| 10.1134/s1063782612100144 | Unclear | new X reading |
+| 10.1134/s1063782613100187 | Out of scope | new X reading |
+| 10.1134/s1063782614060256 | Unclear | new X reading |
+| 10.1134/s1063782614110190 | Out of scope | new X reading |
+| 10.1134/s1063782614120185 | Unclear | new X reading |
+| 10.1134/s1063782615100243 | Out of scope | new X reading |
+| 10.1134/s1063782615110184 | Unclear | new X reading |
+| 10.1134/s1063782616020020 | Out of scope | new X reading |
+| 10.1134/s1063782616110154 | Out of scope | new X reading |
+| 10.1134/s1063782619020039 | Unclear | new X reading |
+| 10.1134/s1063782619120303 | Unclear | new X reading |
+| 10.1134/s1063782621030039 | Unclear | new X reading |
+| 10.1134/s1063782621070204 | Unclear | new X reading |
+| 10.1134/s1063782621100122 | Unclear | new X reading |
+| 10.1134/s1063782622070053 | Out of scope | new X reading |
+| 10.1134/s1063782623050184 | Unclear | new X reading |
+| 10.1134/s106378262460164x | Out of scope | new X reading |
+| 10.1134/s1063785013120043 | Unclear | new X reading |
+| 10.1134/s1063785019080315 | Unclear | new X reading |
+| 10.1134/s1560090422700166 | Unclear | new X reading |
+| 10.1134/s1995078015020111 | Unclear | new X reading |
+| 10.1140/epjb/e2011-10731-0 | Unclear | new X reading |
+| 10.1140/epjb/e2012-30190-3 | Unclear | new X reading |
+| 10.1140/epjb/e2013-30567-8 | Unclear | new X reading |
+| 10.1140/epjb/e2013-30747-6 | Unclear | new X reading |
+| 10.1140/epjb/e2014-50224-0 | Unclear | new X reading |
+| 10.1140/epjb/e2016-60819-x | Unclear | new X reading |
+| 10.1140/epjd/e2011-10649-7 | Unclear | new X reading |
+| 10.1140/epjd/e2013-30582-y | Unclear | new X reading |
+| 10.1140/epjd/e2014-50036-4 | Unclear | new X reading |
+| 10.1140/epjd/s10053-021-00229-x | Unclear | new X reading |
+| 10.1140/epjp/s13360-025-06593-6 | Unclear | new X reading |
+| 10.1140/epjs/s11734-023-00969-4 | Unclear | new X reading |
+| 10.1155/2011/824927 | Unclear | new X reading |
+| 10.1155/2012/159737 | Unclear | new X reading |
+| 10.1155/2012/498286 | Unclear | new X reading |
+| 10.1155/2012/861257 | Unclear | new X reading |
+| 10.1155/2013/820901 | Unclear | new X reading |
+| 10.1155/2013/831852 | Unclear | new X reading |
+| 10.1155/2014/395836 | Unclear | new X reading |
+| 10.1155/2015/213858 | Unclear | new X reading |
+| 10.1155/2015/838032 | Unclear | new X reading |
+| 10.1155/2017/5194872 | Unclear | new X reading |
+| 10.1155/2017/8739193 | Unclear | new X reading |
+| 10.1155/2024/3628980 | Unclear | new X reading |
+| 10.1177/00219983251380389 | Unclear | new X reading |
+| 10.1177/07316844251410433 | Unclear | new X reading |
+| 10.1177/0958305x241261879 | Unclear | new X reading |
+| 10.1186/s13007-026-01544-3 | Unclear | new X reading |
+| 10.1246/cl.170877 | Unclear | new X reading |
+| 10.1246/cl.190321 | Unclear | new X reading |
+| 10.1557/jmr.2018.421 | Out of scope | new X reading |
+| 10.1557/jmr.2019.61 | Unclear | new X reading |
+| 10.1617/s11527-022-02077-6 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1117916/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1708193/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-172708/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1756761/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1805608/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1808284/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1939018/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-1992606/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2034331/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2039511/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-2104745/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2172932/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2199704/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2267735/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2381585/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2385635/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2402141/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-2435127/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2447422/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2533435/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2574782/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-2596937/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2614058/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2629144/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-2649334/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-2800256/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-3005461/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3024662/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-302919/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3063722/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-309135/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-30967/v2 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3113533/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-320614/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3214545/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3240741/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3259115/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-327620/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-328639/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3343882/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3563177/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-363323/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3660481/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3662302/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3730153/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3745657/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-3837039/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-3910064/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4008438/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4303209/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4402670/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-4412044/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-446399/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4602034/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4733645/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4754842/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4779644/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4826268/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-4926736/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-530578/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-5342782/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-5370454/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-5379937/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-546540/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-5812119/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-5860939/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-6015781/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-6492192/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-6558088/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-6827683/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-683491/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-706273/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-7207804/v1 | Thin | new X reading |
+| 10.21203/rs.3.rs-7233568/v1 | Out of scope | new X reading |
+| 10.21203/rs.3.rs-7369134/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-746271/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-75982/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-844746/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-873761/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-8972660/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-9002080/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-9420872/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-9617943/v1 | Unclear | new X reading |
+| 10.21203/rs.3.rs-976353/v1 | Unclear | new X reading |
+| 10.21272/jnep.10(2).02044 | Unclear | new X reading |
+| 10.21272/jnep.11(3).03006 | Unclear | new X reading |
+| 10.21272/jnep.12(6).06027 | Unclear | new X reading |
+| 10.21272/jnep.13(2).02013 | Out of scope | new X reading |
+| 10.21272/jnep.13(4).04031 | Unclear | new X reading |
+| 10.21272/jnep.14(4).04002 | Unclear | new X reading |
+| 10.21272/jnep.17(5).05019 | Unclear | new X reading |
+| 10.21468/scipostphys.15.5.214 | Unclear | new X reading |
+| 10.21468/scipostphys.19.1.024 | Unclear | new X reading |
+| 10.21468/scipostphyscodeb.43 | Unclear | new X reading |
+| 10.21468/scipostphyscore.7.3.065 | Unclear | new X reading |
+| 10.21608/abas.2023.243952.1032 | Unclear | new X reading |
+| 10.21608/ejchem.2022.123474.5522 | Unclear | new X reading |
+| 10.21608/ijtar.2023.234848.1074 | Unclear | new X reading |
+| 10.21608/puj.2021.83445.1123 | Thin | new X reading |
+| 10.2166/wst.2022.306 | Unclear | new X reading |
+| 10.2217/nnm.13.114 | Unclear | new X reading |
+| 10.22541/au.168545888.84175346/v1 | Unclear | new X reading |
+| 10.22541/au.168924661.18293582/v1 | Out of scope | new X reading |
+| 10.22541/au.170015601.17836577/v1 | Unclear | new X reading |
+| 10.22541/au.173915647.73952693/v1 | Out of scope | new X reading |
+| 10.22541/au.174558798.88439298/v1 | Unclear | new X reading |
+| 10.2351/7.0001391 | Unclear | new X reading |
+| 10.24294/jpse.v6i1.3208 | Unclear | new X reading |
+| 10.2516/stet/2024112 | Unclear | new X reading |
+| 10.26434/chemrxiv-2021-m8kbg-v4 | Unclear | new X reading |
+| 10.26434/chemrxiv-2021-w9g4h-v2 | Unclear | new X reading |
+| 10.26434/chemrxiv-2021-wqfvx | Unclear | new X reading |
+| 10.26434/chemrxiv-2022-744pt | Unclear | new X reading |
+| 10.26434/chemrxiv-2022-7m01r | Thin | new X reading |
+| 10.26434/chemrxiv-2022-n5wb1 | Unclear | new X reading |
+| 10.26434/chemrxiv-2022-znjd1 | Unclear | new X reading |
+| 10.26434/chemrxiv-2023-3ftxd-v3 | Unclear | new X reading |
+| 10.26434/chemrxiv-2023-76q3g | Unclear | new X reading |
+| 10.26434/chemrxiv-2023-7zxj8 | Unclear | new X reading |
+| 10.26434/chemrxiv-2023-khl9g | Unclear | new X reading |
+| 10.26434/chemrxiv-2024-1z7b3 | Unclear | new X reading |
+| 10.26434/chemrxiv-2024-gnhn7 | Unclear | new X reading |
+| 10.26434/chemrxiv-2024-kqt51-v2 | Unclear | new X reading |
+| 10.26434/chemrxiv-2024-x63k5 | Unclear | new X reading |
+| 10.26434/chemrxiv-2025-1s1pn | Unclear | new X reading |
+| 10.26434/chemrxiv-2025-2z27w | Unclear | new X reading |
+| 10.26434/chemrxiv-2025-kj2nm | Unclear | new X reading |
+| 10.26434/chemrxiv-2025-lz43g | Out of scope | new X reading |
+| 10.26434/chemrxiv-2025-t6j9k-v2 | Unclear | new X reading |
+| 10.26434/chemrxiv-2026-t7qrx | Unclear | new X reading |
+| 10.26434/chemrxiv.10001701/v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.11349713.v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.11852040.v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.12382436.v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.15000506/v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.15002503/v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.15003692/v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.15007403/v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.5368474.v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.7108769.v1 | Unclear | new X reading |
+| 10.26434/chemrxiv.7199720.v1 | Unclear | new X reading |
+| 10.26717/bjstr.2018.11.002086 | Unclear | new X reading |
+| 10.2738/foe.2026.0024 | Unclear | new X reading |
+| 10.29252/ijop.13.1.3 | Out of scope | new X reading |
+| 10.30574/gscbps.2025.33.3.0483 | Unclear | new X reading |
+| 10.30574/ijsra.2023.9.2.0453 | Unclear | new X reading |
+| 10.30574/ijsra.2024.13.1.1807 | Unclear | new X reading |
+| 10.30799/jnst.sp206.18040204 | Unclear | new X reading |
+| 10.30919/es8d647 | Unclear | new X reading |
+| 10.30919/esmm1316 | Unclear | new X reading |
+| 10.30970/jps.26.1702 | Unclear | new X reading |
+| 10.3103/s0025654411010183 | Unclear | new X reading |
+| 10.3103/s0027134913040061 | Unclear | new X reading |
+| 10.3103/s002713491805003x | Unclear | new X reading |
+| 10.3103/s0027134921030061 | Unclear | new X reading |
+| 10.3103/s0027134923030165 | Unclear | new X reading |
+| 10.3103/s096709121204016x | Unclear | new X reading |
+| 10.3103/s0967091216040094 | Unclear | new X reading |
+| 10.3103/s1060992x23070123 | Unclear | new X reading |
+| 10.3103/s1060992x23070160 | Unclear | new X reading |
+| 10.3103/s1062873811010138 | Unclear | new X reading |
+| 10.3103/s1062873816070108 | Unclear | new X reading |
+| 10.3103/s1062873819090272 | Unclear | new X reading |
+| 10.3103/s1062873820030193 | Unclear | new X reading |
+| 10.3103/s1062873823702258 | Unclear | new X reading |
+| 10.3103/s1063457611030026 | Out of scope | new X reading |
+| 10.3103/s1068335623602066 | Unclear | new X reading |
+| 10.3103/s1068335625603073 | Unclear | new X reading |
+| 10.3103/s1068337212060060 | Unclear | new X reading |
+| 10.3103/s1068337213060054 | Unclear | new X reading |
+| 10.3103/s1068337214030062 | Unclear | new X reading |
+| 10.3103/s1068337214060048 | Unclear | new X reading |
+| 10.3103/s106833721406005x | Unclear | new X reading |
+| 10.3103/s1068337217020062 | Unclear | new X reading |
+| 10.3103/s1068337219010067 | Unclear | new X reading |
+| 10.3103/s1068337219020063 | Unclear | new X reading |
+| 10.3103/s1068337219020075 | Unclear | new X reading |
+| 10.3103/s1068337219040030 | Unclear | new X reading |
+| 10.3103/s1068337220010120 | Unclear | new X reading |
+| 10.3103/s1068337220020061 | Unclear | new X reading |
+| 10.3103/s106833722004012x | Unclear | new X reading |
+| 10.3103/s1068337221030105 | Unclear | new X reading |
+| 10.3103/s1068337221030142 | Unclear | new X reading |
+| 10.3103/s1068366614060087 | Unclear | new X reading |
+| 10.3103/s1068375515050154 | Unclear | new X reading |
+| 10.3103/s1541308x1502003x | Unclear | new X reading |
+| 10.3103/s875669901702011x | Unclear | new X reading |
+| 10.3103/s8756699021050034 | Unclear | new X reading |
+| 10.3109/17435390.2011.648667 | Unclear | new X reading |
+| 10.3109/17435390.2012.711862 | Unclear | new X reading |
+| 10.3109/21691401.2014.1000493 | Unclear | new X reading |
+| 10.31258/jkfi.18.2.99-105 | Unclear | new X reading |
+| 10.31579/2690-4861/1081 | Unclear | new X reading |
+| 10.31635/renewables.024.202300049 | Unclear | new X reading |
+| 10.32598/bcn.9.5.317 | Unclear | new X reading |
+| 10.32628/ijsrst2293128 | Unclear | new X reading |
+| 10.32628/ijsrst229329 | Unclear | new X reading |
+| 10.33424/futurum597 | Unclear | new X reading |
+| 10.33594/000000391 | Unclear | new X reading |
+| 10.3389/fbioe.2021.619686 | Unclear | new X reading |
+| 10.3389/fbioe.2023.1292136 | Unclear | new X reading |
+| 10.3389/fbioe.2023.1326254 | Unclear | new X reading |
+| 10.3389/fchem.2018.00453 | Unclear | new X reading |
+| 10.3389/fchem.2019.00034 | Unclear | new X reading |
+| 10.3389/fchem.2019.00087 | Unclear | new X reading |
+| 10.3389/fchem.2020.00100 | Unclear | new X reading |
+| 10.3389/fchem.2020.00575 | Thin | new X reading |
+| 10.3389/fchem.2020.00594 | Unclear | new X reading |
+| 10.3389/fchem.2020.580022 | Unclear | new X reading |
+| 10.3389/fchem.2021.733642 | Unclear | new X reading |
+| 10.3389/fchem.2022.1036197 | Unclear | new X reading |
+| 10.3389/fchem.2022.845311 | Unclear | new X reading |
+| 10.3389/fchem.2022.988227 | Unclear | new X reading |
+| 10.3389/fchem.2023.1154219 | Unclear | new X reading |
+| 10.3389/fchem.2025.1635084 | Out of scope | new X reading |
+| 10.3389/fmats.2019.00159 | Unclear | new X reading |
+| 10.3389/fmats.2019.00285 | Unclear | new X reading |
+| 10.3389/fmats.2019.00304 | Unclear | new X reading |
+| 10.3389/fmats.2021.648049 | Out of scope | new X reading |
+| 10.3389/fmats.2023.1209149 | Unclear | new X reading |
+| 10.3389/fnut.2022.869528 | Unclear | new X reading |
+| 10.3389/fonc.2021.777356 | Out of scope | new X reading |
+| 10.3389/fphy.2020.00147 | Unclear | new X reading |
+| 10.3389/fphy.2020.00254 | Unclear | new X reading |
+| 10.3389/fphy.2020.00315 | Unclear | new X reading |
+| 10.3389/fphy.2020.616107 | Unclear | new X reading |
+| 10.3389/fphy.2020.631031 | Unclear | new X reading |
+| 10.3389/fphy.2021.687438 | Unclear | new X reading |
+| 10.3389/fphy.2021.704493 | Unclear | new X reading |
+| 10.3389/fphy.2021.727934 | Unclear | new X reading |
+| 10.3389/fphy.2022.942758 | Unclear | new X reading |
+| 10.3389/fphy.2022.985198 | Unclear | new X reading |
+| 10.3389/fphys.2024.1485249 | Unclear | new X reading |
+| 10.3389/jpps.2024.12674 | Unclear | new X reading |
+| 10.3390/antiox14091034 | Unclear | new X reading |
+| 10.3390/app10031001 | Unclear | new X reading |
+| 10.3390/app10155094 | Unclear | new X reading |
+| 10.3390/app11020612 | Out of scope | new X reading |
+| 10.3390/app11041619 | Unclear | new X reading |
+| 10.3390/app11062828 | Unclear | new X reading |
+| 10.3390/app11104422 | Unclear | new X reading |
+| 10.3390/app11135969 | Unclear | new X reading |
+| 10.3390/app112210632 | Out of scope | new X reading |
+| 10.3390/app112411714 | Unclear | new X reading |
+| 10.3390/app12041836 | Unclear | new X reading |
+| 10.3390/app12136365 | Unclear | new X reading |
+| 10.3390/app12157846 | Unclear | new X reading |
+| 10.3390/app12157885 | Unclear | new X reading |
+| 10.3390/app13021160 | Unclear | new X reading |
+| 10.3390/app13095817 | Unclear | new X reading |
+| 10.3390/app132111917 | Unclear | new X reading |
+| 10.3390/app14178053 | Unclear | new X reading |
+| 10.3390/app14188452 | Unclear | new X reading |
+| 10.3390/app15063205 | Unclear | new X reading |
+| 10.3390/app16094161 | Unclear | new X reading |
+| 10.3390/app8081386 | Unclear | new X reading |
+| 10.3390/app9091885 | Unclear | new X reading |
+| 10.3390/app9112246 | Unclear | new X reading |
+| 10.3390/app9112367 | Unclear | new X reading |
+| 10.3390/app9153014 | Out of scope | new X reading |
+| 10.3390/app9224952 | Unclear | new X reading |
+| 10.3390/applnano6040030 | Unclear | new X reading |
+| 10.3390/asec2022-13805 | Unclear | new X reading |
+| 10.3390/asec2023-15299 | Unclear | new X reading |
+| 10.3390/batteries9010032 | Out of scope | new X reading |
+| 10.3390/biom10040575 | Unclear | new X reading |
+| 10.3390/biom15050619 | Unclear | new X reading |
+| 10.3390/biomimetics7020035 | Unclear | new X reading |
+| 10.3390/bios11110426 | Unclear | new X reading |
+| 10.3390/bios12110942 | Unclear | new X reading |
+| 10.3390/bios14120589 | Unclear | new X reading |
+| 10.3390/bios15010054 | Unclear | new X reading |
+| 10.3390/bios15050269 | Unclear | new X reading |
+| 10.3390/bios15080528 | Unclear | new X reading |
+| 10.3390/bios16080404 | Unclear | new X reading |
+| 10.3390/c10030057 | Unclear | new X reading |
+| 10.3390/catal10080856 | Unclear | new X reading |
+| 10.3390/catal10090998 | Unclear | new X reading |
+| 10.3390/catal10111242 | Unclear | new X reading |
+| 10.3390/catal11010101 | Unclear | new X reading |
+| 10.3390/catal12101243 | Out of scope | new X reading |
+| 10.3390/catal12111298 | Unclear | new X reading |
+| 10.3390/catal12111475 | Unclear | new X reading |
+| 10.3390/catal13091274 | Unclear | new X reading |
+| 10.3390/catal14120954 | Unclear | new X reading |
+| 10.3390/catal15020182 | Unclear | new X reading |
+| 10.3390/catal15050434 | Out of scope | new X reading |
+| 10.3390/catal9060502 | Out of scope | new X reading |
+| 10.3390/catal9070566 | Unclear | new X reading |
+| 10.3390/catal9110902 | Unclear | new X reading |
+| 10.3390/ceramics6030116 | Unclear | new X reading |
+| 10.3390/ceramics8020039 | Unclear | new X reading |
+| 10.3390/chemosensors11010019 | Unclear | new X reading |
+| 10.3390/chemosensors11020148 | Unclear | new X reading |
+| 10.3390/chemosensors12080144 | Unclear | new X reading |
+| 10.3390/chemosensors13120416 | Out of scope | new X reading |
+| 10.3390/chemosensors9020034 | Unclear | new X reading |
+| 10.3390/cimb45070377 | Unclear | new X reading |
+| 10.3390/coatings10030222 | Out of scope | new X reading |
+| 10.3390/coatings10030284 | Unclear | new X reading |
+| 10.3390/coatings10050430 | Unclear | new X reading |
+| 10.3390/coatings10050432 | Unclear | new X reading |
+| 10.3390/coatings10080759 | Unclear | new X reading |
+| 10.3390/coatings10121188 | Out of scope | new X reading |
+| 10.3390/coatings11030300 | Out of scope | new X reading |
+| 10.3390/coatings11030356 | Out of scope | new X reading |
+| 10.3390/coatings12030372 | Out of scope | new X reading |
+| 10.3390/coatings12070874 | Unclear | new X reading |
+| 10.3390/coatings12091274 | Out of scope | new X reading |
+| 10.3390/coatings12111727 | Out of scope | new X reading |
+| 10.3390/coatings13020249 | Unclear | new X reading |
+| 10.3390/coatings13030632 | Out of scope | new X reading |
+| 10.3390/coatings13061080 | Out of scope | new X reading |
+| 10.3390/coatings13061098 | Unclear | new X reading |
+| 10.3390/coatings13071292 | Unclear | new X reading |
+| 10.3390/coatings13071300 | Out of scope | new X reading |
+| 10.3390/coatings13091627 | Unclear | new X reading |
+| 10.3390/coatings13111902 | Out of scope | new X reading |
+| 10.3390/coatings14010063 | Unclear | new X reading |
+| 10.3390/coatings14050631 | Out of scope | new X reading |
+| 10.3390/coatings14091177 | Unclear | new X reading |
+| 10.3390/coatings15050534 | Out of scope | new X reading |
+| 10.3390/coatings15111234 | Out of scope | new X reading |
+| 10.3390/coatings15111326 | Out of scope | new X reading |
+| 10.3390/coatings16010035 | Out of scope | new X reading |
+| 10.3390/coatings16010109 | Unclear | new X reading |
+| 10.3390/coatings16070764 | Unclear | new X reading |
+| 10.3390/coatings8010026 | Unclear | new X reading |
+| 10.3390/coatings8060222 | Out of scope | new X reading |
+| 10.3390/coatings9110769 | Unclear | new X reading |
+| 10.3390/colloids9040049 | Unclear | new X reading |
+| 10.3390/computation9040045 | Unclear | new X reading |
+| 10.3390/condmat3040050 | Unclear | new X reading |
+| 10.3390/cosmetics3010009 | Thin | new X reading |
+| 10.3390/cryst10050351 | Unclear | new X reading |
+| 10.3390/cryst10110980 | Unclear | new X reading |
+| 10.3390/cryst11010053 | Unclear | new X reading |
+| 10.3390/cryst11040419 | Unclear | new X reading |
+| 10.3390/cryst11050532 | Unclear | new X reading |
+| 10.3390/cryst11101194 | Out of scope | new X reading |
+| 10.3390/cryst11121595 | Unclear | new X reading |
+| 10.3390/cryst12050587 | Unclear | new X reading |
+| 10.3390/cryst12050692 | Unclear | new X reading |
+| 10.3390/cryst12081031 | Out of scope | new X reading |
+| 10.3390/cryst12101345 | Unclear | new X reading |
+| 10.3390/cryst12101430 | Out of scope | new X reading |
+| 10.3390/cryst12101494 | Unclear | new X reading |
+| 10.3390/cryst12111565 | Unclear | new X reading |
+| 10.3390/cryst13030452 | Out of scope | new X reading |
+| 10.3390/cryst13030469 | Unclear | new X reading |
+| 10.3390/cryst13030541 | Unclear | new X reading |
+| 10.3390/cryst13030543 | Unclear | new X reading |
+| 10.3390/cryst13050851 | Unclear | new X reading |
+| 10.3390/cryst13060881 | Unclear | new X reading |
+| 10.3390/cryst13060961 | Unclear | new X reading |
+| 10.3390/cryst13060966 | Unclear | new X reading |
+| 10.3390/cryst13101411 | Unclear | new X reading |
+| 10.3390/cryst13101479 | Unclear | new X reading |
+| 10.3390/cryst13111534 | Unclear | new X reading |
+| 10.3390/cryst14110937 | Unclear | new X reading |
+| 10.3390/cryst15080716 | Unclear | new X reading |
+| 10.3390/cryst16010010 | Out of scope | new X reading |
+| 10.3390/cryst16010071 | Out of scope | new X reading |
+| 10.3390/cryst16070459 | Out of scope | new X reading |
+| 10.3390/cryst2010078 | Unclear | new X reading |
+| 10.3390/cryst6110144 | Out of scope | new X reading |
+| 10.3390/cryst7020048 | Unclear | new X reading |
+| 10.3390/cryst8030122 | Out of scope | new X reading |
+| 10.3390/cryst8110419 | Out of scope | new X reading |
+| 10.3390/cryst9070343 | Unclear | new X reading |
+| 10.3390/diagnostics11101741 | Unclear | new X reading |
+| 10.3390/dj10070129 | Unclear | new X reading |
+| 10.3390/e20110889 | Out of scope | new X reading |
+| 10.3390/e21050512 | Unclear | new X reading |
+| 10.3390/e21050527 | Unclear | new X reading |
+| 10.3390/e21090880 | Out of scope | new X reading |
+| 10.3390/e21101003 | Unclear | new X reading |
+| 10.3390/e25030518 | Unclear | new X reading |
+| 10.3390/e28080923 | Unclear | new X reading |
+| 10.3390/electronics11152327 | Unclear | new X reading |
+| 10.3390/electronics14030599 | Unclear | new X reading |
+| 10.3390/electronics14183678 | Unclear | new X reading |
+| 10.3390/electronics14244849 | Unclear | new X reading |
+| 10.3390/electronics9030453 | Unclear | new X reading |
+| 10.3390/en11081931 | Unclear | new X reading |
+| 10.3390/en13030563 | Unclear | new X reading |
+| 10.3390/en13061471 | Unclear | new X reading |
+| 10.3390/en14020485 | Unclear | new X reading |
+| 10.3390/en14092407 | Unclear | new X reading |
+| 10.3390/en14227684 | Unclear | new X reading |
+| 10.3390/en15228363 | Unclear | new X reading |
+| 10.3390/en17040794 | Out of scope | new X reading |
+| 10.3390/en17102322 | Unclear | new X reading |
+| 10.3390/en18102411 | Unclear | new X reading |
+| 10.3390/en18112925 | Out of scope | new X reading |
+| 10.3390/en18153945 | Unclear | new X reading |
+| 10.3390/eng4010042 | Unclear | new X reading |
+| 10.3390/engproc2023033035 | Unclear | new X reading |
+| 10.3390/foods13233740 | Unclear | new X reading |
+| 10.3390/foods14091545 | Unclear | new X reading |
+| 10.3390/foods15050923 | Unclear | new X reading |
+| 10.3390/foundations2010015 | Unclear | new X reading |
+| 10.3390/ijerph120910806 | Unclear | new X reading |
+| 10.3390/ijms10041930 | Unclear | new X reading |
+| 10.3390/ijms160511452 | Unclear | new X reading |
+| 10.3390/ijms17010061 | Unclear | new X reading |
+| 10.3390/ijms22031068 | Unclear | new X reading |
+| 10.3390/ijms23116225 | Unclear | new X reading |
+| 10.3390/ijms241814350 | Unclear | new X reading |
+| 10.3390/ijms241914416 | Unclear | new X reading |
+| 10.3390/ijms252011132 | Unclear | new X reading |
+| 10.3390/ijms26062714 | Unclear | new X reading |
+| 10.3390/ijms26073284 | Thin | new X reading |
+| 10.3390/ijms262010122 | Unclear | new X reading |
+| 10.3390/inorganics11030097 | Out of scope | new X reading |
+| 10.3390/inorganics11100401 | Unclear | new X reading |
+| 10.3390/inorganics13050158 | Unclear | new X reading |
+| 10.3390/iocn2020-07843 | Unclear | new X reading |
+| 10.3390/iocn2020-07875 | Unclear | new X reading |
+| 10.3390/iocn2020-07884 | Unclear | new X reading |
+| 10.3390/jmmp4010017 | Out of scope | new X reading |
+| 10.3390/jmse14050470 | Unclear | new X reading |
+| 10.3390/jnt2010002 | Unclear | new X reading |
+| 10.3390/jof12030216 | Unclear | new X reading |
+| 10.3390/lubricants11020086 | Unclear | new X reading |
+| 10.3390/lubricants11100418 | Unclear | new X reading |
+| 10.3390/ma10091103 | Unclear | new X reading |
+| 10.3390/ma10121425 | Out of scope | new X reading |
+| 10.3390/ma11101987 | Out of scope | new X reading |
+| 10.3390/ma11112278 | Unclear | new X reading |
+| 10.3390/ma11122522 | Unclear | new X reading |
+| 10.3390/ma12060885 | Unclear | new X reading |
+| 10.3390/ma12101699 | Out of scope | new X reading |
+| 10.3390/ma12142289 | Unclear | new X reading |
+| 10.3390/ma12162508 | Unclear | new X reading |
+| 10.3390/ma12193068 | Unclear | new X reading |
+| 10.3390/ma13020336 | Unclear | new X reading |
+| 10.3390/ma13020367 | Unclear | new X reading |
+| 10.3390/ma13030794 | Unclear | new X reading |
+| 10.3390/ma13092201 | Unclear | new X reading |
+| 10.3390/ma13102229 | Unclear | new X reading |
+| 10.3390/ma13102315 | Out of scope | new X reading |
+| 10.3390/ma13112616 | Out of scope | new X reading |
+| 10.3390/ma13122803 | Unclear | new X reading |
+| 10.3390/ma13143223 | Unclear | new X reading |
+| 10.3390/ma13153372 | Thin | new X reading |
+| 10.3390/ma13184147 | Unclear | new X reading |
+| 10.3390/ma13204559 | Out of scope | new X reading |
+| 10.3390/ma13215041 | Unclear | new X reading |
+| 10.3390/ma13235351 | Unclear | new X reading |
+| 10.3390/ma13235567 | Unclear | new X reading |
+| 10.3390/ma14123357 | Out of scope | new X reading |
+| 10.3390/ma14123401 | Unclear | new X reading |
+| 10.3390/ma14123433 | Unclear | new X reading |
+| 10.3390/ma14133499 | Unclear | new X reading |
+| 10.3390/ma14143886 | Out of scope | new X reading |
+| 10.3390/ma14154134 | Unclear | new X reading |
+| 10.3390/ma14195565 | Unclear | new X reading |
+| 10.3390/ma14216716 | Unclear | new X reading |
+| 10.3390/ma14227104 | Unclear | new X reading |
+| 10.3390/ma14237135 | Unclear | new X reading |
+| 10.3390/ma14237179 | Unclear | new X reading |
+| 10.3390/ma14247745 | Unclear | new X reading |
+| 10.3390/ma14247778 | Unclear | new X reading |
+| 10.3390/ma15010005 | Out of scope | new X reading |
+| 10.3390/ma15030754 | Out of scope | new X reading |
+| 10.3390/ma15031106 | Unclear | new X reading |
+| 10.3390/ma15062200 | Unclear | new X reading |
+| 10.3390/ma15062244 | Unclear | new X reading |
+| 10.3390/ma15062319 | Unclear | new X reading |
+| 10.3390/ma15113889 | Unclear | new X reading |
+| 10.3390/ma15124092 | Unclear | new X reading |
+| 10.3390/ma15134543 | Unclear | new X reading |
+| 10.3390/ma15165545 | Unclear | new X reading |
+| 10.3390/ma15165788 | Out of scope | new X reading |
+| 10.3390/ma15186211 | Out of scope | new X reading |
+| 10.3390/ma15186483 | Out of scope | new X reading |
+| 10.3390/ma15207214 | Out of scope | new X reading |
+| 10.3390/ma15217435 | Unclear | new X reading |
+| 10.3390/ma15217495 | Unclear | new X reading |
+| 10.3390/ma15228267 | Unclear | new X reading |
+| 10.3390/ma15248916 | Out of scope | new X reading |
+| 10.3390/ma15248977 | Unclear | new X reading |
+| 10.3390/ma16010155 | Out of scope | new X reading |
+| 10.3390/ma16020600 | Unclear | new X reading |
+| 10.3390/ma16030972 | Unclear | new X reading |
+| 10.3390/ma16031284 | Unclear | new X reading |
+| 10.3390/ma16041371 | Unclear | new X reading |
+| 10.3390/ma16062335 | Unclear | new X reading |
+| 10.3390/ma16072850 | Unclear | new X reading |
+| 10.3390/ma16083091 | Unclear | new X reading |
+| 10.3390/ma16134618 | Unclear | new X reading |
+| 10.3390/ma16145032 | Unclear | new X reading |
+| 10.3390/ma16206824 | Unclear | new X reading |
+| 10.3390/ma16247612 | Out of scope | new X reading |
+| 10.3390/ma17010225 | Out of scope | new X reading |
+| 10.3390/ma17020375 | Unclear | new X reading |
+| 10.3390/ma17071700 | Unclear | new X reading |
+| 10.3390/ma17081916 | Out of scope | new X reading |
+| 10.3390/ma17102343 | Unclear | new X reading |
+| 10.3390/ma17112504 | Unclear | new X reading |
+| 10.3390/ma17194759 | Unclear | new X reading |
+| 10.3390/ma17194847 | Out of scope | new X reading |
+| 10.3390/ma17225627 | Unclear | new X reading |
+| 10.3390/ma17246242 | Unclear | new X reading |
+| 10.3390/ma18020326 | Unclear | new X reading |
+| 10.3390/ma18020330 | Unclear | new X reading |
+| 10.3390/ma18040735 | Unclear | new X reading |
+| 10.3390/ma18081844 | Unclear | new X reading |
+| 10.3390/ma18122867 | Unclear | new X reading |
+| 10.3390/ma18153487 | Unclear | new X reading |
+| 10.3390/ma18153691 | Unclear | new X reading |
+| 10.3390/ma18163725 | Unclear | new X reading |
+| 10.3390/ma18194550 | Unclear | new X reading |
+| 10.3390/ma18235467 | Unclear | new X reading |
+| 10.3390/ma19030561 | Unclear | new X reading |
+| 10.3390/ma19050844 | Unclear | new X reading |
+| 10.3390/ma19050930 | Unclear | new X reading |
+| 10.3390/ma19102157 | Unclear | new X reading |
+| 10.3390/ma3020800 | Unclear | new X reading |
+| 10.3390/ma6010184 | Unclear | new X reading |
+| 10.3390/ma8010355 | Unclear | new X reading |
+| 10.3390/ma8073854 | Unclear | new X reading |
+| 10.3390/ma8074544 | Out of scope | new X reading |
+| 10.3390/ma9030144 | Unclear | new X reading |
+| 10.3390/magnetochemistry11040025 | Unclear | new X reading |
+| 10.3390/magnetochemistry11090078 | Unclear | new X reading |
+| 10.3390/magnetochemistry2010011 | Out of scope | new X reading |
+| 10.3390/materproc2022008106 | Unclear | new X reading |
+| 10.3390/materproc2022009014 | Unclear | new X reading |
+| 10.3390/materproc2022009019 | Unclear | new X reading |
+| 10.3390/math10224316 | Unclear | new X reading |
+| 10.3390/membranes10040074 | Unclear | new X reading |
+| 10.3390/met10091144 | Out of scope | new X reading |
+| 10.3390/met1010003 | Out of scope | new X reading |
+| 10.3390/met10101399 | Unclear | new X reading |
+| 10.3390/met10121635 | Unclear | new X reading |
+| 10.3390/met11010020 | Unclear | new X reading |
+| 10.3390/met11081262 | Unclear | new X reading |
+| 10.3390/met11091390 | Unclear | new X reading |
+| 10.3390/met11111672 | Unclear | new X reading |
+| 10.3390/met11111827 | Unclear | new X reading |
+| 10.3390/met12030448 | Out of scope | new X reading |
+| 10.3390/met12030451 | Unclear | new X reading |
+| 10.3390/met12030515 | Unclear | new X reading |
+| 10.3390/met12040640 | Unclear | new X reading |
+| 10.3390/met12040681 | Unclear | new X reading |
+| 10.3390/met12050845 | Unclear | new X reading |
+| 10.3390/met12101725 | Unclear | new X reading |
+| 10.3390/met12111922 | Unclear | new X reading |
+| 10.3390/met13020361 | Unclear | new X reading |
+| 10.3390/met13030452 | Out of scope | new X reading |
+| 10.3390/met13061025 | Out of scope | new X reading |
+| 10.3390/met13071295 | Unclear | new X reading |
+| 10.3390/met14101157 | Unclear | new X reading |
+| 10.3390/met14121315 | Unclear | new X reading |
+| 10.3390/met14121424 | Unclear | new X reading |
+| 10.3390/met15070744 | Unclear | new X reading |
+| 10.3390/met16010011 | Unclear | new X reading |
+| 10.3390/met16040389 | Unclear | new X reading |
+| 10.3390/met16070737 | Out of scope | new X reading |
+| 10.3390/met4010020 | Unclear | new X reading |
+| 10.3390/met5010206 | Unclear | new X reading |
+| 10.3390/met5020656 | Unclear | new X reading |
+| 10.3390/met8010077 | Unclear | new X reading |
+| 10.3390/met9020219 | Unclear | new X reading |
+| 10.3390/met9101114 | Unclear | new X reading |
+| 10.3390/mi10050318 | Unclear | new X reading |
+| 10.3390/mi10090609 | Unclear | new X reading |
+| 10.3390/mi12050538 | Out of scope | new X reading |
+| 10.3390/mi12091120 | Unclear | new X reading |
+| 10.3390/mi13040595 | Unclear | new X reading |
+| 10.3390/mi13050788 | Unclear | new X reading |
+| 10.3390/mi13091486 | Out of scope | new X reading |
+| 10.3390/mi13101579 | Out of scope | new X reading |
+| 10.3390/mi13101767 | Unclear | new X reading |
+| 10.3390/mi14050990 | Unclear | new X reading |
+| 10.3390/mi14091731 | Unclear | new X reading |
+| 10.3390/mi15030368 | Unclear | new X reading |
+| 10.3390/mi15121436 | Out of scope | new X reading |
+| 10.3390/mi16040374 | Unclear | new X reading |
+| 10.3390/mi16050540 | Unclear | new X reading |
+| 10.3390/mi16080897 | Out of scope | new X reading |
+| 10.3390/mi17050505 | Unclear | new X reading |
+| 10.3390/microorganisms14051057 | Unclear | new X reading |
+| 10.3390/molecules20069732 | Unclear | new X reading |
+| 10.3390/molecules22071085 | Unclear | new X reading |
+| 10.3390/molecules25051041 | Unclear | new X reading |
+| 10.3390/molecules25163679 | Unclear | new X reading |
+| 10.3390/molecules25173996 | Out of scope | new X reading |
+| 10.3390/molecules25215194 | Out of scope | new X reading |
+| 10.3390/molecules26102865 | Unclear | new X reading |
+| 10.3390/molecules26154481 | Unclear | new X reading |
+| 10.3390/molecules27010301 | Unclear | new X reading |
+| 10.3390/molecules27123664 | Unclear | new X reading |
+| 10.3390/molecules27238324 | Unclear | new X reading |
+| 10.3390/molecules28166151 | Unclear | new X reading |
+| 10.3390/molecules28217239 | Unclear | new X reading |
+| 10.3390/molecules28217310 | Unclear | new X reading |
+| 10.3390/molecules29010001 | Unclear | new X reading |
+| 10.3390/molecules29143249 | Unclear | new X reading |
+| 10.3390/molecules30112331 | Out of scope | new X reading |
+| 10.3390/molecules31010131 | Unclear | new X reading |
+| 10.3390/nano10010091 | Unclear | new X reading |
+| 10.3390/nano10030414 | Unclear | new X reading |
+| 10.3390/nano10030559 | Out of scope | new X reading |
+| 10.3390/nano10040621 | Unclear | new X reading |
+| 10.3390/nano10040663 | Out of scope | new X reading |
+| 10.3390/nano10040723 | Unclear | new X reading |
+| 10.3390/nano10040747 | Unclear | new X reading |
+| 10.3390/nano10040778 | Unclear | new X reading |
+| 10.3390/nano10050884 | Unclear | new X reading |
+| 10.3390/nano10061024 | Unclear | new X reading |
+| 10.3390/nano10061059 | Unclear | new X reading |
+| 10.3390/nano10061122 | Unclear | new X reading |
+| 10.3390/nano10061208 | Unclear | new X reading |
+| 10.3390/nano10071287 | Unclear | new X reading |
+| 10.3390/nano10071297 | Unclear | new X reading |
+| 10.3390/nano10071348 | Unclear | new X reading |
+| 10.3390/nano10071371 | Out of scope | new X reading |
+| 10.3390/nano10081448 | Unclear | new X reading |
+| 10.3390/nano10081507 | Unclear | new X reading |
+| 10.3390/nano10081605 | Out of scope | new X reading |
+| 10.3390/nano10091687 | Unclear | new X reading |
+| 10.3390/nano10091693 | Unclear | new X reading |
+| 10.3390/nano10091828 | Unclear | new X reading |
+| 10.3390/nano10101896 | Unclear | new X reading |
+| 10.3390/nano10101972 | Unclear | new X reading |
+| 10.3390/nano10112147 | Out of scope | new X reading |
+| 10.3390/nano10122336 | Unclear | new X reading |
+| 10.3390/nano10122387 | Out of scope | new X reading |
+| 10.3390/nano10122455 | Unclear | new X reading |
+| 10.3390/nano10122487 | Thin | new X reading |
+| 10.3390/nano11010179 | Out of scope | new X reading |
+| 10.3390/nano11020434 | Out of scope | new X reading |
+| 10.3390/nano11020541 | Unclear | new X reading |
+| 10.3390/nano11030659 | Unclear | new X reading |
+| 10.3390/nano11030681 | Out of scope | new X reading |
+| 10.3390/nano11040916 | Unclear | new X reading |
+| 10.3390/nano11040930 | Out of scope | new X reading |
+| 10.3390/nano11040959 | Unclear | new X reading |
+| 10.3390/nano11051166 | Unclear | new X reading |
+| 10.3390/nano11051246 | Unclear | new X reading |
+| 10.3390/nano11051317 | Unclear | new X reading |
+| 10.3390/nano11061470 | Unclear | new X reading |
+| 10.3390/nano11061522 | Out of scope | new X reading |
+| 10.3390/nano11071674 | Unclear | new X reading |
+| 10.3390/nano11071761 | Unclear | new X reading |
+| 10.3390/nano11082014 | Unclear | new X reading |
+| 10.3390/nano11092321 | Unclear | new X reading |
+| 10.3390/nano11092395 | Unclear | new X reading |
+| 10.3390/nano11112952 | Unclear | new X reading |
+| 10.3390/nano12010014 | Unclear | new X reading |
+| 10.3390/nano12010023 | Unclear | new X reading |
+| 10.3390/nano12010033 | Unclear | new X reading |
+| 10.3390/nano12010060 | Unclear | new X reading |
+| 10.3390/nano12010154 | Unclear | new X reading |
+| 10.3390/nano12020214 | Unclear | new X reading |
+| 10.3390/nano12020284 | Unclear | new X reading |
+| 10.3390/nano12030408 | Unclear | new X reading |
+| 10.3390/nano12030512 | Out of scope | new X reading |
+| 10.3390/nano12040689 | Out of scope | new X reading |
+| 10.3390/nano12040691 | Unclear | new X reading |
+| 10.3390/nano12050801 | Unclear | new X reading |
+| 10.3390/nano12050854 | Unclear | new X reading |
+| 10.3390/nano12061032 | Unclear | new X reading |
+| 10.3390/nano12071194 | Out of scope | new X reading |
+| 10.3390/nano12081252 | Unclear | new X reading |
+| 10.3390/nano12081263 | Out of scope | new X reading |
+| 10.3390/nano12091412 | Unclear | new X reading |
+| 10.3390/nano12091431 | Out of scope | new X reading |
+| 10.3390/nano12091562 | Out of scope | new X reading |
+| 10.3390/nano12101781 | Unclear | new X reading |
+| 10.3390/nano12122076 | Unclear | new X reading |
+| 10.3390/nano12132143 | Unclear | new X reading |
+| 10.3390/nano12132180 | Unclear | new X reading |
+| 10.3390/nano12132246 | Out of scope | new X reading |
+| 10.3390/nano12142331 | Out of scope | new X reading |
+| 10.3390/nano12152683 | Unclear | new X reading |
+| 10.3390/nano12152704 | Out of scope | new X reading |
+| 10.3390/nano12152722 | Out of scope | new X reading |
+| 10.3390/nano12162734 | Unclear | new X reading |
+| 10.3390/nano12162741 | Unclear | new X reading |
+| 10.3390/nano12162775 | Unclear | new X reading |
+| 10.3390/nano12162806 | Unclear | new X reading |
+| 10.3390/nano12172973 | Unclear | new X reading |
+| 10.3390/nano12172981 | Unclear | new X reading |
+| 10.3390/nano12172993 | Unclear | new X reading |
+| 10.3390/nano12173032 | Unclear | new X reading |
+| 10.3390/nano12173067 | Unclear | new X reading |
+| 10.3390/nano12203618 | Unclear | new X reading |
+| 10.3390/nano12234217 | Out of scope | new X reading |
+| 10.3390/nano12234294 | Unclear | new X reading |
+| 10.3390/nano12234300 | Unclear | new X reading |
+| 10.3390/nano12244442 | Unclear | new X reading |
+| 10.3390/nano13030507 | Out of scope | new X reading |
+| 10.3390/nano13030550 | Unclear | new X reading |
+| 10.3390/nano13040672 | Unclear | new X reading |
+| 10.3390/nano13040685 | Unclear | new X reading |
+| 10.3390/nano13050834 | Unclear | new X reading |
+| 10.3390/nano13050871 | Unclear | new X reading |
+| 10.3390/nano13050907 | Thin | new X reading |
+| 10.3390/nano13060962 | Unclear | new X reading |
+| 10.3390/nano13061109 | Out of scope | new X reading |
+| 10.3390/nano13081393 | Unclear | new X reading |
+| 10.3390/nano13091482 | Unclear | new X reading |
+| 10.3390/nano13101616 | Unclear | new X reading |
+| 10.3390/nano13111737 | Unclear | new X reading |
+| 10.3390/nano13111766 | Unclear | new X reading |
+| 10.3390/nano13131948 | Unclear | new X reading |
+| 10.3390/nano13132004 | Out of scope | new X reading |
+| 10.3390/nano13142085 | Unclear | new X reading |
+| 10.3390/nano13142099 | Out of scope | new X reading |
+| 10.3390/nano13162324 | Unclear | new X reading |
+| 10.3390/nano13233032 | Unclear | new X reading |
+| 10.3390/nano13243136 | Unclear | new X reading |
+| 10.3390/nano14040370 | Unclear | new X reading |
+| 10.3390/nano14060521 | Out of scope | new X reading |
+| 10.3390/nano14080708 | Out of scope | new X reading |
+| 10.3390/nano14080723 | Unclear | new X reading |
+| 10.3390/nano14100869 | Out of scope | new X reading |
+| 10.3390/nano14131086 | Unclear | new X reading |
+| 10.3390/nano14141210 | Unclear | new X reading |
+| 10.3390/nano14161337 | Unclear | new X reading |
+| 10.3390/nano14181508 | Out of scope | new X reading |
+| 10.3390/nano14201656 | Out of scope | new X reading |
+| 10.3390/nano14201677 | Out of scope | new X reading |
+| 10.3390/nano14231950 | Unclear | new X reading |
+| 10.3390/nano14241985 | Unclear | new X reading |
+| 10.3390/nano14241990 | Out of scope | new X reading |
+| 10.3390/nano15030203 | Out of scope | new X reading |
+| 10.3390/nano15040262 | Unclear | new X reading |
+| 10.3390/nano15040305 | Unclear | new X reading |
+| 10.3390/nano15070511 | Unclear | new X reading |
+| 10.3390/nano15080574 | Unclear | new X reading |
+| 10.3390/nano15110869 | Unclear | new X reading |
+| 10.3390/nano15141113 | Unclear | new X reading |
+| 10.3390/nano15151180 | Out of scope | new X reading |
+| 10.3390/nano15171318 | Out of scope | new X reading |
+| 10.3390/nano15181455 | Unclear | new X reading |
+| 10.3390/nano15241853 | Unclear | new X reading |
+| 10.3390/nano16010010 | Unclear | new X reading |
+| 10.3390/nano16010012 | Unclear | new X reading |
+| 10.3390/nano16010031 | Unclear | new X reading |
+| 10.3390/nano16040239 | Unclear | new X reading |
+| 10.3390/nano16040258 | Unclear | new X reading |
+| 10.3390/nano16040280 | Unclear | new X reading |
+| 10.3390/nano16070396 | Unclear | new X reading |
+| 10.3390/nano16140842 | Unclear | new X reading |
+| 10.3390/nano16150900 | Unclear | new X reading |
+| 10.3390/nano16161003 | Unclear | new X reading |
+| 10.3390/nano16161009 | Unclear | new X reading |
+| 10.3390/nano5042359 | Unclear | new X reading |
+| 10.3390/nano6060097 | Unclear | new X reading |
+| 10.3390/nano6110191 | Unclear | new X reading |
+| 10.3390/nano7050101 | Unclear | new X reading |
+| 10.3390/nano7060130 | Unclear | new X reading |
+| 10.3390/nano7080224 | Out of scope | new X reading |
+| 10.3390/nano8060403 | Unclear | new X reading |
+| 10.3390/nano8070460 | Unclear | new X reading |
+| 10.3390/nano8080614 | Out of scope | new X reading |
+| 10.3390/nano9010009 | Unclear | new X reading |
+| 10.3390/nano9010074 | Unclear | new X reading |
+| 10.3390/nano9010111 | Unclear | new X reading |
+| 10.3390/nano9010121 | Unclear | new X reading |
+| 10.3390/nano9030394 | Unclear | new X reading |
+| 10.3390/nano9040626 | Out of scope | new X reading |
+| 10.3390/nano9050741 | Unclear | new X reading |
+| 10.3390/nano9050770 | Unclear | new X reading |
+| 10.3390/nano9060863 | Unclear | new X reading |
+| 10.3390/nano9071000 | Unclear | new X reading |
+| 10.3390/nano9091205 | Out of scope | new X reading |
+| 10.3390/nano9091230 | Unclear | new X reading |
+| 10.3390/nano9111536 | Unclear | new X reading |
+| 10.3390/nano9111639 | Out of scope | new X reading |
+| 10.3390/opt5010008 | Unclear | new X reading |
+| 10.3390/opt6020016 | Unclear | new X reading |
+| 10.3390/pharmaceutics13040567 | Unclear | new X reading |
+| 10.3390/pharmaceutics13091404 | Unclear | new X reading |
+| 10.3390/pharmaceutics13111771 | Unclear | new X reading |
+| 10.3390/pharmaceutics14010197 | Thin | new X reading |
+| 10.3390/pharmaceutics14061134 | Out of scope | new X reading |
+| 10.3390/pharmaceutics15030788 | Unclear | new X reading |
+| 10.3390/pharmaceutics17091188 | Unclear | new X reading |
+| 10.3390/pharmaceutics17101240 | Unclear | new X reading |
+| 10.3390/photonics10020124 | Unclear | new X reading |
+| 10.3390/photonics10020166 | Unclear | new X reading |
+| 10.3390/photonics10030235 | Unclear | new X reading |
+| 10.3390/photonics10030327 | Unclear | new X reading |
+| 10.3390/photonics10050534 | Out of scope | new X reading |
+| 10.3390/photonics10070764 | Unclear | new X reading |
+| 10.3390/photonics10080878 | Unclear | new X reading |
+| 10.3390/photonics11030235 | Unclear | new X reading |
+| 10.3390/photonics11060512 | Unclear | new X reading |
+| 10.3390/photonics11070651 | Unclear | new X reading |
+| 10.3390/photonics11080684 | Unclear | new X reading |
+| 10.3390/photonics11080692 | Unclear | new X reading |
+| 10.3390/photonics11100936 | Unclear | new X reading |
+| 10.3390/photonics12010062 | Out of scope | new X reading |
+| 10.3390/photonics12030212 | Unclear | new X reading |
+| 10.3390/photonics12030276 | Out of scope | new X reading |
+| 10.3390/photonics12050427 | Unclear | new X reading |
+| 10.3390/photonics12090854 | Unclear | new X reading |
+| 10.3390/photonics13010059 | Unclear | new X reading |
+| 10.3390/photonics13030299 | Unclear | new X reading |
+| 10.3390/photonics13040320 | Unclear | new X reading |
+| 10.3390/photonics13050480 | Unclear | new X reading |
+| 10.3390/photonics13060565 | Unclear | new X reading |
+| 10.3390/photonics13080706 | Unclear | new X reading |
+| 10.3390/photonics2010214 | Unclear | new X reading |
+| 10.3390/photonics2020355 | Out of scope | new X reading |
+| 10.3390/photonics2020414 | Out of scope | new X reading |
+| 10.3390/photonics2030855 | Unclear | new X reading |
+| 10.3390/photonics6020058 | Unclear | new X reading |
+| 10.3390/photonics8080300 | Unclear | new X reading |
+| 10.3390/photonics9020101 | Unclear | new X reading |
+| 10.3390/photonics9040220 | Unclear | new X reading |
+| 10.3390/plasma5040034 | Unclear | new X reading |
+| 10.3390/plasma9010001 | Unclear | new X reading |
+| 10.3390/polym11121926 | Unclear | new X reading |
+| 10.3390/polym12112577 | Unclear | new X reading |
+| 10.3390/polym13132152 | Unclear | new X reading |
+| 10.3390/polym13152574 | Unclear | new X reading |
+| 10.3390/polym13213676 | Unclear | new X reading |
+| 10.3390/polym14030381 | Unclear | new X reading |
+| 10.3390/polym15153308 | Unclear | new X reading |
+| 10.3390/polym15234531 | Unclear | new X reading |
+| 10.3390/polym16081085 | Unclear | new X reading |
+| 10.3390/polym17060816 | Unclear | new X reading |
+| 10.3390/polym17111579 | Unclear | new X reading |
+| 10.3390/polym3031243 | Thin | new X reading |
+| 10.3390/polym8120408 | Unclear | new X reading |
+| 10.3390/polym9080352 | Unclear | new X reading |
+| 10.3390/pr12112524 | Unclear | new X reading |
+| 10.3390/pr14050852 | Unclear | new X reading |
+| 10.3390/proceedings2024097082 | Unclear | new X reading |
+| 10.3390/quantum6040040 | Unclear | new X reading |
+| 10.3390/quantum7010013 | Unclear | new X reading |
+| 10.3390/s110606396 | Unclear | new X reading |
+| 10.3390/s110707127 | Unclear | new X reading |
+| 10.3390/s110807879 | Unclear | new X reading |
+| 10.3390/s111009667 | Unclear | new X reading |
+| 10.3390/s120607669 | Out of scope | new X reading |
+| 10.3390/s121216660 | Unclear | new X reading |
+| 10.3390/s121217330 | Unclear | new X reading |
+| 10.3390/s131013917 | Unclear | new X reading |
+| 10.3390/s140202549 | Unclear | new X reading |
+| 10.3390/s150612872 | Unclear | new X reading |
+| 10.3390/s150817977 | Unclear | new X reading |
+| 10.3390/s151229810 | Unclear | new X reading |
+| 10.3390/s16020197 | Unclear | new X reading |
+| 10.3390/s17010080 | Unclear | new X reading |
+| 10.3390/s17050961 | Unclear | new X reading |
+| 10.3390/s17071686 | Out of scope | new X reading |
+| 10.3390/s17122867 | Thin | new X reading |
+| 10.3390/s20216048 | Unclear | new X reading |
+| 10.3390/s21134357 | Out of scope | new X reading |
+| 10.3390/s22030829 | Out of scope | new X reading |
+| 10.3390/s22041366 | Unclear | new X reading |
+| 10.3390/s23052530 | Unclear | new X reading |
+| 10.3390/s23239490 | Unclear | new X reading |
+| 10.3390/s24175508 | Unclear | new X reading |
+| 10.3390/s24206550 | Unclear | new X reading |
+| 10.3390/s24227178 | Out of scope | new X reading |
+| 10.3390/s24227194 | Unclear | new X reading |
+| 10.3390/s25072079 | Unclear | new X reading |
+| 10.3390/s26041160 | Unclear | new X reading |
+| 10.3390/s90705590 | Unclear | new X reading |
+| 10.3390/s90907540 | Unclear | new X reading |
+| 10.3390/scipharm84040685 | Unclear | new X reading |
+| 10.3390/separations11070216 | Unclear | new X reading |
+| 10.3390/solar2030020 | Unclear | new X reading |
+| 10.3390/solar4010007 | Out of scope | new X reading |
+| 10.3390/solids7030030 | Unclear | new X reading |
+| 10.3390/surfaces3020017 | Unclear | new X reading |
+| 10.3390/surfaces3030028 | Unclear | new X reading |
+| 10.3390/sym12122043 | Unclear | new X reading |
+| 10.3390/sym14071443 | Unclear | new X reading |
+| 10.3390/sym16040435 | Unclear | new X reading |
+| 10.3390/sym17060949 | Unclear | new X reading |
+| 10.3390/technologies12120246 | Unclear | new X reading |
+| 10.3390/technologies4010001 | Unclear | new X reading |
+| 10.3390/toxins9040137 | Unclear | new X reading |
+| 10.3390/universe6010002 | Unclear | new X reading |
+| 10.3390/universe6040051 | Unclear | new X reading |
+| 10.3390/v14051031 | Unclear | new X reading |
+| 10.3390/vetsci12101004 | Unclear | new X reading |
+| 10.3390/w13131790 | Unclear | new X reading |
+| 10.33945/sami/ajca.2020.3.4 | Out of scope | new X reading |
+| 10.34172/bi.2021.23 | Unclear | new X reading |
+| 10.35940/ijeat.a1184.1291s419 | Unclear | new X reading |
+| 10.35940/ijitee.a4110.119119 | Unclear | new X reading |
+| 10.35940/ijrte.d5377.118419 | Unclear | new X reading |
+| 10.36227/techrxiv.171779492.25769414/v1 | Unclear | new X reading |
+| 10.36227/techrxiv.174906230.03711187/v1 | Out of scope | new X reading |
+| 10.36227/techrxiv.17815241.v1 | Unclear | new X reading |
+| 10.36227/techrxiv.21212984.v1 | Unclear | new X reading |
+| 10.36227/techrxiv.21763313.v1 | Unclear | new X reading |
+| 10.36227/techrxiv.21909285.v1 | Unclear | new X reading |
+| 10.37188/cjl.20210367 | Unclear | new X reading |
+| 10.37188/cjl.20220086 | Unclear | new X reading |
+| 10.37188/cjl.20230009 | Unclear | new X reading |
+| 10.37188/cjl.20230140 | Unclear | new X reading |
+| 10.37188/cjl.20230228 | Unclear | new X reading |
+| 10.37188/cjl.20230264 | Unclear | new X reading |
+| 10.37188/cjl.20230332 | Unclear | new X reading |
+| 10.37188/cjl.20240127 | Unclear | new X reading |
+| 10.37188/cjl.20240317 | Unclear | new X reading |
+| 10.37392/rapproc.2021.04 | Unclear | new X reading |
+| 10.3762/bjnano.15.34 | Unclear | new X reading |
+| 10.3762/bjnano.9.162 | Unclear | new X reading |
+| 10.3762/bjnano.9.203 | Unclear | new X reading |
+| 10.3762/bjnano.9.213 | Unclear | new X reading |
+| 10.3762/bjnano.9.99 | Unclear | new X reading |
+| 10.3788/col202321.011402 | Unclear | new X reading |
+| 10.3788/col202523.010603 | Unclear | new X reading |
+| 10.37904/nanocon.2019.8446 | Unclear | new X reading |
+| 10.37904/nanocon.2025.5180 | Unclear | new X reading |
+| 10.3897/j.moem.6.2.58576 | Unclear | new X reading |
+| 10.3934/matersci.2023023 | Out of scope | new X reading |
+| 10.3934/matersci.2025008 | Unclear | new X reading |
+| 10.3938/jkps.60.481 | Unclear | new X reading |
+| 10.3938/jkps.62.1274 | Out of scope | new X reading |
+| 10.3938/jkps.63.1768 | Unclear | new X reading |
+| 10.3938/jkps.63.58 | Unclear | new X reading |
+| 10.3938/jkps.64.1626 | Unclear | new X reading |
+| 10.3938/jkps.64.872 | Unclear | new X reading |
+| 10.3938/jkps.65.74 | Unclear | new X reading |
+| 10.3938/jkps.66.785 | Unclear | new X reading |
+| 10.3938/jkps.66.82 | Thin | new X reading |
+| 10.3938/jkps.68.1014 | Unclear | new X reading |
+| 10.3938/jkps.69.1301 | Unclear | new X reading |
+| 10.3938/jkps.70.956 | Unclear | new X reading |
+| 10.3938/jkps.71.283 | Unclear | new X reading |
+| 10.3938/jkps.72.1188 | Unclear | new X reading |
+| 10.3938/jkps.72.138 | Unclear | new X reading |
+| 10.3938/jkps.72.45 | Unclear | new X reading |
+| 10.3938/jkps.73.1612 | Unclear | new X reading |
+| 10.3938/jkps.76.1121 | Thin | new X reading |
+| 10.3938/jkps.76.1133 | Unclear | new X reading |
+| 10.3938/jkps.76.318 | Unclear | new X reading |
+| 10.3938/jkps.76.55 | Unclear | new X reading |
+| 10.3938/jkps.77.489 | Unclear | new X reading |
+| 10.4038/sljp.v22i1.8095 | Unclear | new X reading |
+| 10.4172/2469-410x-c8-044 | Unclear | new X reading |
+| 10.46427/gold2024.22997 | Unclear | new X reading |
+| 10.47176/ijpr.22.3.61501 | Unclear | new X reading |
+| 10.47974/cjsim-2022-0050 | Unclear | new X reading |
+| 10.5185/amlett.2018.1804 | Out of scope | new X reading |
+| 10.5185/amp.2017/782 | Out of scope | new X reading |
+| 10.5185/amp.2018/017 | Unclear | new X reading |
+| 10.5185/amp.2018/834 | Unclear | new X reading |
+| 10.5402/2011/194575 | Out of scope | new X reading |
+| 10.5402/2011/305687 | Out of scope | new X reading |
+| 10.5402/2012/438436 | Unclear | new X reading |
+| 10.5402/2012/894385 | Unclear | new X reading |
+| 10.5488/cmp.21.13703 | Unclear | new X reading |
+| 10.5488/cmp.23.33701 | Unclear | new X reading |
+| 10.5488/cmp.26.23704 | Unclear | new X reading |
+| 10.5530/ijper.20261817 | Unclear | new X reading |
+| 10.5740/jaoacint.17-0163 | Unclear | new X reading |
+| 10.59717/j.xinn-mater.2024.100124 | Unclear | new X reading |
+| 10.59717/j.xinn-mater.2026.100199 | Unclear | new X reading |
+| 10.70456/eysp8852 | Unclear | new X reading |
+| 10.7566/jpscp.30.011002 | Unclear | new X reading |
+| 10.7566/jpscp.38.011178 | Unclear | new X reading |
+| 10.7566/jpsj.93.024702 | Unclear | new X reading |
+| 10.7566/jpsjnc.22.10 | Unclear | new X reading |
+| 10.7860/jcdr/2022/52921.16498 | Unclear | new X reading |
