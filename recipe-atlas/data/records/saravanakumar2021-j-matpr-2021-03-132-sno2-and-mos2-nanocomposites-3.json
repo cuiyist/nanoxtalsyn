@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "K. Saravanakumar; J. Prasath; R. Rajesh (2021): SnO2 and MoS2 nanocomposites",
+  "material": {
+    "formula": "SnO2/MoS2",
+    "family": "SnO2/MoS2 nanocrystals",
+    "elements": [
+      "Sn",
+      "O",
+      "Mo",
+      "S"
+    ],
+    "components": [
+      "SnO2",
+      "MoS2"
+    ],
+    "architecture": "composite"
+  },
+  "method": "Hydrothermal and ultrasonication",
+  "sources": [
+    {
+      "id": "saravanakumar2021-j-matpr-2021-03-132",
+      "doi": "10.1016/j.matpr.2021.03.132",
+      "title": "Synthesis of SnO2 and MoS2 nano composites for supercapacitor applications",
+      "authors": "K. Saravanakumar; J. Prasath; R. Rajesh",
+      "year": 2021,
+      "url": "https://doi.org/10.1016/j.matpr.2021.03.132",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information not read",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "saravanakumar2021-j-matpr-2021-03-132",
+    "recipe_family": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "SnO2/MoS2",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+          "locator": "Main PDF p.1"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    },
+    "size": {
+      "value": null,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "not_reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "not reported",
+      "evidence": [],
+      "derivation": null
+    },
+    "morphology": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--sno2-nanoparticles",
+      "name": "SnO2 nanoparticles",
+      "formula": null,
+      "role": "starting_particles",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+          "locator": "Main PDF p.4"
+        }
+      ]
+    },
+    {
+      "id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--mos2-nanosheets",
+      "name": "MoS2 nanosheets",
+      "formula": null,
+      "role": "reagent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+          "locator": "Main PDF p.4"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s01-mix",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--sno2-nanoparticles",
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--mos2-nanosheets"
+      ]
+    },
+    {
+      "id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s02-ultrasonicate",
+      "name": "mixture after step 2",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s01-mix"
+      ]
+    },
+    {
+      "id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s03-centrifuge",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s02-ultrasonicate"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-mix",
+      "action": "mix",
+      "label": "Mix SnO2 and MoS2 dispersions",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--sno2-nanoparticles",
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--mos2-nanosheets"
+      ],
+      "outputs": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s01-mix"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Mix SnO2 and MoS2 dispersions",
+      "evidence": [
+        {
+          "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+          "locator": "Main PDF p.4"
+        }
+      ]
+    },
+    {
+      "id": "s02-ultrasonicate",
+      "action": "ultrasonicate",
+      "label": "Ultrasonicate for 30 min",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-mix"
+      ],
+      "inputs": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s01-mix"
+      ],
+      "outputs": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s02-ultrasonicate"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 30,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "30 min",
+          "evidence": [
+            {
+              "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+              "locator": "Main PDF p.4"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Ultrasonicate for 30 min",
+      "evidence": [
+        {
+          "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+          "locator": "Main PDF p.4"
+        }
+      ]
+    },
+    {
+      "id": "s03-centrifuge",
+      "action": "centrifuge",
+      "label": "Centrifuge at 8000 rpm for 10 min",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s02-ultrasonicate"
+      ],
+      "inputs": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s02-ultrasonicate"
+      ],
+      "outputs": [
+        "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s03-centrifuge"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 10,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "10 min",
+          "evidence": [
+            {
+              "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+              "locator": "Main PDF p.4"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Centrifuge at 8000 rpm for 10 min",
+      "evidence": [
+        {
+          "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+          "locator": "Main PDF p.4"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--product",
+      "source_sample_label": "SnO2 and MoS2 nanocomposites",
+      "batch_id": null,
+      "material_state_id": "saravanakumar2021-j-matpr-2021-03-132-sno2-and-mos2-nanocomposites-3--after-s03-centrifuge",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "SnO2/MoS2",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+            "locator": "Main PDF p.1"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "morphology": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "surface": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "saravanakumar2021-j-matpr-2021-03-132",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "notes": [
+        "Reaction temperature: 100 degC (Main PDF p.3)."
+      ]
+    }
+  ],
+  "measurements": [],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Phase not reported in the extracted text.",
+      "Shape not reported in the extracted text.",
+      "Ligand not reported in the extracted text.",
+      "Size not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reactor not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text.",
+      "Reaction time not reported in the extracted text.",
+      "Amount of SnO2 nanoparticles not reported in the extracted text.",
+      "Amount of MoS2 nanosheets not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}
