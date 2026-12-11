@@ -20,9 +20,9 @@ def boundary(rows,repo,source):
     files=[{'path':k,**v} for k,v in sorted(rows.items())]
     digest=sha256(json.dumps(files,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     return ({'schema_version':'mattersyn-public-release-manifest/1','repo':repo,'source_commit':source,
-             'file_count':len(files),'files':files,'snapshot_sha256':digest,'status':'passed'},
+             'file_count':len(files),'files':files,'snapshot_sha256':digest},
             {'schema_version':'mattersyn-public-boundary-report/1','repo':repo,'status':'passed',
-             'checked_files':len(files),'passed_files':len(files),'failure_count':0})
+             'checked_files':len(files),'passed_files':len(files),'failure_count':0,'failures':[]})
 
 
 class CutoverPrerequisitesTest(unittest.TestCase):
@@ -56,10 +56,23 @@ class CutoverPrerequisitesTest(unittest.TestCase):
                      'mirror_verification':anonymous,'mirror_jobs':jobs,'mirror_run':10,'mirror_attempt':1}
 
     def test_success_is_not_a_new_publication_receipt(self):
+        self.assertNotIn('status',self.proofs['main_boundary'][0])
         proof=validate_cutover_prerequisites(self.stage,**self.proofs)
         self.assertEqual(proof['mirror_timing']['deployment_seconds'],100)
         self.assertTrue(proof['required_normal_primary_publisher_checks_still_apply'])
         self.assertEqual(proof['publication_credit'],0)
+
+    def test_exact_native_manifest_does_not_replace_the_report_verdict(self):
+        for change in ('missing_verdict','failed_verdict','hidden_failures','contradictory_manifest'):
+            with self.subTest(change=change):
+                changed=deepcopy(self.proofs)
+                manifest,report=changed['main_boundary']
+                if change=='missing_verdict': del report['status']
+                elif change=='failed_verdict': report['status']='failed'
+                elif change=='hidden_failures': report['failures']=[{'reason_code':'staged_sha256_mismatch'}]
+                else: manifest['status']='failed'
+                with self.assertRaisesRegex(ValueError,'independent complete boundary'):
+                    validate_cutover_prerequisites(self.stage,**changed)
 
     def test_wrong_boundary_missing_page_and_draft_download_do_not_pass(self):
         for key,error in [('main_boundary','Boundary file hashes'),('browser','Incomplete'),('downloads','exact public downloads')]:

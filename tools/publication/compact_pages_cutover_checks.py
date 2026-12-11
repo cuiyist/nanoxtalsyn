@@ -25,10 +25,13 @@ def require(condition,message):
 
 
 def exact_boundary(manifest, report, rows, repo, source):
+    # The native v1 manifest inventories approved bytes. The independent v1
+    # boundary report, not the inventory manifest, carries the gate's verdict.
     require(manifest.get('schema_version')=='mattersyn-public-release-manifest/1' and
             report.get('schema_version')=='mattersyn-public-boundary-report/1' and
-            manifest['status']==report['status']=='passed' and manifest['repo']==report['repo']==repo and
-            manifest['source_commit']==source and report['failure_count']==0 and
+            ('status' not in manifest or manifest['status']=='passed') and report.get('status')=='passed' and
+            manifest['repo']==report['repo']==repo and manifest['source_commit']==source and
+            report['failure_count']==0 and report.get('failures')==[] and
             report['checked_files']==report['passed_files']==manifest['file_count']==len(rows),
             'An independent complete boundary must pass for each exact candidate')
     files=manifest['files']
