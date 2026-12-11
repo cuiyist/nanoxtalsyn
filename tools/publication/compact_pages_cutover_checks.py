@@ -17,6 +17,8 @@ DOWNLOAD_NAMES = {'synthesis-records.zip','reader-presentation.zip','recipe-stru
 PAGE_TYPES = {'home','material','record','paper','paper-review','library','inventory','dataset','evidence'}
 SHA256 = re.compile('[a-f0-9]{64}')
 COMMIT = re.compile('[a-f0-9]{40}')
+VERIFIED_FILE_FIELDS = ('path','sha256','bytes','content_class','source_refs')
+EXPORT_FILE_FIELDS = {'source_sha256','projection_reason'}
 
 
 def require(condition,message):
@@ -25,17 +27,25 @@ def require(condition,message):
 
 
 def exact_boundary(manifest, report, rows, repo, source):
-    # The native v1 manifest inventories approved bytes. The independent v1
-    # boundary report, not the inventory manifest, carries the gate's verdict.
+    # A native stage v1 inventory does not carry the independent report's
+    # verdict. An export v1 manifest adds a verdict and projection metadata,
+    # but its snapshot is the separately verified stage-row projection.
+    exported='status' in manifest
     require(manifest.get('schema_version')=='mattersyn-public-release-manifest/1' and
             report.get('schema_version')=='mattersyn-public-boundary-report/1' and
-            ('status' not in manifest or manifest['status']=='passed') and report.get('status')=='passed' and
+            (not exported or manifest['status']=='passed') and report.get('status')=='passed' and
             manifest['repo']==report['repo']==repo and manifest['source_commit']==source and
             report['failure_count']==0 and report.get('failures')==[] and
             report['checked_files']==report['passed_files']==manifest['file_count']==len(rows),
             'An independent complete boundary must pass for each exact candidate')
     files=manifest['files']
-    pinned=sha256(json.dumps(files,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    fields=set(VERIFIED_FILE_FIELDS) | (EXPORT_FILE_FIELDS if exported else set())
+    require(isinstance(files,list) and all(isinstance(row,dict) and row.keys()==fields and
+            (not exported or row['source_sha256']==row['sha256'] and
+             isinstance(row['projection_reason'],str) and bool(row['projection_reason'])) for row in files),
+            'Boundary rows must use the native receipt format and preserve the approved export bytes')
+    verified=[{key:row[key] for key in VERIFIED_FILE_FIELDS} for row in files]
+    pinned=sha256(json.dumps(verified,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     require(manifest['snapshot_sha256']==pinned and len(files)==len(rows) and
             {r['path']:{k:r[k] for k in ('bytes','sha256')} for r in files}==rows,
             'Boundary file hashes differ from the assembled payload')

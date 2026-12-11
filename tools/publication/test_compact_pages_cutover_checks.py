@@ -16,13 +16,15 @@ def pin(raw):
     return {'bytes':len(raw),'sha256':sha256(raw).hexdigest()}
 
 
-def boundary(rows,repo,source):
-    files=[{'path':k,**v} for k,v in sorted(rows.items())]
+def boundary(rows,repo,source,*,export=False):
+    files=[{'path':k,**v,'content_class':'public_release_asset','source_refs':[]} for k,v in sorted(rows.items())]
     digest=sha256(json.dumps(files,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-    return ({'schema_version':'mattersyn-public-release-manifest/1','repo':repo,'source_commit':source,
-             'file_count':len(files),'files':files,'snapshot_sha256':digest},
-            {'schema_version':'mattersyn-public-boundary-report/1','repo':repo,'status':'passed',
-             'checked_files':len(files),'passed_files':len(files),'failure_count':0,'failures':[]})
+    manifest={'schema_version':'mattersyn-public-release-manifest/1','repo':repo,'source_commit':source,
+              'file_count':len(files),'files':files,'snapshot_sha256':digest}
+    if export:
+        manifest.update(status='passed',files=[{**r,'source_sha256':r['sha256'],'projection_reason':'unchanged'} for r in files])
+    return (manifest,{'schema_version':'mattersyn-public-boundary-report/1','repo':repo,'status':'passed',
+                      'checked_files':len(files),'passed_files':len(files),'failure_count':0,'failures':[]})
 
 
 class CutoverPrerequisitesTest(unittest.TestCase):
@@ -73,6 +75,20 @@ class CutoverPrerequisitesTest(unittest.TestCase):
                 else: manifest['status']='failed'
                 with self.assertRaisesRegex(ValueError,'independent complete boundary'):
                     validate_cutover_prerequisites(self.stage,**changed)
+
+    def test_native_export_snapshot_covers_revalidated_fields_and_exact_bytes(self):
+        stage=deepcopy(self.proofs)
+        expected=self.stage['main_inventory']; source=self.stage['source_commit']
+        stage['main_boundary']=boundary(expected,'mattersyn-site',source,export=True)
+        self.assertTrue(validate_cutover_prerequisites(self.stage,**stage)['preview_and_dependencies_passed'])
+        for corruption in ('changed_source_hash','changed_revalidated_metadata','changed_payload_bytes'):
+            with self.subTest(corruption=corruption):
+                broken=deepcopy(stage); manifest,_=broken['main_boundary']; row=manifest['files'][0]
+                if corruption=='changed_source_hash': row['source_sha256']='c'*64
+                elif corruption=='changed_revalidated_metadata': row['content_class']='not_the_reviewed_class'
+                else: row['bytes']+=1
+                with self.assertRaisesRegex(ValueError,'Boundary rows|Boundary file hashes'):
+                    validate_cutover_prerequisites(self.stage,**broken)
 
     def test_wrong_boundary_missing_page_and_draft_download_do_not_pass(self):
         for key,error in [('main_boundary','Boundary file hashes'),('browser','Incomplete'),('downloads','exact public downloads')]:
