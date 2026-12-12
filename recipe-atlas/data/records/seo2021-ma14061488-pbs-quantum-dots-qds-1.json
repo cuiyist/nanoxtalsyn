@@ -1,0 +1,622 @@
+{
+  "collection": "reviewed_literature",
+  "condition_options": [],
+  "context_links": [],
+  "intended_target": {
+    "composition": {
+      "evidence": [
+        {
+          "locator": "Main PDF p.1",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "note": "",
+      "status": "reported",
+      "value": "PbS"
+    },
+    "morphology": {
+      "evidence": [],
+      "note": "",
+      "status": "not_reported",
+      "value": null
+    },
+    "phase": {
+      "evidence": [],
+      "note": "",
+      "status": "not_reported",
+      "value": null
+    },
+    "size": {
+      "approximate": false,
+      "basis": "",
+      "derivation": null,
+      "evidence": [],
+      "maximum": null,
+      "minimum": null,
+      "qualifier": "",
+      "raw_text": "not reported",
+      "status": "not_reported",
+      "unit": "nm",
+      "value": null
+    }
+  },
+  "lineage": {
+    "batch_id": null,
+    "duplicate_of": null,
+    "parent_record_id": null,
+    "recipe_family": "seo2021-ma14061488-pbs-quantum-dots-qds-1",
+    "source_group": "seo2021-ma14061488"
+  },
+  "material": {
+    "architecture": "single_material",
+    "components": [
+      "PbS"
+    ],
+    "elements": [
+      "Pb",
+      "S"
+    ],
+    "family": "PbS nanocrystals",
+    "formula": "PbS"
+  },
+  "material_states": [
+    {
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s01-heat",
+      "kind": "reaction_batch",
+      "name": "mixture after step 1",
+      "parent_ids": []
+    },
+    {
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s02-cool",
+      "kind": "reaction_batch",
+      "name": "mixture after step 2",
+      "parent_ids": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s01-heat"
+      ]
+    },
+    {
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s03-degas",
+      "kind": "reaction_batch",
+      "name": "mixture after step 3",
+      "parent_ids": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s02-cool"
+      ]
+    },
+    {
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s04-reinject",
+      "kind": "reaction_batch",
+      "name": "mixture after step 4",
+      "parent_ids": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s03-degas"
+      ]
+    },
+    {
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s05-inject",
+      "kind": "reaction_batch",
+      "name": "mixture after step 5",
+      "parent_ids": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s04-reinject",
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--sulfur"
+      ]
+    },
+    {
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s06-rinse",
+      "kind": "product",
+      "name": "product as isolated",
+      "parent_ids": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s05-inject"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "formula": null,
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--lead-chloride",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "name": "lead chloride",
+      "notes": [],
+      "quantities": {
+        "amount": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "seo2021-ma14061488"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "1 mmol",
+          "status": "reported",
+          "unit": "mmol",
+          "value": 1.0
+        }
+      },
+      "role": "metal_precursor",
+      "stage": "synthesis"
+    },
+    {
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "formula": null,
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--sulfur",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "name": "sulfur",
+      "notes": [],
+      "quantities": {
+        "amount": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "seo2021-ma14061488"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "0.36 mmol",
+          "status": "reported",
+          "unit": "mmol",
+          "value": 0.36
+        }
+      },
+      "role": "chalcogen_precursor",
+      "stage": "synthesis"
+    },
+    {
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "formula": null,
+      "id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--oleylamine",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "name": "oleylamine",
+      "notes": [],
+      "quantities": {},
+      "role": "ligand",
+      "stage": "synthesis"
+    }
+  ],
+  "measurements": [],
+  "method": "Heat-up",
+  "operations": [
+    {
+      "action": "heat",
+      "branch": "",
+      "depends_on": [],
+      "description": "Heat solution to 160°C",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "id": "s01-heat",
+      "inputs": [],
+      "label": "Heat solution to 160°C",
+      "optional": false,
+      "outputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s01-heat"
+      ],
+      "parameters": {
+        "temperature": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "seo2021-ma14061488"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "160 °C",
+          "status": "reported",
+          "unit": "degC",
+          "value": 160
+        }
+      },
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "cool",
+      "branch": "",
+      "depends_on": [
+        "s01-heat"
+      ],
+      "description": "Cool solution to 120°C",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "id": "s02-cool",
+      "inputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s01-heat"
+      ],
+      "label": "Cool solution to 120°C",
+      "optional": false,
+      "outputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s02-cool"
+      ],
+      "parameters": {
+        "duration": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "seo2021-ma14061488"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "15 min",
+          "status": "reported",
+          "unit": "min",
+          "value": 15
+        },
+        "temperature": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "seo2021-ma14061488"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "120 °C",
+          "status": "reported",
+          "unit": "degC",
+          "value": 120
+        }
+      },
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "degas",
+      "branch": "",
+      "depends_on": [
+        "s02-cool"
+      ],
+      "description": "Hold the solution under vacuum",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "id": "s03-degas",
+      "inputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s02-cool"
+      ],
+      "label": "Hold the solution under vacuum",
+      "optional": false,
+      "outputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s03-degas"
+      ],
+      "parameters": {},
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "reinject",
+      "branch": "",
+      "depends_on": [
+        "s03-degas"
+      ],
+      "description": "Reinject",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [
+          {
+            "locator": "Main PDF p.2",
+            "source_id": "seo2021-ma14061488"
+          }
+        ],
+        "note": "",
+        "status": "reported",
+        "value": "N2"
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "id": "s04-reinject",
+      "inputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s03-degas"
+      ],
+      "label": "Reinject",
+      "optional": false,
+      "outputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s04-reinject"
+      ],
+      "parameters": {},
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "inject",
+      "branch": "",
+      "depends_on": [
+        "s04-reinject"
+      ],
+      "description": "Inject sulfur solution into PbCl2-OLA suspension",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "id": "s05-inject",
+      "inputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s04-reinject",
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--sulfur"
+      ],
+      "label": "Inject sulfur solution into PbCl2-OLA suspension",
+      "optional": false,
+      "outputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s05-inject"
+      ],
+      "parameters": {
+        "duration": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "seo2021-ma14061488"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "30 min",
+          "status": "reported",
+          "unit": "min",
+          "value": 30
+        },
+        "temperature": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "seo2021-ma14061488"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "150 °C",
+          "status": "reported",
+          "unit": "degC",
+          "value": 150
+        }
+      },
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "rinse",
+      "branch": "",
+      "depends_on": [
+        "s05-inject"
+      ],
+      "description": "Rinse with ethyl alcohol",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "id": "s06-rinse",
+      "inputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s05-inject"
+      ],
+      "label": "Rinse with ethyl alcohol",
+      "optional": false,
+      "outputs": [
+        "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s06-rinse"
+      ],
+      "parameters": {},
+      "retained_fraction": null,
+      "stage": "synthesis"
+    }
+  ],
+  "products": [
+    {
+      "batch_id": null,
+      "composition": {
+        "evidence": [
+          {
+            "locator": "Main PDF p.1",
+            "source_id": "seo2021-ma14061488"
+          }
+        ],
+        "note": "",
+        "status": "reported",
+        "value": "PbS"
+      },
+      "link_evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "seo2021-ma14061488"
+        }
+      ],
+      "material_state_id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--after-s06-rinse",
+      "morphology": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "notes": [
+        "Reactor: three-neck flask (Main PDF p.2).",
+        "Reaction temperature: 160 degC (Main PDF p.2)."
+      ],
+      "parent_sample_id": null,
+      "phase": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "recipe_link": "explicit",
+      "sample_id": "seo2021-ma14061488-pbs-quantum-dots-qds-1--product",
+      "source_sample_label": "PbS quantum dots (QDs)",
+      "surface": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      }
+    }
+  ],
+  "quality": {
+    "conflicts": [],
+    "experimental_outcome": "reported_product",
+    "missing_fields": [
+      "Phase not reported in the extracted text.",
+      "Shape not reported in the extracted text.",
+      "Ligand not reported in the extracted text.",
+      "Size not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reaction time not reported in the extracted text.",
+      "Amount of oleylamine not reported in the extracted text."
+    ],
+    "requested_tasks": [],
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "review_status": "source_extracted"
+  },
+  "reader_role": "synthesis_route",
+  "record_id": "seo2021-ma14061488-pbs-quantum-dots-qds-1",
+  "record_type": "literature_protocol",
+  "revision": 1,
+  "schema_version": "1.3.0",
+  "sources": [
+    {
+      "authors": "Kyeong-Ho Seo; Jaewon Jang; In Man Kang; Jin-Hyuk Bae",
+      "doi": "10.3390/ma14061488",
+      "id": "seo2021-ma14061488",
+      "main_status": "main text read by the extraction pipeline",
+      "reuse_status": "bibliographic citation and extracted values only",
+      "si_status": "supporting information not read",
+      "title": "Improving of Sensitivity of PbS Quantum Dot Based SWIR Photodetector Using P3HT",
+      "url": "https://doi.org/10.3390/ma14061488",
+      "year": 2021
+    }
+  ],
+  "stocks": [],
+  "structure_assets": [],
+  "title": "Kyeong-Ho Seo; Jaewon Jang; In Man Kang; Jin-Hyuk Bae (2021): PbS quantum dots (QDs)"
+}
