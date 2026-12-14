@@ -428,6 +428,40 @@ test('source-extracted mount keeps real field formatters and source data unchang
  assert.equal(JSON.stringify(r),before);
 }));
 
+test('dense vessel notes remain visible beside a fitted phone drawing, not inside its height budget',()=>dom(()=>{
+ const r=record(),op=operation();r.operations=[op];
+ const host=new Element('div'),before=JSON.stringify(r);
+ const mode={compact:true,fallback:true,minimalLabels:true};
+ const notes=[];
+ const createReportedProtocolScene=()=>{
+  const scene=new Element('div'),labels=new Element('dl');
+  labels.className='reported-scene-labels';
+  for(let n=1;n<=4;n++){const row=new Element('dd');row.textContent='Vessel note '+n;labels.append(row);}
+  labels.remove=()=>{scene.children=scene.children.filter(e=>e!==labels);};
+  scene.dataset.renderer='reported-fields';scene.recordGeometry={width:300,height:250};
+  scene.append(new Element('svg'),labels);
+  scene.querySelector=sel=>sel===':scope > .reported-scene-labels'?labels:null;
+  notes.push(labels);return scene;
+ };
+ mountWithInertProviders({selectProtocolArt:()=>null,createReportedProtocolScene,
+  createRecordFitController:({createArt})=>{
+   const normal=createArt(op,{compact:true,measureOnly:true});
+   assert.ok(normal.children.includes(notes[0]),'normal drawing keeps all labels');
+   const measured=createArt(op,{...mode,measureOnly:true});
+   assert.equal(measured.children.includes(notes[1]),false);
+   assert.equal(measured.belowFrameLabels,notes[1]);
+   return {options:()=>mode,refresh:()=>false};
+  }})(host,r);
+ const visual=flatten(host).find(e=>e.className==='protocol-visual');
+ const [frame,visible]=visual.children;
+ assert.equal(frame.className,'protocol-art-frame');
+ assert.equal(visible,notes[2],'the actual wired label nodes are retained');
+ assert.equal(visible.children.length,4);
+ assert.ok(!flatten(frame).includes(visible));
+ for(let i=1;i<=4;i++)assert.equal(host.textContent.split('Vessel note '+i).length-1,1);
+ assert.equal(JSON.stringify(r),before);
+}));
+
 // The reported-field renderer applies to bound images and generated revision steps.
 // Per-paper providers, unsupported images and original operation paths remain intact.
 test('a bound operation uses its shared scene and one uniform caption',()=>dom(()=>{
