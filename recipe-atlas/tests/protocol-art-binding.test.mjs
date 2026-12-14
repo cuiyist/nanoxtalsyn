@@ -19,7 +19,7 @@ test('rejects ambiguous, unsupported or unattributed artwork',()=>{
 
 // Exercise the actual cached Reader accessor and Data mount with invented inputs.
 import {readFile} from 'node:fs/promises';
-import {createReaderPresentationLoader} from '../static/reader-presentation-loader.mjs';
+import {createReaderPresentationLoader,createReaderRecordPresentationLoader} from '../static/reader-presentation-loader.mjs';
 const readerCode=await readFile(new URL('../static/reader-app.mjs',import.meta.url),'utf8');
 const dataCode=await readFile(new URL('../static/illustrated-record.mjs',import.meta.url),'utf8');
 function cacheAccessor(payload){
@@ -30,7 +30,16 @@ function cacheAccessor(payload){
  // HTTP JSON is decoded from bytes, with an independent production loader cache per fixture.
  const fetch=async()=>{fetches++;return new Response(JSON.stringify({records:{},materials:{},figures_by_source:{},...payload}));};
  const loadReaderPresentations=createReaderPresentationLoader({fetcher:fetch});
- const get=new Function('fetch','siteURL','loadReaderPresentations',cache+'\n'+json+'\n'+accessor+'\nreturn reviewedProtocolArt;')(fetch,p=>'https://fixture.invalid/'+p,loadReaderPresentations);
+ const loadReaderRecordPresentation=createReaderRecordPresentationLoader({
+  legacy:loadReaderPresentations,
+  fetcher:async url=>{
+   const id=new URL(url).pathname.split('/').at(-1).replace(/\.json$/,'');
+   if(!Object.hasOwn(payload.records||{},id))return new Response(null,{status:404});
+   fetches++;
+   return new Response(JSON.stringify(payload.records[id]));
+  },
+ });
+ const get=new Function('fetch','siteURL','loadReaderPresentations','loadReaderRecordPresentation',cache+'\n'+json+'\n'+accessor+'\nreturn reviewedProtocolArt;')(fetch,p=>'https://fixture.invalid/'+p,loadReaderPresentations,loadReaderRecordPresentation);
  return {get,fetches:()=>fetches};
 }
 test('Data uses the exact cached reviewed operation art without mutating inputs',async()=>{
