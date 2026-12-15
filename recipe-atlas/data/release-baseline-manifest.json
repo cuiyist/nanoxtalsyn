@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "dataset_version": "0.41.2",
-  "record_count": 8050,
-  "group_count": 3770,
+  "record_count": 8061,
+  "group_count": 3781,
   "families": [
     "(CdSe)ZnS nanocrystals",
     "(CdxZn1−x)3P2 nanocrystals",
@@ -81,9 +81,11 @@
     "AgInTe2/ZnS Janus nanocrystals",
     "AgInxGa1−xS2 nanocrystals",
     "AgMn:In2S3/ZnS nanocrystals",
+    "AgO/CoO/ZnO nanocrystals",
     "AgPd nanocrystals",
     "AgSbSe2 nanocrystals",
     "AgSePh nanocrystals",
+    "AgTe/CdTe nanocrystals",
     "AgxSe nanocrystals",
     "Ag–Ba0.5Sr0.5TiO3 nanocrystals",
     "Ag–CoO nanocrystal assemblies",
@@ -682,6 +684,7 @@
     "CuGaS2/ZnS nanocrystals",
     "CuIn0.5Ga0.5(S0.5Se0.5)2 nanocrystals",
     "CuIn1.05S1.65 nanocrystals",
+    "CuIn1.1Se2.1 nanocrystals",
     "CuIn1.30S1.24 nanocrystals",
     "CuIn1.5Te2.5 nanocrystals",
     "CuIn2.3Se4 nanocrystals",
@@ -745,6 +748,7 @@
     "Fe2.5Ti0.5O4 nanocrystals",
     "Fe2O3 nanocrystals",
     "Fe30Cu70 nanocrystals",
+    "Fe3C nanocrystals",
     "Fe3O4 nanocrystals",
     "Fe3O4-GQD nanocrystals",
     "Fe3O4/Au nanocrystals",
@@ -1080,6 +1084,7 @@
     "MoSe2 nanocrystals",
     "Molybdenum oxide and sulfide solvothermal products",
     "N-CdSe nanocrystals",
+    "N-GOQDs–Mo2C nanocrystals",
     "N-GQD/CsPbBr3 nanocrystals",
     "N-GQDs/CuS/Cv-CNNs nanocrystals",
     "N/S-containing carbon quantum dots",
@@ -594122,6 +594127,836 @@
       "collection": "reviewed_literature",
       "components": [
         "CsPbBrI2"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "huang2021-jacs-0c12087-octahedral-pbs-nanocrystals-1",
+      "title": "Xin Huang; Jinlong Zhu; Binghui Ge; Frauke Gerdes; Christian Klinke; Zhongwu Wang (2021): octahedral PbS nanocrystals",
+      "formula": "PbS",
+      "family": "PbS nanocrystals",
+      "method": "Synthesis as described in the source",
+      "record_type": "literature_protocol",
+      "source_year": 2021,
+      "source_doi": "10.1021/jacs.0c12087",
+      "revision": 1,
+      "record_sha256": "3e2face080e5c6322b97b689cc6431304ea24b802eb9a3f56034cb6fd18a33f4",
+      "recipe_signature": "cd4f50a2b2799a0ded13159b137cddcc647f59d83b252a47d8f601a23bb169ae",
+      "group_id": "group-71b5c05f8ee8",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/huang2021-jacs-0c12087-octahedral-pbs-nanocrystals-1.json",
+      "page_url": "records/huang2021-jacs-0c12087-octahedral-pbs-nanocrystals-1.html",
+      "missing_field_count": 7,
+      "collection": "reviewed_literature",
+      "components": [
+        "PbS"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "lu2021-d1an01665b-n-goqdsmo2c-1",
+      "title": "Huan Lu; Hanyue Cui; Dingding Duan; Li Li; Yaping Ding (2021): N-GOQDs–Mo2C",
+      "formula": "N-GOQDs–Mo2C",
+      "family": "N-GOQDs–Mo2C nanocrystals",
+      "method": "Hydrothermal",
+      "record_type": "literature_protocol",
+      "source_year": 2021,
+      "source_doi": "10.1039/d1an01665b",
+      "revision": 1,
+      "record_sha256": "c2d9d4a2186fecb33155d0dbd98ae5a7b965118feb4e399bf8936313252b3f76",
+      "recipe_signature": "df9fd0ce187469ae41da5df4d13c6f40e7388232c4523f34e999a1831eafcd91",
+      "group_id": "group-328a2c5766fb",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/lu2021-d1an01665b-n-goqdsmo2c-1.json",
+      "page_url": "records/lu2021-d1an01665b-n-goqdsmo2c-1.html",
+      "missing_field_count": 4,
+      "collection": "reviewed_literature",
+      "components": [
+        "N",
+        "GOQDs",
+        "Mo2C"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "lv2004-j-ssc-2004-01-030-znse-nanorods-1",
+      "title": "Ruitao Lv; Chuanbao Cao; Huazhang Zhai; Dazhi Wang; Siyuan Liu; Hesun Zhu (2004): ZnSe nanorods",
+      "formula": "ZnSe",
+      "family": "ZnSe nanocrystals",
+      "method": "Surfactant-assisted reaction",
+      "record_type": "literature_protocol",
+      "source_year": 2004,
+      "source_doi": "10.1016/j.ssc.2004.01.030",
+      "revision": 1,
+      "record_sha256": "e4eeaa65b73ac9ed993c158c2fb737ce8099ea09be1828822f5cd9be616a0706",
+      "recipe_signature": "8a87e1d83a647fd44c07c99a92f5802db93f488c8075ec86751b284e1a990788",
+      "group_id": "group-f9f14bcd6cf0",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/lv2004-j-ssc-2004-01-030-znse-nanorods-1.json",
+      "page_url": "records/lv2004-j-ssc-2004-01-030-znse-nanorods-1.html",
+      "missing_field_count": 2,
+      "collection": "reviewed_literature",
+      "components": [
+        "ZnSe"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "nguyen2016-405101-ucnp-gel-go-1",
+      "title": "Phuong-Diem Nguyen; Vu Thanh Cong; Changyoon Baek; Junhong Min (2016): UCNP@gel@GO",
+      "formula": "NaYF4:Yb",
+      "family": "NaYF4:Yb nanocrystals",
+      "method": "Co-precipitation",
+      "record_type": "literature_protocol",
+      "source_year": 2016,
+      "source_doi": "10.1088/0957-4484/27/40/405101",
+      "revision": 1,
+      "record_sha256": "ad8d8cc05dfe7dd070e94852118a3130bcae8f7fd87d427e725f7755a2e8dcae",
+      "recipe_signature": "a40c1a1b4ddf0fb7a7536fc58ac91ead438a59c501e6a070b7a055da3278baea",
+      "group_id": "group-5735b8b331a9",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/nguyen2016-405101-ucnp-gel-go-1.json",
+      "page_url": "records/nguyen2016-405101-ucnp-gel-go-1.html",
+      "missing_field_count": 16,
+      "collection": "reviewed_literature",
+      "components": [
+        "NaYF4:Yb"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "panigrahi2025-acsanm-5c00141-b-gqds-1",
+      "title": "Dipti R. Panigrahi; Shashikana Paria; Mridul Jain; Manish S. Sengar; Marshal Dhayal; Bappi Paul; Prasenjit Maity; Kotaro Takeyasu; Vijay Kumar; Santosh K. Singh (2025): B-GQDs",
+      "formula": "C",
+      "family": "C nanocrystals",
+      "method": "Hot injection",
+      "record_type": "literature_protocol",
+      "source_year": 2025,
+      "source_doi": "10.1021/acsanm.5c00141",
+      "revision": 1,
+      "record_sha256": "0574581e889b338b5123ed6bf50581fbdc814fe6968be91e5556bd59d41d6fcd",
+      "recipe_signature": "d0746ff03e0231c9788e05439ecd31b5e5732d4372399dc73b077e395610a27a",
+      "group_id": "group-225fccaf5b06",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/panigrahi2025-acsanm-5c00141-b-gqds-1.json",
+      "page_url": "records/panigrahi2025-acsanm-5c00141-b-gqds-1.html",
+      "missing_field_count": 6,
+      "collection": "reviewed_literature",
+      "components": [
+        "C"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "qi2022-ac80d4-ag-agins2-60-s-in2s3-tnr-1",
+      "title": "Shihan Qi; Zhuangzhuang Yin; Shangkun Deng; Chunsheng Ding; Peng Chen; Ziliang Li; Wei Gan; Jun Guo; Miao Zhang; Zhaoqi Sun (2022): Ag-AgInS2(60 s)/In2S3/TNR",
+      "formula": "AgInS2",
+      "family": "AgInS2 nanocrystals",
+      "method": "Synthesis as described in the source",
+      "record_type": "literature_protocol",
+      "source_year": 2022,
+      "source_doi": "10.1149/1945-7111/ac80d4",
+      "revision": 1,
+      "record_sha256": "fb07d264a74e998c9a141807f3bae2ee23cf24f6eacf2ecb0c18f279f75e75fb",
+      "recipe_signature": "3f7094396423aedd4f5f08a1388db6d507566cfaf8fd25f04d3afbe7b307eb2b",
+      "group_id": "group-b4b48c99c4d5",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/qi2022-ac80d4-ag-agins2-60-s-in2s3-tnr-1.json",
+      "page_url": "records/qi2022-ac80d4-ag-agins2-60-s-in2s3-tnr-1.html",
+      "missing_field_count": 2,
+      "collection": "reviewed_literature",
+      "components": [
+        "AgInS2"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "sangeetha2023-s41598-023-42105-1-agte-cdte-qd-solid-system-1",
+      "title": "Arumugam Sangeetha; Kanagaraj Reivanth; Thankappan Thrupthika; Subramaniam Ramya; Devaraj Nataraj (2023): AgTe/CdTe QD solid system",
+      "formula": "AgTe/CdTe",
+      "family": "AgTe/CdTe nanocrystals",
+      "method": "Heat-up",
+      "record_type": "literature_protocol",
+      "source_year": 2023,
+      "source_doi": "10.1038/s41598-023-42105-1",
+      "revision": 1,
+      "record_sha256": "8db8e8bd50bc735e7ffdc9fd135a0c540484bfcc5f500a7c77ddbcf008fb728f",
+      "recipe_signature": "de786c97e83e1744edb6424fcbc8def40c9b0d36e37ccd3e9ea8280a946a70f4",
+      "group_id": "group-95aa74ef0466",
+      "split": "test",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/sangeetha2023-s41598-023-42105-1-agte-cdte-qd-solid-system-1.json",
+      "page_url": "records/sangeetha2023-s41598-023-42105-1-agte-cdte-qd-solid-system-1.html",
+      "missing_field_count": 4,
+      "collection": "reviewed_literature",
+      "components": [
+        "AgTe",
+        "CdTe"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "wu2015-c5cp04252f-fe3c-nanocrystal-n-doped-graphitic-carbo-1",
+      "title": "Tianxing Wu; Haimin Zhang; Xian Zhang; Yunxia Zhang; Huijun Zhao; Guozhong Wang (2015): Fe3C nanocrystal@N-doped graphitic carbon (Fe3C@NGC)",
+      "formula": "Fe3C",
+      "family": "Fe3C nanocrystals",
+      "method": "Pyrolysis",
+      "record_type": "literature_protocol",
+      "source_year": 2015,
+      "source_doi": "10.1039/c5cp04252f",
+      "revision": 1,
+      "record_sha256": "b9fa6eb63d93c376894a83664498be6f99cc48a010a7743a70273bdba5fcd86a",
+      "recipe_signature": "864b711759efdf22a2ecf58d80cbf80b0ca5d387eba2c2ae9c6d1ae9972cd5c5",
+      "group_id": "group-246f93d4ce7f",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/wu2015-c5cp04252f-fe3c-nanocrystal-n-doped-graphitic-carbo-1.json",
+      "page_url": "records/wu2015-c5cp04252f-fe3c-nanocrystal-n-doped-graphitic-carbo-1.html",
+      "missing_field_count": 2,
+      "collection": "reviewed_literature",
+      "components": [
+        "Fe3C"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "yadav2022-d2ra03554e-acz-decorated-pani-ncs-1",
+      "title": "Ankita Yadav; Harish Kumar; Rahul Sharma; Rajni Kumari; Mony Thakur (2022): ACZ decorated PANI NCs",
+      "formula": "AgO/CoO/ZnO",
+      "family": "AgO/CoO/ZnO nanocrystals",
+      "method": "Sol–gel",
+      "record_type": "literature_protocol",
+      "source_year": 2022,
+      "source_doi": "10.1039/d2ra03554e",
+      "revision": 1,
+      "record_sha256": "653c479d6f0cdae6c83766a6655b1a058c0f02fb44f0944019fc137427a48133",
+      "recipe_signature": "fa37249ef0501149552046b3ce26cf52c46969349c103d4cfe8306b8e1874559",
+      "group_id": "group-f79f2ccd5a82",
+      "split": "test",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/yadav2022-d2ra03554e-acz-decorated-pani-ncs-1.json",
+      "page_url": "records/yadav2022-d2ra03554e-acz-decorated-pani-ncs-1.html",
+      "missing_field_count": 10,
+      "collection": "reviewed_literature",
+      "components": [
+        "AgO",
+        "CoO",
+        "ZnO"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "yang2013-c3cp54270j-cise-qds-4-nm-1",
+      "title": "Jiwoong Yang; Jae-Yup Kim; Jung Ho Yu; Tae-Young Ahn; Hyunjae Lee; Tae-Seok Choi; Young-Woon Kim; Jin Joo; Min Jae Ko; Taeghwan Hyeon (2013): CISe QDs (4 nm)",
+      "formula": "CuIn1.1Se2.1",
+      "family": "CuIn1.1Se2.1 nanocrystals",
+      "method": "Heat-up",
+      "record_type": "literature_protocol",
+      "source_year": 2013,
+      "source_doi": "10.1039/c3cp54270j",
+      "revision": 1,
+      "record_sha256": "7cf20a5be108a151fe6829e21d0186674cbcf3c318a7ca074c51dafae88ff1e5",
+      "recipe_signature": "1b0301ad09253db6c6d8cdabf3f0c6b94ce1a3f579935cb3ac5399c73d458c50",
+      "group_id": "group-8bc1b337bf78",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/yang2013-c3cp54270j-cise-qds-4-nm-1.json",
+      "page_url": "records/yang2013-c3cp54270j-cise-qds-4-nm-1.html",
+      "missing_field_count": 5,
+      "collection": "reviewed_literature",
+      "components": [
+        "CuIn1.1Se2.1"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "zhang2020-c9nr10041e-y2o3-eu3-1",
+      "title": "Chengyun Zhang; Ting Kong; Zhengkun Fu; Zhenglong Zhang; Hairong Zheng (2020): Y2O3:Eu3+",
+      "formula": "Y2O3",
+      "family": "Y2O3 nanocrystals",
+      "method": "Plasmonic catalysis",
+      "record_type": "literature_protocol",
+      "source_year": 2020,
+      "source_doi": "10.1039/c9nr10041e",
+      "revision": 1,
+      "record_sha256": "8705b17883bc331dfbee5dd22188e203cc21220ca1edeb9dfd5868bf8d0c64e7",
+      "recipe_signature": "7e5876244b9a8cdcae67793640a4614b6524af117b5ac3eaaa0c8740b8e614ff",
+      "group_id": "group-f5be582f44e3",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/zhang2020-c9nr10041e-y2o3-eu3-1.json",
+      "page_url": "records/zhang2020-c9nr10041e-y2o3-eu3-1.html",
+      "missing_field_count": 7,
+      "collection": "reviewed_literature",
+      "components": [
+        "Y2O3"
       ],
       "pair_ids": []
     }
