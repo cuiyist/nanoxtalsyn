@@ -1,0 +1,727 @@
+{
+  "collection": "reviewed_literature",
+  "condition_options": [],
+  "context_links": [],
+  "intended_target": {
+    "composition": {
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "note": "",
+      "status": "reported",
+      "value": "CdSe/ZnS"
+    },
+    "morphology": {
+      "evidence": [],
+      "note": "",
+      "status": "not_reported",
+      "value": null
+    },
+    "phase": {
+      "evidence": [],
+      "note": "",
+      "status": "not_reported",
+      "value": null
+    },
+    "size": {
+      "approximate": false,
+      "basis": "",
+      "derivation": null,
+      "evidence": [
+        {
+          "locator": "Main PDF p.3",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "maximum": null,
+      "minimum": null,
+      "qualifier": "",
+      "raw_text": "18.08 nm",
+      "status": "reported",
+      "unit": "nm",
+      "value": 18.08
+    }
+  },
+  "lineage": {
+    "batch_id": null,
+    "duplicate_of": null,
+    "parent_record_id": null,
+    "recipe_family": "wu2015-c5an01145k-biotin-qds-1",
+    "source_group": "wu2015-c5an01145k"
+  },
+  "material": {
+    "architecture": "core_shell",
+    "components": [
+      "CdSe",
+      "ZnS"
+    ],
+    "elements": [
+      "Cd",
+      "Se",
+      "Zn",
+      "S"
+    ],
+    "family": "CdSe/ZnS nanocrystals",
+    "formula": "CdSe/ZnS"
+  },
+  "material_states": [
+    {
+      "id": "wu2015-c5an01145k-biotin-qds-1--after-s01-suspend",
+      "kind": "reaction_batch",
+      "name": "mixture after step 1",
+      "parent_ids": [
+        "wu2015-c5an01145k-biotin-qds-1--cdse-zns-qds",
+        "wu2015-c5an01145k-biotin-qds-1--biotin-peg-dspe"
+      ]
+    },
+    {
+      "id": "wu2015-c5an01145k-biotin-qds-1--after-s02-evaporate",
+      "kind": "reaction_batch",
+      "name": "mixture after step 2",
+      "parent_ids": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s01-suspend"
+      ]
+    },
+    {
+      "id": "wu2015-c5an01145k-biotin-qds-1--after-s03-heat",
+      "kind": "reaction_batch",
+      "name": "mixture after step 3",
+      "parent_ids": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s02-evaporate"
+      ]
+    },
+    {
+      "id": "wu2015-c5an01145k-biotin-qds-1--after-s04-add",
+      "kind": "reaction_batch",
+      "name": "mixture after step 4",
+      "parent_ids": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s03-heat"
+      ]
+    },
+    {
+      "id": "wu2015-c5an01145k-biotin-qds-1--after-s05-centrifuge",
+      "kind": "reaction_batch",
+      "name": "mixture after step 5",
+      "parent_ids": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s04-add"
+      ]
+    },
+    {
+      "id": "wu2015-c5an01145k-biotin-qds-1--after-s06-resuspend",
+      "kind": "product",
+      "name": "product as isolated",
+      "parent_ids": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s05-centrifuge"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "formula": null,
+      "id": "wu2015-c5an01145k-biotin-qds-1--cdse-zns-qds",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "name": "CdSe/ZnS QDs",
+      "notes": [],
+      "quantities": {
+        "mass": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "1 mg",
+          "status": "reported",
+          "unit": "mg",
+          "value": 1
+        }
+      },
+      "role": "starting_particles",
+      "stage": "synthesis"
+    },
+    {
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "formula": null,
+      "id": "wu2015-c5an01145k-biotin-qds-1--biotin-peg-dspe",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "name": "biotin-PEG-DSPE",
+      "notes": [],
+      "quantities": {
+        "mass": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "10 mg",
+          "status": "reported",
+          "unit": "mg",
+          "value": 10
+        }
+      },
+      "role": "ligand",
+      "stage": "synthesis"
+    }
+  ],
+  "measurements": [
+    {
+      "conditions": "",
+      "derives_from": [],
+      "evidence": [
+        {
+          "locator": "Main PDF p.3",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "wu2015-c5an01145k-biotin-qds-1--size",
+      "property": "hydrodynamic_diameter",
+      "sample_id": "wu2015-c5an01145k-biotin-qds-1--product",
+      "technique": "DLS",
+      "value": {
+        "approximate": false,
+        "basis": "",
+        "derivation": null,
+        "evidence": [
+          {
+            "locator": "Main PDF p.3",
+            "source_id": "wu2015-c5an01145k"
+          }
+        ],
+        "maximum": null,
+        "minimum": null,
+        "qualifier": "",
+        "raw_text": "18.08 nm",
+        "status": "reported",
+        "unit": "nm",
+        "value": 18.08
+      }
+    },
+    {
+      "conditions": "",
+      "derives_from": [],
+      "evidence": [
+        {
+          "locator": "Main PDF p.3",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "wu2015-c5an01145k-biotin-qds-1--photoluminescence-peak",
+      "property": "photoluminescence_peak",
+      "sample_id": "wu2015-c5an01145k-biotin-qds-1--product",
+      "technique": "photoluminescence spectroscopy",
+      "value": {
+        "approximate": false,
+        "basis": "",
+        "derivation": null,
+        "evidence": [
+          {
+            "locator": "Main PDF p.3",
+            "source_id": "wu2015-c5an01145k"
+          }
+        ],
+        "maximum": null,
+        "minimum": null,
+        "qualifier": "",
+        "raw_text": "578 nm",
+        "status": "reported",
+        "unit": "nm",
+        "value": 578
+      }
+    }
+  ],
+  "method": "Other",
+  "operations": [
+    {
+      "action": "suspend",
+      "branch": "",
+      "depends_on": [],
+      "description": "QDs and biotin-PEG-DSPE suspended in chloroform",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "s01-suspend",
+      "inputs": [
+        "wu2015-c5an01145k-biotin-qds-1--cdse-zns-qds",
+        "wu2015-c5an01145k-biotin-qds-1--biotin-peg-dspe"
+      ],
+      "label": "QDs and biotin-PEG-DSPE suspended in chloroform",
+      "optional": false,
+      "outputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s01-suspend"
+      ],
+      "parameters": {},
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "evaporate",
+      "branch": "",
+      "depends_on": [
+        "s01-suspend"
+      ],
+      "description": "Chloroform evaporated",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "s02-evaporate",
+      "inputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s01-suspend"
+      ],
+      "label": "Chloroform evaporated",
+      "optional": false,
+      "outputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s02-evaporate"
+      ],
+      "parameters": {
+        "duration": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "1 min",
+          "status": "reported",
+          "unit": "min",
+          "value": 1
+        },
+        "temperature": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "80 °C",
+          "status": "reported",
+          "unit": "degC",
+          "value": 80
+        }
+      },
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "heat",
+      "branch": "",
+      "depends_on": [
+        "s02-evaporate"
+      ],
+      "description": "Residue heated at 80°C for 1 min",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "s03-heat",
+      "inputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s02-evaporate"
+      ],
+      "label": "Residue heated at 80°C for 1 min",
+      "optional": false,
+      "outputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s03-heat"
+      ],
+      "parameters": {
+        "duration": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "1 min",
+          "status": "reported",
+          "unit": "min",
+          "value": 1
+        },
+        "temperature": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "80 °C",
+          "status": "reported",
+          "unit": "degC",
+          "value": 80
+        }
+      },
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "add",
+      "branch": "",
+      "depends_on": [
+        "s03-heat"
+      ],
+      "description": "Borate buffer added",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "s04-add",
+      "inputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s03-heat"
+      ],
+      "label": "Borate buffer added",
+      "optional": false,
+      "outputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s04-add"
+      ],
+      "parameters": {
+        "duration": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "1 min",
+          "status": "reported",
+          "unit": "min",
+          "value": 1
+        },
+        "temperature": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "80 °C",
+          "status": "reported",
+          "unit": "degC",
+          "value": 80
+        }
+      },
+      "retained_fraction": null,
+      "stage": "synthesis"
+    },
+    {
+      "action": "centrifuge",
+      "branch": "",
+      "depends_on": [
+        "s04-add"
+      ],
+      "description": "Empty micelles removed by ultracentrifugation",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "s05-centrifuge",
+      "inputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s04-add"
+      ],
+      "label": "Empty micelles removed by ultracentrifugation",
+      "optional": false,
+      "outputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s05-centrifuge"
+      ],
+      "parameters": {
+        "duration": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "2 h",
+          "status": "reported",
+          "unit": "h",
+          "value": 2
+        },
+        "temperature": {
+          "approximate": false,
+          "basis": "",
+          "derivation": null,
+          "evidence": [
+            {
+              "locator": "Main PDF p.2",
+              "source_id": "wu2015-c5an01145k"
+            }
+          ],
+          "maximum": null,
+          "minimum": null,
+          "qualifier": "",
+          "raw_text": "10 °C",
+          "status": "reported",
+          "unit": "degC",
+          "value": 10
+        }
+      },
+      "retained_fraction": null,
+      "stage": "workup"
+    },
+    {
+      "action": "resuspend",
+      "branch": "",
+      "depends_on": [
+        "s05-centrifuge"
+      ],
+      "description": "QD micelles re-suspended in ultrapure water",
+      "endpoint": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "environment": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "id": "s06-resuspend",
+      "inputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s05-centrifuge"
+      ],
+      "label": "QD micelles re-suspended in ultrapure water",
+      "optional": false,
+      "outputs": [
+        "wu2015-c5an01145k-biotin-qds-1--after-s06-resuspend"
+      ],
+      "parameters": {},
+      "retained_fraction": null,
+      "stage": "synthesis"
+    }
+  ],
+  "products": [
+    {
+      "batch_id": null,
+      "composition": {
+        "evidence": [
+          {
+            "locator": "Main PDF p.2",
+            "source_id": "wu2015-c5an01145k"
+          }
+        ],
+        "note": "",
+        "status": "reported",
+        "value": "CdSe/ZnS"
+      },
+      "link_evidence": [
+        {
+          "locator": "Main PDF p.2",
+          "source_id": "wu2015-c5an01145k"
+        }
+      ],
+      "material_state_id": "wu2015-c5an01145k-biotin-qds-1--after-s06-resuspend",
+      "morphology": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "notes": [],
+      "parent_sample_id": null,
+      "phase": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      },
+      "recipe_link": "explicit",
+      "sample_id": "wu2015-c5an01145k-biotin-qds-1--product",
+      "source_sample_label": "biotin-QDs",
+      "surface": {
+        "evidence": [],
+        "note": "",
+        "status": "not_reported",
+        "value": null
+      }
+    }
+  ],
+  "quality": {
+    "conflicts": [],
+    "experimental_outcome": "reported_product",
+    "missing_fields": [
+      "Phase not reported in the extracted text.",
+      "Shape not reported in the extracted text.",
+      "Ligand not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reactor not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text.",
+      "Reaction temperature not reported in the extracted text.",
+      "Reaction time not reported in the extracted text."
+    ],
+    "requested_tasks": [],
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "review_status": "source_extracted"
+  },
+  "reader_role": "synthesis_route",
+  "record_id": "wu2015-c5an01145k-biotin-qds-1",
+  "record_type": "literature_protocol",
+  "revision": 1,
+  "schema_version": "1.3.0",
+  "sources": [
+    {
+      "authors": "Chunlei Wu; Jianbo Liu; Pengfei Zhang; Jing Li; Haining Ji; Xiaohai Yang; Kemin Wang",
+      "doi": "10.1039/c5an01145k",
+      "id": "wu2015-c5an01145k",
+      "main_status": "main text read by the extraction pipeline",
+      "reuse_status": "bibliographic citation and extracted values only",
+      "si_status": "supporting information not read",
+      "title": "A recognition-before-labeling strategy for sensitive detection of lung cancer cells with a quantum dot–aptamer complex",
+      "url": "https://doi.org/10.1039/c5an01145k",
+      "year": 2015
+    }
+  ],
+  "stocks": [],
+  "structure_assets": [],
+  "title": "Chunlei Wu; Jianbo Liu; Pengfei Zhang; Jing Li; Haining Ji; Xiaohai Yang; Kemin Wang (2015): biotin-QDs"
+}
