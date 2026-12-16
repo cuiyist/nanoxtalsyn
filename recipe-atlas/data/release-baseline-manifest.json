@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "dataset_version": "0.41.2",
-  "record_count": 8087,
-  "group_count": 3799,
+  "record_count": 8088,
+  "group_count": 3800,
   "families": [
     "(CdSe)ZnS nanocrystals",
     "(CdxZn1−x)3P2 nanocrystals",
@@ -1084,6 +1084,7 @@
     "MoN/Mo nanocrystals",
     "MoO2 nanocrystals",
     "MoO3 nanocrystals",
+    "MoO3-x@Zn2In2S5 nanocrystals",
     "MoOx nanocrystals",
     "MoS2 nanocrystals",
     "MoS2-Cu2O nanocrystals",
@@ -596922,6 +596923,82 @@
       "collection": "reviewed_literature",
       "components": [
         "Bi2MoO6"
+      ],
+      "pair_ids": []
+    },
+    {
+      "record_id": "yang2024-j-cej-2024-151309-moo3-x-zn2in2s5-mo-zis-15-1",
+      "title": "Ya-Ya Yang; Hao-Peng Feng; Xue-Gang Zhang; Hai Guo; Xiao-Ju Wen; Long Sui; Zheng-Tao Dong; Ming Yan; Cheng-Gang Niu (2024): MoO3-x@Zn2In2S5 (MO@ZIS-15)",
+      "formula": "MoO3-x@Zn2In2S5",
+      "family": "MoO3-x@Zn2In2S5 nanocrystals",
+      "method": "Solvothermal",
+      "record_type": "literature_protocol",
+      "source_year": 2024,
+      "source_doi": "10.1016/j.cej.2024.151309",
+      "revision": 1,
+      "record_sha256": "bd68b7c21ff6a782d46fa0b63c8f4aeace7fc1108b35fe5c8d4768e6a7112c2d",
+      "recipe_signature": "657c891a498c947a2f4717bbdc6d8dde6b6f0eaffd754a426ccf408dd5dbfe90",
+      "group_id": "group-e568f1de8715",
+      "split": "train",
+      "eligibility": {
+        "precursor_selection": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "partial_protocol": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "size_conditioned_recipe": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "success_prediction": {
+          "eligible": false,
+          "reason": "Source review required, or structured-data verification supports only a separately gated benchmark task."
+        },
+        "optical_outcome": {
+          "eligible": false,
+          "reason": "Published numeric optical benchmark with explicit row linkage. Failure placeholders are excluded from continuous targets."
+        },
+        "exact_structure_recipe": {
+          "eligible": false,
+          "reason": "This record has not completed source review. Exact structure–recipe training has not been requested for this record. No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate. No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established.",
+          "reason_codes": [
+            "source_review_required",
+            "task_not_requested",
+            "no_sample_coordinate_asset",
+            "audited_task_profile_missing"
+          ],
+          "reasons": [
+            {
+              "code": "source_review_required",
+              "message": "This record has not completed source review."
+            },
+            {
+              "code": "task_not_requested",
+              "message": "Exact structure–recipe training has not been requested for this record."
+            },
+            {
+              "code": "no_sample_coordinate_asset",
+              "message": "No canonical measured-sample coordinate asset is recorded; phase/size observations and reference viewers are separate."
+            },
+            {
+              "code": "audited_task_profile_missing",
+              "message": "No independently audited completeness profile defines this task’s required recipe fields. Completeness is unassessed, not established."
+            }
+          ],
+          "profile_id": null,
+          "selected_asset_ids": []
+        }
+      },
+      "record_url": "data/records/yang2024-j-cej-2024-151309-moo3-x-zn2in2s5-mo-zis-15-1.json",
+      "page_url": "records/yang2024-j-cej-2024-151309-moo3-x-zn2in2s5-mo-zis-15-1.html",
+      "missing_field_count": 4,
+      "collection": "reviewed_literature",
+      "components": [
+        "MoO3-x",
+        "Zn2In2S5"
       ],
       "pair_ids": []
     }
