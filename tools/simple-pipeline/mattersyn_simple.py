@@ -874,11 +874,137 @@ def public_pair(pair):
     return output
 
 
+def si_figure_binding(doc):
+    """Validate a private, already authenticated single-product SI handoff.
+
+    The normal pair selector pins this input including its si_figure_binding.
+    Document pins are compared, never opened or exported. This is a projection
+    check, not authority to approve a crop, caption, citation or registration.
+    """
+    figures = doc.get('figures') or []
+    # No per-figure role overrides. Missing evidence must not turn a virtual
+    # page outside the article into a main-PDF citation.
+    if 'si_figure_binding' not in doc:
+        main = doc.get('page_count')
+        for fig in figures:
+            page = fig.get('page')
+            if (fig.get('document_role', 'main') != 'main' or fig.get('role', 'main') != 'main'
+                    or any(k in fig for k in ('physical_page', 'pdf_page', 'combined_page',
+                                              'combined_saved_pair_page', 'source_locator'))
+                    or (doc.get('document_spans') and (type(main) is not int or type(page) is not int))
+                    or (type(main) is int and type(page) is int and not 1 <= page <= main)):
+                raise ValueError('Figure outside the main document needs exact SI evidence')
+        return None
+
+    from completeness_policy import is_checked_document
+    from hashlib import sha256
+    from math import isfinite
+
+    def require(ok):
+        if not ok:
+            raise ValueError('Missing or inconsistent SI figure evidence')
+
+    def pin(value):
+        require(isinstance(value, dict) and isinstance(value.get('path'), str) and value['path'].strip()
+                and type(value.get('bytes')) is int and value['bytes'] > 0
+                and isinstance(value.get('sha256'), str) and re.fullmatch('[0-9a-f]{64}', value['sha256']))
+        return value
+
+    try:
+        b = doc['si_figure_binding']
+        loc = b['locator']
+        require(is_checked_document(doc) and b['id'] == doc['id'] and b['doi'] == doc['doi']
+                and re.fullmatch(r'10\.\d{4,9}/\S+', b['doi'])
+                and all(re.fullmatch('[a-z0-9][a-z0-9_-]*', b[k]) for k in ('source_id', 'record_id'))
+                and type(b['ordinal']) is int and 1 <= b['ordinal'] <= len(doc['pairs'])
+                and isinstance(figures, list) and len(figures) == 1)
+        fig = figures[0]
+        require(set(loc) == {'document_role', 'physical_page', 'combined_saved_pair_page',
+                             'label', 'exact_crop_source', 'exact_main_citation'})
+        require(not {'document_role', 'role', 'physical_page', 'pdf_page', 'combined_page',
+                     'combined_saved_pair_page', 'source_locator'}.intersection(fig))
+        source_pin = pin(loc['exact_crop_source'])
+        page, physical = fig['page'], loc['physical_page']
+        require(loc['document_role'] == 'si' and type(physical) is int and physical > 0
+                and type(page) is type(loc['combined_saved_pair_page']) is int
+                and page == loc['combined_saved_pair_page'])
+        spans, documents, read = doc['document_spans'], b['documents'], doc['pages_read']
+        require(isinstance(spans, list) and isinstance(documents, list) and len(spans) == len(documents) > 1
+                and type(doc['page_count']) is int and doc['page_count'] == spans[0]['pages']
+                and isinstance(read, list) and all(type(n) is int and n > 0 for n in read)
+                and read == sorted(set(read)) and page in read)
+        offset, matched = 0, False
+        hashes, paths = set(), set()
+        for index, (span, source) in enumerate(zip(spans, documents, strict=True)):
+            role = 'si' if index else 'main'
+            size = span['pages']
+            require(set(span) == {'role', 'offset', 'pages'} and span['role'] == source['document_role'] == role
+                    and type(span['offset']) is type(source['combined_page_offset']) is int
+                    and span['offset'] == source['combined_page_offset'] == offset
+                    and type(size) is type(source['all_pages']) is int and size == source['all_pages'] > 0
+                    and any(offset < n <= offset + size for n in read))
+            pdf = pin(source['binding'])
+            path = pdf['path'].replace('\\', '/').casefold()
+            require(pdf['sha256'] not in hashes and path not in paths)
+            hashes.add(pdf['sha256'])
+            paths.add(path)
+            if not index:
+                require(pdf == pin(loc['exact_main_citation']))
+            if pdf == source_pin:
+                require(role == 'si' and physical <= size and offset + physical == page
+                        and fig['source_pdf_sha256'] == pdf['sha256'])
+                matched = True
+            offset += size
+        require(matched and read[-1] <= offset <= 20_000)
+
+        label = fig['figure']
+        require(label == loc['label'] and re.fullmatch(r'[A-Za-z0-9 .-]+', label))
+        slug = re.sub(r'\W+', '-', label.lower()).strip('-')
+        require(re.fullmatch(r'(figure|scheme|chart|table)-s?[1-9][0-9]*[a-z]?', slug)
+                and len(slug) <= 60 and fig['file'] == slug+'.png'
+                and pin(b['crop'])['sha256'] == fig['asset_sha256'] not in hashes
+                and fig['categories'] in (['structure'], ['property'], ['structure', 'property'], ['other']))
+        sid, wording = b['source_id'], fig['public_caption']
+        approved = b['approved_native_caption']
+        require(type(approved['page']) is int and isinstance(wording, str) and wording.strip() == wording and wording
+                and isinstance(fig['caption'], str) and fig['caption'].strip() and fig['caption'] not in wording
+                and sha256(fig['caption'].encode()).hexdigest() == b['caption_sha256']
+                and approved == dict(figure_key=sid+'-'+slug, figure=label, page=page,
+                                     public_asset=f'assets/paper-reviews/{sid}/{slug}.png',
+                                     public_asset_sha256=fig['asset_sha256'], public_caption=wording))
+        width, height = fig['page_size_pdf_points']
+        left, top, right, bottom = fig['crop_box_pdf_points']
+        x, y = fig['pixel_size']
+        require(fig['render_tool'] == 'PyMuPDF' and all(type(n) is int and n > 0 for n in (x, y, fig['render_dpi']))
+                and all(type(n) in (int, float) and isfinite(n) for n in (left, top, right, bottom, width, height))
+                and 0 <= left < right <= width and 0 <= top < bottom <= height)
+        return b
+    except (KeyError, IndexError, TypeError, AttributeError, OverflowError):
+        raise ValueError('Incomplete SI figure binding') from None
+
+
+def figure_location(fig, categories, binding):
+    """Return a physical Reader locator and generated caption, not the Data page."""
+    label = fig.get('figure') or ''
+    if binding is None:
+        role, source, page = 'main', 'main article', fig.get('page')
+    else:
+        role, source, page = 'si', 'Supporting Information', binding['locator']['physical_page']
+    caption = (f'{label or "Source figure"}; cited {source}, PDF page {page or "not reported"}. '
+               f'Automatic caption-based category: {" and ".join(categories)}. '
+               'Paper-level evidence; no sample match is asserted.')
+    return dict(document_role=role, page=page, figure=label), caption
+
+
 def public_document(doc):
     """Publish facts and page locators, not source captions or private metadata."""
     keys = ('id', 'doi', 'title', 'authors', 'year', 'journal', 'check', 'values_kept',
             'values_extracted', 'page_count', 'pages_read')
     public = without_quotes({k: doc[k] for k in keys if k in doc})
+    binding = si_figure_binding(doc)
+    if binding is not None:
+        # Only the checked, public three-field spans, never the document pins.
+        public['document_spans'] = [dict(span) for span in doc['document_spans']]
     public['pairs'] = []
     removed = 0
     for pair in doc.get('pairs') or []:
@@ -896,9 +1022,7 @@ def public_document(doc):
         categories = categories or ['other']
         label = fig.get('figure') or 'Source figure'
         page = fig.get('page')
-        caption = (f'{label}; cited main article, PDF page {page or "not reported"}. '
-                   f'Automatic caption-based category: {" and ".join(categories)}. '
-                   'Paper-level evidence; no sample match is asserted.')
+        _, caption = figure_location(fig, categories, binding)
         public['figures'].append({'file': Path(str(fig.get('file') or '').replace('\\', '/')).name,
                                   'figure': label, 'page': page, 'categories': categories, 'caption': caption,
                                   **{k: fig[k] for k in ('source_pdf_sha256', 'render_tool', 'render_dpi', 'page_size_pdf_points',

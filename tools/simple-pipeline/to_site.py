@@ -752,6 +752,34 @@ def same_extracted_identity(existing, incoming):
                     for s in existing.get('sources') or []))
 
 
+def reader_si_binding(doc, sid, records, original_ordinals):
+    """An SI draft is staged only on its one authenticated original product."""
+    from mattersyn_simple import si_figure_binding
+    binding = si_figure_binding(doc)
+    if binding is not None and (
+            binding['source_id'] != sid or original_ordinals != [binding['ordinal']]
+            or [r['record_id'] for r in records] != [binding['record_id']]):
+        raise ValueError('SI figure requires its exact original product selection')
+    return binding
+
+
+def reader_figure(fig, sid, name, records, digest, binding):
+    from mattersyn_simple import figure_location
+    if binding is not None and (digest != binding['crop']['sha256'] or name != fig['file']):
+        raise ValueError('SI figure differs from its approved delivery')
+    cats = [c for c in fig.get('categories') or [] if c in ('structure', 'property')] or ['other']
+    scope = 'Figure from the paper, placed by its caption. It is not matched to a specific sample of this record.'
+    locator, caption = figure_location(fig, cats, binding)
+    return {'id': f'{sid}-{slug(fig.get("figure") or name)}', 'source_id': sid, 'public_asset': f'assets/paper-reviews/{sid}/{name}', 'public_asset_sha256': digest,
+            'category': cats[0], 'categories': cats, 'title': fig.get('figure') or name, 'caption': caption, 'summary': scope, 'scope': scope, 'sample_scope': scope,
+            **public_figure_caption(fig),
+            'source_locator': locator, 'record_links': [r['record_id'] for r in records], 'sample_links': [],
+            'sample_links_by_record': {r['record_id']: [] for r in records}, 'selected_evidence_only': True, 'same_batch_asserted': False, 'copyright_permission_verified': False,
+            'provenance': {'render_tool': 'PyMuPDF automatic PDF figure-region crop', 'pdf_page': locator['page'], 'asset_sha256': digest, 'resampled': False,
+                           'crop_includes': 'Automatically selected figure-region graphics and nearby labels; raw caption text remains in the private working files; only an explicitly supplied public caption is displayed.', 'license_statement': 'permission_not_established', 'source_pixels_redrawn': False,
+                           **{k: fig[k] for k in ('source_pdf_sha256', 'render_dpi', 'page_size_pdf_points', 'crop_box_pdf_points', 'pixel_size') if k in fig}}}
+
+
 def cmd_sync(a):
     """Write step diagrams, figures and the Reader entries for extracted records; align material pages with a build's hubs."""
     import hashlib, shutil
@@ -783,23 +811,20 @@ def cmd_sync(a):
             accepted.append(existing)
         records = accepted
         if not records: continue
+        binding = reader_si_binding(doc, sid, records, original_ordinals)
         side_changed = True
         figures = []
         for fig in doc.get('figures') or []:
             src = pairs_dir / 'figures' / fig['file']
+            if binding is not None:
+                crop = binding['crop']
+                if (not src.is_file() or src.is_symlink() or src.stat().st_size != crop['bytes']
+                        or sha_file(src) != crop['sha256']):
+                    raise ValueError('Missing or changed SI crop')
             if not src.is_file(): continue
             name = slug(fig.get('figure') or Path(fig['file']).stem) + '.png'
             target = atlas / 'static/assets/paper-reviews' / sid / name; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(src, target)
-            cats = [c for c in fig.get('categories') or [] if c in ('structure', 'property')] or ['other']
-            scope = 'Figure from the paper, placed by its caption. It is not matched to a specific sample of this record.'
-            figures.append({'id': f'{sid}-{slug(fig.get("figure") or name)}', 'source_id': sid, 'public_asset': f'assets/paper-reviews/{sid}/{name}', 'public_asset_sha256': sha_file(target),
-                            'category': cats[0], 'categories': cats, 'title': fig.get('figure') or name, 'caption': f'{fig.get("figure") or "Source figure"}; cited main article, PDF page {fig.get("page") or "not reported"}. Automatic caption-based category: {" and ".join(cats)}. Paper-level evidence; no sample match is asserted.', 'summary': scope, 'scope': scope, 'sample_scope': scope,
-                            **public_figure_caption(fig),
-                            'source_locator': {'document_role': 'main', 'page': fig.get('page'), 'figure': fig.get('figure') or ''}, 'record_links': [r['record_id'] for r in records], 'sample_links': [],
-                            'sample_links_by_record': {r['record_id']: [] for r in records}, 'selected_evidence_only': True, 'same_batch_asserted': False, 'copyright_permission_verified': False,
-                            'provenance': {'render_tool': 'PyMuPDF automatic PDF figure-region crop', 'pdf_page': fig.get('page'), 'asset_sha256': sha_file(target), 'resampled': False,
-                                           'crop_includes': 'Automatically selected figure-region graphics and nearby labels; raw caption text remains in the private working files; only an explicitly supplied public caption is displayed.', 'license_statement': 'permission_not_established', 'source_pixels_redrawn': False,
-                                           **{k: fig[k] for k in ('source_pdf_sha256', 'render_dpi', 'page_size_pdf_points', 'crop_box_pdf_points', 'pixel_size') if k in fig}}})
+            figures.append(reader_figure(fig, sid, name, records, sha_file(target), binding))
             new_assets.append(target)
         if figures: side['figures_by_source'][sid] = figures
         for record in records:

@@ -262,6 +262,138 @@ def user_directed_review_figure(path, raw, *, locator_id="figure-1", page=3):
     }
 
 
+class ExtractedSIFigureTests(unittest.TestCase):
+    """Synthetic public metadata only. No path exceptions or actual review receipts."""
+
+    raw = b"synthetic original"
+    path = "assets/paper-reviews/mock/figure-s9.png"
+
+    def asset(self):
+        sid, rid, doi = "mock", "mock-3", "10.0000/test"
+        url = "https://doi.org/" + doi
+        record, main, si, image = map(sha256, (b"record", b"primary", b"supplement", self.raw))
+        crop = dict(asset_sha256=image, render_tool="PyMuPDF automatic PDF figure-region crop",
+                    render_dpi=360, page_size_pdf_points=[100, 140], pixel_size=[100, 100],
+                    crop_box_pdf_points=[10, 20, 30, 40])
+        proof = {
+            "documents": [dict(role="main", pages=10, offset=0, source_sha256=main),
+                          dict(role="si", pages=9, offset=10, source_sha256=si)],
+            "primary": dict(id=sid, doi=doi, url=url, source_sha256=main),
+            "citation": dict(authors="A", title="T", journal="J", year="2000", doi=doi),
+            "original": dict(document_role="si", physical_page=7, combined_saved_pair_page=17,
+                             label="Figure S9", source_sha256=si, asset_sha256=image),
+            "reader": dict(id="mock-figure-s9", source_id=sid, title="Figure S9", record_links=[rid],
+                           public_asset=self.path, public_asset_sha256=image, copyright_permission_verified=False,
+                           source=dict(data_path="data/records/mock-3.json", json_pointer="/products", input_sha256=record),
+                           source_locator=dict(document_role="si", page=7, figure="Figure S9"),
+                           provenance=dict(copy.deepcopy(crop), pdf_page=7, source_pdf_sha256=si,
+                                           resampled=False, source_pixels_redrawn=False,
+                                           license_statement="permission_not_established")),
+        }
+        source = dict(doi=doi, url=url, crop=crop,
+                      locators=dict(document_role="si", page=7, id="figure-s9", source_sha256=si))
+        provenance = dict(doi=doi, paper_id=sid, review_status="source_extracted", record_ids=[rid],
+                          source_record_sha256=record, si_origin=proof)
+        direction = dict(record_id="synthetic", recorded_at="2000-01-01T00:00:00Z", paper_id=sid, doi=doi,
+                         scope="display_source_figures_for_source_extracted_papers",
+                         previous_delivery=[], asset_hash=image)
+        rights = dict(status="user_directed_display", copyright_permission_verified=False,
+                      permission_status="permission_not_established", license_id=None, license_evidence=[],
+                      attribution="A (2000). T. J. https://doi.org/10.0000/test; Figure S9, SI PDF page 7.",
+                      user_direction=direction)
+        return dict(asset_hash=image, classification="source_figure", record_status="source_extracted",
+                    source_bindings=[source], provenance_bindings=[provenance], rights=rights,
+                    delivery_paths=[dict(repo="mattersyn-site", path=self.path, bytes=len(self.raw)),
+                                    dict(repo="mattersyn", path="recipe-atlas/static/" + self.path, bytes=len(self.raw))])
+
+    def test_original_si_through_both_native_boundaries(self):
+        asset = self.asset()
+        for delivery in asset["delivery_paths"]:
+            repo, path = delivery["repo"], delivery["path"]
+            cfg = make_config(registry_assets=[asset])
+            cfg["path_rules"][0].update(repo=repo, content_class="site_asset", requires_source_refs=True)
+            entry = allow_entry(path, self.raw, content_class="site_asset", refs=[{"url": "https://doi.org/10.0000/test"}])
+            entry["repo"] = repo
+            self.assertEqual(validate_allowlist_entry(path, self.raw, entry, cfg, repo), (self.raw, None))
+            self.assertEqual(history_project(repo, path, self.raw, cfg)["content"], self.raw)
+            self.assertEqual(history_project(repo, path, self.raw + b"x", cfg)["action"], "omit")
+            entry["review_status"] = "pending"
+            self.assertEqual(validate_allowlist_entry(path, self.raw, entry, cfg, repo)[1],
+                             "release_entry_review_incomplete")
+            cfg["path_rules"].clear()
+            self.assertEqual(history_project(repo, path, self.raw, cfg)["action"], "omit")
+        self.assertEqual(asset, self.asset())
+
+    def test_old_main_binding_needs_no_si_metadata(self):
+        asset = self.asset()
+        del asset["provenance_bindings"][0]["si_origin"]
+        self.assertIsNotNone(user_directed_display_error(asset, "mattersyn-site", self.path))
+        asset["source_bindings"][0]["locators"]["document_role"] = "main"
+        asset["rights"]["attribution"] = "A (2000). T. J. https://doi.org/10.0000/test; Figure S9, main PDF page 7."
+        self.assertIsNone(user_directed_display_error(asset, "mattersyn-site", self.path))
+        asset["source_bindings"][0]["locators"]["page"] = True
+        self.assertIsNotNone(user_directed_display_error(asset, "mattersyn-site", self.path))
+
+    def test_no_cross_binding_or_ambiguous_delivery(self):
+        for key in ("source_bindings", "provenance_bindings", "delivery_paths"):
+            asset = self.asset()
+            asset[key].append(copy.deepcopy(asset[key][0]))
+            if key == "source_bindings":
+                asset[key][-1]["locators"].update(document_role="main", id="figure-2")
+            self.assertIsNotNone(user_directed_display_error(asset, "mattersyn-site", self.path))
+
+    def test_multiple_si_volumes_require_the_selected_hash_and_offset(self):
+        asset = self.asset()
+        proof = asset["provenance_bindings"][0]["si_origin"]
+        proof["documents"].insert(1, dict(role="si", pages=9, offset=10, source_sha256=sha256(b"second")))
+        proof["documents"][2]["offset"] = 19
+        self.assertIsNotNone(user_directed_display_error(asset, "mattersyn-site", self.path))
+        proof["original"]["combined_saved_pair_page"] = 26
+        self.assertIsNone(user_directed_display_error(asset, "mattersyn-site", self.path))
+
+    def test_si_evidence_is_indivisible(self):
+        changes = [
+            ("locators.document_role", "main"), ("locators.document_role", "supporting_information"),
+            ("locators.id", "figure-s8"), ("locators.page", 17), ("locators.page", 0),
+            ("locators.page", True), ("locators.page", 7.0), ("locators.page", "7"),
+            ("locators.source_sha256", sha256(b"primary")), ("source.doi", "10.0000/wrong"),
+            ("source.url", "https://doi.org/10.0000/wrong"), ("source.crop.asset_sha256", sha256(b"wrong")),
+            ("source.crop.pixel_size", [True, 100]), ("source.crop.crop_box_pdf_points", [10, 20, 101, 40]),
+            ("source.crop.render_dpi", False), ("source.crop.render_tool", "other"),
+            ("primary.id", "other"), ("primary.doi", "10.0000/wrong"),
+            ("primary.source_sha256", sha256(b"supplement")), ("citation.doi", "10.0000/wrong"),
+            ("main.role", "si"), ("main.pages", 9), ("si.pages", 6), ("si.offset", 11),
+            ("si.source_sha256", sha256(b"primary")), ("original.physical_page", 17),
+            ("original.combined_saved_pair_page", 7), ("original.document_role", "main"),
+            ("original.label", "Figure S8"), ("original.asset_sha256", sha256(b"wrong")),
+            ("proof.reader", None), ("proof.primary", None), ("proof.original", None),
+            ("provenance.record_ids", ["mock-3", "mock-1"]), ("provenance.source_record_sha256", sha256(b"x")),
+            ("provenance.doi", "10.0000/wrong"), ("provenance.paper_id", "other"),
+            ("reader.source_id", "other"), ("reader.record_links", ["mock-1"]),
+            ("reader.source_locator.page", 7.0), ("reader.source_locator.figure", "Figure S8"),
+            ("reader.source_locator.document_role", "main"), ("reader.public_asset", "other.png"),
+            ("reader.source.data_path", "data/records/mock-1.json"), ("reader.source.input_sha256", sha256(b"x")),
+            ("reader.provenance.pdf_page", 17), ("reader.provenance.source_pdf_sha256", sha256(b"primary")),
+            ("reader.provenance.resampled", True), ("reader.public_asset_sha256", sha256(b"x")),
+            ("rights.attribution", "incomplete"), ("rights.copyright_permission_verified", True),
+            ("rights.permission_status", "cleared"), ("rights.user_direction.doi", "10.0000/wrong"),
+            ("rights.user_direction.previous_delivery", [{}]), ("delivery.bytes", 1),
+        ]
+        for path, value in changes:
+            with self.subTest(field=path, value=value):
+                asset = self.asset()
+                source, provenance = asset["source_bindings"][0], asset["provenance_bindings"][0]
+                proof = provenance["si_origin"]
+                node = dict(proof, proof=proof, main=proof["documents"][0], si=proof["documents"][1],
+                            source=source, locators=source["locators"], provenance=provenance,
+                            rights=asset["rights"], delivery=asset["delivery_paths"][1])
+                *parts, field = path.split(".")
+                for key in parts:
+                    node = node[key]
+                node[field] = value
+                self.assertIsNotNone(user_directed_display_error(asset, "mattersyn-site", self.path))
+
+
 class BoundaryGuardTests(unittest.TestCase):
     def test_exact_user_directed_figure_passes_without_claiming_copyright_clearance(self):
         path, raw = "assets/figures/example/figure-2.png", b"synthetic figure bytes"
