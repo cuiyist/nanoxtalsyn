@@ -11,6 +11,7 @@ from __future__ import annotations
 import fnmatch
 import hashlib
 import json
+import math
 import re
 from collections import Counter
 from copy import deepcopy
@@ -278,6 +279,120 @@ def _indexes(config: dict[str, Any]) -> tuple[dict[tuple[str, str], list[dict[st
     return cached
 
 
+def _extracted_si_matches(asset: dict[str, Any], site_path: str) -> bool:
+    """Check the pinned public projection of one original SI crop, not a review.
+
+    The registrar must copy si_origin from the verified primary, ordered document
+    spans, physical locator and cited Reader. Never infer the role from an S label.
+    Do not put private file paths, caption text or review packets in this object.
+    """
+    def positive(n):
+        return type(n) is int and n > 0
+
+    def digest(value):
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
+
+    try:
+        rights = asset["rights"]
+        direction = rights["user_direction"]
+        sid, doi = direction["paper_id"], direction["doi"]
+        if (not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", sid) or not re.fullmatch(r"10\.\d{4,9}/\S+", doi)
+                or rights["permission_status"] != "permission_not_established"
+                or rights["license_id"] is not None or rights["license_evidence"] != []
+                or direction["previous_delivery"] != []):
+            return False
+
+        [binding] = asset["source_bindings"]
+        [provenance] = asset["provenance_bindings"]
+        [rid] = provenance["record_ids"]
+        record_hash = provenance["source_record_sha256"]
+        if (provenance["record_ids"] != [rid] or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", rid)
+                or not digest(record_hash) or binding["doi"] != doi or binding["url"] != "https://doi.org/" + doi):
+            return False
+        proof = provenance["si_origin"]
+        loc = binding["locators"]
+        pdf, page, slug = loc["source_sha256"], loc["page"], loc["id"]
+        label = proof["original"]["label"]
+        if (not positive(page) or not digest(pdf) or not re.fullmatch(r"[A-Za-z0-9 .-]+", label)
+                or re.sub(r"\W+", "-", label.lower()).strip("-") != slug
+                or site_path != f"assets/paper-reviews/{sid}/{slug}.png"
+                or loc != {"document_role": "si", "page": page, "id": slug, "source_sha256": pdf}):
+            return False
+
+        # Map the CHECK coordinate back through the exact document identified by
+        # its hash. The same physical page can occur in multiple supplements.
+        documents = proof["documents"]
+        if not isinstance(documents, list) or len(documents) < 2:
+            return False
+        offset, seen, combined = 0, set(), None
+        for i, doc in enumerate(documents):
+            role = "si" if i else "main"
+            source, count = doc["source_sha256"], doc["pages"]
+            if (not digest(source) or source in seen or not positive(count) or offset + count > 20000
+                    or type(doc["offset"]) is not int or doc["offset"] != offset or doc["role"] != role
+                    or set(doc) != {"role", "pages", "offset", "source_sha256"}):
+                return False
+            if source == pdf:
+                if role != "si" or page > count:
+                    return False
+                combined = offset + page
+            seen.add(source)
+            offset += count
+        if combined is None:
+            return False
+
+        crop, image = binding["crop"], asset["asset_hash"]
+        width, height = crop["page_size_pdf_points"]
+        left, top, right, bottom = crop["crop_box_pdf_points"]
+        px, py = crop["pixel_size"]
+        if (set(crop) != {"asset_sha256", "render_tool", "render_dpi", "page_size_pdf_points",
+                         "crop_box_pdf_points", "pixel_size"}
+                or crop["asset_sha256"] != image or crop["render_tool"] != "PyMuPDF automatic PDF figure-region crop"
+                or not all(positive(n) for n in (px, py, crop["render_dpi"]))
+                or not all(type(n) in (int, float) and math.isfinite(n)
+                           for n in (width, height, left, top, right, bottom))
+                or not (0 <= left < right <= width and 0 <= top < bottom <= height)):
+            return False
+
+        deliveries = asset["delivery_paths"]
+        size = deliveries[0]["bytes"]
+        if (len(deliveries) != 2 or not all(positive(d["bytes"]) for d in deliveries)
+                or {"repo": "mattersyn-site", "path": site_path, "bytes": size} not in deliveries
+                or {"repo": "mattersyn", "path": "recipe-atlas/static/" + site_path, "bytes": size} not in deliveries):
+            return False
+
+        citation = proof["citation"]
+        if (set(citation) != {"authors", "title", "year", "journal", "doi"} or citation["doi"] != doi
+                or not all(isinstance(v, str) and v.strip() for v in citation.values())
+                or not re.fullmatch(r"(?:18|19|20|21)\d{2}", citation["year"])
+                or rights["attribution"] != (
+                    f"{citation['authors']} ({citation['year']}). {citation['title']}. "
+                    f"{citation['journal']}. https://doi.org/{doi}; {label}, SI PDF page {page}.")):
+            return False
+
+        # Independent source and Reader fragments; compare typed JSON, not
+        # Python equality (which would treat True and 1.0 as page 1).
+        expected = {
+            "documents": documents, "citation": citation,
+            "primary": {"id": sid, "doi": doi, "url": binding["url"],
+                        "source_sha256": documents[0]["source_sha256"]},
+            "original": {"document_role": "si", "physical_page": page, "combined_saved_pair_page": combined,
+                         "label": label, "source_sha256": pdf, "asset_sha256": image},
+            "reader": {
+                "id": sid + "-" + slug, "source_id": sid, "title": label, "record_links": [rid],
+                "public_asset": site_path, "public_asset_sha256": image, "copyright_permission_verified": False,
+                "source": {"data_path": f"data/records/{rid}.json", "json_pointer": "/products",
+                           "input_sha256": record_hash},
+                "source_locator": {"document_role": "si", "page": page, "figure": label},
+                "provenance": dict(crop, source_pdf_sha256=pdf, pdf_page=page, resampled=False,
+                                   source_pixels_redrawn=False, license_statement="permission_not_established"),
+            },
+        }
+        return _rights_canonical(proof) == _rights_canonical(expected)
+    except (KeyError, IndexError, TypeError, ValueError, OverflowError):
+        return False
+
+
 def user_directed_display_error(asset: dict[str, Any], repo: str, path: str) -> str | None:
     """Validate an exact restoration instruction, never copyright permission.
 
@@ -356,7 +471,13 @@ def user_directed_display_error(asset: dict[str, Any], repo: str, path: str) -> 
                 and item.get("doi") == direction.get("doi") and item.get("record_ids")
                 and item.get("review_status") == "source_extracted" for item in provenance):
             return "user_directed_display_source_binding_missing"
-        if not isinstance(bindings, list) or not any(
+        si = any(isinstance(b, dict) and isinstance(b.get("locators"), dict)
+                 and b["locators"].get("document_role") in ("si", "supporting_information")
+                 for b in (bindings if isinstance(bindings, list) else []))
+        if si or any(isinstance(item, dict) and "si_origin" in item for item in provenance):
+            if not _extracted_si_matches(asset, site_path):
+                return "user_directed_display_source_binding_missing"
+        elif not isinstance(bindings, list) or not any(
                 isinstance(item, dict) and item.get("doi") == direction.get("doi")
                 and isinstance(item.get("locators"), dict) and item["locators"].get("document_role") == "main"
                 and type(item["locators"].get("page")) is int and item["locators"]["page"] > 0

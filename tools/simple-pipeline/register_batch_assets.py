@@ -10,12 +10,13 @@ import copy
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'recipe-atlas/scripts'))
 from reader_presentation_registry import load_reviewed_reader
-from figure_source_citations import bind_citation, published_bibliography
+from figure_source_citations import bind_citation, citation_fields, published_bibliography
 
 COMPACT_RIGHTS_THRESHOLD = 80 * 2**20
 RIGHTS_BLOB_LIMIT = 100 * 2**20
@@ -62,7 +63,169 @@ def public_asset(atlas, path, expected):
     return raw
 
 
-def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply=False, new_name_card_paths=None):
+def _si_data(atlas, proof, doi):
+    """Read the one pinned, quote-free batch export, never a private CHECK file."""
+    name = proof['batch_file']
+    if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*\.json', name):
+        raise ValueError('invalid SI batch name')
+    base = atlas.resolve() / 'data/simple-pipeline-batches'
+    path = base / name
+    if path.resolve() != path:
+        raise ValueError('redirected SI batch')
+    raw = path.read_bytes()
+    if digest(raw) != proof['batch_sha256']:
+        raise ValueError('SI batch checksum differs')
+    rows = json.loads(raw)
+    [article] = [a for a in rows if a['doi'].casefold() == doi.casefold()]
+    return article
+
+
+def _typed(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+
+
+def _si_origin(atlas, proof, record, source, record_hash, side, fig, binding, citation):
+    """Project only the verified public locator fields, never the private proof."""
+    rid, sid, doi = record['record_id'], source['id'], source['doi']
+    loc = binding['locators']
+    page, slug, pdf = loc['page'], loc['id'], loc['source_sha256']
+    label, path, asset = fig['source_locator']['figure'], fig['public_asset'], fig['public_asset_sha256']
+    if (not isinstance(proof, dict) or 'si_origin' in proof or proof['source_id'] != sid or proof['record_id'] != rid or proof['record_sha256'] != record_hash
+            or proof['asset_sha256'] != asset or not re.fullmatch('[a-f0-9]{64}', asset)
+            or type(proof['asset_bytes']) is not int or proof['asset_bytes'] <= 0
+            or proof['locators'] != loc or type(proof['locators']['page']) is not int
+            or source['url'] != binding['url'] or source['url'] != 'https://doi.org/' + doi
+            or source['si_status'] != 'supporting information text included in local extraction'
+            or sum(s.get('id') == sid for s in record['sources']) != 1):
+        raise ValueError('SI proof differs from record or asset')
+    article = _si_data(atlas, proof, doi)
+    if (not citation or citation['doi'] != doi or citation_fields(citation) != citation
+            or proof['citation'] != citation or citation_fields(article) != citation
+            or citation_fields({'journal': citation['journal'], **source}) != citation):
+        raise ValueError('SI requires a complete matching primary citation')
+
+    # Data indexes the saved concatenation. Find the physical volume by its
+    # independently bound digest, not by the label, a page guess or SI order.
+    spans, documents = article['document_spans'], proof['documents']
+    combined = proof['combined_page']
+    if (type(combined) is not int or type(article['page_count']) is not int
+            or not isinstance(spans, list) or not isinstance(documents, list)
+            or len(spans) < 2 or article['page_count'] != spans[0]['pages']):
+        raise ValueError('SI document map missing')
+    seen, offset, found = set(), 0, False
+    volumes = []
+    for i, (span, doc) in enumerate(zip(spans, documents, strict=True)):
+        role, count, sha = ('si' if i else 'main'), span['pages'], doc['sha256']
+        if (type(count) is not int or count < 1 or type(span['offset']) is not int
+                or span != dict(role=role, pages=count, offset=offset)
+                or type(doc['pages']) is not int or type(doc['offset']) is not int
+                or doc != dict(span, sha256=sha) or sha in seen or not re.fullmatch('[a-f0-9]{64}', sha)):
+            raise ValueError('SI document map differs')
+        volumes.append(dict(role=role, pages=count, offset=offset, source_sha256=sha))
+        seen.add(sha)
+        if sha == pdf:
+            found = role == 'si' and page <= count and offset + page == combined
+        offset += count
+    read_pages = article['pages_read']
+    if (not found or asset in seen or not isinstance(read_pages, list) or combined not in read_pages
+            or any(type(n) is not int or not 1 <= n <= offset for n in read_pages)
+            or read_pages != sorted(set(read_pages)) or offset > 20000
+            or any(not any(s['offset'] < n <= s['offset'] + s['pages'] for n in read_pages) for s in spans)):
+        raise ValueError('SI physical source differs')
+
+    [data] = [f for f in article['figures'] if f.get('asset_sha256') == asset
+              or f.get('file') == slug + '.png' or f.get('figure') == label]
+    [show] = [f for f in side['figures_by_source'][sid] if f.get('public_asset') == path
+              or f.get('public_asset_sha256') == asset or f.get('id') == sid + '-' + slug]
+    prov = fig['provenance']
+    categories = data['categories']
+    if (not isinstance(categories, list) or not categories or categories != fig['categories']
+            or not all(k in ('structure', 'property', 'other') for k in categories)
+            or not re.fullmatch(r'[A-Za-z0-9 .-]+', label)):
+        raise ValueError('invalid SI caption fields')
+    fallback = (f'{label}; cited Supporting Information, PDF page {page}. '
+                f'Automatic caption-based category: {" and ".join(categories)}. '
+                'Paper-level evidence; no sample match is asserted.')
+    pointer = dict(data_path=f'data/records/{rid}.json', json_pointer='/products', input_sha256=record_hash)
+    if (_typed(show) != _typed(fig) or fig['source_id'] != sid or fig['id'] != sid + '-' + slug
+            or path != f'assets/paper-reviews/{sid}/{slug}.png' or fig['source'] != pointer
+            or fig['record_links'] != [rid] or fig['title'] != label or not fig['public_caption'].strip()
+            or fig['source_locator'] != dict(document_role='si', page=page, figure=label)
+            or type(show['source_locator']['page']) is not int or type(show['provenance']['pdf_page']) is not int
+            or type(prov['pdf_page']) is not int or prov['pdf_page'] != page
+            or fig['copyright_permission_verified'] is not False
+            or prov['license_statement'] != 'permission_not_established'
+            or prov['resampled'] is not False or prov['source_pixels_redrawn'] is not False
+            or prov['render_tool'] != 'PyMuPDF automatic PDF figure-region crop'):
+        raise ValueError('SI Reader binding differs')
+    geometry = ('render_dpi', 'page_size_pdf_points', 'crop_box_pdf_points', 'pixel_size')
+    if (set(data) != {'source_pdf_sha256', 'asset_sha256', 'figure', 'file', 'page',
+                      'categories', 'caption', 'render_tool', *geometry}
+            or data['source_pdf_sha256'] != pdf or data['asset_sha256'] != asset
+            or data['figure'] != label or data['file'] != slug + '.png'
+            or type(data['page']) is not int or data['page'] != combined
+            or data['caption'] != fallback or fig['caption'] != fallback
+            or data['render_tool'] != 'PyMuPDF' or type(prov['render_dpi']) is not int
+            or prov['render_dpi'] <= 0 or any(_typed(data[k]) != _typed(prov[k]) for k in geometry)):
+        raise ValueError('SI Data binding differs')
+    w, h = prov['page_size_pdf_points']
+    x0, y0, x1, y1 = prov['crop_box_pdf_points']
+    px, py = prov['pixel_size']
+    if (not all(type(n) in (int, float) and math.isfinite(n) for n in (w, h, x0, y0, x1, y1))
+            or not (0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h)
+            or not all(type(n) is int and n > 0 for n in (px, py))):
+        raise ValueError('invalid SI crop geometry')
+
+    # Cross-check independent primary/crop pins against the selected document
+    # map, canonical record, Reader and Data. Do not synthesize missing evidence.
+    primary = dict(id=sid, doi=doi, url=source['url'], source_sha256=volumes[0]['source_sha256'])
+    original = dict(document_role=loc['document_role'], physical_page=page,
+                    combined_saved_pair_page=data['page'], label=data['figure'],
+                    source_sha256=data['source_pdf_sha256'], asset_sha256=data['asset_sha256'])
+    if _typed(proof['primary']) != _typed(primary) or _typed(proof['original']) != _typed(original):
+        raise ValueError('SI original or primary does not match independent evidence')
+
+    # source and source_locator were checked as exact dictionaries above.
+    # Exclude captions, crop_includes, paths to PDF files and any other extras.
+    reader = {k: fig[k] for k in ('id', 'source_id', 'title', 'record_links', 'public_asset',
+                                  'public_asset_sha256', 'copyright_permission_verified',
+                                  'source', 'source_locator')}
+    reader['provenance'] = {k: prov[k] for k in (
+        'asset_sha256', 'render_tool', *geometry, 'source_pdf_sha256', 'pdf_page',
+        'resampled', 'source_pixels_redrawn', 'license_statement')}
+    return copy.deepcopy(dict(documents=volumes, primary=primary, original=original,
+                              citation=citation, reader=reader))
+
+
+def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply=False, new_name_card_paths=None,
+             *, si_proofs=None):
+    """Optional SI proof map keyed by exact public path, supplied only by the checked caller.
+
+    Build from an independently verified plan p and its exact saved documents,
+    primary citation, final record and quote-free Data export. Example:
+
+        si_proofs = {p.path: dict(
+            source_id=p.source_id, record_id=p.record_id, record_sha256=record_sha256,
+            asset_sha256=p.asset_sha256, asset_bytes=p.asset_bytes, locators=p.registry_locators,
+            combined_page=p.combined_page, citation=citation_fields(approved_citation),
+            primary=dict(id=p.source_id, doi=approved_citation['doi'], url=approved_citation['url'],
+                         source_sha256=locator['exact_main_citation']['sha256']),
+            original=dict(document_role=locator['document_role'], physical_page=locator['physical_page'],
+                          combined_saved_pair_page=locator['combined_saved_pair_page'], label=locator['label'],
+                          source_sha256=locator['exact_crop_source']['sha256'], asset_sha256=crop['sha256']),
+            documents=[dict(s, sha256=d['binding']['sha256'])
+                       for s, d in zip(p.data_spans, documents, strict=True)],
+            batch_file=batch_basename, batch_sha256=batch_sha256)}
+
+    Never derive proof from the Reader itself. This checks consistency, not
+    approval. All independent evidence checks and the release guard still apply.
+    """
+    if si_proofs is None:
+        si_proofs = {}
+    if not isinstance(si_proofs, dict) or (si_proofs and (
+            new_name_card_paths is not None or direction_id != DECEMBER_5_FIGURE_DIRECTION)):
+        raise ValueError('SI proofs require ordinary V1 figure registration')
+    si_seen = set()
     # Revision-only extension: unchanged, already-approved figures/apparatus do
     # not need new provenance rows. An explicit nonempty set can register only
     # newly generated, canonically bound name-card assets through the same gate.
@@ -121,20 +284,27 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
             locator = fig.get('source_locator') or {}
             match = re.fullmatch(r'assets/paper-reviews/([a-z0-9][a-z0-9_-]*)/((?:figure|table|scheme|chart)-s?[1-9][0-9]*[a-z]?)\.(?:png|jpe?g|webp)', path or '')
             printed = re.sub(r'\W+', '-', str(locator.get('figure') or '').lower()).strip('-')
-            if not match or match[1] != sid or printed != match[2] or locator.get('document_role') != 'main' or type(locator.get('page')) is not int or locator['page'] < 1:
+            role = locator.get('document_role')
+            if (not match or match[1] != sid or printed != match[2] or role not in ('main', 'si')
+                    or type(locator.get('page')) is not int or locator['page'] < 1):
                 raise ValueError(f'figure locator differs: {rid}')
             fig_provenance = fig.get('provenance') or {}
             if fig_provenance.get('asset_sha256') != expected or not fig_provenance.get('render_tool'):
                 raise ValueError(f'figure provenance missing: {rid}')
-            binding = dict(base_binding, locators={'document_role': 'main', 'page': locator['page'], 'id': match[2]},
+            if (role == 'si') != (path in si_proofs) or path in si_seen:
+                raise ValueError('missing, duplicate or misapplied SI proof')
+            if role == 'si' and figure_bibliography is None:
+                raise ValueError('SI requires V1 bibliography')
+            binding = dict(base_binding, locators={'document_role': role, 'page': locator['page'], 'id': match[2]},
                            crop={'asset_sha256': expected, 'render_tool': fig_provenance['render_tool']})
             if fig_provenance.get('source_pdf_sha256'):
                 binding['locators']['source_sha256'] = fig_provenance['source_pdf_sha256']
             for key in ('render_dpi', 'page_size_pdf_points', 'crop_box_pdf_points', 'pixel_size'):
                 if key in fig_provenance: binding['crop'][key] = fig_provenance[key]
+            volume = 'SI' if role == 'si' else 'main'
             rights = {'status': 'user_directed_display', 'copyright_permission_verified': False,
                       'license_id': None, 'license_evidence': [], 'permission_status': 'permission_not_established',
-                      'attribution': f'DOI {doi}, {locator["figure"]}, main PDF page {locator["page"]}.',
+                      'attribution': f'DOI {doi}, {locator["figure"]}, {volume} PDF page {locator["page"]}.',
                       'user_direction': {'record_id': direction_id, 'recorded_at': recorded_at,
                                          'scope': 'display_source_figures_for_source_extracted_papers',
                                          'paper_id': sid, 'doi': doi, 'asset_hash': expected, 'previous_delivery': []}}
@@ -142,11 +312,20 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
                 citation = bind_citation(source, figure_bibliography)
                 if not citation or citation['doi'].casefold() != doi.casefold():
                     raise ValueError(f'V1 requires complete source-bound figure citation: {rid}')
+                if role == 'si':
+                    try:
+                        origin = _si_origin(atlas, si_proofs[path], record, source,
+                                            provenance['source_record_sha256'], side, fig, binding, citation)
+                    except (KeyError, TypeError, IndexError, AttributeError, ValueError, OverflowError):
+                        raise ValueError('invalid SI registration proof') from None
+                    si_seen.add(path)
                 rights['attribution'] = (
                     f'{citation["authors"]} ({citation["year"]}). {citation["title"]}. '
                     f'{citation["journal"]}. https://doi.org/{citation["doi"]}; '
-                    f'{locator["figure"]}, main PDF page {locator["page"]}.')
-            add(path, expected, 'source_figure', binding, provenance, rights, 'source_extracted')
+                    f'{locator["figure"]}, {volume} PDF page {locator["page"]}.')
+            # The shared record provenance is also used by main figures and artwork.
+            figure_provenance = dict(provenance, si_origin=origin) if role == 'si' else provenance
+            add(path, expected, 'source_figure', binding, figure_provenance, rights, 'source_extracted')
         art = meta.get('protocol_art') or {}
         operations = {o['id']: o for o in record.get('operations') or []}
         for item in (art.get('bindings') or []) if new_name_card_paths is None else []:
@@ -171,10 +350,23 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
 
     if new_name_card_paths is not None and {p for p,h in candidates}!=new_name_card_paths:
         raise ValueError('Requested name card lacks a selected canonical chemical binding')
-    index = guard._build_asset_indexes(registry)[1]
+    if si_seen != set(si_proofs):
+        raise ValueError('unconsumed SI proof')
+    by_path, index = guard._build_asset_indexes(registry)
     added_assets = added_rules = 0
     for (path, asset_hash), (asset, raw) in sorted(candidates.items()):
         matches = [index.get((asset_hash, d['repo'], d['path']), []) for d in asset['delivery_paths']]
+        if path in si_seen:
+            # Never merge a new SI claim into a historical main binding or
+            # append a second delivery at an already occupied path.
+            if len(raw) != si_proofs[path]['asset_bytes']:
+                raise ValueError('SI byte count differs')
+            if not guard._extracted_si_matches(asset, path):
+                raise ValueError('SI origin rejected by release guard')
+            for delivery in asset['delivery_paths']:
+                prior = by_path.get((delivery['repo'], delivery['path']), [])
+                if prior and _typed(prior) != _typed([asset]):
+                    raise ValueError('conflicting prior SI delivery')
         if any(matches):
             if not all(len(m) == 1 and m[0] is matches[0][0] for m in matches):
                 raise ValueError(f'ambiguous or incomplete prior delivery: {path}')
