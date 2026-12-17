@@ -199,6 +199,26 @@ LIVE_REVERIFICATION_INPUT = Path('publication/live-reverification-scope.json')
 LIVE_REVERIFICATION_RECEIPT = Path('receipts/live-reverification-scope.json')
 
 
+def compact_recovery_files(work, full):
+    """A recovery URL must survive on the primary host at its original path.
+
+    Reader buckets are generated during compaction, after the full build.
+    select_at_stage and reopen_for_verify independently bind the actual
+    primary bytes to the approved assembly on the two sides of the push.
+    """
+    primary = work / compact.PAYLOAD
+    if not primary.is_dir() or primary.resolve(strict=True) != primary:
+        fail('Missing or redirected compact recovery payload')
+    original = rb.tree_files(full)
+    published = rb.tree_files(primary)
+    paths = original.keys() & published.keys()
+    for key in published.keys() - original.keys():
+        if (re.fullmatch(r'data/reader/records/_shared-blocks-[0-9a-f]\.json', key)
+                and published[key].resolve(strict=True) == published[key]):
+            paths.add(key)
+    return paths
+
+
 def validate_live_reverification_scope(value, built_paths, site_base_commit):
     """Retain a reviewed prior mandatory probe set; current build hashes still win."""
     if not isinstance(value, dict) or value.get('schema') != 'MatterSyn-live-reverification-scope/1':
@@ -337,7 +357,7 @@ def cmd_stage(a):
             fail('Do not use a prospective compact candidate to replay an existing Site')
         recovery_input = src / LIVE_REVERIFICATION_INPUT
         recovery_paths = (validate_live_reverification_scope(
-            read_json(recovery_input), rb.tree_files(final), site_base)
+            read_json(recovery_input), compact_recovery_files(work, final), site_base)
             if recovery_input.is_file() else ())
         try:
             added_papers,served_recovery=compact_new_paper_scope(site,final,work,site_base)
@@ -733,7 +753,7 @@ def cmd_verify(a):
         if push.get('compact_inventory_sha256') != binding.get('inventory_sha256'):
             fail('Push receipt does not name the same exact compact payload')
         try:
-            recovery_paths, _ = read_live_reverification_scope(stage, work, rb.tree_files(payload))
+            recovery_paths, _ = read_live_reverification_scope(stage, work, compact_recovery_files(work, payload))
             payload = compact.reopen_for_verify(work, a.source, read_json(work / 'build.json'),
                                                 stage, rb.SITE_CONTROL, recovery_paths)
             if binding.get('intake_delivery'):

@@ -145,7 +145,11 @@ class ReleaseDownloadsTest(unittest.TestCase):
     def test_third_origin_stage_materializes_checked_avif_bytes(self):
         self.check_stage_preserves_routes('mirror3','.avif',b'\x00\x00\x00\x18ftypavif\x00\x00\x00\x00avifmif1')
 
-    def check_stage_preserves_routes(self, host, extension, new):
+    def test_recovery_requires_the_actual_generated_reader_bucket_on_primary(self):
+        self.check_stage_preserves_routes('mirror3','.avif',
+            b'\x00\x00\x00\x18ftypavif\x00\x00\x00\x00avifmif1', recover=True)
+
+    def check_stage_preserves_routes(self, host, extension, new, *, recover=False):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             dist,proof = self.fixture(root)
@@ -157,6 +161,17 @@ class ReleaseDownloadsTest(unittest.TestCase):
                         'manifest_sha256':sha256((dist/'data/dataset-manifest.json').read_bytes()).hexdigest()}
             updates = {original:b'original image marker','figure-delivery-index.mjs':b'export default Object.freeze({});\n',
                        'records/a.html':body,'data/release-snapshot.json':json.dumps(snapshot).encode()}
+            if recover:
+                from compact_reader_record_blocks import ref
+                from compact_internal_indexes import ENTRY, LOADER
+                static = Path(__file__).resolve().parents[1]/'static'
+                updates.update({k:(static/k).read_bytes() for k in sorted(ENTRY | {LOADER})})
+                block = [{'large':'repeatable background ' * 200}]
+                for i in range(5):
+                    updates[f'data/reader/records/paper-{i}.json'] = encoded(
+                        {'source_id':str(i),'general_background':block})
+                bucket = 'data/reader/records/_shared-blocks-' + ref(encoded(block))[0] + '.json'
+                self.assertFalse((dist/bucket).exists())
             for key,raw in updates.items():
                 p = dist/key
                 p.parent.mkdir(parents=True,exist_ok=True)
@@ -171,9 +186,30 @@ class ReleaseDownloadsTest(unittest.TestCase):
             downloads = prepare_downloads(dist,proof,root/'archives')
             def render(report,*_):
                 return '<main>'+' '.join(release_download_urls(report).values())+'</main>'
-            result = stage_projection(dist,proof,{'assets':[row],'families':{'paper-reviews'}},
+            spec = {'assets':[row],'families':{'paper-reviews'}}
+            if recover:
+                spec['required_reverification_paths'] = ['records/a.html',bucket]
+            result = stage_projection(dist,proof,spec,
                        {'paper-reviews':root/'derivatives'},downloads,render,root/'candidate')
             main,mirror = root/'candidate/main',root/'candidate'/host
+            if recover:
+                raw = (main/bucket).read_bytes()
+                from compact_reader_record_blocks import BUCKET_TRANSPORT
+                self.assertEqual(json.loads(raw)['schema'],BUCKET_TRANSPORT)
+                self.assertEqual(result['main_inventory'][bucket],
+                                 {'bytes':len(raw),'sha256':sha256(raw).hexdigest()})
+                self.assertNotIn(bucket,result['mirror_inventory'])
+                self.assertNotIn(bucket,result['mirror3_inventory'])
+                absent = bucket[:-6] + ('1' if bucket[-6]=='0' else '0') + '.json'
+                for i, (missing,reason) in enumerate([
+                        (absent,'Unknown mandatory recovery path'),
+                        (original,'Complete normal anonymous reverification')]):
+                    bad = dict(spec,required_reverification_paths=[bucket,missing])
+                    out = root/f'bad-{i}'
+                    with self.assertRaisesRegex(ValueError,reason):
+                        stage_projection(dist,proof,bad,{'paper-reviews':root/'derivatives'},
+                                         downloads,render,out)
+                    self.assertFalse(out.exists())
             after = (main/'records/a.html').read_bytes()
             self.assertEqual(result['links_relocated_in_html'],[original])
             suffix=b'3' if host=='mirror3' else b'2'

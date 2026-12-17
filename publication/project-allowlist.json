@@ -1,13 +1,13 @@
 {
   "schema_version": "mattersyn-public-release-allowlist/1",
-  "release_id": "verified-aa2-after252-r01",
+  "release_id": "nanoxtalsyn-timeout-253-r03",
   "repo": "mattersyn",
-  "source_commit": "3b5f93bd13c0bb79e1b0b559fc02a1b4146ad2ea",
+  "source_commit": "afe8832c5d35f1702b40ea0ed5973251b80ea04b",
   "source_commit_role": "preparation_base",
   "source_payload_binding": {
     "schema": "mattersyn-source-payload-binding/1",
-    "sha256": "cae77264af51e02312a2c1d61a7017e0eca7aa363f06521f6db4272ce2209c70",
-    "file_count": 70576,
+    "sha256": "f11e71dfcce5a5a73bde323f40f41c50d389c9641a08efe6b987f96a7e9deb8b",
+    "file_count": 70577,
     "excludes": [
       "publication/project-allowlist.json"
     ]
@@ -150,16 +150,28 @@
     },
     {
       "path": "publication/build-inputs.json",
-      "sha256": "12e6860a9f7f0987e95346178bc81768b495a3ea13100bff4a6e7ff767707853",
-      "bytes": 16277926,
+      "sha256": "776abd6950e6a220156939e05b03a4fc4ad8a94dce1bfb21c8901801516c0658",
+      "bytes": 16278107,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
       "reviewer": "deterministic-source-control-generator",
-      "reviewed_at": "2026-12-17T04:12:58.941474+00:00",
+      "reviewed_at": "2026-12-17T18:36:15.814438+00:00",
       "content_class": "audit_summary",
       "source_refs": [],
       "approval_scope": "Derived source control only; no scientific or eligibility approval"
+    },
+    {
+      "path": "publication/live-reverification-scope.json",
+      "sha256": "8daf78b94d720d15ea5f27e363527a7b6113767e8f6de58373b5d852bcc497b2",
+      "bytes": 414274,
+      "git_mode": "100644",
+      "decision": "allow",
+      "review_status": "approved",
+      "reviewer": "Codex: complete #253 Pages deployment recovery, first attempt timeout, preview, stage and verify regenerated shared Reader blocks on primary, preserving the full failed scope",
+      "reviewed_at": "2026-12-17T18:35:38+00:00",
+      "content_class": "audit_summary",
+      "source_refs": []
     },
     {
       "path": "publication/public-release-policy.json",
@@ -133864,7 +133876,7 @@
       "decision": "allow",
       "review_status": "approved",
       "reviewer": "deterministic-source-control-generator",
-      "reviewed_at": "2026-12-17T04:12:58.941474+00:00",
+      "reviewed_at": "2026-12-17T18:36:15.814438+00:00",
       "content_class": "site_data",
       "source_refs": [],
       "approval_scope": "Derived source control only; no scientific or eligibility approval"
@@ -147983,13 +147995,13 @@
     },
     {
       "path": "recipe-atlas/scripts/compact_pages_stage.py",
-      "sha256": "6632e6e4a5c9049c8ff0048afc00c3366e212d78df240bc076f13c5985078b6c",
-      "bytes": 17882,
+      "sha256": "6827fe01e572b5d66bd2da99ab6a1d0e22acabe6f0903589d05d05437cbaee64",
+      "bytes": 18786,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
-      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "reviewer": "Codex: complete #253 Pages deployment recovery, first attempt timeout, preview, stage and verify regenerated shared Reader blocks on primary, preserving the full failed scope",
+      "reviewed_at": "2026-12-17T18:35:38+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
@@ -1174418,13 +1174430,13 @@
     },
     {
       "path": "recipe-atlas/tests/test_pages_release_downloads.py",
-      "sha256": "3b85bb32750a888b37f0df781960978c032ab5390c084896d1f15121ba63745d",
-      "bytes": 12613,
+      "sha256": "bae50803b47fcef51a466adedf361d04c352d3925bf64b86555f181613d3494c",
+      "bytes": 14913,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Fail closed on legacy publishing and reproduce release downloads across platforms",
-      "reviewed_at": "2026-12-10T17:38:06+00:00",
+      "reviewer": "Codex: complete #253 Pages deployment recovery, first attempt timeout, preview, stage and verify regenerated shared Reader blocks on primary, preserving the full failed scope",
+      "reviewed_at": "2026-12-17T18:35:38+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
@@ -1202351,13 +1202363,13 @@
     },
     {
       "path": "tools/publication/ci_site_publish.py",
-      "sha256": "2dd17cd068f913b8ee9958df07e967ce00e4a2d2d4ef5a435ac0fb420a02c957",
-      "bytes": 53955,
+      "sha256": "a94e4ebbac2df837fd28c01a1af8229806cd47fae7b7fd93b21527f1aa64e131",
+      "bytes": 54880,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Keep all compact verification in two exact jobs of the same release",
-      "reviewed_at": "2026-12-10T17:47:23+00:00",
+      "reviewer": "Codex: complete #253 Pages deployment recovery, first attempt timeout, preview, stage and verify regenerated shared Reader blocks on primary, preserving the full failed scope",
+      "reviewed_at": "2026-12-17T18:35:38+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
@@ -1202696,13 +1202708,13 @@
     },
     {
       "path": "tools/publication/test_ci_site_publish.py",
-      "sha256": "2f3af32052b5141b0fbe31ce3c25e445b020106cb448416770f7153bb2ebd74b",
-      "bytes": 18043,
+      "sha256": "499b08fbfa1af593765e071c4b0e751f6d4cc4c44cacaf407c92e1fd58fdb6ed",
+      "bytes": 19704,
       "git_mode": "100644",
       "decision": "allow",
       "review_status": "approved",
-      "reviewer": "Exact compact transport, public-relative figure rights, and checked machine extraction",
-      "reviewed_at": "2026-12-10T15:28:08+00:00",
+      "reviewer": "Codex: complete #253 Pages deployment recovery, first attempt timeout, preview, stage and verify regenerated shared Reader blocks on primary, preserving the full failed scope",
+      "reviewed_at": "2026-12-17T18:35:38+00:00",
       "content_class": "authored_code",
       "source_refs": []
     },
