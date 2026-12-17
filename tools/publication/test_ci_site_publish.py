@@ -200,6 +200,34 @@ class LiveReverificationScopeTests(unittest.TestCase):
         self.put(work/'stage.json',stage);self.put(work/'push.json',{'pushed':True,'site_commit':'e'*40})
         return source,work,dist,stage,raw
 
+    def test_compact_recovery_binds_only_regenerated_buckets_and_retained_files(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t).resolve()
+            source,work,full,stage,_=self.stage_fixture(root)
+            primary=work/publisher.compact.PAYLOAD
+            bucket='data/reader/records/_shared-blocks-c.json'
+            for key in ['old.html',bucket,'new-only.json','data/reader/records/_shared-blocks-g.json']:
+                self.put(primary/key,{'sample':True})
+            scope=self.scope()
+            scope['required_paths'].append(bucket)
+            present=publisher.compact_recovery_files(work,full)
+            self.assertEqual(present,{'old.html',bucket})
+            self.assertEqual(publisher.validate_live_reverification_scope(
+                scope,present,stage['site_base_commit']),scope['required_paths'])
+            self.put(source/publisher.LIVE_REVERIFICATION_INPUT,scope)
+            carrier=work/'recovery-test'
+            carrier.mkdir()
+            (carrier/'receipts').mkdir()
+            stage['live_reverification_scope']=publisher.carry_live_reverification_scope(
+                source,carrier,present,stage['site_base_commit'])
+            self.assertEqual(publisher.read_live_reverification_scope(stage,carrier,present)[0],
+                             scope['required_paths'])
+            (primary/bucket).unlink()
+            after=publisher.compact_recovery_files(work,full)
+            self.assertEqual(after,{'old.html'})
+            with redirect_stdout(io.StringIO()),self.assertRaises(SystemExit):
+                publisher.read_live_reverification_scope(stage,carrier,after)
+
     def test_optional_absent_input_preserves_normal_path(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);work=root/'work'
