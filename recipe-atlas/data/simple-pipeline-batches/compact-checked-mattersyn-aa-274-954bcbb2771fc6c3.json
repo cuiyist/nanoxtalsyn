@@ -1,0 +1,271 @@
+[
+  {
+    "authors": "Yalong Bai; Chunyuan Tian; Xinlin Wei; Yuanfeng Wang; Dapeng Wang; Xianming Shi",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "document_spans": [
+      {
+        "offset": 0,
+        "pages": 4,
+        "role": "main"
+      },
+      {
+        "offset": 4,
+        "pages": 7,
+        "role": "si"
+      }
+    ],
+    "doi": "10.1039/c2ra00976e",
+    "figures": [
+      {
+        "asset_sha256": "e5180926b9e1b3fec86ad2d5ba3db88dd2d6fb4a70fa3b9acc0dac35794cb75c",
+        "caption": "Figure 1; cited main article, PDF page 2. Automatic caption-based category: structure. Paper-level evidence; no sample match is asserted.",
+        "categories": [
+          "structure"
+        ],
+        "crop_box_pdf_points": [
+          44.07600021362305,
+          539.968994140625,
+          287.72198486328125,
+          698.6589965820312
+        ],
+        "figure": "Figure 1",
+        "file": "figure-1.png",
+        "page": 2,
+        "page_size_pdf_points": [
+          595.2760009765625,
+          779.5280151367188
+        ],
+        "pixel_size": [
+          1219,
+          795
+        ],
+        "render_dpi": 360,
+        "render_tool": "PyMuPDF",
+        "source_pdf_sha256": "13ac2018be0b9987fd3087b8b68e4076bf245c0b4c169d44a5bbd19dab8621d4"
+      }
+    ],
+    "id": "fb4539cf8e2422bd20de",
+    "journal": "RSC Advances",
+    "page_count": 4,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "silica nanoparticle/CdTe quantum dot composite reporter probes",
+        "recipe": {
+          "chemicals": [
+            {
+              "name": "CdCl2·2.5H2O",
+              "page": 6,
+              "role": "metal source"
+            },
+            {
+              "name": "NaHTe",
+              "page": 6,
+              "role": "anion source"
+            },
+            {
+              "name": "mercaptopropionic acid (MPA)",
+              "page": 2,
+              "role": "ligand"
+            },
+            {
+              "amount": 0.5,
+              "name": "tetraethoxysilane (TEOS)",
+              "page": 6,
+              "role": "precursor",
+              "unit": "ml"
+            },
+            {
+              "amount": 0.3,
+              "name": "ammonium hydroxide (25%)",
+              "page": 6,
+              "role": "catalyst",
+              "unit": "ml"
+            },
+            {
+              "name": "3-aminopropyltriethoxysilane (APTES)",
+              "page": 6,
+              "role": "modifier"
+            },
+            {
+              "amount": 0.225,
+              "name": "1-Ethyl-3-(3-dimethylaminopropyl) carbodiimide (EDC)",
+              "page": 7,
+              "role": "crosslinker",
+              "unit": "ml"
+            },
+            {
+              "amount": 0.3,
+              "name": "N-hydroxy-succinimide (NHS)",
+              "page": 7,
+              "role": "crosslinker",
+              "unit": "ml"
+            },
+            {
+              "amount": 3,
+              "amount_page": 7,
+              "name": "CdTe QDs",
+              "page": 6,
+              "role": "fluorescent material",
+              "unit": "ml"
+            },
+            {
+              "name": "CdCl2•2.5H2O",
+              "page": 6,
+              "role": "metal source"
+            },
+            {
+              "amount": 0.3,
+              "amount_page": 7,
+              "name": "Mouse anti-AFP mAb1",
+              "page": 7,
+              "role": "biomolecule",
+              "unit": "ml"
+            }
+          ],
+          "method": {
+            "page": 1,
+            "value": "other"
+          },
+          "reaction_temperature": {
+            "page": 7,
+            "unit": "°C",
+            "value": 37
+          },
+          "reaction_time": {
+            "page": 7,
+            "unit": "h",
+            "value": 2
+          },
+          "steps": [
+            {
+              "action": "prepare",
+              "description": "prepare water-soluble CdTe QDs",
+              "page": 6,
+              "uses": [
+                "CdCl2·2.5H2O",
+                "NaHTe",
+                "mercaptopropionic acid (MPA)"
+              ]
+            },
+            {
+              "action": "prepare",
+              "description": "prepare silica nanoparticles using inverse microemulsion method",
+              "page": 6,
+              "uses": [
+                "cyclohexane",
+                "n-hexanol",
+                "Triton X-100",
+                "water",
+                "tetraethoxysilane (TEOS)",
+                "ammonium hydroxide (25%)"
+              ]
+            },
+            {
+              "action": "modify",
+              "description": "amino-modify silica nanoparticles with APTES",
+              "page": 6,
+              "uses": [
+                "3-aminopropyltriethoxysilane (APTES)"
+              ]
+            },
+            {
+              "action": "conjugate",
+              "description": "conjugate amino-modified silica nanoparticles with mouse anti-AFP mAb1 using EDC and NHS",
+              "page": 7,
+              "temperature": 37,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "uses": [
+                "1-Ethyl-3-(3-dimethylaminopropyl) carbodiimide (EDC)",
+                "N-hydroxy-succinimide (NHS)",
+                "mouse anti-AFP monoclonal antibody1 (anti-AFP mAb1)"
+              ]
+            },
+            {
+              "action": "conjugate",
+              "description": "conjugate amino-modified silica nanoparticles with CdTe QDs using EDC and NHS",
+              "page": 7,
+              "temperature": 37,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "uses": [
+                "1-Ethyl-3-(3-dimethylaminopropyl) carbodiimide (EDC)",
+                "N-hydroxy-succinimide (NHS)",
+                "CdTe QDs"
+              ]
+            },
+            {
+              "action": "purify",
+              "description": "purify the composite probes by centrifugation",
+              "page": 7,
+              "time": 20,
+              "time_unit": "min",
+              "uses": []
+            },
+            {
+              "action": "resuspend",
+              "description": "resuspend the composite probes in buffer solution",
+              "page": 7,
+              "uses": []
+            }
+          ]
+        },
+        "structure": {
+          "absorption_peak": {
+            "page": 10,
+            "unit": "nm",
+            "value": 375
+          },
+          "architecture": {
+            "page": 1,
+            "value": "composite"
+          },
+          "composition": {
+            "page": 1,
+            "value": "CdTe"
+          },
+          "ligand": {
+            "page": 2,
+            "value": "MPA"
+          },
+          "phase": {
+            "page": 2,
+            "value": "crystal"
+          },
+          "shape": {
+            "page": 1,
+            "value": "sphere"
+          },
+          "size": {
+            "page": 2,
+            "unit": "nm",
+            "value": 3.8
+          },
+          "size_method": {
+            "page": 1,
+            "value": "TEM"
+          }
+        }
+      }
+    ],
+    "title": "A sensitive lateral flow test strip based on silica nanoparticle/CdTe quantum dot composite reporter probes",
+    "values_extracted": 82,
+    "values_kept": 40,
+    "year": "2012"
+  }
+]

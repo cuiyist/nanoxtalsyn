@@ -67,6 +67,18 @@ ROUTE_THREE_STRIPE_BODY = ROUTE_AVIF_STRIPE_BODY.replace(b"(mirror&1)?'mirror':'
                                                         b"(mirror&4)?'mirror3':(mirror&1)?'mirror':'main'")
 
 
+ROUTE_COPY_HEADER = b'// Fixed scoped figure router: exact copies, compact digest stripe.\nconst groups='
+ROUTE_COPY_BODY = ROUTE_THREE_STRIPE_BODY.replace(b"const target=original.slice(dot)",b"const file=(mirror&8)||original.slice(dot)").replace(
+    b"let digest='';", b"const target=(mirror&16)?'assets/paper-reviews/source-mirror/'+file.slice(7):file;\n  let digest='';")
+COPY_PREFIX = 'assets/paper-reviews/source-mirror/'
+EXTRA = re.compile(r'assets/(chen2018ami|murray1993-figures|nak2017-figures|selected-evidence|paper-figures)/'
+                   r'(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.png', re.ASCII)
+
+
+def mirror_path(key):
+    return key if key.startswith('assets/paper-reviews/') else COPY_PREFIX+key.removeprefix('assets/')
+
+
 def display_route_target(path, codec='.webp'):
     suffix = PurePosixPath(path).suffix
     require(codec in {'.webp','.avif'},'Unknown checked raster codec')
@@ -90,16 +102,27 @@ def route_index(routes, *, stripe=False):
     groups = {}
     mixed = False
     three = False
+    copies = False
     for path,(host,target,digest) in sorted(routes.items()):
-        codec=route_codec(path,target)
-        require(PATH.fullmatch(path) and host in HOSTS and
-                (host!='mirror3' or path.startswith('assets/paper-reviews/')) and
-                re.fullmatch(r'[0-9a-f]{64}',digest) and codec is not None,
+        wrapped = host!='main' and not path.startswith('assets/paper-reviews/')
+        dest = target
+        if wrapped:
+            require(target.startswith(COPY_PREFIX),'Unscoped paper figure target')
+            dest='assets/'+target[len(COPY_PREFIX):]
+            require(mirror_path(dest)==target,'Invalid mirror alias')
+        exact = dest==path and path.endswith('.png')
+        codec = '.png' if exact else route_codec(path,dest)
+        require((PATH.fullmatch(path) or (exact and EXTRA.fullmatch(path))) and host in HOSTS
+                and (not exact or host!='main') and not path.startswith(COPY_PREFIX)
+                and re.fullmatch(r'[0-9a-f]{64}',digest) and codec is not None,
                 'Cannot compact an invalid or nonstandard checked figure route')
+        copies |= exact or wrapped
         mixed |= codec=='.avif'
         three |= host=='mirror3'
         directory,_,leaf = path.rpartition('/')
-        groups.setdefault(directory+'/',[]).append([leaf,int(host=='mirror')+2*int(codec=='.avif')+4*int(host=='mirror3'),digest])
+        flags=int(host=='mirror')+2*int(codec=='.avif')+4*int(host=='mirror3')+8*int(exact)+16*int(wrapped)
+        groups.setdefault(directory+'/',[]).append([leaf,flags,digest])
+    require(not copies or stripe,'Exact mirror routing needs the authenticated digest stripe')
     data = json.dumps(sorted(groups.items()),separators=(',',':'),ensure_ascii=True).encode('ascii')
     original=(ROUTE_THREE_GROUP_HEADER+data+ROUTE_THREE_GROUP_BODY if three else
               ROUTE_AVIF_GROUP_HEADER+data+ROUTE_AVIF_GROUP_BODY if mixed else ROUTE_GROUP_HEADER+data+ROUTE_GROUP_BODY)
@@ -112,15 +135,15 @@ def route_index(routes, *, stripe=False):
         seen.extend(bytes.fromhex(digest) for _,_,digest in entries)
     data=json.dumps(keys,separators=(',',':'),ensure_ascii=True).encode('ascii')
     joined=b'"'+b64encode(b''.join(seen))+b'"'
-    return ((ROUTE_THREE_STRIPE_HEADER if three else ROUTE_AVIF_STRIPE_HEADER if mixed else ROUTE_STRIPE_HEADER)
+    return ((ROUTE_COPY_HEADER if copies else ROUTE_THREE_STRIPE_HEADER if three else ROUTE_AVIF_STRIPE_HEADER if mixed else ROUTE_STRIPE_HEADER)
             +data+ROUTE_STRIPE_SEPARATOR+joined
-            +(ROUTE_THREE_STRIPE_BODY if three else ROUTE_AVIF_STRIPE_BODY if mixed else ROUTE_STRIPE_BODY))
+            +(ROUTE_COPY_BODY if copies else ROUTE_THREE_STRIPE_BODY if three else ROUTE_AVIF_STRIPE_BODY if mixed else ROUTE_STRIPE_BODY))
 
 
 def route_plan(checked, rows, derivative_stage, *, routed_families, main_bytes,
                mirror_overhead, keep_originals=(), protected_intake_originals=None,
                exact_legacy_originals=None, master_limit=CAP, mirror_limit=CAP, compact_index=False,
-               mirror3_overhead=None):
+               mirror3_overhead=None,mirror_originals=None):
     """Check exact figure coverage, rename collision and byte scope before staging.
 
     The derivative stage is private. Its passing plan is not a reuse, visual,
@@ -174,12 +197,13 @@ def route_plan(checked, rows, derivative_stage, *, routed_families, main_bytes,
         require(p and key in required and key not in keep and key not in routes, 'Unapproved or duplicate figure route')
         target = row['derivative_path']
         ext = PurePosixPath(key).suffix
-        codec = route_codec(key,target)
         host = row['host']
-        require(codec is not None and host in hosted and (host!='mirror3' or p[1]=='paper-reviews')
-                and (host,target.casefold()) not in target_paths,
+        delivery = mirror_path(target) if host!='main' else target
+        codec = route_codec(key,target)
+        require(codec is not None and host in hosted and (p[1]=='paper-reviews' or host=='main' or ext.lower()!='.svg')
+                and (host,delivery.casefold()) not in target_paths,
                 'Unexpected figure target or delivery path collision')
-        target_paths.add((host,target.casefold()))
+        target_paths.add((host,delivery.casefold()))
         original = approved[key]
         require(original['sha256']==row['private_original_sha256'] and original['bytes']==row['old_bytes'],
                 'Derivative does not bind the checked original path and bytes')
@@ -194,13 +218,30 @@ def route_plan(checked, rows, derivative_stage, *, routed_families, main_bytes,
             with path.open('rb') as stream:
                 signature = stream.read(16)
             require(valid_raster_signature(signature,codec,meta['bytes']), 'Derivative does not match WebP or AVIF signature')
-        hosted[host][target] = meta
-        routes[key] = [host,target,meta['sha256']]
+        hosted[host][delivery] = meta
+        routes[key] = [host,delivery,meta['sha256']]
         moved[host] += meta['bytes']
         main_delta -= original['bytes']
         if host=='main':
             main_delta += meta['bytes']
 
+    copies={} if mirror_originals is None else mirror_originals
+    require(type(copies) is dict,'Unbound exact routes')
+    exact_routes={}
+    for key,host in sorted(copies.items()):
+        require(key in approved and key.endswith('.png') and host in ('mirror','mirror3') and host in hosted
+                and (key in keep or EXTRA.fullmatch(key)) and key not in routes,'Invalid exact mirror source')
+        target=mirror_path(key)
+        require((host,target.casefold()) not in target_paths,'Exact mirror target collision')
+        target_paths.add((host,target.casefold()))
+        original=approved[key]
+        dst={n:original[n] for n in ('bytes','sha256')}
+        hosted[host][target]=dst
+        routes[key]=exact_routes[key]=[host,target,dst['sha256']]
+        main_delta-=dst['bytes']
+        moved[host]+=dst['bytes']
+        required.add(key)
+        keep.discard(key)
     require(routes.keys()|keep==required, 'The selected figure families must cover every original exactly once')
     retained = {k.casefold() for k in approved.keys()-routes.keys()}
     require(not any(k.casefold() in retained for k in hosted['main']), 'Derivative would overwrite a retained Pages asset')
@@ -216,6 +257,7 @@ def route_plan(checked, rows, derivative_stage, *, routed_families, main_bytes,
         third={'mirror3_planned_bytes':size}
     return {'index':index,'unique_originals':len(routes),'origins':hosted,'removed_originals':sorted(routes),
             'kept_originals':sorted(keep),
+            'exact_mirror_routes':exact_routes,'routes':routes,
             'protected_intake_originals':sorted(protected),
             'exact_legacy_originals':sorted(legacy),
             'main_planned_bytes':main_size,'mirror_planned_bytes':mirror_size,**third,

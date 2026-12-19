@@ -46,6 +46,27 @@ class CompactTransportChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_payload(paths,{'.release-control'},recovery)
 
+    def test_only_the_exact_intake_original_can_move_to_one_bound_host(self):
+        key=self.asset
+        self.save('compact/control/intake-pins.json',{
+            'schema':'nanoxtalsyn-compact-intake-delivery-scope/1','source_commit':self.source,
+            'files':[{'path':self.record,'kind':'canonical_record',**self.rows[self.record]},
+                     {'path':key,'kind':'registered_asset',**self.rows[key]}],
+            'payload_bytes':60,'canonical_records':1,'registered_assets':1})
+        stage={'main_inventory':self.rows.copy(),'protected_intake_originals':[key],
+               'exact_mirror_routes':{key:['mirror',key,'f'*64]},
+               'mirror_inventory':{key:self.rows[key]}}
+        def bind():
+            return intake_binding(self.root,self.build,stage,['abc-1'])
+        with self.assertRaises(ValueError):bind()
+        del stage['main_inventory'][key]
+        self.assertEqual(bind()['verified_by_mirror'],{key:'mirror'})
+        stage['mirror3_inventory']=stage['mirror_inventory']
+        with self.assertRaises(ValueError):bind()
+        del stage['mirror3_inventory']
+        stage['mirror_inventory'][key]={'bytes':30,'sha256':'a'*64}
+        with self.assertRaises(ValueError):bind()
+
     def test_intake_guard_requires_exact_originals_and_real_record_scope(self):
         assembly={'main_inventory':self.rows,'protected_intake_originals':[self.asset]}
         with self.assertRaises(ValueError):

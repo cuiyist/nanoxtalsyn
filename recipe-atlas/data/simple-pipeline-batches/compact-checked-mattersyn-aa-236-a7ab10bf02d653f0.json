@@ -1,0 +1,253 @@
+[
+  {
+    "id": "fad85be65d596b186c5a",
+    "doi": "10.1039/b820602c",
+    "title": "Photoenhancement of lifetimes in CdSe/ZnS and CdTe quantum dot-dopamine conjugates",
+    "authors": "Daniel R. Cooper; Diana Suffern; Lina Carlini; Samuel J. Clarke; Rupesh Parbhoo; Stephen E. Bradforth; Jay L. Nadeau",
+    "year": "2009",
+    "journal": "Physical Chemistry Chemical Physics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 40,
+    "values_extracted": 144,
+    "page_count": 13,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/ZnS QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "ligand": {
+            "value": "3-mercapto-propionic acid",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 585,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 595,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.2,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 0.63,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 10,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "Te",
+              "role": "anion source",
+              "amount": 0.08,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "ligand",
+              "amount": 1.12,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "3-mercapto-propionic acid",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "Tellurium precursor (TOPTe)",
+              "role": "anion source",
+              "amount": 0.08,
+              "unit": "mmol",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "prepare",
+              "description": "prepare tellurium precursor",
+              "uses": [
+                "Tellurium precursor (TOPTe)",
+                "trioctylphosphine",
+                "1-octadecene"
+              ],
+              "page": 2
+            },
+            {
+              "action": "quench",
+              "description": "quenching the reaction by injecting into cold toluene",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "isolate",
+              "description": "isolating MPA-functionalized QDs from excess thiol",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            }
+          ]
+        }
+      },
+      {
+        "product": "CdTe QDs",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "ligand": {
+            "value": "3-mercapto-propionic acid",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 610,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.2,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 0.63,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 10,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "Te",
+              "role": "anion source",
+              "amount": 0.08,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "ligand",
+              "amount": 1.12,
+              "unit": "mmol",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "add tellurium and trioctylphosphine",
+              "uses": [
+                "Te",
+                "trioctylphosphine"
+              ],
+              "page": 2
+            },
+            {
+              "action": "quench",
+              "description": "quenching the reaction by injecting into cold toluene",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "isolate",
+              "description": "isolating MPA-functionalized QDs from excess thiol",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [
+      {
+        "file": "figure-1.png",
+        "figure": "Figure 1",
+        "page": 4,
+        "categories": [
+          "property"
+        ],
+        "caption": "Figure 1; cited main article, PDF page 4. Automatic caption-based category: property. Paper-level evidence; no sample match is asserted.",
+        "source_pdf_sha256": "da64e56d966dfb7b09623a18d1cb118c97bd4db61fe4b938687ae2e46a851da3",
+        "render_tool": "PyMuPDF",
+        "render_dpi": 168,
+        "page_size_pdf_points": [
+          595.2760009765625,
+          779.5280151367188
+        ],
+        "crop_box_pdf_points": [
+          131.38299560546875,
+          53.77099609375,
+          463.89300537109375,
+          659.7109985351562
+        ],
+        "pixel_size": [
+          777,
+          1415
+        ],
+        "asset_sha256": "48429ead7d3fc490c5a2040a5aee1ae42db97667efd28f99e3fa454dab9983d6"
+      }
+    ]
+  }
+]

@@ -34,15 +34,16 @@ class PagesBudgetTest(unittest.TestCase):
     def elapsed(self, jobs):
         return deploy_seconds(jobs,run_id=456,attempt=3,site_commit='a'*40)
 
-    def test_strictly_under_five_minutes_counts_only_the_deploy_step(self):
+    def test_strictly_under_ten_minutes_counts_only_the_deploy_step(self):
         job = self.job()
-        with self.assertRaisesRegex(ValueError,'took 300 seconds; must be under 300 seconds'):
-            self.elapsed([job])
-        job['steps'][1]['completed_at']='2026-12-08T00:05:59Z'
-        self.assertEqual(self.elapsed([job])['deployment_seconds'],299)
-        job['steps'][1]['completed_at']='2026-12-08T00:06:01Z'
-        with self.assertRaisesRegex(ValueError,'301 seconds'):
-            self.elapsed([job])
+        for seconds in (299, 300, 301, 599, 600, 601):
+            minutes, remainder = divmod(seconds + 60, 60)
+            job['steps'][1]['completed_at'] = f'2026-12-08T00:{minutes:02d}:{remainder:02d}Z'
+            if seconds < 600:
+                self.assertEqual(self.elapsed([job])['deployment_seconds'], seconds)
+            else:
+                with self.assertRaisesRegex(ValueError,f'took {seconds} seconds; must be under 600 seconds'):
+                    self.elapsed([job])
 
     def test_rejects_other_attempt_commit_failed_duplicated_or_incomplete_step(self):
         for edits in ({'run_attempt':2},{'head_sha':'b'*40},{'run_id':455}):
@@ -69,7 +70,10 @@ class PagesBudgetTest(unittest.TestCase):
         altered = enforce_workflow_budget(config)
         self.assertEqual(enforce_workflow_budget(altered),altered)
         self.assertIn(b'python tools/mattersyn-release/export_release.py',altered)
-        self.assertIn(b'          timeout: 300000\n',altered)
+        self.assertIn(b'          timeout: 600000\n',altered)
+        old = altered.replace(b'timeout: 600000',b'timeout: 300000')
+        self.assertEqual(enforce_workflow_budget(old), altered)
+        self.assertEqual(enforce_workflow_budget(old.replace(b'\n',b'\r\n')), altered.replace(b'\n',b'\r\n'))
         self.assertIn(b'total > 900000000',altered)
         self.assertLess(altered.index(b'Check validated Pages payload'),altered.index(b'Upload only the validated stage'))
         with self.assertRaises(ValueError):

@@ -48,7 +48,7 @@ import release_batch as rb  # noqa: E402  (same directory; reuses the local rele
 from brand_name_scan import PacedAnonymousFetch
 import compact_pages_transport as compact
 import compact_served_predecessor as served
-from pages_budget import MAX_SITE_BYTES, deploy_seconds, stage_budget
+from pages_budget import MAX_SITE_BYTES, MAX_DEPLOY_SECONDS, deploy_seconds, stage_budget
 from repository_names import (SOURCE_REPO, SITE_REPO, SITE_URL, PAGES_WORKFLOW_NAME,
                               SITE_PUBLISH_WORKFLOW_NAME, LEGACY_SITE_PUBLISH_WORKFLOW_NAME)
 
@@ -431,7 +431,8 @@ def cmd_stage(a):
         stage['compact_transport'] = compact_binding
         if compact_binding.get('intake_delivery'):
             stage['compact_intake_verification_paths']=[r['path'] for r in
-                json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']]
+                json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']
+                if r['path'] not in compact_binding['intake_delivery'].get('verified_by_mirror',{})]
         if served_recovery:stage['compact_served_predecessor']=served_recovery
     scope_base = site_base
     if getattr(a, 'replay_existing_site', False):
@@ -757,7 +758,8 @@ def cmd_verify(a):
             payload = compact.reopen_for_verify(work, a.source, read_json(work / 'build.json'),
                                                 stage, rb.SITE_CONTROL, recovery_paths)
             if binding.get('intake_delivery'):
-                exact_paths=[r['path'] for r in json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']]
+                exact_paths=[r['path'] for r in json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']
+                             if r['path'] not in binding['intake_delivery'].get('verified_by_mirror',{})]
                 if stage.get('compact_intake_verification_paths')!=exact_paths:
                     fail('The complete ordinary intake scope changed after staging')
         except (KeyError, OSError, TypeError, ValueError) as exc:
@@ -840,7 +842,7 @@ def cmd_brand_continuation(a):
         set(handoff['file_pins'])!=paths or any(rb.sha256(work/p)!=h for p,h in handoff['file_pins'].items()) or
         not live.get('anonymous') or not live.get('passed') or not push.get('pushed') or
         live.get('verified_site_commit')!=site or
-        not 0<live.get('pages_deployment',{}).get('deployment_seconds',0)<300 or
+        not 0<live.get('pages_deployment',{}).get('deployment_seconds',0)<MAX_DEPLOY_SECONDS or
         rb.git(checked,'rev-parse','HEAD')!=site or
         rb.tree_digest(checked,skip_top={'.git'})!=stage['preview_tree_sha256']):
         fail('Continue the same anonymous verification and branding on the exact pushed tree and release attempt')

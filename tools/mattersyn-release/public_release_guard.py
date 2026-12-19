@@ -36,7 +36,7 @@ REPOSITORIES = {"mattersyn", "mattersyn-site", "mattersyn2", "mattersyn3"}
 FIGURE_MIRROR_REPO = "mattersyn2"
 FIGURE_MIRROR_REPOS = {FIGURE_MIRROR_REPO, "mattersyn3"}
 _MIRROR_FIGURE_PATH = re.compile(
-    r"assets/paper-reviews/(?:[a-zA-Z0-9_-][a-zA-Z0-9._-]*/)+[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:webp|avif|svg)"
+    r"assets/paper-reviews/(?:[a-zA-Z0-9_-][a-zA-Z0-9._-]*/)+[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:webp|avif|svg|png)"
 )
 
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".tif", ".tiff", ".bmp", ".svg"}
@@ -356,7 +356,12 @@ def _extracted_si_matches(asset: dict[str, Any], site_path: str) -> bool:
 
         deliveries = asset["delivery_paths"]
         size = deliveries[0]["bytes"]
-        if (len(deliveries) != 2 or not all(positive(d["bytes"]) for d in deliveries)
+        # The two scientific bindings remain mandatory. When delivery is offloaded,
+        # admit precisely one same-size, same-path mirror on the same asset digest.
+        mirrors = [d for d in deliveries if d.get('repo') in FIGURE_MIRROR_REPOS]
+        if (len(deliveries) != 2 + len(mirrors) or len(mirrors) > 1
+                or any(d != {'repo': d['repo'], 'path': site_path, 'bytes': size} for d in mirrors)
+                or not all(positive(d["bytes"]) for d in deliveries)
                 or {"repo": "mattersyn-site", "path": site_path, "bytes": size} not in deliveries
                 or {"repo": "mattersyn", "path": "recipe-atlas/static/" + site_path, "bytes": size} not in deliveries):
             return False
@@ -455,6 +460,10 @@ def user_directed_display_error(asset: dict[str, Any], repo: str, path: str) -> 
     ]) != 1:
         return "user_directed_display_delivery_missing_or_ambiguous"
     site_path = path
+    if repo in FIGURE_MIRROR_REPOS and path.startswith("assets/paper-reviews/source-mirror/"):
+        site_path = "assets/" + path[len("assets/paper-reviews/source-mirror/"):]
+        if not re.fullmatch(r"assets/(?:figures|source-figures|chen2018ami|murray1993-figures|nak2017-figures|selected-evidence|paper-figures)/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.png",site_path):
+            return "user_directed_display_source_path_ineligible"
     if repo == "mattersyn":
         prefix = "recipe-atlas/static/"
         if not path.startswith(prefix):
@@ -657,8 +666,11 @@ def _display_derivative_rights(asset, path, raw, repo, index, digest):
         webp = output == '.webp' and raw[:4] == b'RIFF' and raw[8:12] == b'WEBP'
         avif = (output == '.avif' and len(raw) >= 16 and raw[4:12] == b'ftypavif'
                 and 16 <= int.from_bytes(raw[:4], 'big') <= len(raw))
+        target=str(PurePosixPath(original).with_suffix(output))
+        if repo in FIGURE_MIRROR_REPOS and not original.startswith('assets/paper-reviews/'):
+            target='assets/paper-reviews/source-mirror/'+target[7:]
         if (ext not in {'.png', '.jpg', '.jpeg', '.webp'} or
-                str(PurePosixPath(original).with_suffix(output)) != path or not (webp or avif)):
+                target != path or not (webp or avif)):
             return 'figure_display_format_or_path_mismatch'
     previous = index.get((proof['original_sha256'], 'mattersyn-site', original), [])
     if len(previous) != 1 or _base_asset_rights(previous[0], 'mattersyn-site', original):

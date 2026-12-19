@@ -19,7 +19,7 @@ from compact_inventory_tables import ANCHORS as INVENTORY_ANCHORS, NAME as INVEN
 from compact_pages_data import compact_content
 from compact_reader_record_blocks import BUCKET_ROUTE, compact_record_views, pack_bucket_transports
 from compact_reader_json_transport import project as compact_runtime_json
-from pages_figure_routes import CAP, HOSTS, PATH, ROUTE_INDEX, ROUTE_STRIPE_HEADER, ROUTE_AVIF_STRIPE_HEADER, ROUTE_THREE_STRIPE_HEADER, route_plan
+from pages_figure_routes import CAP, HOSTS, PATH, ROUTE_INDEX, ROUTE_STRIPE_HEADER, ROUTE_AVIF_STRIPE_HEADER, ROUTE_THREE_STRIPE_HEADER, ROUTE_COPY_HEADER, route_plan
 from pages_release_downloads import fingerprint, require
 
 
@@ -199,18 +199,19 @@ def stage_projection(full, checked, spec, derivative_roots, downloads, dataset_r
     mirror_control = {'index.html':b'<!doctype html><meta charset="utf-8"><title>NanoXtalSyn figure assets</title>\n',
                       '.nojekyll':b''}
     control_size=sum(map(len,mirror_control.values()))
-    extra=any(row['host']=='mirror3' for row in spec['assets'])
+    copies=spec.get('mirror_originals',{})
+    extra=any(row['host']=='mirror3' for row in spec['assets']) or 'mirror3'in copies.values()
     plan = route_plan(checked,spec['assets'],derivative_roots,routed_families=spec['families'],
                       keep_originals=spec.get('keep_originals',()),main_bytes=net,
                       protected_intake_originals=protected_intake_originals,exact_legacy_originals=legacy_fallbacks,
                       mirror_overhead=control_size,compact_index=bool(figure_consumers),
-                      mirror3_overhead=control_size if extra else None)
+                      mirror3_overhead=control_size if extra else None,mirror_originals=copies)
     if figure_consumers:
         version=b'pages-figures-'+sha256(plan['index']).hexdigest()[:16].encode('ascii')
         require(len(version)==len(ROUTE_PLACEHOLDER),'Exact precomputed cache-key byte budget')
         for key in figure_cache:
             data[key]=data[key].replace(b'?v='+ROUTE_PLACEHOLDER,b'?v='+version)
-        summary['figure_route_wire']={'stripe':plan['index'].startswith((ROUTE_STRIPE_HEADER,ROUTE_AVIF_STRIPE_HEADER,ROUTE_THREE_STRIPE_HEADER)),
+        summary['figure_route_wire']={'stripe':plan['index'].startswith((ROUTE_STRIPE_HEADER,ROUTE_AVIF_STRIPE_HEADER,ROUTE_THREE_STRIPE_HEADER,ROUTE_COPY_HEADER)),
             'cache_version':version.decode('ascii'),'versioned_modules':sorted(figure_consumers),'rewritten_paths':len(figure_cache)}
     data[ROUTE_INDEX] = plan['index']
     removed = archived|set(plan['removed_originals'])
@@ -223,7 +224,7 @@ def stage_projection(full, checked, spec, derivative_roots, downloads, dataset_r
                 k in shared_reader_files for k in regenerated),
             'Unknown mandatory recovery path in original release or compact Reader output')
     require(not (recovery & removed), 'Complete normal anonymous reverification before moving a required recovery path')
-    routes = {x['current_site_path']:(x['host'],x['derivative_path'],x['derivative_sha256']) for x in spec['assets']}
+    routes = {k:tuple(v) for k,v in plan['routes'].items()}
     main, mirror = out/'main', out/'mirror'
     main.mkdir(parents=True)
     mirror.mkdir()
@@ -262,12 +263,19 @@ def stage_projection(full, checked, spec, derivative_roots, downloads, dataset_r
     if extra:origins.append(('mirror3',mirror3,mirror3_sizes))
     # The path grammar for the checked originals deliberately excludes AVIF.
     # route_plan separately validates delivery codecs, names, scopes and hashes.
-    family_by_delivery={(row['host'],row['derivative_path']):PATH.fullmatch(row['current_site_path'])[1]
-                        for row in spec['assets']}
+    sources={}
+    for row in spec['assets']:
+        name=row['current_site_path']
+        family=PATH.fullmatch(name)[1]
+        host,dest,_=routes[name]
+        sources[host,dest]=Path(derivative_roots[family])/row['derivative_path']
+    for name,(host,dest,_) in plan['exact_mirror_routes'].items():
+        source=full/name
+        require(source.resolve(strict=True)==source and source.is_relative_to(full),'Unbound original')
+        sources[host,dest]=source
     for origin,root,out_sizes in origins:
         for key,meta in plan['origins'][origin].items():
-            family = family_by_delivery[origin,key]
-            source = Path(derivative_roots[family])/key
+            source = sources[origin,key]
             actual = store(root,key,source.read_bytes())
             require(actual==meta, 'Optimized figure changed after checking')
             out_sizes[key] = actual
@@ -291,11 +299,22 @@ def stage_projection(full, checked, spec, derivative_roots, downloads, dataset_r
                 'Materialized third figure host does not match the exact capped plan')
     require(all(main_sizes[k]['sha256']==files[k]['sha256'] for k in files if k.startswith('data/records/')) and
             all(k in main_sizes for k in files if k.endswith('.html')), 'A record byte or page address went missing')
-    require(all(main_sizes.get(k)==(protected_intake_originals or {})[k]
+    def delivered(k):
+        row=plan['exact_mirror_routes'].get(k)
+        if row is None:
+            require(k not in mirror_sizes and k not in mirror3_sizes,'Original placed twice')
+            return main_sizes.get(k)
+        host,target,digest=row
+        own,other=(mirror_sizes,mirror3_sizes) if host=='mirror' else (mirror3_sizes,mirror_sizes)
+        require(k not in main_sizes and target not in other and target in own and own[target]['sha256']==digest,
+                'An exact mirrored figure is missing, duplicated or changed')
+        return own[target]
+    require(all(delivered(k)=={a:files[k][a] for a in ('bytes','sha256')} for k in copies),'Mirror copy mismatch')
+    require(all(delivered(k)==(protected_intake_originals or {})[k]
                 for k in plan['protected_intake_originals']),
-            'Protected new-paper source bytes must stay at the same primary address')
-    require(all(main_sizes.get(k)=={n:v[n] for n in ('bytes','sha256')}
-                and k not in mirror_sizes and k not in mirror3_sizes for k,v in legacy_fallbacks.items()),
+            'Protected intake asset must retain its registered original bytes')
+    require(all(delivered(k)=={n:v[n] for n in ('bytes','sha256')}
+                for k,v in legacy_fallbacks.items()),
             'An exact legacy fallback must remain byte-exact at its legacy primary address')
     result = {'source_commit':checked['source_commit'],'archive_source':downloads['source_commit'],
               'download_assets':{name:{k:row[k] for k in ('bytes','sha256','url')}
@@ -308,6 +327,7 @@ def stage_projection(full, checked, spec, derivative_roots, downloads, dataset_r
               'exact_legacy_originals':plan['exact_legacy_originals'],
               'links_relocated_in_html':sorted(rewired),'archived_files':sorted(archived),
               'data':summary,'main_inventory':main_sizes,'mirror_inventory':mirror_sizes}
+    if copies:result['exact_mirror_routes']=plan['exact_mirror_routes']
     if extra:
         result.update(mirror3_candidate_bytes=mirror3_bytes, mirror3_candidate_files=len(mirror3_sizes),
                       mirror3_inventory=mirror3_sizes)

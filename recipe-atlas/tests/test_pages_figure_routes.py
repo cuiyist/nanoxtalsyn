@@ -40,6 +40,22 @@ class PagesFigureRoutesTests(unittest.TestCase):
         return route_plan(self.checked if checked is None else checked,self.rows if rows is None else rows,
                           self.stage,**(options|overrides))
 
+    def test_intake_original_route_preserves_digest_and_one_host(self):
+        exact={self.key:{'bytes':1850,'sha256':'2'*64}}
+        options=dict(compact_index=True,protected_intake_originals=exact,
+                     mirror_originals={self.key:'mirror'})
+        plan=self.run_plan(rows=[],**options)
+        self.assertEqual(plan['origins']['mirror'],exact)
+        self.assertNotIn(self.key,plan['origins']['main'])
+        decoded=json.loads(n6.figure_route_stripe(ROUTE_INDEX,plan['index']))
+        self.assertEqual(decoded,{self.key:['mirror',self.key,'2'*64]})
+        with self.assertRaises(ValueError):
+            self.run_plan(**options)
+        with self.assertRaises(ValueError):
+            self.run_plan(rows=[],**(options|{'mirror_originals':{self.key:'main'}}))
+        with self.assertRaises(ValueError):
+            self.run_plan(rows=[],**(options|{'protected_intake_originals':{}}))
+
     def test_exact_payload_budget_and_routes(self):
         p = self.run_plan()
         self.assertIn(self.rows[0]['derivative_sha256'].encode(),p['index'])
