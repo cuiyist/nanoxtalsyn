@@ -219,6 +219,50 @@ def compact_recovery_files(work, full):
     return paths
 
 
+def replay_workflow_parent(site, full, rows, scope_file, site_base, parent, build):
+    """Historical dry run: a timeout-only commit sits above the last verified publication."""
+    if (build['source_commit'] != '3ff9063058afaaa50a5f89e5e7e74393980f46b6' or
+            site_base != '6f1df11a57429123b6115769246e53811c596301' or
+            parent != '080ead027da634913554c55e86cc5055fb875820' or
+            rb.sha256(scope_file) != '8daf78b94d720d15ea5f27e363527a7b6113767e8f6de58373b5d852bcc497b2'):
+        fail('Historical dry run recovery scope does not bind the original first parent')
+    scope = read_json(scope_file)
+    workflow = '.github/workflows/pages.yml'
+    def raw(*args):
+        return subprocess.check_output(['git', '-C', str(site), *args])
+    parents = re.findall(rb'^parent ([a-f0-9]{40})$', raw('cat-file', 'commit', parent).split(b'\n\n', 1)[0], re.M)
+    before = raw('show', parent + ':' + workflow)
+    after = raw('show', site_base + ':' + workflow)
+    if (parents != [scope['prior_site_commit'].encode('ascii')] or
+            raw('diff', '--name-only', parent, site_base).splitlines() != [workflow.encode('ascii')] or
+            before.count(b'timeout: 300000') != 1 or after != before.replace(b'timeout: 300000', b'timeout: 600000')):
+        fail('Historical dry run must bind the exact timeout-only change and the original parent')
+
+    # Stock distributions omit the generated Reader buckets. Reconstruct them
+    # with the checked-out historical algorithm and require exact Site bytes.
+    missing = set(scope['required_paths']) - set(rows)
+    if not missing or not all(re.fullmatch(r'data/reader/records/_shared-blocks-[0-9a-f]\.json', p) for p in missing):
+        fail('Unexpected historical inputs missing from the gated stock build')
+    manifest = read_json(full.parents[2] / 'release-manifest.json')
+    if manifest['source_commit'] != build['source_commit']:
+        fail('Unbound historical manifest')
+    scripts = scope_file.parents[1] / 'recipe-atlas/scripts'
+    sys.path.insert(0, str(scripts))
+    try:
+        import compact_reader_record_blocks as block
+        if Path(block.__file__).resolve() != scripts / 'compact_reader_record_blocks.py':
+            fail('Historical compactor was not sourced from the replay checkout')
+        pins = {r['path']: {k: r[k] for k in ('bytes', 'sha256')} for r in manifest['files']}
+        _, exact, _ = block.compact_record_views(full, pins)
+        generated, _ = block.pack_bucket_transports(exact)
+    finally:
+        sys.path.pop(0)
+    for path in sorted(missing):
+        if path not in generated or raw('show', site_base + ':' + path) != generated[path]:
+            fail('Historical recovery block does not reproduce the published bytes')
+    return scope['prior_site_commit'], set(rows) | missing
+
+
 def validate_live_reverification_scope(value, built_paths, site_base_commit):
     """Retain a reviewed prior mandatory probe set; current build hashes still win."""
     if not isinstance(value, dict) or value.get('schema') != 'MatterSyn-live-reverification-scope/1':
@@ -435,6 +479,7 @@ def cmd_stage(a):
                 if r['path'] not in compact_binding['intake_delivery'].get('verified_by_mirror',{})]
         if served_recovery:stage['compact_served_predecessor']=served_recovery
     scope_base = site_base
+    recovery_rows = rows
     if getattr(a, 'replay_existing_site', False):
         snapshot = json.loads(subprocess.check_output(['git','-C',str(site),'show','HEAD:data/release-snapshot.json']))
         if snapshot.get('source_commit') != build['source_commit']:
@@ -443,10 +488,11 @@ def cmd_stage(a):
         if scope_file.exists() and read_json(scope_file).get('prior_site_commit') != site_base:
             parent = rb.git(site, 'rev-parse', 'HEAD^')
             if read_json(scope_file).get('prior_site_commit') != parent:
-                fail('Historical dry run recovery scope does not bind the original first parent')
-            scope_base = parent
+                scope_base, recovery_rows = replay_workflow_parent(site, final, rows, scope_file, site_base, parent, build)
+            else:
+                scope_base = parent
         stage['replay_existing_site'] = True
-    recovery = carry_live_reverification_scope(src, work, rows, scope_base)
+    recovery = carry_live_reverification_scope(src, work, recovery_rows, scope_base)
     if recovery is not None:
         stage['live_reverification_scope'] = recovery
     rb.write_json(work / 'stage.json', stage)
