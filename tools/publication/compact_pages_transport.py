@@ -87,7 +87,7 @@ def intake_binding(work, build, stage, expected_ids):
             require(host in ('mirror','mirror3') and key==target and digest==row['sha256'] and
                     key in stage['protected_intake_originals'] and
                     re.fullmatch(r'assets/paper-reviews/(?:[a-zA-Z0-9_-][a-zA-Z0-9._-]*/)+[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.png',key)
-                    and key not in main and key not in stage.get(('mirror3' if host=='mirror' else 'mirror3')+'_inventory',{}),
+                    and key not in main and key not in stage.get(('mirror3' if host=='mirror' else 'mirror')+'_inventory',{}),
                     'Not an exact one-host delivery of a registered paper figure')
             origin=stage[host+'_inventory']
             moved[key]=host

@@ -1,0 +1,220 @@
+[
+  {
+    "authors": "Hucheng Zhang; Huili Wang; Kelu Du; Xinxin Ma; Jianji Wang",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "doi": "10.1039/c5ra20111j",
+    "figures": [
+      {
+        "asset_sha256": "cb5f301ccf954b4dd44dc24f5a5b228b666aba847c407a7dd6ed5333ca4ff4ad",
+        "caption": "Figure 5; cited main article, PDF page 5. Automatic caption-based category: structure and property. Paper-level evidence; no sample match is asserted.",
+        "categories": [
+          "structure",
+          "property"
+        ],
+        "crop_box_pdf_points": [
+          308,
+          49,
+          548,
+          228
+        ],
+        "figure": "Figure 5",
+        "file": "figure-5.png",
+        "page": 5,
+        "page_size_pdf_points": [
+          595.2760009765625,
+          779.5280151367188
+        ],
+        "pixel_size": [
+          1200,
+          895
+        ],
+        "render_dpi": 360,
+        "render_tool": "PyMuPDF",
+        "source_pdf_sha256": "371933930e3ffdde21bc2d5301ccd00e69391cbccba1407db127a42540d49c45"
+      }
+    ],
+    "id": "51e615dd19dd89cbde4b",
+    "journal": "RSC Advances",
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pairs": [
+      {
+        "product": "PNAEAM12-b-PNIPAM290-CdTe CN24",
+        "recipe": {
+          "atmosphere": {
+            "page": 2,
+            "value": "N2"
+          },
+          "chemicals": [
+            {
+              "name": "CdCl2",
+              "page": 2,
+              "role": "metal source"
+            },
+            {
+              "name": "[HS-C10mim]Br",
+              "page": 2,
+              "role": "ligand"
+            },
+            {
+              "name": "NaBH4",
+              "page": 2,
+              "role": "reductant"
+            },
+            {
+              "name": "tellurium",
+              "page": 2,
+              "role": "anion source"
+            },
+            {
+              "amount": 0.01,
+              "name": "EDA",
+              "page": 2,
+              "role": "solvent",
+              "unit": "mol L⁻¹",
+              "amount_page": 2
+            },
+            {
+              "amount": 0.2,
+              "name": "NaHTe",
+              "page": 2,
+              "role": "anion source",
+              "unit": "mol L⁻¹",
+              "amount_page": 2
+            },
+            {
+              "name": "CdTe nanocrystals",
+              "page": 3,
+              "role": ""
+            },
+            {
+              "name": "tert-butanol",
+              "page": 3,
+              "role": ""
+            },
+            {
+              "name": "PNAEAM-b-PNIPAM",
+              "page": 3,
+              "role": ""
+            }
+          ],
+          "reaction_temperature": {
+            "page": 2,
+            "unit": "°C",
+            "value": 160
+          },
+          "reaction_time": {
+            "page": 2,
+            "unit": "h",
+            "value": 7
+          },
+          "reactor": {
+            "page": 2,
+            "value": "20 mL Te-flask-lined stainless steel autoclave"
+          },
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat autoclave to grow CdTe nanocrystals",
+              "page": 2,
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "time": 7,
+              "time_unit": "h",
+              "uses": [
+                "CdCl2",
+                "[HS-C10mim]Br",
+                "EDA",
+                "NaHTe",
+                "NaBH4",
+                "tellurium"
+              ]
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge to remove unreacted compositions",
+              "page": 3,
+              "time": 20,
+              "time_unit": "min",
+              "uses": [
+                "CdTe nanocrystals",
+                "tert-butanol"
+              ],
+              "time_page": 3
+            },
+            {
+              "action": "redisperse",
+              "description": "redisperse nanocrystals in water",
+              "page": 3,
+              "uses": [
+                "CdTe nanocrystals"
+              ]
+            },
+            {
+              "action": "mix",
+              "description": "mix PNAEAM-b-PNIPAM and CdTe nanocrystals",
+              "page": 3,
+              "time": 5,
+              "time_unit": "h",
+              "uses": [
+                "PNAEAM-b-PNIPAM",
+                "CdTe nanocrystals"
+              ],
+              "time_page": 3
+            }
+          ]
+        },
+        "structure": {
+          "ligand": {
+            "page": 3,
+            "value": "[HS-C10mim]+"
+          },
+          "phase": {
+            "page": 4,
+            "value": "cubic"
+          },
+          "plqy": {
+            "page": 4,
+            "unit": "%",
+            "value": 33
+          },
+          "size_method": {
+            "page": 4,
+            "value": "TEM"
+          }
+        }
+      }
+    ],
+    "title": "Constructing nanosized CdTe nanocrystal clusters with thermo-responsive photoluminescence characteristics",
+    "values_extracted": 68,
+    "values_kept": 27,
+    "year": "2015",
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 8,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 6,
+        "offset": 8
+      }
+    ]
+  }
+]
