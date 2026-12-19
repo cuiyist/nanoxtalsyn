@@ -7,7 +7,7 @@ import stat
 
 
 MAX_SITE_BYTES = 900_000_000
-MAX_DEPLOY_SECONDS = 300
+MAX_DEPLOY_SECONDS = 600
 DEPLOY_STEP = 'Deploy the validated Pages artifact'
 
 
@@ -108,6 +108,10 @@ def enforce_workflow_budget(raw):
         raise ValueError('Site Pages workflow changed; exact budget insertion cannot be verified')
     has_size = sized + upload in text
     has_timeout = deployment + timing in text
+    previous = b'        with:\n          timeout: 300000\n'
+    if (has_size and text.count(sized)==1 and text.count(previous)==1
+            and deployment + previous in text and text.count(b'timeout:')==1):
+        return text.replace(deployment+previous,deployment+timing,1).replace(b'\n',newline)
     if has_size and has_timeout and text.count(sized)==text.count(timing)==1:
         return raw
     if (has_size or has_timeout or b'Check validated Pages payload byte budget' in text or

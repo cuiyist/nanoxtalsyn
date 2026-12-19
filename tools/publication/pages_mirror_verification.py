@@ -14,7 +14,7 @@ MIRROR = 'https://cuiyist.github.io/nanoxtalsyn2/'
 MIRROR3 = 'https://cuiyist.github.io/nanoxtalsyn3/'
 MIRRORS={'mattersyn2':MIRROR,'mattersyn3':MIRROR3}
 CAP = 125_000_000
-FIGURE = re.compile(r'assets/paper-reviews/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)+[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:webp|avif|svg)')
+FIGURE = re.compile(r'assets/paper-reviews/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)+[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:webp|avif|svg|png)')
 
 
 def inventory_digest(rows):

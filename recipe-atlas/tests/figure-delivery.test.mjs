@@ -8,6 +8,17 @@ const derived='assets/paper-reviews/paper-a/figure-2.webp';
 const sha='7'.repeat(64);
 const url=(asset,routes)=>figureDeliveryURL(asset,root,routes).href;
 
+test('byte-exact intake images and mapped older images use only their own mirror paths',()=>{
+ assert.equal(url(path+'#panel',{[path]:['mirror',path,sha]}),
+              'https://cuiyist.github.io/nanoxtalsyn2/'+path+'?sha='+sha+'#panel');
+ const old='assets/figures/example/plot.png';
+ const dest='assets/paper-reviews/source-mirror/figures/example/plot.png';
+ assert.equal(url(old,{[old]:['mirror3',dest,sha]}),'https://cuiyist.github.io/nanoxtalsyn3/'+dest+'?sha='+sha);
+ for(const key of [dest.replace('plot','other'),path,old]){
+  assert.throws(()=>url(old,{[old]:['mirror3',key,sha]}),/Invalid figure display address/);
+ }
+});
+
 test('full builds retain their original exact local path and cache identity',()=>{
  assert.equal(url(path+'?sha=original'),new URL(path+'?sha=original',root).href);
  assert.equal(url('assets/source-links/figure.svg'),new URL('assets/source-links/figure.svg',root).href);

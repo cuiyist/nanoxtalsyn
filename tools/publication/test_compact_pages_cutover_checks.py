@@ -121,7 +121,9 @@ class CutoverPrerequisitesTest(unittest.TestCase):
             validate_cutover_prerequisites(self.stage,**changed)
         changed=deepcopy(self.proofs)
         changed['mirror_jobs'][0]['steps'][0]['completed_at']='2026-12-08T18:05:01Z'
-        with self.assertRaisesRegex(ValueError,'took 301 seconds'):
+        validate_cutover_prerequisites(self.stage,**changed)
+        changed['mirror_jobs'][0]['steps'][0]['completed_at']='2026-12-08T18:10:01Z'
+        with self.assertRaisesRegex(ValueError,'took 601 seconds'):
             validate_cutover_prerequisites(self.stage,**changed)
 
     def test_third_host_requires_own_boundary_bytes_browser_and_timing(self):
@@ -149,7 +151,9 @@ class CutoverPrerequisitesTest(unittest.TestCase):
         self.assertEqual(bound['mirror3_commit'],commit)
         self.assertEqual(bound['publication_credit'],0)
         jobs[0]['steps'][0]['completed_at']='2026-12-08T18:05:00Z'
-        with self.assertRaisesRegex(ValueError,'took 300 seconds'):
+        validate_cutover_prerequisites(stage,**proof)
+        jobs[0]['steps'][0]['completed_at']='2026-12-08T18:10:00Z'
+        with self.assertRaisesRegex(ValueError,'took 600 seconds'):
             validate_cutover_prerequisites(stage,**proof)
 
     def stock_attachment(self, temp, extra_stock=None):

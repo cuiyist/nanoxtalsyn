@@ -77,11 +77,23 @@ def intake_binding(work, build, stage, expected_ids):
     require(records==recorded and len(names)==len(entries) and
             len(records)==doc['canonical_records'] and len(entries)-len(records)==doc['registered_assets'],
             'The compact intake scope must cover all actual new canonical records')
+    exact=stage.get('exact_mirror_routes',{})
+    moved={}
     for row in entries:
         key=row['path']
-        require(set(row)=={'path','bytes','sha256','kind'} and key in main and
+        origin=main
+        if key in exact:
+            host,target,digest=exact[key]
+            require(host in ('mirror','mirror3') and key==target and digest==row['sha256'] and
+                    key in stage['protected_intake_originals'] and
+                    re.fullmatch(r'assets/paper-reviews/(?:[a-zA-Z0-9_-][a-zA-Z0-9._-]*/)+[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.png',key)
+                    and key not in main and key not in stage.get(('mirror3' if host=='mirror' else 'mirror3')+'_inventory',{}),
+                    'Not an exact one-host delivery of a registered paper figure')
+            origin=stage[host+'_inventory']
+            moved[key]=host
+        require(set(row)=={'path','bytes','sha256','kind'} and key in origin and
                 type(row['bytes']) is int and row['bytes']>0 and
-                main[key]=={k:row[k] for k in ('bytes','sha256')} and
+                origin[key]=={k:row[k] for k in ('bytes','sha256')} and
                 (key in records or row['kind']=='registered_asset' and key.startswith('assets/') and
                  row['bytes']<=8_000_000 and re.fullmatch('[a-f0-9]{64}',row['sha256'])),
                 'An ordinary intake verification byte changed, moved or exceeds its size bound')
@@ -92,7 +104,7 @@ def intake_binding(work, build, stage, expected_ids):
             set(stage['protected_intake_originals'])<=names,
             'The normal intake byte/receipt bounds and complete scope still apply')
     return {'sha256':sha256(raw).hexdigest(),'bytes':len(raw),'intake_files':len(entries),
-            'intake_verification_payload_bytes':total}
+            'intake_verification_payload_bytes':total, **({'verified_by_mirror':moved} if moved else {})}
 
 
 def select_at_stage(work,source,build,site_base,control_paths,recovery,expected_ids=()):
