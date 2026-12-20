@@ -796,6 +796,42 @@ def published_binding(args, manifest):
     return {key: pin(getattr(args, key)) for key in values}
 
 
+def compact_intake_scope(stage, built):
+    """Return the main-Site intake and, for a split delivery, its handoff digest.
+
+    Transport counts every pin, including exact originals on the figure hosts.
+    Only paths on the main Site belong in its HTTP request list. The ordinary
+    verifier reopens the complete transport and rechecks that exact partition.
+    """
+    delivery = stage.get('compact_transport', {}).get('intake_delivery')
+    paths = stage.get('compact_intake_verification_paths')
+    if delivery is None:
+        need(not paths, 'Unbound compact intake')
+        return set(), None
+    need(isinstance(delivery, dict) and isinstance(paths, list) and paths,
+         'Compact intake needs the verified delivery scope')
+    primary = {canonical(path) for path in paths}
+    moved = delivery.get('verified_by_mirror', {})
+    total = delivery.get('intake_files')
+    need(isinstance(moved, dict) and type(total) is int and len(primary) == len(paths)
+         and primary <= set(built) and len(primary) + len(moved) == total,
+         'Compact intake paths differ from the native delivery binding')
+    if 'verified_by_mirror' not in delivery:
+        return primary, None
+    need(moved and isinstance(delivery.get('sha256'), str) and re.fullmatch('[a-f0-9]{64}', delivery['sha256'])
+         and all(host in ('mirror', 'mirror3') and re.fullmatch(
+             r'assets/paper-reviews/(?:[a-zA-Z0-9_-][a-zA-Z0-9._-]*/)+[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.png',
+             canonical(path)) for path, host in moved.items()),
+         'Only bound original paper figures can be verified on a mirror')
+    mirror_keys = {path.casefold() for path in moved}
+    need(len(mirror_keys) == len(moved) and mirror_keys.isdisjoint(path.casefold() for path in built),
+         'A mirror intake path overlaps the Site or another mirror path')
+    # Includes the native intake-pins digest, ordered primary paths and exact
+    # mirror destinations. Do not accept a path or host swap of the same size.
+    scope = json.dumps([delivery, paths], ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    return primary, digest(scope.encode())
+
+
 def release_paths(args, manifest):
     """Derive S1 scope from the actual staged and ordinarily verified release."""
     need(args.phase == 'published', 'S1 is published-only')
@@ -828,17 +864,9 @@ def release_paths(args, manifest):
     # Compact intake has its own exact native delivery list, including
     # unchanged bytes from an earlier Site commit that Pages never served.
     # They are not in git's changed list but still need both live checks.
-    compact = stage.get('compact_transport', {})
-    intake_binding = compact.get('intake_delivery')
-    intake = set()
-    if intake_binding:
-        paths = stage.get('compact_intake_verification_paths')
-        need(isinstance(paths, list), 'Compact intake needs the verified delivery scope')
-        intake = {canonical(path) for path in paths}
-        need(len(intake) == len(paths) == intake_binding['intake_files'] and intake <= built,
-             'Compact intake paths differ from the native delivery binding')
-    else:
-        need(not stage.get('compact_intake_verification_paths'), 'Unbound compact intake')
+    intake, partition = compact_intake_scope(stage, built)
+    need(partition == live.get('compact_intake_partition_sha256'),
+         'Compact intake partition differs from anonymous verification')
     required = changed | recovery | intake
     checked = live['checked_changed_files']
     need(required and len(checked) == len(required) and set(checked) == required, 'S1 scope differs from ordinary exact-byte scope')

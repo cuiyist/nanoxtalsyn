@@ -392,6 +392,7 @@ def new_paper_routes(dist, papers):
         return {}
     index = json.loads((Path(dist) / 'data/paper-review-index.json').read_text(encoding='utf-8'))
     rows = index.get('papers', [])
+    inventory_groups = None
     out = {}
     for source, ids in sorted(papers.items()):
         matches = [row for row in rows if row.get('id') == source or
@@ -405,8 +406,14 @@ def new_paper_routes(dist, papers):
             inventory_path = Path(dist) / inventory
             if not inventory_path.is_file():
                 raise SystemExit(f'scoped inventory missing for new source {source}')
-            scoped = [row for row in json.loads(inventory_path.read_text(encoding='utf-8')).get('per_paper', [])
-                      if row.get('source_group') == source]
+            # One snapshot for this invocation, not a process-wide cache. Keep
+            # duplicates so the exact-one check still rejects ambiguous rows.
+            if inventory_groups is None:
+                inventory_groups = {}
+                inventory_rows = json.loads(inventory_path.read_text(encoding='utf-8')).get('per_paper', [])
+                for item in inventory_rows:
+                    inventory_groups.setdefault(item.get('source_group'), []).append(item)
+            scoped = inventory_groups.get(source, [])
             if len(scoped) != 1:
                 raise SystemExit(f'expected one scoped inventory row for new source {source}; found {len(scoped)}')
             row = scoped[0]

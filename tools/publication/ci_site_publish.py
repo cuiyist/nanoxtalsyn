@@ -45,7 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'ci'))
 import release_batch as rb  # noqa: E402  (same directory; reuses the local release helpers)
-from brand_name_scan import PacedAnonymousFetch
+from brand_name_scan import PacedAnonymousFetch, compact_intake_scope
 import compact_pages_transport as compact
 import compact_served_predecessor as served
 from pages_budget import MAX_SITE_BYTES, MAX_DEPLOY_SECONDS, deploy_seconds, stage_budget
@@ -477,6 +477,7 @@ def cmd_stage(a):
             stage['compact_intake_verification_paths']=[r['path'] for r in
                 json.loads(compact.read_file(work,compact.INTAKE_PINS))['files']
                 if r['path'] not in compact_binding['intake_delivery'].get('verified_by_mirror',{})]
+            compact_intake_scope(stage, rows)  # Reject an inconsistent split before any Site push.
         if served_recovery:stage['compact_served_predecessor']=served_recovery
     scope_base = site_base
     recovery_rows = rows
@@ -816,7 +817,9 @@ def cmd_verify(a):
         rb.write_json(work / 'receipts/live-verification.json', {'passed': False, 'pages_runs': runs})
         fail(f'the site Pages workflow did not succeed for {push["site_commit"]}: {runs}')
     log(f'Pages run finished: {runs}; anonymous live check')
-    required_paths, recovery = read_live_reverification_scope(stage, work, rb.tree_files(payload))
+    built = rb.tree_files(payload)
+    required_paths, recovery = read_live_reverification_scope(stage, work, built)
+    _, partition = compact_intake_scope(stage, built)
     paths = sorted(set(built_changed_paths(stage)) | set(required_paths))
     # Same mandatory paths, three attempts and exact SHA-256 decisions. Pace
     # requests across all native workers and honor a Pages 429's Retry-After.
@@ -826,6 +829,8 @@ def cmd_verify(a):
                             stage['material_routes'], changed_paths=paths,
                             opener=lambda request, timeout: transport(request, timeout))
     result['anonymous_transport'] = transport.receipt()
+    if partition is not None:
+        result['compact_intake_partition_sha256'] = partition
     if recovery is not None:
         checked = set(result.get('checked_changed_files', []))
         result['reverification_scope'] = {**recovery, 'required_files': len(required_paths),
