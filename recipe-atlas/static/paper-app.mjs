@@ -1,3 +1,4 @@
+import {mountPaperDrawings} from './recipe-process-drawing.mjs?v=0.56.1';
 import {renderPendingVariants} from './pending-variants.mjs';
 import {expandReaderJSON} from './reader-json-transport.mjs?v=0.56.0';
 const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('id');
@@ -14,4 +15,23 @@ try{if(!/^paper-[a-f0-9]+$/.test(id||''))throw Error('Select a paper from the so
  const index=await (await fetch('data/materials-index.json',{cache:'no-store'})).json();for(const formula of p.materials){const m=index.materials.find(m=>m.formula===formula);if(m){const line=node('p','');line.append(link(m.formula+' · '+m.name,m.url));$('paper-materials').append(line);}}
  if(!$('paper-materials').children.length)$('paper-materials').append(node('p','No verified synthesis contribution has been assigned to a published material page. This paper remains searchable for review.'));
  $('paper-source-note').textContent='This page provides bibliographic provenance and source locators. The full paper remains in the local research corpus and is not redistributed here.';
+ if (Array.isArray(p.ac1Drawings) && p.ac1Drawings.length) {
+   try {
+     const {loadReaderRecordPresentation} = await import('./reader-presentation-loader.mjs?v=0.56.0');
+     const loadRecord = async ref => {
+       const path = 'data/records/' + ref.record_id + '.json';
+       const response = await fetch(new URL(path, import.meta.url), {cache:'no-store'});
+       if (!response.ok) throw Error('Record unavailable');
+       const bytes = await response.arrayBuffer();
+       const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+                              b => b.toString(16).padStart(2,'0')).join('');
+       if (sha !== ref.source_record_sha256) throw Error('Drawing input mismatch');
+       return JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes));
+     };
+     if (!await mountPaperDrawings(host, p, loadReaderRecordPresentation, loadRecord))
+       throw Error('Drawing input mismatch');
+   } catch {
+     host.after(node('p','Recipe drawing unavailable. See the linked records.'));
+   }
+ }
 }catch(e){$('paper-review').textContent=e.message;console.error(e);}

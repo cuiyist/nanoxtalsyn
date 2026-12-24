@@ -1,0 +1,161 @@
+[
+  {
+    "id": "ffb4d3e785cbd11cca48",
+    "doi": "10.1021/acsphotonics.2c00159",
+    "title": "Strong Polarization Dependent Nonlinear Excitation of a Perovskite Nanocrystal Monolayer on a Chiral Dielectric Nanoantenna Array",
+    "authors": "Ilka Vinçon; Fedja J. Wendisch; Daniele De Gregorio; Stefanie D. Pritzl; Quinten A. Akkerman; Haoran Ren; Leonardo de S. Menezes; Stefan A. Maier; Jochen Feldmann",
+    "year": "2022",
+    "journal": "ACS Photonics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 22,
+    "values_extracted": 65,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "pairs": [
+      {
+        "product": "CsPbBr3 perovskite nanocrystals",
+        "structure": {
+          "size": {
+            "value": 8,
+            "unit": "nm",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 512,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reaction_time": {
+            "value": 30,
+            "unit": "s",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "PbBr2",
+              "role": "metal source",
+              "amount": 1.0,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "amount": 12.5,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "oleic acid (OA)",
+              "role": "ligand",
+              "amount": 0.25,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "oleylamine (OAm)",
+              "role": "ligand",
+              "amount": 2.5,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "Cs2CO3",
+              "role": "metal source",
+              "amount": 0.4,
+              "unit": "g",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "Dissolving PbBr2, OA, and OAm in ODE",
+              "uses": [
+                "PbBr2",
+                "1-octadecene (ODE)",
+                "oleic acid (OA)",
+                "oleylamine (OAm)"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "Injecting Cs-oleate stock solution",
+              "uses": [
+                "Cs2CO3"
+              ],
+              "temperature": 170,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "cool",
+              "description": "Cooling with a cold-water bath",
+              "uses": [],
+              "time": 30,
+              "time_unit": "s",
+              "page": 6
+            },
+            {
+              "action": "centrifuge",
+              "description": "Washing the nanocrystals",
+              "uses": [],
+              "time": 10,
+              "time_unit": "min",
+              "page": 6
+            },
+            {
+              "action": "spin-coat",
+              "description": "Depositing NCs on the z-metasurface",
+              "uses": [],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 9,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 15,
+        "offset": 9
+      }
+    ]
+  }
+]

@@ -61,6 +61,8 @@ def main():
     for row in optical:
         if set(row['input']['features'])!=OPTICAL_FEATURES:errors.append('Optical feature allowlist mismatch')
         if 'CC BY-NC' not in json.dumps(row['provenance']):errors.append('Lost source license')
+    from ac1_protocol import audit_site
+    audit_site(ROOT, records)
     if errors:raise SystemExit('\n'.join(errors))
     print(f'Passed: {len(files)} pages, {len(records)} canonical/public hashes, {len(optical)} optical export rows; local assets, fragments and privacy.')
 if __name__=='__main__':main()

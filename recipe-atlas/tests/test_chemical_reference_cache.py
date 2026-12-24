@@ -9,6 +9,7 @@ READER_VERSION='0.45.0'
 K_PATCH_VERSION='0.45.2'
 L_MODULES=('chemical-reference-route.mjs', 'chemical-viewer.mjs', 'crystal-viewer.mjs', 'evans2010-products.mjs', 'illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'protocol-references.mjs', 'protocol-visuals.mjs', 'reader-app.mjs', 'reader-structures.mjs')
 ENTRY_VERSION='0.56.0'
+AC1_VERSION = '0.56.1'
 L_VERSION='0.46.0'
 M_MODULES=('illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'reader-app.mjs', 'reader.css')
 PATCH_MODULES=('illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'protocol-visuals.mjs', 'reader-app.mjs', 'reported-protocol-scenes.mjs')
@@ -16,7 +17,7 @@ READER_MODULES={'illustrated-record.mjs', 'crystal-defaults.mjs', 'chemical-view
 
 N_VERSION='0.48.0'
 N_MODULES=('chemical-viewer.mjs', 'crystal-viewer.mjs', 'evans2010-products.mjs', 'illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'paper-app.mjs', 'paper-review.mjs', 'particle-shapes.mjs', 'protocol-modules.mjs', 'protocol-references.mjs', 'protocol-visuals.mjs', 'reader-app.mjs', 'reader-figure-morphology.mjs', 'reader-particle.mjs', 'reader-scoped-product-art.mjs', 'reader-structures.mjs', 'williamson2021-protocol.mjs')
-def version_for(name):return ENTRY_VERSION if name in ('chemical-viewer.mjs', 'reader-structures.mjs', 'crystal-viewer.mjs', 'protocol-references.mjs', 'evans2010-products.mjs', 'protocol-visuals.mjs') else '0.52.0' if name in ('protocol-record-fit.mjs', 'reported-protocol-scenes.mjs', 'reported-scene-drawing.mjs') else ENTRY_VERSION if name in ('reader-app.mjs','material-guide.mjs','material-hub.mjs','illustrated-record.mjs') else '0.49.0' if name in ('protocol-visuals.mjs','reported-protocol-scenes.mjs','reported-scene-drawing.mjs') else ENTRY_VERSION if name == 'reader-presentation-loader.mjs' else N_VERSION if name in N_MODULES else '0.53.0' if name == 'reader.css' else ENTRY_VERSION if name in M_MODULES else L_VERSION if name in L_MODULES else K_PATCH_VERSION if name in PATCH_MODULES else READER_VERSION if name in READER_MODULES else H_VERSION
+def version_for(name):return ENTRY_VERSION if name in ('chemical-viewer.mjs', 'reader-structures.mjs', 'crystal-viewer.mjs', 'protocol-references.mjs', 'evans2010-products.mjs', 'protocol-visuals.mjs') else '0.52.0' if name in ('protocol-record-fit.mjs', 'reported-protocol-scenes.mjs', 'reported-scene-drawing.mjs') else AC1_VERSION if name in ('reader-app.mjs','material-guide.mjs','material-hub.mjs','illustrated-record.mjs') else '0.49.0' if name in ('protocol-visuals.mjs','reported-protocol-scenes.mjs','reported-scene-drawing.mjs') else ENTRY_VERSION if name == 'reader-presentation-loader.mjs' else N_VERSION if name in N_MODULES else '0.53.0' if name == 'reader.css' else ENTRY_VERSION if name in M_MODULES else L_VERSION if name in L_MODULES else K_PATCH_VERSION if name in PATCH_MODULES else READER_VERSION if name in READER_MODULES else H_VERSION
 
 
 class ChemicalReferenceCacheTests(unittest.TestCase):
@@ -35,8 +36,8 @@ class ChemicalReferenceCacheTests(unittest.TestCase):
         self.assertIn('chemicalButtonLabel',app);self.assertIn('chemicalDisplayCaption',app)
         viewer=self.read('static/chemical-viewer.mjs');self.assertIn('chemicalButtonLabel',viewer);self.assertIn('chemicalDisplayCaption',viewer)
     def test_actual_record_material_and_handmade_entry_URLs_are_fresh(self):
-        self.assertIn('reader-app.mjs?v='+ENTRY_VERSION,self.read('templates/material-reader.html'))
-        self.assertIn('../illustrated-record.mjs?v='+ENTRY_VERSION,self.read('scripts/build_dataset.py'))
+        self.assertIn('reader-app.mjs?v='+AC1_VERSION,self.read('templates/material-reader.html'))
+        self.assertIn('../illustrated-record.mjs?v='+AC1_VERSION,self.read('scripts/build_dataset.py'))
         for name in('murray-1993-method-1-evidence.html','murray-1993-method-2-evidence.html'):
             with self.subTest(name=name):self.assertIn('material-app.mjs?v='+H_VERSION,self.read('static/'+name))
     def test_changed_reverse_dependency_chain_is_consistently_refreshed(self):

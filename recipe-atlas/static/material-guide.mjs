@@ -1,5 +1,6 @@
+import {mountProcessDrawing} from './recipe-process-drawing.mjs?v=0.56.1';
 import {READER_COPY} from './source-field-copy.mjs?v=0.45.0';
-import {figureGallery} from './reader-app.mjs?v=0.56.0';
+import {figureGallery} from './reader-app.mjs?v=0.56.1';
 import {stockScope} from './stock-scope.mjs';
 import {quantityValue} from './quantity-value.mjs';
 import {appendFigureCitation,attachLegacyFigureCitations,paperFigureSource,withReaderFigureCitations} from './figure-captions.mjs?v=0.56.0';
@@ -20,6 +21,7 @@ function quantity(q){if(!('unit' in q))return q.value===null?'Not reported':Stri
 function flatten(v){if(v===null||v===undefined)return '';if(typeof v!=='object')return String(v);return Array.isArray(v)?v.map(flatten).join(' · '):Object.entries(v).map(([k,x])=>k.replaceAll('_',' ')+': '+flatten(x)).join('; ');}
 export async function fallbackSources(host,r){
  const presentation=await loadReaderRecordPresentation(r.record_id);
+ if(presentation?.ac1_process_drawing&&mountProcessDrawing(host,r,presentation))return true;
  if(!Array.isArray(presentation?.figures)||!presentation.figures.length)return false;
  const recordScope=READER_COPY.sourceFigureScope;
  host.append(el('p','Source figures assigned to this '+recordScope+' retain their own specimen and context qualifications; their display does not establish the same physical batch.','guide-notice'));

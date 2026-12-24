@@ -61,6 +61,9 @@ def main():
     (target.parent/'source-figure-display-bibliography-v1.json').write_text(
         json.dumps({'schema':'nanoxtalsyn-legacy-figure-citations/1','assets':legacy},
                    ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
+    from ac1_protocol import projected
+    projected(data['records'], view['records'])
+    projected(data['records'], cited_view['records'])
     legacy_raw=source.read_bytes() if view is data and len(source_paths(source))==1 else (json.dumps(view,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
     payloads=public_parts(view,legacy_raw)
     for name,raw in payloads.items():(target.parent/name).write_bytes(raw)

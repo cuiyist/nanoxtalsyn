@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Ryota Sugaya; Keisuke Kuniyoshi; Seiya Yamamoto; Shoma Hada; Kosuke Yamazaki; Nobuyoshi Koshida; Takashi Kasahara; Toshihiro Nakamura (2025): SiQD (GPC1)",
+  "material": {
+    "formula": "Si",
+    "family": "Si nanocrystals",
+    "elements": [
+      "Si"
+    ],
+    "components": [
+      "Si"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Gel permeation chromatography (GPC)",
+  "sources": [
+    {
+      "id": "sugaya2025-acsaom-4c00448",
+      "doi": "10.1021/acsaom.4c00448",
+      "title": "Multicolor Band-Edge Electrochemiluminescence of Colloidal Silicon Quantum Dots in a Thin-Layer Cell",
+      "authors": "Ryota Sugaya; Keisuke Kuniyoshi; Seiya Yamamoto; Shoma Hada; Kosuke Yamazaki; Nobuyoshi Koshida; Takashi Kasahara; Toshihiro Nakamura",
+      "year": 2025,
+      "url": "https://doi.org/10.1021/acsaom.4c00448",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information text included in local extraction",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "sugaya2025-acsaom-4c00448",
+    "recipe_family": "sugaya2025-acsaom-4c00448-siqd-gpc1-2",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "Si",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.1"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": "nanocrystalline",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "note": ""
+    },
+    "size": {
+      "value": 3.05,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "3.05 nm",
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.7"
+        }
+      ],
+      "derivation": null
+    },
+    "morphology": {
+      "value": "nanoparticle",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--parent-siqd-solution",
+      "name": "parent SiQD solution",
+      "formula": null,
+      "role": "reagent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "mass": {
+          "value": 30,
+          "minimum": null,
+          "maximum": null,
+          "unit": "mg",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "30 mg",
+          "evidence": [
+            {
+              "source_id": "sugaya2025-acsaom-4c00448",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--chloroform",
+      "name": "chloroform",
+      "formula": null,
+      "role": "reagent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--after-s01-inject",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--parent-siqd-solution"
+      ]
+    },
+    {
+      "id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--after-s02-collect",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--after-s01-inject",
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--parent-siqd-solution"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-inject",
+      "action": "inject",
+      "label": "Inject parent SiQD solution into the GPC system",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--parent-siqd-solution"
+      ],
+      "outputs": [
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--after-s01-inject"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Inject parent SiQD solution into the GPC system",
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s02-collect",
+      "action": "collect",
+      "label": "Collect separated SiQD solutions at different elution time intervals",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-inject"
+      ],
+      "inputs": [
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--after-s01-inject",
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--parent-siqd-solution"
+      ],
+      "outputs": [
+        "sugaya2025-acsaom-4c00448-siqd-gpc1-2--after-s02-collect"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Collect separated SiQD solutions at different elution time intervals",
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--product",
+      "source_sample_label": "SiQD (GPC1)",
+      "batch_id": null,
+      "material_state_id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--after-s02-collect",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "Si",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "sugaya2025-acsaom-4c00448",
+            "locator": "Main PDF p.1"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": "nanocrystalline",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "sugaya2025-acsaom-4c00448",
+            "locator": "Main PDF p.2"
+          }
+        ],
+        "note": ""
+      },
+      "morphology": {
+        "value": "nanoparticle",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "sugaya2025-acsaom-4c00448",
+            "locator": "Main PDF p.2"
+          }
+        ],
+        "note": ""
+      },
+      "surface": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "notes": [
+        "Reactor: GPC system (LaboACE LC-5060) (Main PDF p.2)."
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--size",
+      "sample_id": "sugaya2025-acsaom-4c00448-siqd-gpc1-2--product",
+      "property": "diameter",
+      "technique": "TEM",
+      "value": {
+        "value": 3.05,
+        "minimum": null,
+        "maximum": null,
+        "unit": "nm",
+        "status": "reported",
+        "approximate": false,
+        "qualifier": "",
+        "basis": "",
+        "raw_text": "3.05 nm",
+        "evidence": [
+          {
+            "source_id": "sugaya2025-acsaom-4c00448",
+            "locator": "Main PDF p.7"
+          }
+        ],
+        "derivation": null
+      },
+      "conditions": "",
+      "derives_from": [],
+      "evidence": [
+        {
+          "source_id": "sugaya2025-acsaom-4c00448",
+          "locator": "Main PDF p.7"
+        }
+      ]
+    }
+  ],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Ligand not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text.",
+      "Reaction temperature not reported in the extracted text.",
+      "Reaction time not reported in the extracted text.",
+      "Amount of chloroform not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}

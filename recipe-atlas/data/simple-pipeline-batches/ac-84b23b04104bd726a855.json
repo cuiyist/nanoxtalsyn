@@ -1,0 +1,184 @@
+[
+  {
+    "id": "850a4202ae55beff6d0d",
+    "doi": "10.1021/acsphotonics.2c00738",
+    "title": "Nanocrystal-Based Active Photonics Device through Spatial Design of Light-Matter Coupling",
+    "authors": "Tung Huu Dang; Adrien Khalili; Claire Abadie; Charlie Gréboval; Mariarosa Cavallo; Huichen Zhang; Erwan Bossavit; James K. Utterback; Erwan Dandeu; Yoann Prado; Gregory Vincent; Sandrine Ithurria; Yanko Todorov; Carlo Sirtori; Angela Vasanelli; Emmanuel Lhuillier",
+    "year": "2022",
+    "journal": "ACS Photonics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 23,
+    "values_extracted": 62,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "pairs": [
+      {
+        "product": "HgTe NCs",
+        "structure": {
+          "composition": {
+            "value": "HgTe",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "size": {
+            "value": 8.0,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 120,
+            "unit": "°C",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "min",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "HgBr2",
+              "role": "metal source",
+              "amount": 0.2,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "Te",
+              "role": "anion source",
+              "page": 5
+            },
+            {
+              "name": "oleylamine",
+              "role": "solvent",
+              "amount": 18,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "solvent",
+              "amount": 20,
+              "unit": "mL",
+              "page": 5
+            },
+            {
+              "name": "dodecanethiol",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "TOP/Te",
+              "role": "",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing of the flask",
+              "uses": [
+                "oleylamine"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "add",
+              "description": "adding TOP/Te solution",
+              "uses": [
+                "TOP/Te",
+                "oleylamine"
+              ],
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "injecting the reaction mixture into hot OLA",
+              "uses": [
+                "oleylamine",
+                "TOP/Te"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "cool",
+              "description": "cooling the reaction mixture",
+              "uses": [
+                "dodecanethiol"
+              ],
+              "page": 6
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating the nanocrystals",
+              "uses": [
+                "dodecanethiol"
+              ],
+              "page": 6
+            },
+            {
+              "action": "wash",
+              "description": "washing the nanocrystals",
+              "uses": [
+                "dodecanethiol"
+              ],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 8,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 19,
+        "offset": 8
+      }
+    ]
+  }
+]

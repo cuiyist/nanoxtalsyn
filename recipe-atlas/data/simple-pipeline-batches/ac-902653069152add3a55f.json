@@ -1,0 +1,237 @@
+[
+  {
+    "id": "c7b7c4eb0870ebb2ae6e",
+    "doi": "10.1039/d3tc00929g",
+    "title": "White-light-emitting diodes based on blue and green quantum-confined CsPbBr3 perovskite quantum dots and red CdSe quantum dots without ion-exchange issues",
+    "authors": "Che-Yu Chang; K. P. O. Mahesh; Ting-Qing Chen; Wei-Li Hong; Yu-Min Lin; Wei-Cheng Tseng; Wei-Sheng Chen; Ching-Ling Hsu; Sheng-Fu Horng; Yu-Chiang Chao",
+    "year": "2023",
+    "journal": "Journal of Materials Chemistry C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 39,
+    "values_extracted": 251,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": [
+      {
+        "product": "CsPbBr3 QD-462",
+        "structure": {
+          "composition": {
+            "value": "CsPbBr3",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core",
+            "page": 1
+          },
+          "size": {
+            "value": 3.8,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "absorption_peak": {
+            "value": 462,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 462,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 120,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 120,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "Cs2CO3",
+              "role": "metal source",
+              "amount": 250,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "PbBr2",
+              "role": "metal source",
+              "amount": 75,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "ZnBr2",
+              "role": "anion source",
+              "amount": 225,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "amount": 9.6,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "oleic acid (OA)",
+              "role": "ligand",
+              "amount": 0.9,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "oleylamine (OLA)",
+              "role": "ligand",
+              "amount": 2,
+              "unit": "ml",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve Cs2CO3 in ODE and OA",
+              "uses": [
+                "Cs2CO3",
+                "1-octadecene (ODE)",
+                "oleic acid (OA)"
+              ],
+              "temperature": 150,
+              "temperature_unit": "°C",
+              "time": 60,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "quench",
+              "description": "cool the reaction mixture in an ice bath",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge the solution to separate the QDs",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate the QDs using acetone",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge the precipitated QDs",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            }
+          ]
+        }
+      },
+      {
+        "product": "CdSe QD-625",
+        "structure": {},
+        "recipe": {
+          "chemicals": [
+            {
+              "name": "CdSe",
+              "role": "metal source",
+              "page": 5
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve",
+              "uses": [
+                "CdO",
+                "1-octadecene",
+                "oleic acid"
+              ],
+              "page": 5
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolve",
+              "uses": [
+                "Se",
+                "1-octadecene",
+                "oleic acid"
+              ],
+              "page": 5
+            },
+            {
+              "action": "heat",
+              "description": "heat the solution to reaction temperature",
+              "uses": [],
+              "page": 5
+            },
+            {
+              "action": "inject",
+              "description": "inject Se solution into CdO solution",
+              "uses": [
+                "Se solution"
+              ],
+              "page": 5
+            },
+            {
+              "action": "quench",
+              "description": "cool the reaction mixture in an ice bath",
+              "uses": [],
+              "page": 5
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge the solution to separate the QDs",
+              "uses": [],
+              "page": 5
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate the QDs using acetone",
+              "uses": [],
+              "page": 5
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge the precipitated QDs",
+              "uses": [],
+              "page": 5
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,229 @@
+[
+  {
+    "id": "dfc1246d63e042f5f394",
+    "doi": "10.1021/acsanm.1c03816",
+    "title": "Quantum Dot-Based Dual-Color In Situ Fluorescence Imaging of the Coevolution of CD68 and CD47 in Breast Cancer",
+    "authors": "Xue-Hui Shi; Jing-Ping Yuan; Ying-Ying Dai; Xing Liu; Shu-Lin Liu; Zhi-Gang Wang",
+    "year": "2022",
+    "journal": "ACS Appl. Nano Mater.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 37,
+    "values_extracted": 88,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": [
+      {
+        "product": "CdZnSeS QDs",
+        "structure": {
+          "composition": {
+            "value": "CdZnSeS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "octylamine-branched poly(acrylic acid) (OPA)",
+            "page": 2
+          },
+          "size": {
+            "value": 4.64,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "emission_peak": {
+            "value": 605,
+            "unit": "nm",
+            "page": 3
+          },
+          "plqy": {
+            "value": 93.3,
+            "unit": "%",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 320,
+            "unit": "°C",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "cadmium oxide",
+              "role": "metal source",
+              "page": 3
+            },
+            {
+              "name": "zinc acetate",
+              "role": "metal source",
+              "page": 3
+            },
+            {
+              "name": "selenium powder",
+              "role": "anion source",
+              "page": 3
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "octylamine-branched poly(acrylic acid)",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "N-hydroxysuccinimide",
+              "role": "ligand",
+              "amount": 0.4,
+              "unit": "mg",
+              "page": 3
+            },
+            {
+              "name": "1-ethyl-3-(3-dimethylaminopropyl)carbodiimide",
+              "role": "ligand",
+              "amount": 0.5,
+              "unit": "mg",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolving O-QDs in chloroform with OPA",
+              "uses": [
+                "cadmium oxide",
+                "octylamine-branched poly(acrylic acid)"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "remove",
+              "description": "removing solvent under vacuum",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolving residue in sodium borate solution",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "purify",
+              "description": "purifying QDs-OPA by ultracentrifugation and washing",
+              "uses": [],
+              "time": 3,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolving purified QDs-OPA in MES buffer",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolving purified product in MES buffer",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "remove",
+              "description": "removing excess EDC and NHS by filtration",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolving residue in sodium borate solution",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "purify",
+              "description": "purifying PEGylated QDs by filtration and washing",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "Heating to 320°C under argon flow",
+              "uses": [
+                "cadmium oxide",
+                "zinc acetate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 320,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "Injecting ODE-Se precursor",
+              "uses": [
+                "selenium powder",
+                "1-octadecene"
+              ],
+              "page": 3
+            },
+            {
+              "action": "add",
+              "description": "Adding OT (sulfur source)",
+              "uses": [
+                "trioctylphosphine"
+              ],
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "Cooling to room temperature",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]
