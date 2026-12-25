@@ -1,3 +1,4 @@
+import {mountProcessDrawing} from './recipe-process-drawing.mjs?v=0.56.1';
 import {readInternalIndex} from './internal-catalog-transport.mjs?v=0.56.0-index1';
 import {formulaFieldText,READER_COPY} from './source-field-copy.mjs?v=0.45.0';
 import {chooseMethodRecord,validateMethodFamilies} from './method-families.mjs?v=0.44.0';
@@ -288,6 +289,7 @@ async function buildMethod(host,r,presentation){
  const protocol=el('div',undefined,'reader-protocol');sections[1].append(protocol);mountProtocol(protocol,r,siteURL('./'),presentation.protocol_art);sections[1].append(link('Full operations, branches and source notes →',recordURL(r.record_id)+'#protocol','reader-data-link'));
 
  const structureHost=el('div');sections[2].append(structureHost);const figs=presentation.figures||[];const structureFigures=figureGallery(sections[2],figs,r,'structure',presentation);
+ const processDrawing=mountProcessDrawing(sections[2],r,presentation);
 
  renderProperties(sections[3],figs,r,presentation);
 
@@ -300,7 +302,7 @@ async function buildMethod(host,r,presentation){
  const [,structures]=await Promise.all([precursors(sections[0],r,presentation),mountReaderStructures(structureHost,r,presentation)]);
  const precursorFigures=figs.filter(f=>f.category==='precursor'||f.categories?.includes('precursor'));
  if(precursorFigures.length){sections[0].append(el('h3','Precursor characterization'));figureGallery(sections[0],precursorFigures,r,'precursor',presentation);}
- return hideEmptySections([...sections,sources],emptySections(r,{structures:!!structures?.empty&&!structureFigures,properties:sections[3].dataset.readerEmpty==='true',intuition:!hasIntuition}));
+ return hideEmptySections([...sections,sources],emptySections(r,{structures:!!structures?.empty&&!structureFigures&&!processDrawing,properties:sections[3].dataset.readerEmpty==='true',intuition:!hasIntuition}));
 
 }
 

@@ -107,6 +107,9 @@ def component_scope_note(architectures):
     if architectures and architectures <= {'core_shell','heterostructure'}:
         return 'This material is a component of the explicitly named heterostructures below; these are not standalone pure-material syntheses.'
     return 'This material is a component of the source-defined product systems below; these are not standalone pure-material syntheses. Component membership alone does not establish a within-particle arrangement.'
+from ac1_protocol import drawing_ref
+
+
 def main():
     source=ROOT/'data/corpus/library-source.json'
     corpus=read(source) if source.exists() else {'summary':{},'papers':[]}
@@ -123,6 +126,8 @@ def main():
         if not elements or not set(elements)<=SYMBOLS:return None
         if formula not in materials:materials[formula]={'id':slug(formula),'alias_ids':material_alias_ids(formula),'formula':formula,'name':NAMES.get(formula) or common_name(formula),'elements':list(dict.fromkeys(elements)),'url':'cdse.html' if formula=='CdSe' else 'material.html?id='+slug(formula),'record_ids':set(),'direct_record_ids':set(),'paper_dois':set(),'mentioned_paper_dois':set(),'architectures':set(),'component_architectures':set()}
         return materials[formula]
+    if any('ac1Drawings' in p for p in papers.values()):
+        raise ValueError('Reserved drawing index')
     for r in records:
         f=r['material']['formula'];els=material_elements(r)
         primary=next(s for s in r['sources'] if s['id']==r['lineage']['source_group']);doi=primary['doi'].lower()
@@ -134,6 +139,12 @@ def main():
         if r['quality']['review_status']=='source_extracted':papers[doi]['extractedRecordIds'].append(r['record_id'])
         papers[doi].setdefault('benchmarkRecordIds',[])
         if r['collection']=='published_benchmark':papers[doi]['benchmarkRecordIds'].append(r['record_id'])
+        drawing = drawing_ref(r, reader_views['records'].get(r['record_id'], {}),
+                              lambda name: (ROOT / name).read_bytes())
+        if drawing is not None:
+            if not synthesis_route(r) or doi in full_reviews:
+                raise ValueError('Ineligible AC1 context')
+            papers[doi].setdefault('ac1Drawings', []).append(drawing)
         if not synthesis_route(r):continue
         m=ensure(f,els)
         if m is None:continue

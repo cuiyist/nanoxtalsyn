@@ -112,7 +112,12 @@ def version_figure_consumers(full, files, prepared, version):
 
     def retarget(m):
         if m['name'].decode('ascii') not in affected:return m[0]
-        return m['quote']+m['path']+b'?v='+version+m['quote']
+        # A drawing-only release can have precisely the previous figure index.
+        # Only the five changed entry modules need a separate UI cache epoch.
+        entry = m['name'] in {b'reader-app.mjs', b'material-guide.mjs', b'material-hub.mjs',
+                              b'illustrated-record.mjs', b'paper-app.mjs'}
+        suffix = b'-ac1-0561' if entry and 'recipe-process-drawing.mjs' in modules else b''
+        return m['quote']+m['path']+b'?v='+version+suffix+m['quote']
 
     out={}
     for key in (*modules,*(k for k in files if k.endswith('.html'))):

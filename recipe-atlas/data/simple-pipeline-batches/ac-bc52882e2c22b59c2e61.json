@@ -1,0 +1,311 @@
+[
+  {
+    "id": "4a9da6f156aea35e2bc2",
+    "doi": "10.1021/acsaom.4c00448",
+    "title": "Multicolor Band-Edge Electrochemiluminescence of Colloidal Silicon Quantum Dots in a Thin-Layer Cell",
+    "authors": "Ryota Sugaya; Keisuke Kuniyoshi; Seiya Yamamoto; Shoma Hada; Kosuke Yamazaki; Nobuyoshi Koshida; Takashi Kasahara; Toshihiro Nakamura",
+    "year": "2025",
+    "journal": "ACS Appl. Opt. Mater.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 47,
+    "values_extracted": 124,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "pairs": [
+      {
+        "product": "SiQD (parent solution)",
+        "structure": {
+          "composition": {
+            "value": "Si",
+            "page": 1
+          },
+          "phase": {
+            "value": "nanocrystalline",
+            "page": 2
+          },
+          "shape": {
+            "value": "nanoparticle",
+            "page": 2
+          },
+          "size": {
+            "value": 3.05,
+            "unit": "nm",
+            "page": 7
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 7
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "low-temperature thermal cracking",
+            "page": 2
+          },
+          "reactor": {
+            "value": "magnetic stirrer-equipped vessel",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 80,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 60,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "1-decene",
+              "role": "solvent",
+              "amount": 3,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "hydrofluoric acid (HF)",
+              "role": "etching agent",
+              "page": 2
+            },
+            {
+              "name": "chloroform",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "mesoporous silicon (PSi)",
+              "role": "source",
+              "amount": 10,
+              "unit": "mg",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "prepare",
+              "description": "prepare mesoporous silicon (PSi) layer by electrochemical etching of a p-type silicon wafer in an ethanoic HF solution",
+              "uses": [
+                "mesoporous silicon (PSi) layer",
+                "hydrofluoric acid (HF)"
+              ],
+              "page": 2
+            },
+            {
+              "action": "immersion",
+              "description": "immersion of PSi flake in a mixture of 1-decene and HF",
+              "uses": [
+                "mesoporous silicon (PSi) layer",
+                "1-decene",
+                "hydrofluoric acid (HF)"
+              ],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "low-temperature heating at ∼80 °C for 60 min",
+              "uses": [
+                "1-decene",
+                "hydrofluoric acid (HF)"
+              ],
+              "temperature": 80,
+              "temperature_unit": "°C",
+              "time": 60,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge the supernatant solution of 1-decene at 13000 rpm for 20 min",
+              "uses": [
+                "1-decene"
+              ],
+              "time": 20,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "remove",
+              "description": "remove 1-decene using a rotary evaporator",
+              "uses": [
+                "1-decene"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      },
+      {
+        "product": "SiQD (GPC1)",
+        "structure": {
+          "composition": {
+            "value": "Si",
+            "page": 1
+          },
+          "phase": {
+            "value": "nanocrystalline",
+            "page": 2
+          },
+          "shape": {
+            "value": "nanoparticle",
+            "page": 2
+          },
+          "size": {
+            "value": 3.05,
+            "unit": "nm",
+            "page": 7
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 7
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "gel permeation chromatography (GPC)",
+            "page": 2
+          },
+          "reactor": {
+            "value": "GPC system (LaboACE LC-5060)",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "parent SiQD solution",
+              "role": "starting material",
+              "amount": 30,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "chloroform",
+              "role": "eluent",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "inject",
+              "description": "inject parent SiQD solution into the GPC system",
+              "uses": [
+                "parent SiQD solution"
+              ],
+              "page": 2
+            },
+            {
+              "action": "collect",
+              "description": "collect separated SiQD solutions at different elution time intervals",
+              "uses": [
+                "parent SiQD solution"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      },
+      {
+        "product": "SiQD (GPC2)",
+        "structure": {
+          "composition": {
+            "value": "Si",
+            "page": 1
+          },
+          "phase": {
+            "value": "nanocrystalline",
+            "page": 2
+          },
+          "shape": {
+            "value": "nanoparticle",
+            "page": 2
+          },
+          "size": {
+            "value": 3.59,
+            "unit": "nm",
+            "page": 7
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 7
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "gel permeation chromatography (GPC)",
+            "page": 2
+          },
+          "reactor": {
+            "value": "GPC system (LaboACE LC-5060)",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "parent SiQD solution",
+              "role": "starting material",
+              "amount": 30,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "chloroform",
+              "role": "eluent",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "inject",
+              "description": "inject parent SiQD solution into the GPC system",
+              "uses": [
+                "parent SiQD solution"
+              ],
+              "page": 2
+            },
+            {
+              "action": "collect",
+              "description": "collect separated SiQD solutions at different elution time intervals",
+              "uses": [
+                "parent SiQD solution"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 10,
+        "offset": 10
+      }
+    ]
+  }
+]

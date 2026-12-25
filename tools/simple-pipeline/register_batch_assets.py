@@ -250,6 +250,7 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
     chemistry = {e['id']: e for e in read(chemical_base / 'registry.json')['entries']}
     chemical_bindings = read(chemical_base / 'bindings.json')['recordBindings']
     candidates = {}
+    ac1_paths = set()
 
     def add(path, expected, classification, binding, provenance, rights, record_status=None):
         raw = public_asset(atlas, path, expected)
@@ -275,6 +276,10 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
         doi = source.get('doi')
         if not re.fullmatch(r'10\.\d{4,9}/\S+', str(doi or '')): raise ValueError(f'DOI missing: {rid}')
         meta = side['records'].get(rid, {})
+        ac1 = 'ac1_process_drawing' in meta and new_name_card_paths is None
+        if ac1:
+            from ac1_protocol import physical, source_check
+            source_check(atlas, record, meta)
         if meta.get('source_id') != sid: raise ValueError(f'Reader source differs: {rid}')
         provenance = {'paper_id': sid, 'doi': doi, 'record_ids': [rid], 'review_status': 'source_extracted',
                       'source_record_sha256': digest(record_path.read_bytes()), 'note': 'Source-extracted facts and page locators; no independent audit asserted.'}
@@ -336,6 +341,9 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
             page_match = re.fullmatch(r'Main PDF p\.(\d+)', str(item.get('source_locator') or ''))
             locators = {'document_role': 'main', 'id': opid}
             if page_match: locators['page'] = int(page_match[1])
+            if ac1:
+                locators = physical(item)
+                ac1_paths.add(path)
             add(path, item.get('asset_sha256'), 'generated_artwork', dict(base_binding, locators=locators), provenance,
                 {'status': 'not_source_derived', 'attribution': 'NanoXtalSyn authored conceptual action diagram; no measured apparatus asserted.'})
         for eid in set((chemical_bindings.get(rid) or {}).values()):
@@ -356,6 +364,11 @@ def register(repo, record_ids, recorded_at, direction_id, reviewer, guard, apply
     added_assets = added_rules = 0
     for (path, asset_hash), (asset, raw) in sorted(candidates.items()):
         matches = [index.get((asset_hash, d['repo'], d['path']), []) for d in asset['delivery_paths']]
+        if path in ac1_paths:
+            for delivery in asset['delivery_paths']:
+                prior = by_path.get((delivery['repo'], delivery['path']), [])
+                if prior and _typed(prior) != _typed([asset]):
+                    raise ValueError('Conflicting prior AC1 delivery')
         if path in si_seen:
             # Never merge a new SI claim into a historical main binding or
             # append a second delivery at an already occupied path.

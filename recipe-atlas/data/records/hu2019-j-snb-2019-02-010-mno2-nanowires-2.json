@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Xue Hu; Xidong Liu; Xiaodan Zhang; Haiyan Cao; Yuming Huang (2019): MnO2 nanowires",
+  "material": {
+    "formula": "MnO2",
+    "family": "MnO2 nanocrystals",
+    "elements": [
+      "Mn",
+      "O"
+    ],
+    "components": [
+      "MnO2"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Hydrothermal",
+  "sources": [
+    {
+      "id": "hu2019-j-snb-2019-02-010",
+      "doi": "10.1016/j.snb.2019.02.010",
+      "title": "MnO2 nanowires tuning of photoluminescence of alloy Cu/Ag NCs and thiamine enables a ratiometric fluorescent sensing of glutathione",
+      "authors": "Xue Hu; Xidong Liu; Xiaodan Zhang; Haiyan Cao; Yuming Huang",
+      "year": 2019,
+      "url": "https://doi.org/10.1016/j.snb.2019.02.010",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information not read",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "hu2019-j-snb-2019-02-010",
+    "recipe_family": "hu2019-j-snb-2019-02-010-mno2-nanowires-2",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "MnO2",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.4"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    },
+    "size": {
+      "value": 14,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "14 nm",
+      "evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.4"
+        }
+      ],
+      "derivation": null
+    },
+    "morphology": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--kmno4",
+      "name": "KMnO4",
+      "formula": null,
+      "role": "metal_precursor",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "mass": {
+          "value": 0.79,
+          "minimum": null,
+          "maximum": null,
+          "unit": "g",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "0.79 g",
+          "evidence": [
+            {
+              "source_id": "hu2019-j-snb-2019-02-010",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--bpei",
+      "name": "BPEI",
+      "formula": null,
+      "role": "reagent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--after-s01-heat",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": []
+    },
+    {
+      "id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--after-s02-filter",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "hu2019-j-snb-2019-02-010-mno2-nanowires-2--after-s01-heat"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-heat",
+      "action": "heat",
+      "label": "Heat in autoclave",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [
+        "hu2019-j-snb-2019-02-010-mno2-nanowires-2--after-s01-heat"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 160,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "160 °C",
+          "evidence": [
+            {
+              "source_id": "hu2019-j-snb-2019-02-010",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 8,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "8 h",
+          "evidence": [
+            {
+              "source_id": "hu2019-j-snb-2019-02-010",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Heat in autoclave",
+      "evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "s02-filter",
+      "action": "filter",
+      "label": "Filter and wash",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-heat"
+      ],
+      "inputs": [
+        "hu2019-j-snb-2019-02-010-mno2-nanowires-2--after-s01-heat"
+      ],
+      "outputs": [
+        "hu2019-j-snb-2019-02-010-mno2-nanowires-2--after-s02-filter"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Filter and wash",
+      "evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--product",
+      "source_sample_label": "MnO2 nanowires",
+      "batch_id": null,
+      "material_state_id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--after-s02-filter",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "MnO2",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "hu2019-j-snb-2019-02-010",
+            "locator": "Main PDF p.4"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "morphology": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "surface": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "notes": [
+        "Reactor: autoclave (Main PDF p.3).",
+        "Reaction temperature: 160 degC (Main PDF p.3).",
+        "Reaction time: 8 h (Main PDF p.3)."
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--size",
+      "sample_id": "hu2019-j-snb-2019-02-010-mno2-nanowires-2--product",
+      "property": "diameter",
+      "technique": "TEM",
+      "value": {
+        "value": 14,
+        "minimum": null,
+        "maximum": null,
+        "unit": "nm",
+        "status": "reported",
+        "approximate": false,
+        "qualifier": "",
+        "basis": "",
+        "raw_text": "14 nm",
+        "evidence": [
+          {
+            "source_id": "hu2019-j-snb-2019-02-010",
+            "locator": "Main PDF p.4"
+          }
+        ],
+        "derivation": null
+      },
+      "conditions": "",
+      "derives_from": [],
+      "evidence": [
+        {
+          "source_id": "hu2019-j-snb-2019-02-010",
+          "locator": "Main PDF p.4"
+        }
+      ]
+    }
+  ],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Phase not reported in the extracted text.",
+      "Shape not reported in the extracted text.",
+      "Ligand not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text.",
+      "Amount of BPEI not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}
