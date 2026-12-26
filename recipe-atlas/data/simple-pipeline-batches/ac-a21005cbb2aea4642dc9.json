@@ -1,0 +1,154 @@
+[
+  {
+    "id": "3fcb273c39e89e700154",
+    "doi": "10.1021/acsomega.9b00195",
+    "title": "Surface-Modified Substrates for Quantum Dot Inks in Printed Electronics",
+    "authors": "Lingju Meng; Tao Zeng; Yihan Jin; Qiwei Xu; Xihua Wang",
+    "year": "2019",
+    "journal": "ACS Omega",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 26,
+    "values_extracted": 61,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "PbS QD ink",
+        "structure": {
+          "composition": {
+            "value": "PbS",
+            "page": 6
+          },
+          "architecture": {
+            "value": "core",
+            "page": 6
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 6
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 6
+          },
+          "ligand": {
+            "value": "iodide",
+            "page": 5
+          },
+          "size": {
+            "value": 6.0,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 6
+          },
+          "reactor": {
+            "value": "three-neck flask",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 160,
+            "unit": "°C",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "lead acetate",
+              "role": "metal source",
+              "page": 6
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 1.05,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 15,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "hexamethyldisilathiane",
+              "role": "anion source",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve PbAc and oleic acid in ODE",
+              "uses": [
+                "lead acetate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 8,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "heat",
+              "description": "heat flask to 160 °C",
+              "uses": [],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "inject TMS2-S into reaction flask",
+              "uses": [
+                "hexamethyldisilathiane"
+              ],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "cool",
+              "description": "cool down the flask",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and wash the product",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "dry",
+              "description": "dry the product in vacuum",
+              "uses": [],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

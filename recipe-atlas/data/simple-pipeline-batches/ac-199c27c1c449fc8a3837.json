@@ -1,0 +1,141 @@
+[
+  {
+    "id": "f4512c7958adf0a2319c",
+    "doi": "10.1021/acsami.0c14332",
+    "title": "Enhancing the Efficiency and Stability of PbS Quantum Dot Solar Cells through Engineering an Ultrathin NiO Nanocrystalline Interlayer",
+    "authors": "Shanqin Liu; Long Hu; Shujuan Huang; Wanqing Zhang; Jingjing Ma; Jichao Wang; Xinwei Guan; Chun-Ho Lin; Jiyun Kim; Tao Wan; Qi Lei; Dewei Chu; Tom Wu",
+    "year": "2020",
+    "journal": "ACS Appl. Mater. Interfaces",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 24,
+    "values_extracted": 55,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "PbS CQDs",
+        "structure": {
+          "composition": {
+            "value": "PbS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "size": {
+            "value": 3,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 900,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 5
+          },
+          "reactor": {
+            "value": "100 mL three-neck flask",
+            "page": 5
+          },
+          "reaction_time": {
+            "value": 2,
+            "unit": "h",
+            "page": 5
+          },
+          "chemicals": [
+            {
+              "name": "PbO",
+              "role": "metal source",
+              "amount": 0.45,
+              "unit": "g",
+              "page": 5
+            },
+            {
+              "name": "oleic acid (OA)",
+              "role": "ligand",
+              "amount": 1.45,
+              "unit": "mL",
+              "page": 5
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "amount": 20,
+              "unit": "mL",
+              "page": 5
+            },
+            {
+              "name": "hexamethyldisilathiane (TMS)",
+              "role": "anion source",
+              "amount": 140,
+              "unit": "μL",
+              "page": 5
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating and pumping",
+              "uses": [
+                "PbO",
+                "oleic acid (OA)",
+                "1-octadecene (ODE)"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 5
+            },
+            {
+              "action": "inject",
+              "description": "injection of TMS into Pb-OA",
+              "uses": [
+                "hexamethyldisilathiane (TMS)"
+              ],
+              "temperature": 85,
+              "temperature_unit": "°C",
+              "page": 5
+            },
+            {
+              "action": "cool",
+              "description": "natural cooling",
+              "uses": [],
+              "page": 5
+            },
+            {
+              "action": "purify",
+              "description": "purification by adding acetone and centrifugation",
+              "uses": [],
+              "page": 5
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

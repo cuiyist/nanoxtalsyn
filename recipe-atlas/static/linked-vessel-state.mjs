@@ -4,7 +4,7 @@ const GAS_RESET=/\b(?:purge|vent|degass|evacuat|backfill|air exposure|pressure r
 const transfer=/\b(?:inject|add|feed|transfer|addition)\b/i;
 const mixtureKinds=new Set(['reaction_batch','mixture','solution','dispersion','suspension','stock_solution']);
 
-export function sceneState(record,index){
+export function sceneState(record,index,gasGap=()=>false){
   const ops=record.operations||[],cur=ops[index];if(!cur)throw Error('Unknown synthesis operation');
   const states=new Map((record.material_states||[]).map(s=>[s.id,s]));
   const mats=new Map((record.materials||[]).map(m=>[m.id,m]));
@@ -44,11 +44,13 @@ export function sceneState(record,index){
     ['temperature',o=>o.parameters?.temperature,TEMP_RESET],
     ['atmosphere',o=>o.environment,GAS_RESET],
   ]){
+    if(key==='atmosphere'&&gasGap(cur))continue;
     if(reported(input(cur))||disruption.test(action(cur))||knownStart(cur))continue;
     let next=exactMixture(cur,index);
     while(next){
       const {o,i}=next;
       if(knownStart(o))break;
+      if(key==='atmosphere'&&gasGap(o))break;
       if(reported(input(o))){carry[key]={sourceStep:i+1,label:`from step ${i+1}`,quantity:input(o)};break;}
       if(disruption.test(action(o)))break;
       next=exactMixture(o,i);

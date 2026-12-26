@@ -1,0 +1,188 @@
+[
+  {
+    "id": "a7fa4e0d23118611024a",
+    "doi": "10.1021/acsnano.2c09192",
+    "title": "Long-Range Charge Transport via Redox Ligands in Quantum Dot Assemblies",
+    "authors": "Yan B. Vogel; Maarten Stam; Jence T. Mulder; Arjan J. Houtepen",
+    "year": "2022",
+    "journal": "ACS Nano",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 29,
+    "values_extracted": 67,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "pairs": [
+      {
+        "product": "ZnO-FcCOO−",
+        "structure": {
+          "composition": {
+            "value": "ZnO",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "ligand": {
+            "value": "FcCOO−",
+            "page": 2
+          },
+          "size": {
+            "value": 2.5,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 325,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 60,
+            "unit": "°C",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "zinc acetate",
+              "role": "metal source",
+              "amount": 0.628,
+              "unit": "g",
+              "page": 7
+            },
+            {
+              "name": "potassium hydroxide",
+              "role": "anion source",
+              "amount": 0.351,
+              "unit": "g",
+              "page": 7
+            },
+            {
+              "name": "ethanol",
+              "role": "solvent",
+              "amount": 50,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "methanol",
+              "role": "solvent",
+              "amount": 5,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "hexane",
+              "role": "solvent",
+              "page": 7
+            },
+            {
+              "name": "acetonitrile",
+              "role": "",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "KOH in methanol is added dropwise",
+              "uses": [
+                "potassium hydroxide",
+                "methanol"
+              ],
+              "page": 7
+            },
+            {
+              "action": "precipitate",
+              "description": "Hexane is added to form a turbid solution",
+              "uses": [
+                "hexane"
+              ],
+              "page": 7
+            },
+            {
+              "action": "centrifuge",
+              "description": "The dispersion is centrifuged to remove hexane",
+              "uses": [],
+              "time": 1,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "anneal",
+              "description": "anneal",
+              "uses": [],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 7
+            },
+            {
+              "action": "ligand exchange",
+              "description": "FcCOOH anchored to QDs",
+              "uses": [
+                "ferrocene carboxylic acid",
+                "acetonitrile"
+              ],
+              "time": 16,
+              "time_unit": "h",
+              "page": 7
+            },
+            {
+              "action": "rinsing",
+              "description": "Unbound FcCOOH removed by rinsing",
+              "uses": [
+                "acetonitrile"
+              ],
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 9,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 6,
+        "offset": 9
+      }
+    ]
+  }
+]

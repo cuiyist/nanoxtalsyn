@@ -1,0 +1,208 @@
+[
+  {
+    "id": "70d6a76a189eb2f8f671",
+    "doi": "10.1088/0031-8949/90/9/094008",
+    "title": "Plasmonic photoluminescence enhancement by silver nanowires",
+    "authors": "B Polyakov; R Zabels; A Sarakovskis; S Vlassov; A Kuzmin",
+    "year": "2015",
+    "journal": "Physica Scripta",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 32,
+    "values_extracted": 63,
+    "page_count": 5,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pairs": [
+      {
+        "product": "CdS nanocrystals",
+        "structure": {
+          "composition": {
+            "value": "CdS",
+            "page": 3
+          },
+          "architecture": {
+            "value": "nanocrystal",
+            "page": 3
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 3
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "oleylamine",
+            "page": 3
+          },
+          "size": {
+            "value": 12,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "centrifugation",
+            "page": 3
+          },
+          "absorption_peak": {
+            "value": 532,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 720,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 3
+          },
+          "reactor": {
+            "value": "three-neck flask",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 175,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "h",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "sulfur",
+              "role": "anion source",
+              "amount": 6,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "CdCl2",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "oleylamine",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "toluene",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "ethanol",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve sulfur in oleylamine",
+              "uses": [
+                "sulfur",
+                "oleylamine"
+              ],
+              "page": 3
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolve CdCl2 in oleylamine",
+              "uses": [
+                "CdCl2",
+                "oleylamine"
+              ],
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "heat CdCl2 solution to 175 °C",
+              "uses": [
+                "CdCl2",
+                "oleylamine"
+              ],
+              "temperature": 175,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "inject oleylamine-sulfur solution into hot reaction mixture",
+              "uses": [
+                "sulfur",
+                "oleylamine"
+              ],
+              "page": 3
+            },
+            {
+              "action": "hold",
+              "description": "hold reaction mixture at 175 °C for 3 h",
+              "uses": [
+                "CdCl2",
+                "oleylamine",
+                "sulfur"
+              ],
+              "temperature": 175,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "cool reaction mixture to room temperature",
+              "uses": [
+                "CdCl2",
+                "oleylamine",
+                "sulfur"
+              ],
+              "page": 3
+            },
+            {
+              "action": "mix",
+              "description": "mix with toluene",
+              "uses": [
+                "CdCl2",
+                "oleylamine",
+                "sulfur",
+                "toluene"
+              ],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "separate NCs by centrifugation",
+              "uses": [
+                "CdCl2",
+                "oleylamine",
+                "sulfur",
+                "toluene",
+                "ethanol"
+              ],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

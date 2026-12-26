@@ -1,0 +1,650 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "fu2017-c7ra00160f-m-bp-2",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Haidi Fu; Zhibin Li; Hanhan Xie; Zhengbo Sun; Beike Wang; Hao Huang; Guangli Han; Huaiyu Wang; Paul K. Chu; Xue-Feng Yu (2017): M-BP",
+  "material": {
+    "formula": "P",
+    "family": "P nanocrystals",
+    "elements": [
+      "P"
+    ],
+    "components": [
+      "P"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Liquid exfoliation",
+  "sources": [
+    {
+      "id": "fu2017-c7ra00160f",
+      "doi": "10.1039/c7ra00160f",
+      "title": "Different-sized black phosphorus nanosheets with good cytocompatibility and high photothermal performance",
+      "authors": "Haidi Fu; Zhibin Li; Hanhan Xie; Zhengbo Sun; Beike Wang; Hao Huang; Guangli Han; Huaiyu Wang; Paul K. Chu; Xue-Feng Yu",
+      "year": 2017,
+      "url": "https://doi.org/10.1039/c7ra00160f",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information text included in local extraction",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "fu2017-c7ra00160f",
+    "recipe_family": "fu2017-c7ra00160f-m-bp-2",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "P",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.1"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": "black phosphorus",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.1"
+        }
+      ],
+      "note": ""
+    },
+    "size": {
+      "value": 118,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "118 nm",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "derivation": null
+    },
+    "morphology": {
+      "value": "nanosheet",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--black-phosphorus",
+      "name": "black phosphorus",
+      "formula": null,
+      "role": "reagent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "mass": {
+          "value": 25,
+          "minimum": null,
+          "maximum": null,
+          "unit": "mg",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "25 mg",
+          "evidence": [
+            {
+              "source_id": "fu2017-c7ra00160f",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--dimethyl-sulfoxide",
+      "name": "dimethyl sulfoxide",
+      "formula": null,
+      "role": "solvent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "volume": {
+          "value": 25,
+          "minimum": null,
+          "maximum": null,
+          "unit": "mL",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "25 mL",
+          "evidence": [
+            {
+              "source_id": "fu2017-c7ra00160f",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--after-s01-add",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "fu2017-c7ra00160f-m-bp-2--black-phosphorus",
+        "fu2017-c7ra00160f-m-bp-2--dimethyl-sulfoxide"
+      ]
+    },
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--after-s02-sonicate",
+      "name": "mixture after step 2",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "fu2017-c7ra00160f-m-bp-2--after-s01-add",
+        "fu2017-c7ra00160f-m-bp-2--black-phosphorus",
+        "fu2017-c7ra00160f-m-bp-2--dimethyl-sulfoxide"
+      ]
+    },
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--after-s03-sonicate",
+      "name": "mixture after step 3",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "fu2017-c7ra00160f-m-bp-2--after-s02-sonicate",
+        "fu2017-c7ra00160f-m-bp-2--black-phosphorus",
+        "fu2017-c7ra00160f-m-bp-2--dimethyl-sulfoxide"
+      ]
+    },
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--after-s04-centrifuge",
+      "name": "mixture after step 4",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "fu2017-c7ra00160f-m-bp-2--after-s03-sonicate"
+      ]
+    },
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--after-s05-centrifuge",
+      "name": "mixture after step 5",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "fu2017-c7ra00160f-m-bp-2--after-s04-centrifuge"
+      ]
+    },
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--after-s06-clean",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "fu2017-c7ra00160f-m-bp-2--after-s05-centrifuge"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-add",
+      "action": "add",
+      "label": "Add BP to DMSO",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "fu2017-c7ra00160f-m-bp-2--black-phosphorus",
+        "fu2017-c7ra00160f-m-bp-2--dimethyl-sulfoxide"
+      ],
+      "outputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s01-add"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Add BP to DMSO",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s02-sonicate",
+      "action": "sonicate",
+      "label": "Sonicate with a sonic tip at 1200 W",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-add"
+      ],
+      "inputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s01-add",
+        "fu2017-c7ra00160f-m-bp-2--black-phosphorus",
+        "fu2017-c7ra00160f-m-bp-2--dimethyl-sulfoxide"
+      ],
+      "outputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s02-sonicate"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 1.5,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "1.5 h",
+          "evidence": [
+            {
+              "source_id": "fu2017-c7ra00160f",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Sonicate with a sonic tip at 1200 W",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s03-sonicate",
+      "action": "sonicate",
+      "label": "Sonicate in an ultrasonic bath at 300 W",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s02-sonicate"
+      ],
+      "inputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s02-sonicate",
+        "fu2017-c7ra00160f-m-bp-2--black-phosphorus",
+        "fu2017-c7ra00160f-m-bp-2--dimethyl-sulfoxide"
+      ],
+      "outputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s03-sonicate"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 10,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "10 h",
+          "evidence": [
+            {
+              "source_id": "fu2017-c7ra00160f",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Sonicate in an ultrasonic bath at 300 W",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s04-centrifuge",
+      "action": "centrifuge",
+      "label": "Remove precipitation",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s03-sonicate"
+      ],
+      "inputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s03-sonicate"
+      ],
+      "outputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s04-centrifuge"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 20,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "20 min",
+          "evidence": [
+            {
+              "source_id": "fu2017-c7ra00160f",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Remove precipitation",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s05-centrifuge",
+      "action": "centrifuge",
+      "label": "Obtain M-BP",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s04-centrifuge"
+      ],
+      "inputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s04-centrifuge"
+      ],
+      "outputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s05-centrifuge"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 20,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "20 min",
+          "evidence": [
+            {
+              "source_id": "fu2017-c7ra00160f",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Obtain M-BP",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s06-clean",
+      "action": "clean",
+      "label": "Clean with ethanol and water",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s05-centrifuge"
+      ],
+      "inputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s05-centrifuge"
+      ],
+      "outputs": [
+        "fu2017-c7ra00160f-m-bp-2--after-s06-clean"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Clean with ethanol and water",
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "fu2017-c7ra00160f-m-bp-2--product",
+      "source_sample_label": "M-BP",
+      "batch_id": null,
+      "material_state_id": "fu2017-c7ra00160f-m-bp-2--after-s06-clean",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "P",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "fu2017-c7ra00160f",
+            "locator": "Main PDF p.1"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": "black phosphorus",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "fu2017-c7ra00160f",
+            "locator": "Main PDF p.1"
+          }
+        ],
+        "note": ""
+      },
+      "morphology": {
+        "value": "nanosheet",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "fu2017-c7ra00160f",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "surface": {
+        "value": "none",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "fu2017-c7ra00160f",
+            "locator": "Main PDF p.2"
+          }
+        ],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "notes": [
+        "Reactor: 50 mL sealed conical tube (Main PDF p.2).",
+        "Reaction temperature: 277 K (Main PDF p.2)."
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "fu2017-c7ra00160f-m-bp-2--size",
+      "sample_id": "fu2017-c7ra00160f-m-bp-2--product",
+      "property": "particle_size",
+      "technique": "not reported",
+      "value": {
+        "value": 118,
+        "minimum": null,
+        "maximum": null,
+        "unit": "nm",
+        "status": "reported",
+        "approximate": false,
+        "qualifier": "",
+        "basis": "",
+        "raw_text": "118 nm",
+        "evidence": [
+          {
+            "source_id": "fu2017-c7ra00160f",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "derivation": null
+      },
+      "conditions": "",
+      "derives_from": [],
+      "evidence": [
+        {
+          "source_id": "fu2017-c7ra00160f",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    }
+  ],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reaction time not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}

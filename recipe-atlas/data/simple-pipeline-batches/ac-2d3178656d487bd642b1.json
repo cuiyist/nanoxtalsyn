@@ -1,0 +1,230 @@
+[
+  {
+    "id": "c643ded92e8fb0ea8f02",
+    "doi": "10.1016/j.bios.2016.06.023",
+    "title": "Staphylococcus aureus detection in blood samples by silica nanoparticle-oligonucleotides conjugates",
+    "authors": "Baris A. Borsa; Bilge G. Tuna; Frank J. Hernandez; Luiza I. Hernandez; Gulay Bayramoglu; M. Yakup Arica; V. Cengiz Ozalp",
+    "year": "2016",
+    "journal": "Biosensors and Bioelectronics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 48,
+    "values_extracted": 119,
+    "page_count": 6,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pairs": [
+      {
+        "product": "aptamer-functionalized silica magnetic nanoparticles",
+        "structure": {
+          "composition": {
+            "value": "Fe3O4/SiO2",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "crystalline",
+            "page": 2
+          },
+          "ligand": {
+            "value": "glutaraldehyde-activated aptamer",
+            "page": 2
+          },
+          "size": {
+            "value": 283,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "Malvern Zetasizer-Nano ZS90",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "chemical co-precipitation",
+            "page": 2
+          },
+          "reactor": {
+            "value": "100 ml reactor",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 40,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 2,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "FeCl3 6H2O",
+              "role": "metal source",
+              "amount": 5.8,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "FeCl2 4H2O",
+              "role": "metal source",
+              "amount": 1.72,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "APTES",
+              "role": "ligand",
+              "amount": 1.0,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "TEOS",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "glutaraldehyde",
+              "role": "crosslinker",
+              "amount": 2.0,
+              "unit": "%",
+              "page": 2
+            },
+            {
+              "name": "aptamer",
+              "role": "ligand",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve FeCl3 and FeCl2 in water",
+              "uses": [
+                "FeCl3 6H2O",
+                "FeCl2 4H2O"
+              ],
+              "temperature": 40,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate magnetite nanoparticles",
+              "uses": [
+                "FeCl3 6H2O",
+                "FeCl2 4H2O"
+              ],
+              "temperature": 40,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat to 80 °C for further reaction",
+              "uses": [],
+              "temperature": 80,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "wash with HCl and distilled water",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "dry",
+              "description": "dry under vacuum",
+              "uses": [],
+              "temperature": 40,
+              "temperature_unit": "°C",
+              "time": 6,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "graft",
+              "description": "graft APTES/TEOS onto magnetic nanoparticles",
+              "uses": [
+                "APTES",
+                "TEOS"
+              ],
+              "temperature": 40,
+              "temperature_unit": "°C",
+              "time": 8,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "sonicate",
+              "description": "Sonication of the solution",
+              "uses": [],
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "dry",
+              "description": "dry under low pressure at room temperature",
+              "uses": [],
+              "temperature": 40,
+              "temperature_unit": "°C",
+              "time": 6,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "activate",
+              "description": "activate amine groups with glutaraldehyde",
+              "uses": [
+                "glutaraldehyde"
+              ],
+              "temperature": 35,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "couple",
+              "description": "covalently couple aptamers",
+              "uses": [
+                "aptamer"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 18,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "wash with PBS buffer",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

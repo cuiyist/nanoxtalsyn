@@ -1,0 +1,228 @@
+[
+  {
+    "id": "42f29777f21b0a4e9202",
+    "doi": "10.1038/s41467-020-15481-9",
+    "title": "High efficiency and stability of ink-jet printed quantum dot light emitting diodes",
+    "authors": "Chaoyu Xiang; Longjia Wu; Zizhe Lu; Menglin Li; Yanwei Wen; Yixing Yang; Wenyong Liu; Ting Zhang; Weiran Cao; Sai-Wing Tsang; Bin Shan; Xiaolin Yan; Lei Qian",
+    "year": "2020",
+    "journal": "Nature Communications",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 40,
+    "values_extracted": 102,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "pairs": [
+      {
+        "product": "Zn(OA)2-QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe/Cd1-xZnxSe/ZnSe",
+            "page": 7
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 7
+          },
+          "phase": {
+            "value": "wurtzite",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "Zn(OA)2",
+            "page": 2
+          },
+          "size": {
+            "value": 11.7,
+            "unit": "nm",
+            "page": 12
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 7
+          },
+          "reactor": {
+            "value": "50 mL flask",
+            "page": 7
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 7
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.4,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "zinc acetate",
+              "role": "metal source",
+              "amount": 6,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "oleic acid (OA)",
+              "role": "ligand",
+              "amount": 7,
+              "unit": "ml",
+              "page": 7
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "amount": 15,
+              "unit": "ml",
+              "page": 7
+            },
+            {
+              "name": "Se",
+              "role": "anion source",
+              "amount": 0.9,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "trioctylphosphine (TOP)",
+              "role": "solvent",
+              "page": 7
+            },
+            {
+              "name": "Zn(OA)2",
+              "role": "ligand",
+              "amount": 0.25,
+              "unit": "M",
+              "page": 7
+            },
+            {
+              "name": "ethanol",
+              "role": "",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating CdO, zinc acetate, and OA in a 50 mL flask",
+              "uses": [
+                "CdO",
+                "zinc acetate",
+                "oleic acid (OA)"
+              ],
+              "temperature": 170,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "add",
+              "description": "adding ODE to the flask",
+              "uses": [
+                "1-octadecene (ODE)"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 7
+            },
+            {
+              "action": "inject",
+              "description": "injecting Se dissolved in TOP into the flask",
+              "uses": [
+                "Se",
+                "trioctylphosphine (TOP)"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "inject",
+              "description": "injecting additional Se dissolved in TOP into the flask",
+              "uses": [
+                "Se",
+                "trioctylphosphine (TOP)"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "cool",
+              "description": "cooling the reaction mixture to room temperature",
+              "uses": [],
+              "page": 7
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating QDs with ethanol",
+              "uses": [
+                "ethanol"
+              ],
+              "page": 7
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging QDs to separate them",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 9,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 6,
+        "offset": 9
+      }
+    ]
+  }
+]

@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '0.41.9'
 PUBLIC_READER_VERSION = '0.56.0'
-AC1_VERSION = '0.56.1'
+AC1_VERSION = '0.56.2-5069890f7b7f'
 L_VERSION = '0.46.0'
 M_MODULES = ('illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'reader-app.mjs', 'reader.css')
 H_VERSION = '0.43.0'
@@ -23,7 +23,7 @@ N_VERSION='0.48.0'
 N_MODULES=('chemical-viewer.mjs', 'crystal-viewer.mjs', 'evans2010-products.mjs', 'illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'paper-app.mjs', 'paper-review.mjs', 'particle-shapes.mjs', 'protocol-modules.mjs', 'protocol-references.mjs', 'protocol-visuals.mjs', 'reader-app.mjs', 'reader-figure-morphology.mjs', 'reader-particle.mjs', 'reader-scoped-product-art.mjs', 'reader-structures.mjs', 'williamson2021-protocol.mjs')
 def version_for(module):
     name=module.rsplit('/',1)[-1]
-    return PUBLIC_READER_VERSION if name in ('chemical-viewer.mjs', 'reader-structures.mjs', 'crystal-viewer.mjs', 'protocol-references.mjs', 'evans2010-products.mjs', 'protocol-visuals.mjs') else '0.52.0' if name in ('protocol-record-fit.mjs', 'reported-protocol-scenes.mjs', 'reported-scene-drawing.mjs') else AC1_VERSION if name in ('reader-app.mjs','material-guide.mjs','material-hub.mjs','illustrated-record.mjs') else '0.49.0' if name in ('protocol-visuals.mjs','reported-protocol-scenes.mjs','reported-scene-drawing.mjs') else PUBLIC_READER_VERSION if name == 'reader-presentation-loader.mjs' else N_VERSION if name in N_MODULES else '0.53.0' if name == 'reader.css' else '0.44.0' if name == 'method-families.mjs' else PUBLIC_READER_VERSION if name in M_MODULES else L_VERSION if name in L_MODULES else K_PATCH_VERSION if name in K_PATCH_MODULES else K_VERSION if name in K_MODULES else H_VERSION if name in H_MODULES else VERSION
+    return AC1_VERSION if name in ('linked-vessel-state.mjs', 'linked-vessel-drawing.mjs', 'reported-protocol-scenes.mjs', 'protocol-visuals.mjs') else PUBLIC_READER_VERSION if name in ('chemical-viewer.mjs', 'reader-structures.mjs', 'crystal-viewer.mjs', 'protocol-references.mjs', 'evans2010-products.mjs', 'protocol-visuals.mjs') else '0.52.0' if name in ('protocol-record-fit.mjs', 'reported-protocol-scenes.mjs', 'reported-scene-drawing.mjs') else AC1_VERSION if name in ('reader-app.mjs','material-guide.mjs','material-hub.mjs','illustrated-record.mjs') else '0.49.0' if name in ('protocol-visuals.mjs','reported-protocol-scenes.mjs','reported-scene-drawing.mjs') else PUBLIC_READER_VERSION if name == 'reader-presentation-loader.mjs' else N_VERSION if name in N_MODULES else '0.53.0' if name == 'reader.css' else '0.44.0' if name == 'method-families.mjs' else PUBLIC_READER_VERSION if name in M_MODULES else L_VERSION if name in L_MODULES else K_PATCH_VERSION if name in K_PATCH_MODULES else K_VERSION if name in K_MODULES else H_VERSION if name in H_MODULES else VERSION
 MODULES = ('illustrated-record.mjs', 'material-hub.mjs', 'material-guide.mjs',
            'reader-app.mjs', 'reader-presentation-loader.mjs', 'method-families.mjs')
 EXPECTED = {
@@ -134,8 +134,8 @@ class PublicReaderCacheRollout(unittest.TestCase):
     def test_stale_or_unversioned_import_fails_same_reachable_graph_check(self):
         entries, modules = self.graph_inputs()
         for parent, before, after in (
-            ('illustrated-record.mjs', 'reader-app.mjs?v=0.56.1', 'reader-app.mjs?v=0.41.7'),
-            ('material-hub.mjs', 'material-guide.mjs?v=0.56.1', 'material-guide.mjs?v=0.41.7'),
+            ('illustrated-record.mjs', 'reader-app.mjs?v=0.56.2-5069890f7b7f', 'reader-app.mjs?v=0.41.7'),
+            ('material-hub.mjs', 'material-guide.mjs?v=0.56.2-5069890f7b7f', 'material-guide.mjs?v=0.41.7'),
             ('material-guide.mjs', 'reader-presentation-loader.mjs?v=0.56.0', 'reader-presentation-loader.mjs'),
             ('reader-app.mjs', 'reader-presentation-loader.mjs?v=0.56.0', 'reader-presentation-loader.mjs?v=0.41.10'),
             ('reader-app.mjs', 'method-families.mjs?v=0.44.0', 'method-families.mjs'),

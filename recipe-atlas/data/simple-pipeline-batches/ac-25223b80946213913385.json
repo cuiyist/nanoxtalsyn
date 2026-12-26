@@ -1,0 +1,259 @@
+[
+  {
+    "id": "06a06b9b8ca26d072b05",
+    "doi": "10.1021/acsami.3c04592",
+    "title": "Improving Perovskite Green Quantum Dot Light-Emitting Diode Performance by Hole Interface Buffer Layers",
+    "authors": "Qiangqiang Wang; Xuanyu Zhang; Lei Qian; Chaoyu Xiang",
+    "year": "2023",
+    "journal": "ACS Appl. Mater. Interfaces",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 45,
+    "values_extracted": 114,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "CsPbBr3 QDs",
+        "structure": {
+          "composition": {
+            "value": "CsPbBr3",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "phase": {
+            "value": "orthorhombic",
+            "page": 2
+          },
+          "shape": {
+            "value": "nanocrystal",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleic acid, oleylamine, octanoic acid, octylamine, octylphosphonic acid",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 508,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 512,
+            "unit": "nm",
+            "page": 3
+          },
+          "plqy": {
+            "value": 90,
+            "unit": "%",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 2
+          },
+          "reactor": {
+            "value": "50 mL three-neck round bottom flask",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 160,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 5,
+            "unit": "s",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "cesium carbonate",
+              "role": "metal source",
+              "amount": 1.5,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 9,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "lead (II) bromide",
+              "role": "anion source",
+              "amount": 138,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "oleylamine",
+              "role": "ligand",
+              "amount": 0.5,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "hydrogen bromide",
+              "role": "reagent",
+              "page": 2
+            },
+            {
+              "name": "didodecylamine",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "octylphosphonic acid",
+              "role": "ligand",
+              "amount": 0.25,
+              "unit": "mmol/mL",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat to 40 °C and vacuum-dry",
+              "uses": [
+                "cesium carbonate",
+                "1-octadecene",
+                "oleic acid"
+              ],
+              "temperature": 40,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat to 100 °C and vacuum-dry",
+              "uses": [
+                "lead (II) bromide",
+                "1-octadecene"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "degas",
+              "description": "degas",
+              "uses": [
+                "lead (II) bromide",
+                "1-octadecene",
+                "oleylamine",
+                "octanoic acid",
+                "octylamine"
+              ],
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "inject OA and OAm mixed with OTAc and OTAm",
+              "uses": [
+                "oleylamine",
+                "octanoic acid",
+                "octylamine"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "inject Cs-oleate precursor solution",
+              "uses": [
+                "cesium carbonate",
+                "oleic acid"
+              ],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "inject ASC18 and HBr mixture",
+              "uses": [
+                "3-(N,N-dimethyloctadecylammonio) propanesulfonate",
+                "hydrogen bromide"
+              ],
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "inject DDDAm in toluene",
+              "uses": [
+                "didodecylamine"
+              ],
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "cool with ice water bath",
+              "uses": [],
+              "time": 5,
+              "time_unit": "s",
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "purify with methyl acetate",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "redisperse",
+              "description": "redisperse with toluene",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "add OPA for ligand exchange",
+              "uses": [
+                "octylphosphonic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "purify with ethyl acetate",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "redisperse",
+              "description": "redisperse with octane",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,195 @@
+[
+  {
+    "id": "60583964b08f77d45565",
+    "doi": "10.1021/acsanm.1c02223",
+    "title": "Silicon Quantum Dots for Light-Emitting Diodes Extending to the NIR-II Window",
+    "authors": "Junpei Watanabe; Hiroyuki Yamada; Hong-Tao Sun; Taku Moronaga; Yasushi Ishii; Naoto Shirahata",
+    "year": "2021",
+    "journal": "ACS Appl. Nano Mater.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 72,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pairs": [
+      {
+        "product": "De-SiQDs (decane-terminated silicon quantum dots)",
+        "structure": {
+          "composition": {
+            "value": "Si",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 3
+          },
+          "phase": {
+            "value": "diamond cubic",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "decane",
+            "page": 5
+          },
+          "size": {
+            "value": 5.25,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 990,
+            "unit": "nm",
+            "page": 5
+          },
+          "emission_peak": {
+            "value": 990,
+            "unit": "nm",
+            "page": 5
+          },
+          "plqy": {
+            "value": 53,
+            "unit": "%",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "thermal disproportionation",
+            "page": 3
+          },
+          "reactor": {
+            "value": "quartz crucible in a vacuum furnace",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 1190,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 2,
+            "unit": "h",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "triethoxysilane (TES)",
+              "role": "precursor",
+              "amount": 16,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "ethanol",
+              "role": "etching solution",
+              "amount": 8,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "hydrofluoric acid (48%)",
+              "role": "etching solution",
+              "amount": 16,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "1-decene",
+              "role": "ligand",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "filter",
+              "description": "solution filtered under reduced pressure",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dry",
+              "description": "white powder dried under vacuum",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "thermal disproportionation in vacuum furnace",
+              "uses": [],
+              "temperature": 1190,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "H-SiQDs collected by centrifugation",
+              "uses": [],
+              "temperature": 10,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "thermal hydrosilylation of 1-decene",
+              "uses": [
+                "1-decene"
+              ],
+              "temperature": 180,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "evaporate",
+              "description": "evaporate",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 9,
+        "offset": 10
+      }
+    ]
+  }
+]

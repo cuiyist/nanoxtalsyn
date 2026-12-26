@@ -1,0 +1,182 @@
+[
+  {
+    "id": "8bffae53aba1938476ff",
+    "doi": "10.1038/nmat4576",
+    "title": "Charge transport and localization in atomically coherent quantum dot solids",
+    "authors": "Kevin Whitham; Jun Yang; Benjamin H. Savitzky; Lena F. Kourkoutis; Frank Wise; Tobias Hanrath",
+    "year": "2016",
+    "journal": "Nature Materials",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 29,
+    "values_extracted": 98,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "pairs": [
+      {
+        "product": "PbSe NC superlattice",
+        "structure": {
+          "architecture": {
+            "value": "core/shell",
+            "page": 1
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 1
+          },
+          "size": {
+            "value": 6.1,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 160,
+            "unit": "°C",
+            "page": 8
+          },
+          "reaction_time": {
+            "value": 4,
+            "unit": "min",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "diphenylphosphine",
+              "role": "reductant",
+              "amount": 15,
+              "unit": "µl",
+              "page": 8
+            },
+            {
+              "name": "toluene",
+              "role": "solvent",
+              "amount": 4,
+              "unit": "ml",
+              "page": 8
+            },
+            {
+              "name": "TOPSe",
+              "role": "",
+              "page": 8
+            },
+            {
+              "name": "Pb-oleate",
+              "role": "",
+              "page": 8
+            },
+            {
+              "name": "acetonitrile",
+              "role": "",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "DPP addition to TOPSe",
+              "uses": [
+                "diphenylphosphine",
+                "TOPSe"
+              ],
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "Pb-oleate injection and reaction",
+              "uses": [
+                "Pb-oleate",
+                "TOPSe",
+                "DPP"
+              ],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "time": 4,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "quench",
+              "description": "Cooling and stopping reaction",
+              "uses": [
+                "toluene"
+              ],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "purify",
+              "description": "Nanocrystal purification",
+              "uses": [
+                "toluene",
+                "acetonitrile"
+              ],
+              "page": 8
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 8,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 30,
+        "offset": 8
+      }
+    ]
+  }
+]
