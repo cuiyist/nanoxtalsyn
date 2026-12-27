@@ -1,6 +1,6 @@
-import {mountProcessDrawing} from './recipe-process-drawing.mjs?v=0.56.1';
+import {mountProcessDrawing} from './recipe-process-drawing.mjs?v=0.56.2-5069890f7b7f';
 import {READER_COPY} from './source-field-copy.mjs?v=0.45.0';
-import {figureGallery} from './reader-app.mjs?v=0.56.1';
+import {figureGallery} from './reader-app.mjs?v=0.56.2-5069890f7b7f';
 import {stockScope} from './stock-scope.mjs';
 import {quantityValue} from './quantity-value.mjs';
 import {appendFigureCitation,attachLegacyFigureCitations,paperFigureSource,withReaderFigureCitations} from './figure-captions.mjs?v=0.56.0';
@@ -8,7 +8,7 @@ import {sourceItemCard} from './source-evidence.mjs?v=0.56.0';
 import {figureDeliveryURL} from './figure-delivery.mjs?v=0.56.0';
 import {mountCrystalReferences} from './crystal-viewer.mjs?v=0.56.0';
 export {mountCrystalReferences} from './crystal-viewer.mjs?v=0.56.0';
-import {mountProtocol} from './protocol-visuals.mjs?v=0.56.0';
+import {mountProtocol} from './protocol-visuals.mjs?v=0.56.2-5069890f7b7f';
 import {chemicalRegistry,chemicalEntry,chemicalImage,openChemical,mountStockComponents,mountReagentComponents} from './chemical-viewer.mjs?v=0.56.0';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(text,url)=>{const a=el('a',text);a.href=new URL(url.startsWith('/')&&!url.startsWith('//')?url.slice(1):url,import.meta.url);return a;};

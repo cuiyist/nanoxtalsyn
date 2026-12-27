@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '0.41.9'
 PUBLIC_READER_VERSION = '0.56.0'
-AC1_VERSION = '0.56.1'
+AC1_VERSION = '0.56.2-5069890f7b7f'
 L_VERSION = '0.46.0'
 M_MODULES = ('illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'reader-app.mjs', 'reader.css')
 H_VERSION = '0.43.0'
@@ -22,7 +22,7 @@ G_HEATER_MODULES = ('reported-protocol-scenes.mjs', 'reported-scene-drawing.mjs'
 N_VERSION='0.48.0'
 N_MODULES=('chemical-viewer.mjs', 'crystal-viewer.mjs', 'evans2010-products.mjs', 'illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'paper-app.mjs', 'paper-review.mjs', 'particle-shapes.mjs', 'protocol-modules.mjs', 'protocol-references.mjs', 'protocol-visuals.mjs', 'reader-app.mjs', 'reader-figure-morphology.mjs', 'reader-particle.mjs', 'reader-scoped-product-art.mjs', 'reader-structures.mjs', 'williamson2021-protocol.mjs')
 DELIVERY_MODULES = ('paper-review.mjs','source-evidence.mjs','reader-figure-morphology.mjs','figure-delivery.mjs','figure-delivery-index.mjs','figure-captions.mjs','reader-json-transport.mjs')
-def version_for(module): return PUBLIC_READER_VERSION if module in DELIVERY_MODULES+('chemical-viewer.mjs', 'reader-structures.mjs', 'crystal-viewer.mjs', 'protocol-references.mjs', 'evans2010-products.mjs', 'protocol-visuals.mjs') else '0.52.0' if module in ('protocol-record-fit.mjs', 'reported-protocol-scenes.mjs', 'reported-scene-drawing.mjs') else AC1_VERSION if module in ('reader-app.mjs','material-guide.mjs','material-hub.mjs','illustrated-record.mjs') else '0.49.0' if module in ('protocol-visuals.mjs','reported-protocol-scenes.mjs','reported-scene-drawing.mjs') else PUBLIC_READER_VERSION if module == 'reader-presentation-loader.mjs' else N_VERSION if module in N_MODULES else '0.53.0' if module == 'reader.css' else '0.44.0' if module == 'method-families.mjs' else PUBLIC_READER_VERSION if module in M_MODULES else L_VERSION if module in L_MODULES else K_PATCH_VERSION if module in K_PATCH_MODULES else K_VERSION if module in K_MODULES else H_VERSION if module in H_MODULES else '0.53.0' if module == 'reader.css' else G_HEATER_VERSION if module in G_HEATER_MODULES else VERSION
+def version_for(module): return AC1_VERSION if module in ('linked-vessel-state.mjs', 'linked-vessel-drawing.mjs', 'reported-protocol-scenes.mjs', 'protocol-visuals.mjs') else PUBLIC_READER_VERSION if module in DELIVERY_MODULES+('chemical-viewer.mjs', 'reader-structures.mjs', 'crystal-viewer.mjs', 'protocol-references.mjs', 'evans2010-products.mjs', 'protocol-visuals.mjs') else '0.52.0' if module in ('protocol-record-fit.mjs', 'reported-protocol-scenes.mjs', 'reported-scene-drawing.mjs') else AC1_VERSION if module in ('reader-app.mjs','material-guide.mjs','material-hub.mjs','illustrated-record.mjs') else '0.49.0' if module in ('protocol-visuals.mjs','reported-protocol-scenes.mjs','reported-scene-drawing.mjs') else PUBLIC_READER_VERSION if module == 'reader-presentation-loader.mjs' else N_VERSION if module in N_MODULES else '0.53.0' if module == 'reader.css' else '0.44.0' if module == 'method-families.mjs' else PUBLIC_READER_VERSION if module in M_MODULES else L_VERSION if module in L_MODULES else K_PATCH_VERSION if module in K_PATCH_MODULES else K_VERSION if module in K_MODULES else H_VERSION if module in H_MODULES else '0.53.0' if module == 'reader.css' else G_HEATER_VERSION if module in G_HEATER_MODULES else VERSION
 
 
 class ReaderCacheVersionTests(unittest.TestCase):
@@ -114,7 +114,7 @@ class ReaderCacheVersionTests(unittest.TestCase):
 
     def test_heater_drawing_is_reachable_with_current_child_and_parent_tokens(self):
         expected = {
-            'reported-protocol-scenes.mjs': ('reported-scene-drawing.mjs',),
+            'reported-protocol-scenes.mjs': ('reported-scene-drawing.mjs','linked-vessel-drawing.mjs'),
             'protocol-visuals.mjs': ('reported-protocol-scenes.mjs',),
             'reader-app.mjs': ('protocol-visuals.mjs',),
             'material-guide.mjs': ('protocol-visuals.mjs',),
@@ -141,9 +141,9 @@ class ReaderCacheVersionTests(unittest.TestCase):
                 self.assertEqual(app.count('./'+child+'?v='+PUBLIC_READER_VERSION), 1)
                 self.assertNotIn('./'+child+'?v=0.49.0', app)
         self.assertEqual(version_for('chemical-reference-route.mjs'), '0.46.0')
-        self.assertEqual(app.count('./protocol-visuals.mjs?v='+PUBLIC_READER_VERSION), 1)
+        self.assertEqual(app.count('./protocol-visuals.mjs?v='+AC1_VERSION), 1)
         self.assertNotIn('./protocol-visuals.mjs?v=0.48.0', app)
-        self.assertEqual(version_for('reported-protocol-scenes.mjs'), '0.52.0')
+        self.assertEqual(version_for('reported-protocol-scenes.mjs'), AC1_VERSION)
         self.assertEqual(version_for('reported-scene-drawing.mjs'), '0.52.0')
         self.assertEqual(version_for('method-families.mjs'), '0.44.0')
 

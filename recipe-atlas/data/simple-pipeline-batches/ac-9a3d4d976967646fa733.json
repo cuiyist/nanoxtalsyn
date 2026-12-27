@@ -1,0 +1,166 @@
+[
+  {
+    "id": "a36b5034dcefcca3c53a",
+    "doi": "10.1021/jp404031s",
+    "title": "Quantum Dot Surface Chemistry: Ligand Effects and Electron Transfer Reactions",
+    "authors": "Douglas A. Hines; Prashant V. Kamat",
+    "year": "2013",
+    "journal": "J. Phys. Chem. C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 24,
+    "values_extracted": 63,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pairs": [
+      {
+        "product": "CdSe QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "ligand": {
+            "value": "TOPO",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reactor": {
+            "value": "100 mL three-neck round-bottom flask",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 1,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "trioctylphosphine oxide",
+              "role": "solvent",
+              "amount": 2,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "cadmium oxide",
+              "role": "metal source",
+              "amount": 0.05,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "n-tetradecylphosphonic acid",
+              "role": "ligand",
+              "amount": 0.3,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "trioctylphosphine selenide",
+              "role": "anion source",
+              "amount": 4.25,
+              "unit": "mL",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "Heating TOPO, CdO, and TDPA to 90°C under vacuum",
+              "uses": [
+                "trioctylphosphine oxide",
+                "cadmium oxide",
+                "n-tetradecylphosphonic acid"
+              ],
+              "temperature": 90,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "Heating the mixture to 300°C in N2 atmosphere",
+              "uses": [
+                "trioctylphosphine oxide",
+                "cadmium oxide",
+                "n-tetradecylphosphonic acid"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "Injecting TOPSe into the solution",
+              "uses": [
+                "trioctylphosphine selenide"
+              ],
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "Cooling the reaction mixture",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "Centrifuging to remove unreacted precursors",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "Washing the QD solution with methanol and toluene",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 9,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 5,
+        "offset": 9
+      }
+    ]
+  }
+]

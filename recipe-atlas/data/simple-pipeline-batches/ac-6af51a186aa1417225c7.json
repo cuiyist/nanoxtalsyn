@@ -1,0 +1,177 @@
+[
+  {
+    "id": "887891e874e0014bb9f9",
+    "doi": "10.1021/acs.langmuir.3c03992",
+    "title": "Zwitterion-Modified MXene Quantum Dot as a Nanocarrier for Traditional Chinese Medicine Sanguinarine Delivery and Its Application for Photothermal-Chemotherapy Synergistic Antibacterial and Wound Healing",
+    "authors": "Fang Zhang; Gaoqi Sun; Rong Zhao; Fang Yang; Xuefeng Jiang; Saijie Song; Jun Zhang; He Shen; Jian Shen",
+    "year": "2024",
+    "journal": "Langmuir",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 68,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": [
+      {
+        "product": "SAN@AHEP@Ta4C3",
+        "structure": {
+          "composition": {
+            "value": "Ta4C3",
+            "page": 1
+          },
+          "architecture": {
+            "value": "composite",
+            "page": 3
+          },
+          "shape": {
+            "value": "flower-like",
+            "page": 3
+          },
+          "ligand": {
+            "value": "AHEP",
+            "page": 3
+          },
+          "size": {
+            "value": 120,
+            "unit": "nm",
+            "page": 1
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "etching and hydrothermal",
+            "page": 3
+          },
+          "reactor": {
+            "value": "high-pressure reactor",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 180,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 24,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "Ta4AlC3",
+              "role": "precursor",
+              "amount": 1,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "hydrofluoric acid",
+              "role": "etching agent",
+              "amount": 10,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "deionized water",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "AHEP",
+              "role": "modifier",
+              "amount": 10,
+              "unit": "mg",
+              "page": 3
+            },
+            {
+              "name": "sanguinarine (SAN)",
+              "role": "drug",
+              "page": 3
+            },
+            {
+              "name": "Ta4C3 MXene quantum dot solution",
+              "role": "carrier",
+              "amount": 10,
+              "unit": "mL",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "add Ta4AlC3 to HF solution",
+              "uses": [
+                "Ta4AlC3",
+                "hydrofluoric acid"
+              ],
+              "time": 24,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "repeat",
+              "description": "repeat washing and centrifuging",
+              "uses": [
+                "deionized water"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolve in DI water under ultrasonic conditions",
+              "uses": [
+                "deionized water"
+              ],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat in high-pressure reactor",
+              "uses": [],
+              "temperature": 180,
+              "temperature_unit": "°C",
+              "time": 24,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "add AHEP and SAN to Ta4C3 MXene quantum dot solution",
+              "uses": [
+                "AHEP",
+                "sanguinarine (SAN)",
+                "Ta4C3 MXene quantum dot solution"
+              ],
+              "time": 12,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "dialysis",
+              "description": "dialysis to remove impurities",
+              "uses": [],
+              "time": 24,
+              "time_unit": "h",
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

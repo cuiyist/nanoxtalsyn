@@ -1,0 +1,130 @@
+[
+  {
+    "id": "2b0f4ab7bf53c0ca1733",
+    "doi": "10.1021/acsaelm.5c01168",
+    "title": "Interface-Enhanced PbS Quantum Dot Short-Wave Infrared Photodetector toward Instant Smoke Detection Applications",
+    "authors": "Fan Fang; Yihong Tang; Haodong Tang; Yihan Song; Qian Chen; Lei Rao; Shuang Xiao; Wei Chen; Leifeng Cao",
+    "year": "2025",
+    "journal": "ACS Appl. Electron. Mater.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 22,
+    "values_extracted": 65,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": [
+      {
+        "product": "PbS QDs",
+        "structure": {
+          "composition": {
+            "value": "PbS",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core",
+            "page": 1
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 7
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "100 mL three-neck flask",
+            "page": 7
+          },
+          "reaction_temperature": {
+            "value": 100,
+            "unit": "°C",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "PbO",
+              "role": "metal source",
+              "amount": 0.45,
+              "unit": "g",
+              "page": 7
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 8,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "octadecene",
+              "role": "solvent",
+              "amount": 12,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "(TMS)2S",
+              "role": "anion source",
+              "amount": 1,
+              "unit": "mL",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat to 120 °C under vacuum",
+              "uses": [
+                "PbO",
+                "oleic acid",
+                "octadecene"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 7
+            },
+            {
+              "action": "inject",
+              "description": "inject sulfur source",
+              "uses": [
+                "(TMS)2S"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 7
+            },
+            {
+              "action": "cool",
+              "description": "air-cool",
+              "uses": [],
+              "page": 7
+            },
+            {
+              "action": "purify",
+              "description": "centrifuge with n-hexane and acetone",
+              "uses": [],
+              "time": 3,
+              "time_unit": "min",
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

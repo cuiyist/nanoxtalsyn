@@ -1,0 +1,218 @@
+[
+  {
+    "id": "5ddeb14e773a9a7679c8",
+    "doi": "10.1021/acsami.4c09447",
+    "title": "Impact of Alternating-Current Operation on All-Inorganic Quantum Dot Light-Emitting Diodes",
+    "authors": "Hak June Lee; Jin Su Park; Seunghyun Rhee; Jeong Woo Park; Hae Jun Seok; Dongju Jung; Jaemin Lim; Doyoon Shin; Seongbin Im; Se Jong Min; Young-Shin Park; Han Ki Kim; Wan Ki Bae; Donghyo Hahm",
+    "year": "2024",
+    "journal": "ACS Appl. Mater. Interfaces",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 36,
+    "values_extracted": 83,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "CdSe (r = 4.6 nm)/ZnSe (l = 5.0 nm)/ZnS (h = 0.3 nm) QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnSe/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "size": {
+            "value": 4.6,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "plqy": {
+            "value": 82,
+            "unit": "%",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 7
+          },
+          "reactor": {
+            "value": "100 mL flask",
+            "page": 7
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.5,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "OA",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "ODE",
+              "role": "solvent",
+              "amount": 10,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "TOPSe",
+              "role": "anion source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "OAm",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "Zn(OA)2",
+              "role": "metal source",
+              "page": 7
+            },
+            {
+              "name": "TOPS",
+              "role": "anion source",
+              "page": 7
+            },
+            {
+              "name": "Cd(OA)2",
+              "role": "",
+              "page": 7
+            },
+            {
+              "name": "CdSe",
+              "role": "",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing of CdO, OA, and ODE",
+              "uses": [
+                "CdO",
+                "OA",
+                "ODE"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 7
+            },
+            {
+              "action": "heat",
+              "description": "heating to 300 °C",
+              "uses": [
+                "CdO",
+                "OA",
+                "ODE"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 7
+            },
+            {
+              "action": "inject",
+              "description": "injection of TOPSe and OAm",
+              "uses": [
+                "TOPSe",
+                "OAm"
+              ],
+              "page": 7
+            },
+            {
+              "action": "grow",
+              "description": "growth of CdSe core",
+              "uses": [
+                "Cd(OA)2",
+                "TOPSe"
+              ],
+              "page": 7
+            },
+            {
+              "action": "purify",
+              "description": "purification of CdSe core QDs",
+              "uses": [
+                "CdSe"
+              ],
+              "page": 7
+            },
+            {
+              "action": "grow",
+              "description": "growth of ZnSe shell",
+              "uses": [
+                "Zn(OA)2",
+                "TOPSe"
+              ],
+              "temperature": 320,
+              "temperature_unit": "°C",
+              "page": 7
+            },
+            {
+              "action": "grow",
+              "description": "growth of ZnS shell",
+              "uses": [
+                "Zn(OA)2",
+                "TOPS"
+              ],
+              "page": 7
+            },
+            {
+              "action": "purify",
+              "description": "purification of final QDs",
+              "uses": [
+                "CdSe/ZnSe/ZnS"
+              ],
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,253 @@
+[
+  {
+    "id": "4d4922647b109c4807cb",
+    "doi": "10.1038/ncomms2300",
+    "title": "Magneto-optical properties of trions in non-blinking charged nanocrystals reveal an acoustic phonon bottleneck",
+    "authors": "Mark J. Ferneé; Chiara Sinito; Yann Louyer; Christian Potzner; Tich-Lam Nguyen; Paul Mulvaney; Philippe Tamarat; Brahim Lounis",
+    "year": "2012",
+    "journal": "Nature Communications",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 39,
+    "values_extracted": 99,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/CdS4/ZnS1 core/shell/shell nanocrystals",
+        "structure": {
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 6
+          },
+          "size": {
+            "value": 10.0,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "absorption_peak": {
+            "value": 614,
+            "unit": "nm",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 6
+          },
+          "reactor": {
+            "value": "three-necked round bottom flask",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 9.3,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 106,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 120,
+              "unit": "g",
+              "page": 6
+            },
+            {
+              "name": "selenium",
+              "role": "anion source",
+              "amount": 0.47,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "solvent",
+              "amount": 3.1,
+              "unit": "mmol",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing CdO and oleic acid in 1-octadecene",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 6
+            },
+            {
+              "action": "cool",
+              "description": "cooling Cd-OA solution to 100°C",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 6
+            },
+            {
+              "action": "prepare",
+              "description": "preparing selenium precursor (TOP-Se)",
+              "uses": [
+                "selenium",
+                "trioctylphosphine",
+                "1-octadecene"
+              ],
+              "page": 6
+            },
+            {
+              "action": "cool",
+              "description": "cooling reaction to 230°C for growth",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "1-octadecene",
+                "selenium",
+                "trioctylphosphine"
+              ],
+              "temperature": 230,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "degas",
+              "description": "degassing core particles in ODE",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "1-octadecene",
+                "selenium",
+                "trioctylphosphine"
+              ],
+              "temperature": 80,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "min",
+              "page": 6
+            },
+            {
+              "action": "heat",
+              "description": "heating to 230°C for shell growth",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "1-octadecene",
+                "selenium",
+                "trioctylphosphine",
+                "CdS",
+                "ZnS"
+              ],
+              "temperature": 230,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "add",
+              "description": "adding injection solutions for CdS and ZnS shell layers",
+              "uses": [
+                "cadmium oxide",
+                "oleic acid",
+                "1-octadecene",
+                "selenium",
+                "trioctylphosphine"
+              ],
+              "page": 6
+            },
+            {
+              "action": "anneal",
+              "description": "annealing at 200°C for 1 hour",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "1-octadecene",
+                "selenium",
+                "trioctylphosphine",
+                "CdS",
+                "ZnS"
+              ],
+              "temperature": 200,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "purify",
+              "description": "puriﬁcation using liquid–liquid extraction",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "1-octadecene",
+                "selenium",
+                "trioctylphosphine",
+                "CdS",
+                "ZnS"
+              ],
+              "page": 6
+            },
+            {
+              "action": "separate",
+              "description": "separating NCs from ODE using acetone and centrifugation",
+              "uses": [
+                "cadmium oxide",
+                "oleic acid",
+                "1-octadecene",
+                "selenium",
+                "trioctylphosphine"
+              ],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]
