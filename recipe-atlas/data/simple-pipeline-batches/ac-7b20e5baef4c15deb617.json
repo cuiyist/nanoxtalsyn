@@ -1,0 +1,205 @@
+[
+  {
+    "id": "e6b13e4fce09d5e211d3",
+    "doi": "10.1039/c8nr02286k",
+    "title": "Highly stable photoelectrochemical cells for hydrogen production using a SnO 2 –TiO 2 /quantum dot heterostructured photoanode",
+    "authors": "Kaustubh Basu; Hui Zhang; Haiguang Zhao; Sayantan Bhattacharya; Fabiola Navarro-Pardo; Prasanta Kumar Datta; Lei Jin; Shuhui Sun; Fiorenzo Vetrone; Federico Rosei",
+    "year": "2018",
+    "journal": "Nanoscale",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 36,
+    "values_extracted": 89,
+    "page_count": 12,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/CdS core/shell 'giant' QDs",
+        "structure": {
+          "phase": {
+            "value": "wurtzite",
+            "page": 5
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 3
+          },
+          "size": {
+            "value": 1.65,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reactor": {
+            "value": "100 mL round-bottom flask",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "Cd-oleate",
+              "role": "metal source",
+              "page": 3
+            },
+            {
+              "name": "ODE",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "OLA",
+              "role": "solvent",
+              "amount": 3,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "TOP-Se",
+              "role": "anion source",
+              "amount": 4,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "Cd(OA)2",
+              "role": "metal source",
+              "amount": 0.25,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "Sulfur",
+              "role": "anion source",
+              "amount": 0.2,
+              "unit": "M",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "purge",
+              "description": "Purge the reaction system",
+              "uses": [
+                "TOPO",
+                "Cd-oleate",
+                "ODE"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "Heat the reaction system to 300 °C",
+              "uses": [
+                "TOPO",
+                "Cd-oleate",
+                "ODE"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "Inject OLA, TOP-Se, and ODE into the Cd-oleate suspension",
+              "uses": [
+                "OLA",
+                "TOP-Se",
+                "ODE"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "quench",
+              "description": "Quench reaction with cold water",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "Heat the reaction mixture to grow CdS shell",
+              "uses": [
+                "Cd(OA)2",
+                "Sulfur"
+              ],
+              "time": 2.5,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "add",
+              "description": "Add sulfur in ODE to mixture",
+              "uses": [
+                "Sulfur"
+              ],
+              "time": 10,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "anneal",
+              "description": "anneal",
+              "uses": [],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "Cool the reaction system to room temperature",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "Centrifuge the suspension to separate the supernatant",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "disperse",
+              "description": "Disperse the QDs in toluene",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,196 @@
+[
+  {
+    "id": "b596c5c8cefd35bf982d",
+    "doi": "10.1039/c8nj03740j",
+    "title": "Graphite-like carbon nitride quantum dot (CNQD)-modified Bi 2 MoO 6 heterostructure with high visible-light photocatalytic activity",
+    "authors": "Da Xu; Chang Liu; Hairui Wang; Limin Chang; Xue Lin",
+    "year": "2019",
+    "journal": "New J. Chem.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 35,
+    "values_extracted": 90,
+    "page_count": 6,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pairs": [
+      {
+        "product": "CNQDs/Bi2MoO6 nanoheterostructure",
+        "structure": {
+          "composition": {
+            "value": "g-C3N4/Bi2MoO6",
+            "page": 1
+          },
+          "architecture": {
+            "value": "heterostructure",
+            "page": 1
+          },
+          "phase": {
+            "value": "nanosheet",
+            "page": 3
+          },
+          "shape": {
+            "value": "nanosheet",
+            "page": 3
+          },
+          "size": {
+            "value": 100,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "SEM",
+            "page": 3
+          },
+          "absorption_peak": {
+            "value": 500,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "in situ precipitation",
+            "page": 1
+          },
+          "reactor": {
+            "value": "20 mL Teflon-lined steel autoclave",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 160,
+            "unit": "°C",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "melamine",
+              "role": "precursor",
+              "amount": 0.1,
+              "unit": "g",
+              "page": 1
+            },
+            {
+              "name": "Bi(NO3)3",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "(NH4)6Mo7O24",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "ethanol",
+              "role": "solvent",
+              "amount": 60,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "CNQD ethanol solution",
+              "role": "ligand",
+              "amount": 3,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "H2SO4",
+              "role": "solvent",
+              "amount": 20,
+              "unit": "mL",
+              "page": 1
+            },
+            {
+              "name": "HNO3",
+              "role": "solvent",
+              "amount": 60,
+              "unit": "mL",
+              "page": 1
+            },
+            {
+              "name": "Bi2MoO6",
+              "role": "",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "sonicate",
+              "description": "sonication of g-C3N4 in acid solution to obtain CNQDs",
+              "uses": [
+                "melamine",
+                "H2SO4",
+                "HNO3"
+              ],
+              "time": 16,
+              "time_unit": "h",
+              "page": 1
+            },
+            {
+              "action": "stir",
+              "description": "preparing Bi2MoO6 nanosheets",
+              "uses": [
+                "Bi(NO3)3",
+                "(NH4)6Mo7O24"
+              ],
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "hydrothermal synthesis of Bi2MoO6",
+              "uses": [
+                "Bi(NO3)3",
+                "(NH4)6Mo7O24"
+              ],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "cooling to room temperature",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "mix",
+              "description": "mixing Bi2MoO6 with ethanol",
+              "uses": [
+                "Bi2MoO6",
+                "ethanol"
+              ],
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "adding CNQD solution to Bi2MoO6",
+              "uses": [
+                "CNQD ethanol solution"
+              ],
+              "time": 24,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "washing the composite",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

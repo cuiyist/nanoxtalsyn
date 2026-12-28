@@ -1,0 +1,162 @@
+[
+  {
+    "id": "8ff4a5f071336be6598f",
+    "doi": "10.1039/c9ra07352c",
+    "title": "Biocompatible quantum dot-antibody conjugate for cell imaging, targeting and fluorometric immunoassay: crosslinking, characterization and applications",
+    "authors": "Soubhagya Laxmi Sahoo; Chi-Hsien Liu; Monika Kumari; Wei-Chi Wu; Chun-Chao Wang",
+    "year": "2019",
+    "journal": "RSC Advances",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 28,
+    "values_extracted": 75,
+    "page_count": 13,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pairs": [
+      {
+        "product": "QD–BSA–Ab",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "BSA",
+            "page": 1
+          },
+          "size": {
+            "value": 20.8,
+            "unit": "nm",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 562,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 55,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "minutes",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "QDs (CdSe/ZnS)",
+              "role": "core material",
+              "amount": 69,
+              "unit": "mg mL−1",
+              "page": 2
+            },
+            {
+              "name": "CDI",
+              "role": "crosslinker",
+              "amount": 0.05,
+              "unit": "mM",
+              "page": 2
+            },
+            {
+              "name": "BSA",
+              "role": "ligand",
+              "amount": 3,
+              "unit": "mg mL−1",
+              "page": 2
+            },
+            {
+              "name": "Sodium periodate",
+              "role": "oxidizing agent",
+              "amount": 0.1,
+              "unit": "mM",
+              "page": 3
+            },
+            {
+              "name": "CDI linker",
+              "role": "crosslinker",
+              "amount": 0.05,
+              "unit": "mM",
+              "page": 2
+            },
+            {
+              "name": "anti-human IgG antibody",
+              "role": "targeting moiety",
+              "amount": 50,
+              "unit": "mg mL−1",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "activate",
+              "description": "Activation of QD carboxyl groups with CDI",
+              "uses": [
+                "QDs (CdSe/ZnS)",
+                "CDI"
+              ],
+              "temperature": 55,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "minutes",
+              "page": 2
+            },
+            {
+              "action": "conjugate",
+              "description": "Conjugation of BSA to activated QDs",
+              "uses": [
+                "BSA"
+              ],
+              "page": 2
+            },
+            {
+              "action": "oxidize",
+              "description": "Oxidation of anti-human IgG antibody with sodium periodate",
+              "uses": [
+                "Sodium periodate"
+              ],
+              "time": 30,
+              "time_unit": "minutes",
+              "page": 3
+            },
+            {
+              "action": "purify",
+              "description": "Purification of QD bioconjugate using 50 kDa cutoff tubes",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "98dfb30e65076dbcaf1e",
+    "doi": "10.1039/c6ay01609j",
+    "title": "A quantum dot-based fluorescence sensor for sensitive and enzymeless detection of creatinine",
+    "authors": "Narjes Tajarrod; Mohammad Kazem Rofouei; Majid Masteri-Farahani; Reza Zadmard",
+    "year": "2016",
+    "journal": "Anal. Methods",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 83,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "TGA-capped ZnS:Mn/ZnS QDs",
+        "structure": {
+          "composition": {
+            "value": "ZnS:Mn/ZnS",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 1
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "thioglycolic acid (TGA)",
+            "page": 1
+          },
+          "size": {
+            "value": 5.25,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "absorption_peak": {
+            "value": 310,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 582,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "co-precipitation",
+            "page": 3
+          },
+          "reactor": {
+            "value": "reaction flask",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "Zn(OAc)2·2H2O",
+              "role": "metal source",
+              "amount": 5,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "Mn(OAc)2·4H2O",
+              "role": "dopant",
+              "page": 3
+            },
+            {
+              "name": "TGA",
+              "role": "ligand",
+              "amount": 20,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "NaOH",
+              "role": "pH adjuster",
+              "page": 3
+            },
+            {
+              "name": "Na2S·9H2O",
+              "role": "anion source",
+              "amount": 4.5,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "N2",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "ethanol",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "mix Zn(OAc)2·2H2O, Mn(OAc)2·4H2O, and TGA",
+              "uses": [
+                "Zn(OAc)2·2H2O",
+                "Mn(OAc)2·4H2O",
+                "TGA"
+              ],
+              "page": 3
+            },
+            {
+              "action": "titrate",
+              "description": "titrate to pH 9 with NaOH",
+              "uses": [
+                "NaOH"
+              ],
+              "page": 3
+            },
+            {
+              "action": "degas",
+              "description": "saturated with N2 for 30 min",
+              "uses": [
+                "N2"
+              ],
+              "time": 30,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "inject Na2S·9H2O solution",
+              "uses": [
+                "Na2S·9H2O"
+              ],
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "cool to room temperature",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "separate",
+              "description": "separate the product by ethanol and centrifugation",
+              "uses": [
+                "ethanol"
+              ],
+              "page": 3
+            },
+            {
+              "action": "redisperse",
+              "description": "redisperse in water",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "deposit",
+              "description": "deposit ZnS shell",
+              "uses": [
+                "zinc acetate dihydrate",
+                "sodium sulfide nonahydrate",
+                "thioglycolic acid"
+              ],
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "heat",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

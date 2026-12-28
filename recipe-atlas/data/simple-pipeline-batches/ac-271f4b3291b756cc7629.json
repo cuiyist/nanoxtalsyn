@@ -1,0 +1,144 @@
+[
+  {
+    "id": "8eccc5fe116713728c52",
+    "doi": "10.1039/c9nr04517a",
+    "title": "Exceptionally stable quantum dot/siloxane hybrid encapsulation material for white light-emitting diodes with a wide color gamut",
+    "authors": "Junho Jang; Da-Eun Yoon; Seung-Mo Kang; Yong Ho Kim; Ilsong Lee; Hyunhwan Lee; Yun Hyeok Kim; Doh C. Lee; Byeong-Soo Bae",
+    "year": "2019",
+    "journal": "Nanoscale",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 24,
+    "values_extracted": 53,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": [
+      {
+        "product": "TSE-QD",
+        "structure": {
+          "composition": {
+            "value": "CdSe/CdZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 605,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 625,
+            "unit": "nm",
+            "page": 3
+          },
+          "plqy": {
+            "value": 80,
+            "unit": "%",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 100,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 12,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "Diethoxymethylsilane (DEMS)",
+              "role": "precursor",
+              "amount": 1.0,
+              "unit": "mol",
+              "page": 2
+            },
+            {
+              "name": "Diphenylsilanediol (DPSD)",
+              "role": "precursor",
+              "amount": 1.0,
+              "unit": "mol",
+              "page": 2
+            },
+            {
+              "name": "Amberlite® IRA-400 chloride form",
+              "role": "catalyst",
+              "amount": 0.3,
+              "unit": "wt%",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "mixing DEMS, DPSD, and QD solution",
+              "uses": [
+                "Diethoxymethylsilane (DEMS)",
+                "Diphenylsilanediol (DPSD)",
+                "CdSe/CdZnS QDs"
+              ],
+              "temperature": 90,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "catalyze",
+              "description": "addition of Amberlite® IRA-400 chloride form",
+              "uses": [
+                "Amberlite® IRA-400 chloride form"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 12,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "obtain",
+              "description": "hydrogen-based QD-dispersed siloxane resin obtained",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "cure",
+              "description": "thermal-induced hydrosilylation reaction",
+              "uses": [
+                "QD/siloxane resin",
+                "vinyl-based siloxane cross-linker"
+              ],
+              "temperature": 170,
+              "temperature_unit": "°C",
+              "time": 4,
+              "time_unit": "h",
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

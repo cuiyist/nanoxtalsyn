@@ -1,0 +1,175 @@
+[
+  {
+    "id": "f9546ed1dd8fab328290",
+    "doi": "10.1039/c7nr07830g",
+    "title": "All-inorganic perovskite nanocrystal assisted extraction of hot electrons and biexcitons from photoexcited CdTe quantum dots",
+    "authors": "Navendu Mondal; Apurba De; Anunay Samanta",
+    "year": "2018",
+    "journal": "Nanoscale",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 58,
+    "values_extracted": 163,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "CdTe QDs",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 2
+          },
+          "size": {
+            "value": 4.0,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 652,
+            "unit": "nm",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 662,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 310,
+            "unit": "°C",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "min",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.026,
+              "unit": "g",
+              "page": 6
+            },
+            {
+              "name": "Te",
+              "role": "anion source",
+              "amount": 0.0128,
+              "unit": "g",
+              "page": 6
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "ligand",
+              "amount": 0.5,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 200,
+              "unit": "µL",
+              "page": 6
+            },
+            {
+              "name": "octadecene",
+              "role": "solvent",
+              "amount": 10,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "CdTe QDs",
+              "role": "",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating the Cd-precursor",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "octadecene"
+              ],
+              "temperature": 310,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "injection of TOP-Te solution",
+              "uses": [
+                "trioctylphosphine",
+                "Te"
+              ],
+              "page": 6
+            },
+            {
+              "action": "cool",
+              "description": "cooling the solution",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "purify",
+              "description": "purification of CdTe QDs",
+              "uses": [
+                "CdTe QDs"
+              ],
+              "page": 6
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing QDs in CHCl3",
+              "uses": [
+                "CdTe QDs"
+              ],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,276 @@
+[
+  {
+    "id": "bf1e5bcffeba4c901185",
+    "doi": "10.1039/d0nr00194e",
+    "title": "Coupled electronic states in CdTe quantum dot assemblies fabricated by utilizing chemical bonding between ligands",
+    "authors": "Yong-Shin Lee; Tatsuya Ito; Kunio Shimura; Taichi Watanabe; Hang-Beom Bu; Kim Hyeon-Deuk; DaeGwi Kim",
+    "year": "2020",
+    "journal": "Nanoscale",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 42,
+    "values_extracted": 79,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "CdTe QD assemblies",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "ligand": {
+            "value": "N-acetyl-L cysteine (NAC)",
+            "page": 2
+          },
+          "size_method": {
+            "value": "SEM",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "autoclave",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 200,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "tellurium powder",
+              "role": "anion source",
+              "amount": 250,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "N-acetyl-L cysteine (NAC)",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "Cd(ClO4)2·6H2O",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "1-Ethyl-3-(3-dimethylaminopropyl) carbodiimide hydrochloride (EDAC)",
+              "role": "cross-linking agent",
+              "amount": 0.02,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "NaOH",
+              "role": "pH adjustment",
+              "page": 2
+            },
+            {
+              "name": "HCl",
+              "role": "pH adjustment",
+              "page": 2
+            },
+            {
+              "name": "DI water",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "vial",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "solution",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "NaHTe solution",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "precursor",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "CdTe QD solution",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "2-propanol",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "CdTe QDs",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "EDAC solution",
+              "role": "",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "DI water purged with N2 gas",
+              "uses": [
+                "DI water"
+              ],
+              "time": 30,
+              "time_unit": "minutes",
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "Vial cooled in an ice bath",
+              "uses": [
+                "vial"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "NAC and Cd(ClO4)2·6H2O dissolved in DI water",
+              "uses": [
+                "N-acetyl-L cysteine (NAC)",
+                "Cd(ClO4)2·6H2O"
+              ],
+              "page": 2
+            },
+            {
+              "action": "adjust",
+              "description": "Solution adjusted to pH 7.0",
+              "uses": [
+                "solution"
+              ],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "NaHTe solution added",
+              "uses": [
+                "NaHTe solution"
+              ],
+              "page": 2
+            },
+            {
+              "action": "adjust",
+              "description": "Solution adjusted to pH 5.0",
+              "uses": [
+                "solution"
+              ],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "Precursor heated in autoclave",
+              "uses": [
+                "precursor"
+              ],
+              "temperature": 200,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "CdTe QDs precipitated with 2-propanol",
+              "uses": [
+                "CdTe QD solution",
+                "2-propanol"
+              ],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "Solution centrifuged to remove NAC-Cd complexes",
+              "uses": [
+                "solution"
+              ],
+              "time": 20,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "redisperse",
+              "description": "CdTe QDs re-dispersed in DI water",
+              "uses": [
+                "CdTe QDs",
+                "DI water"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "EDAC dissolved in DI water",
+              "uses": [
+                "1-Ethyl-3-(3-dimethylaminopropyl) carbodiimide hydrochloride (EDAC)",
+                "DI water"
+              ],
+              "page": 2
+            },
+            {
+              "action": "mix",
+              "description": "EDAC solution and CdTe QD solution mixed",
+              "uses": [
+                "EDAC solution",
+                "CdTe QD solution"
+              ],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "time": 120,
+              "time_unit": "min",
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 2,
+        "offset": 10
+      }
+    ]
+  }
+]

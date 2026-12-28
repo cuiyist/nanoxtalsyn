@@ -1,0 +1,272 @@
+[
+  {
+    "id": "2d6b60fe13effdcb2545",
+    "doi": "10.1039/c6sc00257a",
+    "title": "Ligand enhanced upconversion of near-infrared photons with nanocrystal light absorbers",
+    "authors": "Zhiyuan Huang; Duane E. Simpson; Melika Mahboub; Xin Li; Ming L. Tang",
+    "year": "2016",
+    "journal": "Chemical Science",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 49,
+    "values_extracted": 168,
+    "page_count": 4,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "2.9 nm PbS NCs functionalized with CPT",
+        "structure": {
+          "composition": {
+            "value": "PbS",
+            "page": 6
+          },
+          "architecture": {
+            "value": "nanocrystal",
+            "page": 6
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 6
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 6
+          },
+          "ligand": {
+            "value": "4-(tetracen-5-yl)benzoic acid (CPT)",
+            "page": 1
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 6
+          },
+          "reactor": {
+            "value": "50 ml three-neck flask",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 105,
+            "unit": "s",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "PbO",
+              "role": "metal source",
+              "amount": 0.45,
+              "unit": "g",
+              "page": 6
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 2,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 18,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "bis(trimethylsilyl)sulfide",
+              "role": "anion source",
+              "amount": 0.21,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "CPT",
+              "role": "",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat to 110°C under vacuum",
+              "uses": [
+                "PbO",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "ligand exchange",
+              "description": "ligand exchange with CPT",
+              "uses": [
+                "CPT"
+              ],
+              "time": 40,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and redisperse",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 7
+            }
+          ]
+        }
+      },
+      {
+        "product": "2.5 nm PbSe NCs functionalized with CPT",
+        "structure": {
+          "composition": {
+            "value": "PbSe",
+            "page": 6
+          },
+          "architecture": {
+            "value": "nanocrystal",
+            "page": 6
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 6
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 6
+          },
+          "ligand": {
+            "value": "4-(tetracen-5-yl)benzoic acid (CPT)",
+            "page": 1
+          },
+          "size_method": {
+            "value": "optical",
+            "page": 6
+          },
+          "absorption_peak": {
+            "value": 845,
+            "unit": "nm",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 6
+          },
+          "reactor": {
+            "value": "50 ml three-neck flask",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 105,
+            "unit": "s",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "PbO",
+              "role": "metal source",
+              "amount": 0.23,
+              "unit": "g",
+              "page": 6
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 3.5,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 10,
+              "unit": "g",
+              "page": 6
+            },
+            {
+              "name": "bis(trimethylsilyl)sulfide",
+              "role": "anion source",
+              "page": 6
+            },
+            {
+              "name": "CPT",
+              "role": "",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat to 100°C under vacuum",
+              "uses": [
+                "PbO",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "heat",
+              "description": "heat to 150°C under Ar",
+              "uses": [],
+              "temperature": 150,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "ligand exchange",
+              "description": "ligand exchange with CPT",
+              "uses": [
+                "CPT"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and redisperse",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 4,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 8,
+        "offset": 4
+      }
+    ]
+  }
+]

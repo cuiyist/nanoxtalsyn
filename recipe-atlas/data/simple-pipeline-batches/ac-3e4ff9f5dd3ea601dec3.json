@@ -1,0 +1,189 @@
+[
+  {
+    "id": "f4af27dd78aafa4d5ade",
+    "doi": "10.1039/c5ta04925c",
+    "title": "InP and Sn:InP based quantum dot sensitized solar cells",
+    "authors": "Suolong Yang; Pengxiang Zhao; Xiaochong Zhao; Liangti Qu; Xinchun Lai",
+    "year": "2015",
+    "journal": "Journal of Materials Chemistry A",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 69,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pairs": [
+      {
+        "product": "Sn:InP QD600",
+        "structure": {
+          "architecture": {
+            "value": "doped",
+            "page": 1
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 3
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "myristic acid",
+            "page": 2
+          },
+          "size": {
+            "value": 3.22,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "HR-TEM",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "three-neck flask",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 280,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 1,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "indium acetate",
+              "role": "metal source",
+              "amount": 0.4,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "stannous acetate",
+              "role": "dopant",
+              "amount": 0.04,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "myristic acid",
+              "role": "ligand",
+              "amount": 1.2,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 5,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "tris(trimethylsilyl)phosphine",
+              "role": "anion source",
+              "amount": 0.2,
+              "unit": "mmol",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "mixing In(Ac)3, Sn(Ac)2, MA, and ODE",
+              "uses": [
+                "indium acetate",
+                "stannous acetate",
+                "myristic acid",
+                "1-octadecene"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heating to 280°C under argon flow",
+              "uses": [],
+              "temperature": 280,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of P(TMS)3-ODE mixture",
+              "uses": [
+                "tris(trimethylsilyl)phosphine",
+                "1-octadecene"
+              ],
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "cooling to 270°C",
+              "uses": [],
+              "temperature": 270,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "removing excess ligands and byproducts",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifugation to separate QDs",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "washing with hexane/acetone",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 8,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 5,
+        "offset": 8
+      }
+    ]
+  }
+]
