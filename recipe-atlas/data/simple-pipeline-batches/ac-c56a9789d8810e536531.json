@@ -1,0 +1,141 @@
+[
+  {
+    "id": "79626a439a7bea32916f",
+    "doi": "10.1039/c6ra27635k",
+    "title": "Optimizing photovoltaic performance in CuInS 2 and CdS quantum dot-sensitized solar cells by using an agar-based gel polymer electrolyte",
+    "authors": "E. Raphael; D. H. Jara; M. A. Schiavon",
+    "year": "2017",
+    "journal": "RSC Advances",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 30,
+    "values_extracted": 82,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": [
+      {
+        "product": "CuInS2 quantum dots",
+        "structure": {
+          "architecture": {
+            "value": "core",
+            "page": 3
+          },
+          "shape": {
+            "value": "pyramidal",
+            "page": 3
+          },
+          "ligand": {
+            "value": "1-dodecanethiol",
+            "page": 7
+          },
+          "size": {
+            "value": 2.9,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "STEM",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 7
+          },
+          "reaction_temperature": {
+            "value": 200,
+            "unit": "°C",
+            "page": 7
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "min",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "CuI",
+              "role": "metal source",
+              "amount": 0.7,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "In(Ac)3",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "1-dodecanethiol",
+              "role": "solvent, S donor, capping ligand",
+              "page": 7
+            },
+            {
+              "name": "toluene",
+              "role": "",
+              "page": 7
+            },
+            {
+              "name": "methanol",
+              "role": "",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating under vacuum",
+              "uses": [
+                "CuI",
+                "In(Ac)3",
+                "1-dodecanethiol"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "heat",
+              "description": "heating to complete reaction",
+              "uses": [
+                "CuI",
+                "In(Ac)3",
+                "1-dodecanethiol"
+              ],
+              "temperature": 200,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "wash",
+              "description": "precipitation and dispersion",
+              "uses": [
+                "CuInS2 QDs",
+                "toluene",
+                "methanol"
+              ],
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

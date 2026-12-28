@@ -1,0 +1,600 @@
+[
+  {
+    "id": "12b75c6aa2a4345c621f",
+    "doi": "10.1039/c8tc04095h",
+    "title": "Unconventional formation of dual-colored InP quantum dot-embedded silica composites for an operation-stable white light-emitting diode",
+    "authors": "Eun-Pyo Jang; Jung-Ho Jo; Seung-Won Lim; Han-Byule Lim; Hwi-Jae Kim; Chang-Yeol Han; Heesun Yang",
+    "year": "2018",
+    "journal": "Journal of Materials Chemistry C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 118,
+    "values_extracted": 366,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "green InP/ZnSeS/ZnS QD-silica composite",
+        "structure": {
+          "composition": {
+            "value": "InP/ZnSeS/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 1
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "APTMS",
+            "page": 1
+          },
+          "size": {
+            "value": 7.5,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 485,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 522,
+            "unit": "nm",
+            "page": 3
+          },
+          "plqy": {
+            "value": 82,
+            "unit": "%",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 2
+          },
+          "reactor": {
+            "value": "three-neck vessel",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 180,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "indium iodide",
+              "role": "metal source",
+              "amount": 0.9,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "zinc chloride",
+              "role": "metal source",
+              "amount": 2.2,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleylamine",
+              "role": "solvent",
+              "amount": 6,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "amino-phosphine",
+              "role": "anion source",
+              "amount": 0.35,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "selenium",
+              "role": "anion source",
+              "amount": 0.05,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "sulfur",
+              "role": "anion source",
+              "amount": 0.6,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "solvent",
+              "amount": 0.55,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "zinc stearate",
+              "role": "metal source",
+              "amount": 1.38,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleic acid",
+              "role": "solvent",
+              "amount": 0.75,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 2.25,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "1-dodecanethiol",
+              "role": "ligand",
+              "amount": 3,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "zinc acetate dihydrate",
+              "role": "metal source",
+              "amount": 6,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "P(N(CH3)2)3",
+              "role": "anion source",
+              "page": 2
+            },
+            {
+              "name": "green InP/ZnSeS/ZnS QDs",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "APTMS",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing and N2-purging",
+              "uses": [
+                "indium iodide",
+                "zinc chloride",
+                "oleylamine"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heating to 180°C",
+              "uses": [
+                "indium iodide",
+                "zinc chloride",
+                "oleylamine"
+              ],
+              "temperature": 180,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of amino-phosphine",
+              "uses": [
+                "amino-phosphine"
+              ],
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of Se–S stock solution",
+              "uses": [
+                "selenium",
+                "sulfur",
+                "trioctylphosphine"
+              ],
+              "temperature": 195,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of Zn stock solution",
+              "uses": [
+                "zinc stearate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 210,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of second Se–S stock solution",
+              "uses": [
+                "selenium",
+                "sulfur",
+                "trioctylphosphine"
+              ],
+              "temperature": 225,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of Zn stock solution",
+              "uses": [
+                "zinc stearate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of third Se–S stock solution",
+              "uses": [
+                "selenium",
+                "sulfur",
+                "trioctylphosphine"
+              ],
+              "temperature": 255,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of Zn stock solution",
+              "uses": [
+                "zinc stearate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 270,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of last Se–S stock solution",
+              "uses": [
+                "selenium",
+                "sulfur",
+                "trioctylphosphine"
+              ],
+              "temperature": 285,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of Zn stock solution",
+              "uses": [
+                "zinc stearate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of zinc acetate dihydrate",
+              "uses": [
+                "zinc acetate dihydrate",
+                "oleic acid"
+              ],
+              "temperature": 190,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "purify",
+              "description": "purification by precipitation/redispersion",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "prepare",
+              "description": "preparation of QD–silica composites",
+              "uses": [
+                "green InP/ZnSeS/ZnS QDs",
+                "APTMS"
+              ],
+              "temperature": 30,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "collection of flocculated particles",
+              "uses": [],
+              "time": 10,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "wash",
+              "description": "washing with acetone",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dry",
+              "description": "drying in a vacuum oven",
+              "uses": [],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "page": 3
+            }
+          ]
+        }
+      },
+      {
+        "product": "red InP/ZnSeS/ZnS QD-silica composite",
+        "structure": {
+          "phase": {
+            "value": "crystal",
+            "page": 1
+          },
+          "ligand": {
+            "value": "APTMS",
+            "page": 1
+          },
+          "absorption_peak": {
+            "value": 580,
+            "unit": "nm",
+            "page": 6
+          },
+          "emission_peak": {
+            "value": 610,
+            "unit": "nm",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 180,
+            "unit": "°C",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "zinc chloride",
+              "role": "metal source",
+              "amount": 2.2,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleylamine",
+              "role": "solvent",
+              "amount": 6,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "amino-phosphine",
+              "role": "anion source",
+              "amount": 0.35,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "selenium",
+              "role": "anion source",
+              "page": 3
+            },
+            {
+              "name": "sulfur",
+              "role": "anion source",
+              "page": 3
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "zinc stearate",
+              "role": "metal source",
+              "amount": 1.58,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "1-dodecanethiol",
+              "role": "ligand",
+              "amount": 3,
+              "unit": "ml",
+              "page": 2
+            },
+            {
+              "name": "zinc acetate dihydrate",
+              "role": "metal source",
+              "amount": 6,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "P(N(CH3)2)3",
+              "role": "anion source",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating to 180°C",
+              "uses": [
+                "indium chloride",
+                "zinc chloride",
+                "oleylamine"
+              ],
+              "temperature": 180,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of amino-phosphine",
+              "uses": [
+                "amino-phosphine"
+              ],
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injection of Se stock solution",
+              "uses": [
+                "selenium",
+                "trioctylphosphine"
+              ],
+              "temperature": 200,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "injection of Zn stock solution",
+              "uses": [
+                "zinc stearate",
+                "1-octadecene"
+              ],
+              "temperature": 220,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "injection of Se–S stock solution",
+              "uses": [
+                "selenium",
+                "sulfur",
+                "trioctylphosphine"
+              ],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "injection of Zn stock solution",
+              "uses": [
+                "zinc stearate",
+                "1-octadecene"
+              ],
+              "temperature": 260,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "injection of another Se–S stock solution",
+              "uses": [
+                "selenium",
+                "sulfur",
+                "trioctylphosphine"
+              ],
+              "temperature": 280,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "injection of Zn stock solution",
+              "uses": [
+                "zinc stearate",
+                "1-octadecene"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "purification by precipitation/redispersion",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "collection of flocculated particles",
+              "uses": [],
+              "time": 10,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "wash",
+              "description": "washing with acetone",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dry",
+              "description": "drying in a vacuum oven",
+              "uses": [],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

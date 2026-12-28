@@ -1,0 +1,270 @@
+[
+  {
+    "id": "73991aa0b5e7d589d7f7",
+    "doi": "10.1039/c6tc05119g",
+    "title": "Hexamethyldisilazane-mediated, full-solution-processed inverted quantum dot-light-emitting diodes",
+    "authors": "Yan Fu; Daekyoung Kim; Hyoungseok Moon; Heesun Yang; Heeyeop Chae",
+    "year": "2017",
+    "journal": "Journal of Materials Chemistry C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 50,
+    "values_extracted": 102,
+    "page_count": 5,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "CdSe@ZnS/ZnS QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe@ZnS/ZnS",
+            "page": 7
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 7
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 7
+          },
+          "size": {
+            "value": 13.5,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 512,
+            "unit": "nm",
+            "page": 7
+          },
+          "emission_peak": {
+            "value": 527,
+            "unit": "nm",
+            "page": 4
+          },
+          "plqy": {
+            "value": 88,
+            "unit": "%",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 7
+          },
+          "reactor": {
+            "value": "three-neck flask",
+            "page": 7
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 7
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "Cd acetate",
+              "role": "metal source",
+              "amount": 0.14,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "ZnO",
+              "role": "metal source",
+              "amount": 3.41,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "page": 7
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 15,
+              "unit": "ml",
+              "page": 7
+            },
+            {
+              "name": "Se",
+              "role": "anion source",
+              "amount": 3,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "S",
+              "role": "anion source",
+              "amount": 3,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "solvent",
+              "amount": 3,
+              "unit": "ml",
+              "page": 7
+            },
+            {
+              "name": "S-ODE solution",
+              "role": "anion source",
+              "amount": 1.6,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "Zn acetate dihydrate",
+              "role": "metal source",
+              "amount": 2.86,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "S-TOP solution",
+              "role": "anion source",
+              "amount": 10,
+              "unit": "mmol",
+              "page": 7
+            },
+            {
+              "name": "TOP",
+              "role": "solvent",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve cationic precursors in OA and ODE",
+              "uses": [
+                "Cd acetate",
+                "ZnO",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 150,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "heat",
+              "description": "heat to 300°C for injection of anionic stock solution",
+              "uses": [
+                "Se",
+                "S",
+                "trioctylphosphine"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 7
+            },
+            {
+              "action": "inject",
+              "description": "inject anionic stock solution",
+              "uses": [
+                "Se",
+                "S",
+                "trioctylphosphine"
+              ],
+              "time": 10,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "heat",
+              "description": "heat to 310°C for injection of S-ODE solution",
+              "uses": [
+                "S-ODE solution"
+              ],
+              "temperature": 310,
+              "temperature_unit": "°C",
+              "time": 12,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "inject",
+              "description": "inject Zn-oleate solution",
+              "uses": [
+                "Zn acetate dihydrate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 310,
+              "temperature_unit": "°C",
+              "time": 12,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "add",
+              "description": "add S-TOP solution slowly",
+              "uses": [
+                "S-TOP solution"
+              ],
+              "temperature": 270,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "purify",
+              "description": "purify QDs with hexane and ethanol by centrifugation",
+              "uses": [],
+              "page": 7
+            },
+            {
+              "action": "disperse",
+              "description": "disperse QDs in octane/hexane mixture",
+              "uses": [],
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 5,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 7,
+        "offset": 5
+      }
+    ]
+  }
+]

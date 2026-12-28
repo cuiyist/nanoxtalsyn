@@ -216,7 +216,7 @@ def project(root,files,prepared,archived,*,generated_buckets=(),protected=()):
         # Only the five changed entry modules need a separate UI cache epoch.
         entry = m['name'] in {b'reader-app.mjs', b'material-guide.mjs', b'material-hub.mjs',
                               b'illustrated-record.mjs', b'paper-app.mjs'}
-        suffix = b'-ui-0.56.2-5069890f7b7f' if entry and 'recipe-process-drawing.mjs' in modules else b''
+        suffix = b'-ui-0.56.2-0b833bb2626a' if entry and 'recipe-process-drawing.mjs' in modules else b''
         return m['quote']+m['path']+b'?v='+version+suffix+m['quote']
 
     for name in files:

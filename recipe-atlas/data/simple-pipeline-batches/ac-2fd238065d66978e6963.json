@@ -1,0 +1,161 @@
+[
+  {
+    "id": "ef65d0ec038ee100280d",
+    "doi": "10.1039/c9na00618d",
+    "title": "Improvement in hole transporting ability and device performance of quantum dot light emitting diodes",
+    "authors": "Pei-Chieh Chiu; Sheng-Hsiung Yang",
+    "year": "2020",
+    "journal": "Nanoscale Advances",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 26,
+    "values_extracted": 73,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "CdSe QDs",
+        "structure": {
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "size": {
+            "value": 10.0,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 539,
+            "unit": "nm",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 150,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "min",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "zinc acetate dihydrate",
+              "role": "metal source",
+              "amount": 10.0,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "ethanolamine",
+              "role": "ligand",
+              "amount": 2.5,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "tetramethylammonium hydroxide",
+              "role": "reagent",
+              "amount": 7.5,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "dimethyl sulfoxide",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "isopropanol",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "ethyl acetate",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "n-butanol",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "CdSe QDs",
+              "role": "active layer",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "Zinc acetate dihydrate and ethanolamine dissolved in dimethyl sulfoxide",
+              "uses": [
+                "zinc acetate dihydrate",
+                "ethanolamine",
+                "dimethyl sulfoxide"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "Tetramethylammonium hydroxide dissolved in isopropanol",
+              "uses": [
+                "tetramethylammonium hydroxide",
+                "isopropanol"
+              ],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "Tetramethylammonium hydroxide solution added to zinc acetate solution",
+              "uses": [
+                "tetramethylammonium hydroxide",
+                "isopropanol"
+              ],
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "Precipitation of ZnO nanoparticles",
+              "uses": [],
+              "time": 3,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "spin coat",
+              "description": "CdSe QDs spin coated onto the PVK layer",
+              "uses": [
+                "CdSe QDs"
+              ],
+              "temperature": 150,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,204 @@
+[
+  {
+    "id": "c73c31c0e5c580b574fe",
+    "doi": "10.1039/c6ay02718k",
+    "title": "A microfluidic detection system for quantitation of copper incorporating a wavelength-ratiometric fluorescent quantum dot pair",
+    "authors": "Sumate Pengpumkiat; Yuanyuan Wu; Anukul Boonloed; Gayan C. Bandara; Vincent T. Remcho",
+    "year": "2017",
+    "journal": "Anal. Methods",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 59,
+    "values_extracted": 141,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "QD530@SiO2",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 3
+          },
+          "architecture": {
+            "value": "core",
+            "page": 3
+          },
+          "phase": {
+            "value": "nanocrystal",
+            "page": 3
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "3-mercaptopropionic acid",
+            "page": 2
+          },
+          "size": {
+            "value": 200,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "SEM",
+            "page": 4
+          },
+          "emission_peak": {
+            "value": 530,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "aqueous solution",
+            "page": 2
+          },
+          "reactor": {
+            "value": "100 mL Milli-Q water",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "CdCl2",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "3-mercaptopropionic acid",
+              "role": "ligand",
+              "amount": 2.5,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "tellurium powder",
+              "role": "anion source",
+              "amount": 0.5,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "NaBH4",
+              "role": "reductant",
+              "amount": 5,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "tetraethyl orthosilicate",
+              "role": "precursor",
+              "amount": 0.8,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "ammonium hydroxide",
+              "role": "catalyst",
+              "amount": 1.6,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "3-aminopropyl) triethoxysilane (APTES)",
+              "role": "amine functionalization",
+              "amount": 0.4,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "NaOH",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "NaHTe",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "APTES",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "mix CdCl2 and 3-mercaptopropionic acid in Milli-Q water",
+              "uses": [
+                "CdCl2",
+                "3-mercaptopropionic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "adjust pH",
+              "description": "adjust pH to 9 using NaOH",
+              "uses": [
+                "NaOH"
+              ],
+              "page": 2
+            },
+            {
+              "action": "prepare NaHTe",
+              "description": "prepare NaHTe solution by reducing tellurium with NaBH4",
+              "uses": [
+                "tellurium powder",
+                "NaBH4"
+              ],
+              "page": 3
+            },
+            {
+              "action": "add NaHTe",
+              "description": "add NaHTe to the cadmium precursor solution",
+              "uses": [
+                "NaHTe"
+              ],
+              "page": 3
+            },
+            {
+              "action": "encapsulate in silica",
+              "description": "encapsulate QD530 in silica using the Stober method",
+              "uses": [
+                "tetraethyl orthosilicate",
+                "ammonium hydroxide",
+                "3-aminopropyl triethoxysilane"
+              ],
+              "time": 2,
+              "time_unit": "hour",
+              "page": 3
+            },
+            {
+              "action": "amine functionalize",
+              "description": "add APTES to aminate silica nanoparticles",
+              "uses": [
+                "APTES"
+              ],
+              "page": 3
+            },
+            {
+              "action": "wash",
+              "description": "wash the QD encapsulated silica nanoparticles",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

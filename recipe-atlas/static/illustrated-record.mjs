@@ -1,7 +1,7 @@
-import {bootstrapRecord,reviewedProtocolArt} from './reader-app.mjs?v=0.56.2-5069890f7b7f';
-import {mountProtocol} from './protocol-visuals.mjs?v=0.56.2-5069890f7b7f';
+import {bootstrapRecord,reviewedProtocolArt} from './reader-app.mjs?v=0.56.2-0b833bb2626a';
+import {mountProtocol} from './protocol-visuals.mjs?v=0.56.2-0b833bb2626a';
 import {enhanceRecordChemicals} from './chemical-viewer.mjs?v=0.56.0';
-import {mountEvidence, mountCrystalReferences} from './material-guide.mjs?v=0.56.2-5069890f7b7f';
+import {mountEvidence, mountCrystalReferences} from './material-guide.mjs?v=0.56.2-0b833bb2626a';
 const id=document.body.dataset.recordId;
 try{const response=await fetch(new URL('data/records/'+id+'.json',import.meta.url),{cache:'no-store'});if(!response.ok)throw Error('Record unavailable');const r=await response.json();if(!await bootstrapRecord(r)){mountProtocol(document.getElementById('record-protocol-visual'),r,'../',await reviewedProtocolArt(r));await enhanceRecordChemicals(r);await mountEvidence(document.getElementById('record-original-evidence'),r);await mountCrystalReferences(document.getElementById('record-crystal-references'),r);}}catch(e){console.error(e);}
 

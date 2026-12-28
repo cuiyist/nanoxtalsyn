@@ -1,0 +1,163 @@
+[
+  {
+    "id": "84676b9a9c6b291a677e",
+    "doi": "10.1039/c2an16170b",
+    "title": "Magnetic beads-based electrochemiluminescence immunosensor for determination of cancer markers using quantum dot functionalized PtRu alloys as labels",
+    "authors": "Yan Zhang; Shenguang Ge; Shaowei Wang; Mei Yan; Jinghua Yu; Xianrang Song; Weiyan Liu",
+    "year": "2012",
+    "journal": "Analyst",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 25,
+    "values_extracted": 52,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "CdTe QDs@PtRu",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 1
+          },
+          "architecture": {
+            "value": "composite",
+            "page": 1
+          },
+          "ligand": {
+            "value": "TGA",
+            "page": 3
+          },
+          "size": {
+            "value": 7.0,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "precipitation",
+            "page": 3
+          },
+          "reactor": {
+            "value": "100 mL round-bottomed flask",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 100,
+            "unit": "°C",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "CdCl2·2.5H2O",
+              "role": "metal source",
+              "amount": 0.198,
+              "unit": "g",
+              "page": 3
+            },
+            {
+              "name": "TGA",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "NaOH",
+              "role": "pH adjustment",
+              "page": 3
+            },
+            {
+              "name": "NaBH4",
+              "role": "reducing agent",
+              "amount": 0.119,
+              "unit": "g",
+              "page": 3
+            },
+            {
+              "name": "Te powder",
+              "role": "anion source",
+              "amount": 0.0492,
+              "unit": "g",
+              "page": 3
+            },
+            {
+              "name": "NaHTe",
+              "role": "anion source",
+              "page": 3
+            },
+            {
+              "name": "N2",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve CdCl2·2.5H2O in water",
+              "uses": [
+                "CdCl2·2.5H2O"
+              ],
+              "page": 3
+            },
+            {
+              "action": "add",
+              "description": "add TGA",
+              "uses": [
+                "TGA"
+              ],
+              "page": 3
+            },
+            {
+              "action": "adjust pH",
+              "description": "adjust pH to 10",
+              "uses": [
+                "NaOH"
+              ],
+              "page": 3
+            },
+            {
+              "action": "purge",
+              "description": "purge with N2",
+              "uses": [
+                "N2"
+              ],
+              "time": 30,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "inject NaHTe solution",
+              "uses": [
+                "NaBH4",
+                "Te powder"
+              ],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and wash",
+              "uses": [
+                "CdTe QDs"
+              ],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]
