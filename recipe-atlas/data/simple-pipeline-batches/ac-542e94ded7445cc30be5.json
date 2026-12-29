@@ -1,0 +1,116 @@
+[
+  {
+    "id": "90f9435b057f70c33aed",
+    "doi": "10.1039/d5nj02159f",
+    "title": "A signal-off electrochemiluminescence immunosensor based on AgS quantum dot quenching luminol modified Ag/Cu 2 O/Ti 3 C 2 nanocomposites for h-FABP detection",
+    "authors": "Xiaojian Li; Xinli Lu; Yunxia Wang; Zhanquan Zhang; Yongfa Zhang",
+    "year": "2025",
+    "journal": "New J. Chem.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 40,
+    "values_extracted": 145,
+    "page_count": 6,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pairs": [
+      {
+        "product": "AgS QDs@NH2-MIL-101(Fe)",
+        "structure": {
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "CTAB",
+            "page": 2
+          },
+          "size": {
+            "value": 10,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "chemicals": [
+            {
+              "name": "CTAB",
+              "role": "stabilizer",
+              "amount": 1.1,
+              "unit": "mM",
+              "page": 2
+            },
+            {
+              "name": "Na2S",
+              "role": "anion source",
+              "amount": 0.9,
+              "unit": "mM",
+              "page": 2
+            },
+            {
+              "name": "AgNO3",
+              "role": "metal source",
+              "amount": 2,
+              "unit": "mM",
+              "page": 2
+            },
+            {
+              "name": "NH2-MIL-101(Fe)",
+              "role": "support",
+              "amount": 45,
+              "unit": "mg",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "add Na2S and AgNO3 to form AgS QDs",
+              "uses": [
+                "Na2S",
+                "AgNO3"
+              ],
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "purify via dialysis using a 3500 Da dialysis membrane for 48 hours",
+              "uses": [],
+              "time": 48,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "disperse",
+              "description": "disperse NH2-MIL-101(Fe) in deionized water and ultrasonicate",
+              "uses": [
+                "NH2-MIL-101(Fe)"
+              ],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "add CTAB, Na2S, and AgNO3 to form AgS QDs@NH2-MIL-101(Fe)",
+              "uses": [
+                "CTAB",
+                "Na2S",
+                "AgNO3"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

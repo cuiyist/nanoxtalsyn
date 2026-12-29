@@ -1,0 +1,219 @@
+[
+  {
+    "id": "b12013ee89fea2ec975d",
+    "doi": "10.1039/d5tc01048a",
+    "title": "Highly linearly polarized CdSe/CdS/ZnS nanoplatelet-assembled microsphere laser",
+    "authors": "Yuan Jiang; Linqi Chen; Hongyu Yang; Jingzhou Li; Xuting Chen; Xinjie Li; Hongxing Dong; Long Zhang",
+    "year": "2025",
+    "journal": "Journal of Materials Chemistry C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 38,
+    "values_extracted": 79,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/CdS/ZnS nanoplatelet-assembled microsphere",
+        "structure": {
+          "composition": {
+            "value": "CdSe/CdS/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 3
+          },
+          "shape": {
+            "value": "platelet",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 650,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 650,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 240,
+            "unit": "°C",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.3,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "myristic acid",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "selenium",
+              "role": "anion source",
+              "amount": 0.3,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleic acid",
+              "role": "quenching agent",
+              "page": 2
+            },
+            {
+              "name": "cadmium oleate",
+              "role": "precursor",
+              "amount": 0.2,
+              "unit": "M",
+              "page": 2
+            },
+            {
+              "name": "octanethiol",
+              "role": "precursor",
+              "amount": 7,
+              "unit": "mL/h",
+              "page": 2
+            },
+            {
+              "name": "zinc oleate",
+              "role": "precursor",
+              "page": 2
+            },
+            {
+              "name": "oleylamine",
+              "role": "precursor",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "Cadmium acetate dihydrate",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "Zinc acetate dihydrate",
+              "role": "metal source",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "react",
+              "description": "React CdO with myristic acid to form Cd(myristate)2 precursor",
+              "uses": [
+                "CdO",
+                "myristic acid"
+              ],
+              "temperature": 285,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "Inject selenium into the reaction mixture",
+              "uses": [
+                "selenium"
+              ],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "quench",
+              "description": "Quench the reaction with oleic acid",
+              "uses": [
+                "oleic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "Purify NPLs using hexane/ethanol centrifugation",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "deposit",
+              "description": "Epitaxially deposit CdS shell",
+              "uses": [
+                "cadmium oleate",
+                "octanethiol"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "anneal",
+              "description": "Post-anneal to ensure crystallinity",
+              "uses": [],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "deposit",
+              "description": "deposit",
+              "uses": [
+                "zinc oleate",
+                "oleylamine"
+              ],
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "Purify final NPLs using hexane/ethanol and ethyl acetate",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "assemble",
+              "description": "Self-assembly using oil-in-oil microemulsion templating",
+              "uses": [
+                "toluene"
+              ],
+              "page": 4
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,246 @@
+[
+  {
+    "id": "24c760d7fbc66c70da85",
+    "doi": "10.1039/d5nh00495k",
+    "title": "Two-step ligand exchange to promote charge transfer in PbSe quantum dot photodetectors for pulse monitoring",
+    "authors": "Jingwen Yang; Zaihua Duan; Wenxin Zeng; Yichen Bu; Xing Tang; Guosheng Wang; Xin Zhou; Qian Dai; Zhen Yuan; Yadong Jiang; Huiling Tai",
+    "year": "2025",
+    "journal": "Nanoscale Horizons",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 42,
+    "values_extracted": 82,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "PbSe QDs (two-step ligand exchange treated)",
+        "structure": {
+          "composition": {
+            "value": "PbSe",
+            "page": 4
+          },
+          "architecture": {
+            "value": "core",
+            "page": 4
+          },
+          "phase": {
+            "value": "cubic (rock salt)",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "1-octanethiol and 3-mercaptopropionic acid",
+            "page": 4
+          },
+          "size": {
+            "value": 5.0,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 1306,
+            "unit": "nm",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "50-mL flask",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 130,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 150,
+            "unit": "s",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "lead oxide",
+              "role": "metal source",
+              "amount": 4.0,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 2.0,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 4.0,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "ligand",
+              "amount": 1.0,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "selenium",
+              "role": "anion source",
+              "amount": 1.0,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "1-octanethiol",
+              "role": "ligand",
+              "page": 4
+            },
+            {
+              "name": "3-mercaptopropionic acid",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "TOP-Se solution",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "toluene",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "ethanol",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "octane",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "Add PbO, OA, and ODE to the flask.",
+              "uses": [
+                "lead oxide",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "page": 3
+            },
+            {
+              "action": "degas",
+              "description": "degassing the solution under vacuum",
+              "uses": [
+                "lead oxide",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "heating the solution under nitrogen atmosphere",
+              "uses": [
+                "lead oxide",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 130,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "prepare",
+              "description": "preparing TOP-Se solution",
+              "uses": [
+                "selenium",
+                "trioctylphosphine"
+              ],
+              "temperature": 50,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "injecting TOP-Se solution into the mixed solution",
+              "uses": [
+                "TOP-Se solution"
+              ],
+              "time": 150,
+              "time_unit": "s",
+              "page": 3
+            },
+            {
+              "action": "quench",
+              "description": "quenching the reaction with toluene",
+              "uses": [
+                "toluene"
+              ],
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "cooling the vial with an ice bath",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating the solution with ethanol",
+              "uses": [
+                "ethanol"
+              ],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging the solution",
+              "uses": [],
+              "time": 3,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "resuspend",
+              "description": "resuspending the precipitate in octane",
+              "uses": [
+                "octane"
+              ],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

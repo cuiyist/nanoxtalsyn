@@ -1,0 +1,232 @@
+[
+  {
+    "id": "208ca957b5c2ec4d5b59",
+    "doi": "10.1039/d4ma00783b",
+    "title": "A MoS 2 quantum dot functionalized TiO 2 nanotube array for selective detection of xylene at low temperature",
+    "authors": "Radha Bhardwaj; Arnab Hazra",
+    "year": "2024",
+    "journal": "Materials Advances",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 39,
+    "values_extracted": 66,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "MoS2/TiO2 nanotube heterostructure",
+        "structure": {
+          "composition": {
+            "value": "MoS2/TiO2",
+            "page": 1
+          },
+          "architecture": {
+            "value": "heterostructure",
+            "page": 1
+          },
+          "phase": {
+            "value": "anatase",
+            "page": 3
+          },
+          "size": {
+            "value": 5,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hydrothermal",
+            "page": 2
+          },
+          "reactor": {
+            "value": "Teflon-lined autoclave",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 180,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 18,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "Ti foil",
+              "role": "substrate",
+              "page": 2
+            },
+            {
+              "name": "HF",
+              "role": "etching agent",
+              "amount": 2,
+              "unit": "M",
+              "page": 2
+            },
+            {
+              "name": "ethylene glycol",
+              "role": "electrolyte component",
+              "page": 2
+            },
+            {
+              "name": "ammonium fluoride",
+              "role": "electrolyte component",
+              "page": 2
+            },
+            {
+              "name": "water",
+              "role": "electrolyte component",
+              "page": 2
+            },
+            {
+              "name": "MoS2",
+              "role": "quantum dot",
+              "amount": 2.8,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "TiO2 nanotube array",
+              "role": "substrate",
+              "page": 2
+            },
+            {
+              "name": "acetone",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "ethanol",
+              "role": "",
+              "page": 2
+            },
+            {
+              "name": "MoS2/TiO2 heterostructure",
+              "role": "",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "clean",
+              "description": "clean Ti foil with solvents",
+              "uses": [
+                "Ti foil",
+                "acetone",
+                "ethanol",
+                "deionized water"
+              ],
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "etch",
+              "description": "HF etching of Ti foil",
+              "uses": [
+                "Ti foil",
+                "HF"
+              ],
+              "page": 2
+            },
+            {
+              "action": "anneal",
+              "description": "anneal",
+              "uses": [
+                "Ti foil"
+              ],
+              "temperature": 450,
+              "temperature_unit": "°C",
+              "time": 4,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "disperse",
+              "description": "disperse",
+              "uses": [
+                "MoS2",
+                "deionized water"
+              ],
+              "time": 1,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge",
+              "uses": [
+                "MoS2",
+                "deionized water"
+              ],
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "hydrothermal treatment",
+              "description": "hydrothermal treatment",
+              "uses": [
+                "MoS2",
+                "TiO2 nanotube array"
+              ],
+              "page": 2
+            },
+            {
+              "action": "hydrothermal",
+              "description": "hydrothermal",
+              "uses": [
+                "TiO2 nanotubes",
+                "MoS2",
+                "deionized water"
+              ],
+              "temperature": 180,
+              "temperature_unit": "°C",
+              "time": 18,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "wash",
+              "uses": [
+                "MoS2",
+                "absolute ethanol",
+                "deionized water"
+              ],
+              "page": 2
+            },
+            {
+              "action": "anneal",
+              "description": "thermal treatment of heterostructure",
+              "uses": [
+                "MoS2/TiO2 heterostructure"
+              ],
+              "temperature": 150,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

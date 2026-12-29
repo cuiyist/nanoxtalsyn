@@ -1,0 +1,386 @@
+[
+  {
+    "id": "7e67d751c73f2234836e",
+    "doi": "10.1039/d4ta04791e",
+    "title": "Self-assembled molecules for hole extraction in efficient inverted PbS quantum dot solar cells",
+    "authors": "Raquel Dantas Campos; Shivam Singh; Herman Heffner; Markus Löffler; Fabian Paulus; Yana Vaynzof",
+    "year": "2024",
+    "journal": "Journal of Materials Chemistry A",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 68,
+    "values_extracted": 163,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "pairs": [
+      {
+        "product": "PbS quantum dots (PbS:OA)",
+        "structure": {
+          "size": {
+            "value": 3.7,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 6
+          },
+          "reactor": {
+            "value": "round bottom flask",
+            "page": 6
+          },
+          "atmosphere": {
+            "value": "vacuum",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 120,
+            "unit": "°C",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "h",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "PbO",
+              "role": "metal source",
+              "amount": 0.451,
+              "unit": "g",
+              "page": 6
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 1.35,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 20,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "hexamethyldisilathiane",
+              "role": "anion source",
+              "amount": 180,
+              "unit": "mL",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "stirring and heating",
+              "uses": [
+                "PbO",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "injection of TMS",
+              "uses": [
+                "hexamethyldisilathiane"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitation with acetone",
+              "uses": [],
+              "page": 6
+            }
+          ]
+        }
+      },
+      {
+        "product": "PbS:PbX2 quantum dots",
+        "structure": {
+          "composition": {
+            "value": "PbS",
+            "page": 6
+          },
+          "architecture": {
+            "value": "core",
+            "page": 6
+          },
+          "ligand": {
+            "value": "PbI2, PbBr2",
+            "page": 6
+          },
+          "size": {
+            "value": 3.7,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "precipitation",
+            "page": 6
+          },
+          "reactor": {
+            "value": "none",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "PbI2",
+              "role": "anion source",
+              "amount": 0.1,
+              "unit": "M",
+              "page": 6
+            },
+            {
+              "name": "PbBr2",
+              "role": "anion source",
+              "amount": 0.1,
+              "unit": "M",
+              "page": 6
+            },
+            {
+              "name": "ammonium acetate",
+              "role": "other",
+              "amount": 0.04,
+              "unit": "M",
+              "page": 6
+            },
+            {
+              "name": "dimethylformamide",
+              "role": "solvent",
+              "page": 6
+            },
+            {
+              "name": "octane",
+              "role": "solvent",
+              "page": 6
+            },
+            {
+              "name": "PbS:OA",
+              "role": "quantum dot",
+              "amount": 7,
+              "unit": "mg mL−1",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "vigorous mixing",
+              "uses": [
+                "PbI2",
+                "PbBr2",
+                "ammonium acetate",
+                "dimethylformamide",
+                "octane"
+              ],
+              "page": 6
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitation with toluene",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "phase transfer",
+              "description": "phase transfer from nonpolar to polar solvent",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "remove",
+              "description": "remove octane phase",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "wash",
+              "description": "wash QDs with octane and precipitate with toluene",
+              "uses": [],
+              "page": 6
+            }
+          ]
+        }
+      },
+      {
+        "product": "TiO2 nanoparticles",
+        "structure": {
+          "composition": {
+            "value": "TiO2",
+            "page": 6
+          },
+          "architecture": {
+            "value": "nanoparticles",
+            "page": 6
+          },
+          "phase": {
+            "value": "anatase",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 6
+          },
+          "reactor": {
+            "value": "none",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 70,
+            "unit": "°C",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "TiCl4",
+              "role": "metal source",
+              "amount": 4.5,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "anhydrous ethanol",
+              "role": "solvent",
+              "amount": 2,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "benzyl alcohol",
+              "role": "solvent",
+              "amount": 10,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "diethyl ether",
+              "role": "precipitant",
+              "page": 6
+            },
+            {
+              "name": "ethanol",
+              "role": "solvent",
+              "amount": 2,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "titanium diisoproproxide bis(acetylacetonate)",
+              "role": "additive",
+              "amount": 15,
+              "unit": "mL",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "dropwise addition of TiCl4",
+              "uses": [
+                "TiCl4",
+                "anhydrous ethanol"
+              ],
+              "page": 6
+            },
+            {
+              "action": "stir",
+              "description": "stirring until clear solution",
+              "uses": [
+                "TiCl4",
+                "anhydrous ethanol"
+              ],
+              "temperature": 70,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "add",
+              "description": "addition of benzyl alcohol",
+              "uses": [
+                "benzyl alcohol"
+              ],
+              "temperature": 70,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "heat",
+              "description": "heating at 70 °C",
+              "uses": [
+                "TiCl4",
+                "anhydrous ethanol",
+                "benzyl alcohol"
+              ],
+              "temperature": 70,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitation with diethyl ether",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "dry",
+              "description": "drying in vacuum oven",
+              "uses": [],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 8,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 9,
+        "offset": 8
+      }
+    ]
+  }
+]

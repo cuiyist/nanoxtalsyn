@@ -1,0 +1,287 @@
+[
+  {
+    "id": "43a0c046b071d52dc4bf",
+    "doi": "10.1039/d4bm01014k",
+    "title": "Ag 2 S quantum dot-based magnetic resonance/fluorescence dual-mode imaging nanoprobes for tumor diagnosis",
+    "authors": "Jia-Hua Zou; Li-Li Chen; Yong-Guo Hu; Dong Zhou; Yong Li; Bin Zhang; Xin-Yue Xu; Bo Liu; Jin-Xuan Fan; Yuan-Di Zhao",
+    "year": "2024",
+    "journal": "Biomaterials Science",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 49,
+    "values_extracted": 93,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "Ag2S@M-Gd-Ab",
+        "structure": {
+          "composition": {
+            "value": "Ag2S",
+            "page": 4
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 5
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 5
+          },
+          "ligand": {
+            "value": "cetyltrimethylammonium bromide (CTAB), sodium salicylate",
+            "page": 5
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 1030,
+            "unit": "nm",
+            "page": 4
+          },
+          "emission_peak": {
+            "value": 1130,
+            "unit": "nm",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "one-pot",
+            "page": 3
+          },
+          "reactor": {
+            "value": "flask",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 145,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "silver diethyldithiocarbamate (AgDDTC)",
+              "role": "metal source",
+              "amount": 0.3,
+              "unit": "mM",
+              "page": 3
+            },
+            {
+              "name": "dodecanethiol (DT)",
+              "role": "ligand",
+              "amount": 6,
+              "unit": "g",
+              "page": 3
+            },
+            {
+              "name": "octadecene (ODE)",
+              "role": "solvent",
+              "amount": 30,
+              "unit": "g",
+              "page": 3
+            },
+            {
+              "name": "cetyltrimethylammonium bromide (CTAB)",
+              "role": "templating agent",
+              "amount": 280,
+              "unit": "mg",
+              "page": 3
+            },
+            {
+              "name": "Ag2S quantum dots (QDs)",
+              "role": "fluorescent contrast agent",
+              "amount": 8,
+              "unit": "mg",
+              "page": 3
+            },
+            {
+              "name": "sodium salicylate",
+              "role": "templating agent",
+              "page": 3
+            },
+            {
+              "name": "triethanolamine",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "tetraethyl orthosilicate (TEOS)",
+              "role": "precursor",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "Ag2S QDs",
+              "role": "material",
+              "amount": 8,
+              "unit": "mg",
+              "page": 3
+            },
+            {
+              "name": "DOTA",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "EDC",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "NHS",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "Ag2S@M-NH2",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "cetuximab",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "Ag2S@M-Gd",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "cool",
+              "description": "cooling to ambient temperature",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "purifying the reaction mixture",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dissolve",
+              "description": "Dissolve CTAB in water",
+              "uses": [
+                "cetyltrimethylammonium bromide (CTAB)"
+              ],
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "Heat the solution to remove chloroform",
+              "uses": [],
+              "temperature": 80,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "purify",
+              "description": "Purify the product by centrifugation and washing",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "modify",
+              "description": "Amine modification with APTES",
+              "uses": [
+                "3-aminopropyltriethoxysilane (APTES)"
+              ],
+              "temperature": 78,
+              "temperature_unit": "°C",
+              "time": 8,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "activate",
+              "description": "Activate DOTA with EDC and NHS",
+              "uses": [
+                "DOTA",
+                "EDC",
+                "NHS"
+              ],
+              "time": 60,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "couple",
+              "description": "couple",
+              "uses": [
+                "Ag2S@M-NH2",
+                "DOTA"
+              ],
+              "page": 3
+            },
+            {
+              "action": "purify",
+              "description": "Purify cetuximab via ultrafiltration",
+              "uses": [
+                "cetuximab"
+              ],
+              "page": 3
+            },
+            {
+              "action": "activate",
+              "description": "Activate cetuximab with EDC and NHS",
+              "uses": [
+                "cetuximab",
+                "EDC",
+                "NHS"
+              ],
+              "page": 3
+            },
+            {
+              "action": "couple",
+              "description": "couple",
+              "uses": [
+                "Ag2S@M-Gd",
+                "cetuximab"
+              ],
+              "temperature": 4,
+              "temperature_unit": "°C",
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 9,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 3,
+        "offset": 9
+      }
+    ]
+  }
+]

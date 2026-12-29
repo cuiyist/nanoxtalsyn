@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '0.41.9'
 PUBLIC_READER_VERSION = '0.56.0'
-AC1_VERSION = '0.56.2-0b833bb2626a'
+AC1_VERSION = '0.56.2-0ff5babf8536'
 L_VERSION = '0.46.0'
 M_MODULES = ('illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'reader-app.mjs', 'reader.css')
 H_VERSION = '0.43.0'

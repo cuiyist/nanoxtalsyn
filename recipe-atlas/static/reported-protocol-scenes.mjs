@@ -1,4 +1,4 @@
-import {overlayVesselState} from './linked-vessel-drawing.mjs?v=0.56.2-0b833bb2626a';
+import {overlayVesselState} from './linked-vessel-drawing.mjs?v=0.56.2-0ff5babf8536';
 import { extendedReportedScene } from './reported-scene-extensions.mjs';
 import { createReportedDrawing, reportedDrawingFacts } from './reported-scene-drawing.mjs?v=0.52.0';
 import { matchProtocolCondition } from './protocol-conditions.mjs?v=0.39.1';

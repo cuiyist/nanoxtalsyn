@@ -1,0 +1,218 @@
+[
+  {
+    "id": "cd95c769bcc2ab0a236c",
+    "doi": "10.1039/d1tc05997a",
+    "title": "Sodium doping for enhanced performance by highly efficient CsPbBr 3 quantum dot-based electroluminescent light-emitting diodes",
+    "authors": "Yi Huang; Pengfei Tang; Wenxia Zhang; Wensheng Yan; Bin Liu; Xiaosheng Tang; Zhen Wang; Yue Peng; Weiwei Chen",
+    "year": "2022",
+    "journal": "Journal of Materials Chemistry C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 38,
+    "values_extracted": 102,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": [
+      {
+        "product": "Na+-doped CsPbBr3 QDs (Na/Cs = 1/3)",
+        "structure": {
+          "ligand": {
+            "value": "OTAc and DDAB",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 520,
+            "unit": "nm",
+            "page": 5
+          },
+          "emission_peak": {
+            "value": 520,
+            "unit": "nm",
+            "page": 5
+          },
+          "plqy": {
+            "value": 94.74,
+            "unit": "%",
+            "page": 1
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "room-temperature",
+            "page": 2
+          },
+          "reactor": {
+            "value": "centrifuge tube",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 5,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "Cs2CO3",
+              "role": "metal source",
+              "amount": 0.1,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "NaOA",
+              "role": "metal source",
+              "amount": 0.1,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "OTAc",
+              "role": "ligand",
+              "amount": 1.0,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "FA(Ac)",
+              "role": "anion source",
+              "amount": 0.2,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "PbBr2",
+              "role": "metal source",
+              "amount": 1.0,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "TOAB",
+              "role": "ligand",
+              "amount": 2.0,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "DDAB",
+              "role": "ligand",
+              "amount": 10.0,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "toluene",
+              "role": "solvent",
+              "amount": 10.0,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "ethyl acetate",
+              "role": "solvent",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "load",
+              "description": "loading Cs2CO3 and NaOA into a centrifuge tube with OTAc",
+              "uses": [
+                "Cs2CO3",
+                "NaOA",
+                "OTAc"
+              ],
+              "page": 2
+            },
+            {
+              "action": "load",
+              "description": "loading FA(Ac) into a centrifuge tube with OTAc",
+              "uses": [
+                "FA(Ac)",
+                "OTAc"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolving PbBr2 and TOAB in toluene",
+              "uses": [
+                "PbBr2",
+                "TOAB"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolving DDAB in toluene",
+              "uses": [
+                "DDAB"
+              ],
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injecting cesium/sodium mixed precursor solution and FA(Ac) solution into PbBr2 toluene solution",
+              "uses": [
+                "Cs2CO3",
+                "NaOA",
+                "FA(Ac)",
+                "PbBr2",
+                "TOAB"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "adding DDAB solution to PbBr2 precursor solution",
+              "uses": [
+                "DDAB"
+              ],
+              "time": 2,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging the crude solution",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging the redispersed solution",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "filter",
+              "description": "filtering the supernatant",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]
