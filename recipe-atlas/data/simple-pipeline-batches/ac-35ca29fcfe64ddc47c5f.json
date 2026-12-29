@@ -1,0 +1,171 @@
+[
+  {
+    "id": "f0a59bbbe46248da1546",
+    "doi": "10.3390/s19224992",
+    "title": "A Quantum Dot-Based FLIM Glucose Nanosensor",
+    "authors": "Consuelo Ripoll; Angel Orte; Lorena Paniza; Maria Jose Ruedas-Rama",
+    "year": "2019",
+    "journal": "Sensors",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 24,
+    "values_extracted": 65,
+    "page_count": 16,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "pairs": [
+      {
+        "product": "QD-APBA conjugates",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "size": {
+            "value": 100,
+            "unit": "nm",
+            "page": 8
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 8
+          },
+          "emission_peak": {
+            "value": 525,
+            "unit": "nm",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "ligand exchange and EDC/NHS coupling",
+            "page": 4
+          },
+          "reaction_temperature": {
+            "value": 25,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "h",
+            "page": 4
+          },
+          "chemicals": [
+            {
+              "name": "CdSe/ZnS QDs",
+              "role": "core material",
+              "page": 2
+            },
+            {
+              "name": "3-mercaptopropionic acid (MPA)",
+              "role": "ligand",
+              "page": 4
+            },
+            {
+              "name": "3-aminophenylboronic acid (APBA)",
+              "role": "ligand",
+              "amount": 50,
+              "unit": "mM",
+              "page": 4
+            },
+            {
+              "name": "1-ethyl-3-(3-(dimethylamino)propyl)carbodiimide hydrochloride (EDC)",
+              "role": "coupling agent",
+              "amount": 100,
+              "unit": "mM",
+              "page": 4
+            },
+            {
+              "name": "N-hydroxysuccinimide (NHS)",
+              "role": "coupling agent",
+              "amount": 50,
+              "unit": "mM",
+              "page": 4
+            },
+            {
+              "name": "NaOH",
+              "role": "",
+              "page": 4
+            },
+            {
+              "name": "acetone",
+              "role": "",
+              "page": 4
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "add NaOH solution",
+              "uses": [
+                "NaOH"
+              ],
+              "page": 4
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate with acetone",
+              "uses": [
+                "acetone"
+              ],
+              "time": 10,
+              "time_unit": "min",
+              "page": 4
+            },
+            {
+              "action": "centrifugation",
+              "description": "purification of QD-APBA conjugates",
+              "uses": [],
+              "time": 10,
+              "time_unit": "min",
+              "page": 4
+            },
+            {
+              "action": "redissolution",
+              "description": "redissolution of QD-APBA conjugates",
+              "uses": [],
+              "page": 4
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 16,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 4,
+        "offset": 16
+      }
+    ]
+  }
+]

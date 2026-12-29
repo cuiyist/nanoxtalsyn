@@ -1,0 +1,395 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "chwojnowska2017-c7nr02843a-zno-2-3",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Elżbieta Chwojnowska; Małgorzata Wolska-Pietkiewicz; Justyna Grzonka; Janusz Lewiński (2017): ZnO-2",
+  "material": {
+    "formula": "ZnO",
+    "family": "ZnO nanocrystals",
+    "elements": [
+      "Zn",
+      "O"
+    ],
+    "components": [
+      "ZnO"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Organometallic",
+  "sources": [
+    {
+      "id": "chwojnowska2017-c7nr02843a",
+      "doi": "10.1039/c7nr02843a",
+      "title": "An organometallic route to chiroptically active ZnO nanocrystals",
+      "authors": "Elżbieta Chwojnowska; Małgorzata Wolska-Pietkiewicz; Justyna Grzonka; Janusz Lewiński",
+      "year": 2017,
+      "url": "https://doi.org/10.1039/c7nr02843a",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information text included in local extraction",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "chwojnowska2017-c7nr02843a",
+    "recipe_family": "chwojnowska2017-c7nr02843a-zno-2-3",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "ZnO",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": "wurtzite",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "note": ""
+    },
+    "size": {
+      "value": null,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "not_reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "not reported",
+      "evidence": [],
+      "derivation": null
+    },
+    "morphology": {
+      "value": "sphere",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "chwojnowska2017-c7nr02843a-zno-2-3--diethylzinc",
+      "name": "diethylzinc",
+      "formula": null,
+      "role": "metal_precursor",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "amount": {
+          "value": 1.0,
+          "minimum": null,
+          "maximum": null,
+          "unit": "mmol",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "1 mmol",
+          "evidence": [
+            {
+              "source_id": "chwojnowska2017-c7nr02843a",
+              "locator": "Supporting information p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "chwojnowska2017-c7nr02843a-zno-2-3--after-s01-add",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--diethylzinc"
+      ]
+    },
+    {
+      "id": "chwojnowska2017-c7nr02843a-zno-2-3--after-s02-heat",
+      "name": "mixture after step 2",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--after-s01-add"
+      ]
+    },
+    {
+      "id": "chwojnowska2017-c7nr02843a-zno-2-3--after-s03-wash",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--after-s02-heat"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-add",
+      "action": "add",
+      "label": "Add diethylzinc to 2-amino-1-phenylethanol in THF",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--diethylzinc"
+      ],
+      "outputs": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--after-s01-add"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": -50,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "-50 °C",
+          "evidence": [
+            {
+              "source_id": "chwojnowska2017-c7nr02843a",
+              "locator": "Supporting information p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": "air",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chwojnowska2017-c7nr02843a",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Add diethylzinc to 2-amino-1-phenylethanol in THF",
+      "evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    },
+    {
+      "id": "s02-heat",
+      "action": "heat",
+      "label": "Warm to room temperature and stir",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-add"
+      ],
+      "inputs": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--after-s01-add"
+      ],
+      "outputs": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--after-s02-heat"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 2,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "2 h",
+          "evidence": [
+            {
+              "source_id": "chwojnowska2017-c7nr02843a",
+              "locator": "Supporting information p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": "air",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chwojnowska2017-c7nr02843a",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Warm to room temperature and stir",
+      "evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    },
+    {
+      "id": "s03-wash",
+      "action": "wash",
+      "label": "Wash with THF to remove excess aminoalcohol",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s02-heat"
+      ],
+      "inputs": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--after-s02-heat"
+      ],
+      "outputs": [
+        "chwojnowska2017-c7nr02843a-zno-2-3--after-s03-wash"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Wash with THF to remove excess aminoalcohol",
+      "evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "chwojnowska2017-c7nr02843a-zno-2-3--product",
+      "source_sample_label": "ZnO-2",
+      "batch_id": null,
+      "material_state_id": "chwojnowska2017-c7nr02843a-zno-2-3--after-s03-wash",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "ZnO",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chwojnowska2017-c7nr02843a",
+            "locator": "Main PDF p.2"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": "wurtzite",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chwojnowska2017-c7nr02843a",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "morphology": {
+        "value": "sphere",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chwojnowska2017-c7nr02843a",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "surface": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "chwojnowska2017-c7nr02843a",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "measurements": [],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Ligand not reported in the extracted text.",
+      "Size not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reactor not reported in the extracted text.",
+      "Reaction temperature not reported in the extracted text.",
+      "Reaction time not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}

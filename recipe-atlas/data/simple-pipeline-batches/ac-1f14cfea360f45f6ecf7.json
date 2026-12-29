@@ -1,0 +1,280 @@
+[
+  {
+    "id": "8356dd913f9516052cde",
+    "doi": "10.1021/acs.langmuir.0c01668",
+    "title": "Covalently Linked, Two-Dimensional Quantum Dot Assemblies",
+    "authors": "Andrew Ritchhart; Madison Monahan; Julian Mars; Michael F. Toney; James J. De Yoreo; Brandi M. Cossairt",
+    "year": "2020",
+    "journal": "Langmuir",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 90,
+    "values_extracted": 282,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "pairs": [
+      {
+        "product": "2D InP/ZnSeS QD assemblies",
+        "structure": {
+          "size_method": {
+            "value": "TEM",
+            "page": 1
+          }
+        },
+        "recipe": {
+          "chemicals": [
+            {
+              "name": "2,2′-bipyridine-5,5′-diacrylic acid",
+              "role": "linker",
+              "amount": 50,
+              "unit": "equiv",
+              "page": 2
+            },
+            {
+              "name": "CH2Cl2",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "triﬂuoroacetic acid",
+              "role": "deprotection agent",
+              "page": 2
+            },
+            {
+              "name": "In",
+              "role": "metal source",
+              "amount": 0.11,
+              "unit": "mmol",
+              "page": 11
+            }
+          ],
+          "steps": [
+            {
+              "action": "combine",
+              "description": "combine",
+              "uses": [
+                "InP/ZnSeS quantum dots",
+                "2,2′-bipyridine-5,5′-diacrylic acid",
+                "CH2Cl2"
+              ],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "add triﬂuoroacetic acid to deprotect the ester",
+              "uses": [
+                "triﬂuoroacetic acid"
+              ],
+              "time": 1,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "remove",
+              "description": "remove excess triﬂuoroacetic acid and solvent",
+              "uses": [
+                "triﬂuoroacetic acid",
+                "CH2Cl2"
+              ],
+              "page": 2
+            },
+            {
+              "action": "resuspend",
+              "description": "resuspend amorphous aggregates in toluene and DMF",
+              "uses": [
+                "toluene",
+                "DMF"
+              ],
+              "temperature": 90,
+              "temperature_unit": "°C",
+              "time": 7,
+              "time_unit": "days",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat",
+              "uses": [
+                "In"
+              ],
+              "temperature": 230,
+              "temperature_unit": "°C",
+              "page": 11
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate with acetone",
+              "uses": [],
+              "page": 11
+            }
+          ]
+        }
+      },
+      {
+        "product": "CdS QDs",
+        "structure": {
+          "composition": {
+            "value": "CdS",
+            "page": 11
+          },
+          "architecture": {
+            "value": "core",
+            "page": 11
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 11
+          },
+          "absorption_peak": {
+            "value": 476,
+            "unit": "nm",
+            "page": 11
+          },
+          "emission_peak": {
+            "value": 476,
+            "unit": "nm",
+            "page": 11
+          },
+          "plqy": {
+            "value": 81,
+            "unit": "%",
+            "page": 11
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "500 mL three neck round-bottomed flask",
+            "page": 11
+          },
+          "reaction_temperature": {
+            "value": 230,
+            "unit": "°C",
+            "page": 11
+          },
+          "reaction_time": {
+            "value": 2,
+            "unit": "h",
+            "page": 11
+          },
+          "chemicals": [
+            {
+              "name": "CdOl2",
+              "role": "metal source",
+              "amount": 3.6,
+              "unit": "mol",
+              "page": 11
+            },
+            {
+              "name": "octadecene",
+              "role": "solvent",
+              "amount": 140,
+              "unit": "mL",
+              "page": 11
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 7.2,
+              "unit": "mmol",
+              "page": 11
+            },
+            {
+              "name": "tetramethyl thiourea",
+              "role": "anion source",
+              "amount": 3.0,
+              "unit": "mmol",
+              "page": 11
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "Raise reaction vessel to 230 °C",
+              "uses": [
+                "CdOl2",
+                "octadecene",
+                "oleic acid",
+                "tetramethyl thiourea"
+              ],
+              "temperature": 230,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 11
+            },
+            {
+              "action": "precipitate",
+              "description": "Precipitate with acetone",
+              "uses": [],
+              "page": 11
+            },
+            {
+              "action": "centrifuge",
+              "description": "Centrifuge at 10,000 rpm",
+              "uses": [],
+              "page": 11
+            },
+            {
+              "action": "resuspend",
+              "description": "Resuspend in hexanes",
+              "uses": [],
+              "page": 11
+            },
+            {
+              "action": "precipitate",
+              "description": "Precipitate with acetonitrile",
+              "uses": [],
+              "page": 11
+            },
+            {
+              "action": "dry",
+              "description": "Dry in vacuo",
+              "uses": [],
+              "page": 11
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 8,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 19,
+        "offset": 8
+      }
+    ]
+  }
+]

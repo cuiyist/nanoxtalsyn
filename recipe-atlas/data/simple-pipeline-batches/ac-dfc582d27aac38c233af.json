@@ -1,0 +1,200 @@
+[
+  {
+    "id": "7691dd1e1200814914ff",
+    "doi": "10.3390/nano12091554",
+    "title": "Enhanced Luminous Efficacy and Stability of InP/ZnSeS/ZnS Quantum Dot-Embedded SBA-15 Mesoporous Particles for White Light-Emitting Diodes",
+    "authors": "Chun-Feng Lai; Yu-Ching Chang; Yu-Shan Huang",
+    "year": "2022",
+    "journal": "Nanomaterials",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 52,
+    "values_extracted": 136,
+    "page_count": 11,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "InP/ZnSeS/ZnS QDs (pristine QDs)",
+        "structure": {
+          "composition": {
+            "value": "InP/ZnSeS/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "size": {
+            "value": 6.35,
+            "unit": "nm",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 481,
+            "unit": "nm",
+            "page": 4
+          },
+          "emission_peak": {
+            "value": 517,
+            "unit": "nm",
+            "page": 4
+          },
+          "plqy": {
+            "value": 16,
+            "unit": "%",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reactor": {
+            "value": "50 mL three-necked flask",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 120,
+            "unit": "min",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "Indium(III) iodide",
+              "role": "metal source",
+              "amount": 0.45,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "Zinc(II) bromide",
+              "role": "metal source",
+              "amount": 2.925,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "tris(diethylamino)phosphine",
+              "role": "reductant",
+              "amount": 2.75,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "Zinc stearate",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "Selenium powder",
+              "role": "anion source",
+              "amount": 0.3,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "sulfur",
+              "role": "anion source",
+              "amount": 0.8,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "1-dodecanethiol",
+              "role": "ligand",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "InI3 and ZnBr2 mixed with OLA",
+              "uses": [
+                "Indium(III) iodide",
+                "Zinc(II) bromide",
+                "tris(diethylamino)phosphine"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "Heated to 200°C",
+              "uses": [],
+              "temperature": 200,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "(DEA)3P injected",
+              "uses": [
+                "tris(diethylamino)phosphine"
+              ],
+              "time": 6,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "Se and S solutions injected",
+              "uses": [
+                "Selenium powder",
+                "Sulfur powder"
+              ],
+              "temperature": 260,
+              "temperature_unit": "°C",
+              "time": 120,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "heat",
+              "description": "Heated to 280°C for ZnS shell growth",
+              "uses": [
+                "1-dodecanethiol"
+              ],
+              "temperature": 280,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "precipitate",
+              "description": "Precipitated and washed with EtOH",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

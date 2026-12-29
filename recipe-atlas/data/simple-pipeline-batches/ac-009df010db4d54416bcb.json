@@ -1,0 +1,176 @@
+[
+  {
+    "id": "5cac1dff9abd85e786fd",
+    "doi": "10.1016/j.bios.2016.04.085",
+    "title": "Niche nanoparticle-based FRET assay for bleomycin detection via DNA scission",
+    "authors": "Haimeng Pei; Yiqun Zheng; Rongmei Kong; Lian Xia; Fengli Qu",
+    "year": "2016",
+    "journal": "Biosensors and Bioelectronics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 30,
+    "values_extracted": 95,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "SiO2/GQDs–DNA–Au NPs",
+        "structure": {
+          "composition": {
+            "value": "SiO2/GQDs–DNA–Au NPs",
+            "page": 2
+          },
+          "architecture": {
+            "value": "composite",
+            "page": 2
+          },
+          "size": {
+            "value": 80,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "absorption_peak": {
+            "value": 360,
+            "unit": "nm",
+            "page": 4
+          },
+          "emission_peak": {
+            "value": 465,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 25,
+            "unit": "°C",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "tetraethylorthosilicate (TEOS)",
+              "role": "precursor",
+              "amount": 4.0,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "ethanol",
+              "role": "solvent",
+              "amount": 47.0,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "(3-aminopropyl) triethoxysilane (APTES)",
+              "role": "ligand",
+              "amount": 1.0,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "graphene quantum dots (GQDs)",
+              "role": "coating",
+              "page": 3
+            },
+            {
+              "name": "EDC",
+              "role": "crosslinker",
+              "page": 3
+            },
+            {
+              "name": "NHS",
+              "role": "crosslinker",
+              "page": 3
+            },
+            {
+              "name": "Au NPs–DNA",
+              "role": "conjugate",
+              "page": 3
+            },
+            {
+              "name": "thiolated DNA",
+              "role": "ligand",
+              "amount": 10.0,
+              "unit": "μM",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "TEOS is added to a mixture of ethanol and NH3  ̈ H2O",
+              "uses": [
+                "tetraethylorthosilicate (TEOS)",
+                "ethanol",
+                "aqueous ammonia solution (NH3  ̈ H2O, 28%)"
+              ],
+              "time": 24,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "treat",
+              "description": "SiO2 NPs are treated with APTES",
+              "uses": [
+                "(3-aminopropyl) triethoxysilane (APTES)"
+              ],
+              "time": 6,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "add",
+              "description": "Amine-modified SiO2 NPs are added to the GQDs solution",
+              "uses": [
+                "(3-aminopropyl) triethoxysilane (APTES)",
+                "graphene quantum dots (GQDs)"
+              ],
+              "time": 24,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "unbound GQDs removed by centrifugation",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "add",
+              "description": "Au NPs–DNA is added to the SiO2/GQDs suspension",
+              "uses": [
+                "Au NPs–DNA"
+              ],
+              "time": 2,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "unbound Au NPs–DNA removed by centrifugation",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

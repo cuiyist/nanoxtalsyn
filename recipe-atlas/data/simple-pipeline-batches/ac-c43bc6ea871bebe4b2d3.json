@@ -1,0 +1,195 @@
+[
+  {
+    "id": "e469fd0ab181085bc09b",
+    "doi": "10.3390/app8071195",
+    "title": "Solution-Processed CdTe Thin-Film Solar Cells Using ZnSe Nanocrystal as a Buffer Layer",
+    "authors": "Yanru Chen; Xianglin Mei; Xiaolin Liu; Bin Wu; Junfeng Yang; Junyu Yang; Wei Xu; Lintao Hou; Donghuan Qin; Dan Wang",
+    "year": "2018",
+    "journal": "Applied Sciences",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 35,
+    "values_extracted": 74,
+    "page_count": 12,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "ZnSe nanocrystal (NC) buffer layer",
+        "structure": {
+          "composition": {
+            "value": "ZnSe",
+            "page": 4
+          },
+          "architecture": {
+            "value": "nanocrystal",
+            "page": 4
+          },
+          "phase": {
+            "value": "wurtzite",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "myristic acid",
+            "page": 3
+          },
+          "size": {
+            "value": 30.0,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 412,
+            "unit": "nm",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 3
+          },
+          "reactor": {
+            "value": "three-necked flask",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "zinc oxide",
+              "role": "metal source",
+              "amount": 2.0,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "myristic acid",
+              "role": "ligand",
+              "amount": 10.0,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "1-hexadecylamine",
+              "role": "solvent",
+              "amount": 16.0,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "TOP-Se",
+              "role": "anion source",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating the mixture to 300°C under nitrogen flow",
+              "uses": [
+                "zinc oxide",
+                "myristic acid",
+                "1-hexadecylamine"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "hold",
+              "description": "holding the mixture at 300°C",
+              "uses": [
+                "zinc oxide",
+                "myristic acid",
+                "1-hexadecylamine"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 15,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "injecting TOP-Se into the reaction flask",
+              "uses": [
+                "TOP-Se"
+              ],
+              "temperature": 280,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "cooling the mixture to room temperature",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating ZnSe NC using methanol",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging the ZnSe NC",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "reflux",
+              "description": "refluxing the CdTe NC in pyridine",
+              "uses": [],
+              "time": 12,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging the CdTe NC",
+              "uses": [],
+              "time": 12,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "disperse",
+              "description": "dispersing the final product in pyridine and 1-propanol",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

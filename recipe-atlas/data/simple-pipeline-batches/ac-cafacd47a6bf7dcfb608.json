@@ -1,0 +1,196 @@
+[
+  {
+    "id": "7c2fba9b5d6bdaaf0c9b",
+    "doi": "10.1039/d5tc01283j",
+    "title": "Femtosecond laser direct writing of CsPb(I/Br) 3 quantum dot films for displays and holography",
+    "authors": "Yi Wei; Ying Lv; Shengting Zhu; Yinan Zhang",
+    "year": "2025",
+    "journal": "Journal of Materials Chemistry C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 36,
+    "values_extracted": 75,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "CsPb(I/Br)3 quantum dots",
+        "structure": {
+          "composition": {
+            "value": "CsPb(I/Br)3",
+            "page": 1
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleic acid, oleamine",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 290.86,
+            "unit": "nm",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 616.4,
+            "unit": "nm",
+            "page": 2
+          },
+          "plqy": {
+            "value": 63.96,
+            "unit": "%",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 1
+          },
+          "reactor": {
+            "value": "100 mL four-neck flask",
+            "page": 5
+          },
+          "atmosphere": {
+            "value": "Ar",
+            "page": 5
+          },
+          "reaction_temperature": {
+            "value": 160,
+            "unit": "°C",
+            "page": 5
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 5
+          },
+          "chemicals": [
+            {
+              "name": "octadecene",
+              "role": "solvent",
+              "amount": 15,
+              "unit": "mL",
+              "page": 5
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 5
+            },
+            {
+              "name": "oleamine",
+              "role": "ligand",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 5
+            },
+            {
+              "name": "PbBr2",
+              "role": "metal source",
+              "amount": 0.2,
+              "unit": "mmol",
+              "page": 5
+            },
+            {
+              "name": "PbI2",
+              "role": "metal source",
+              "amount": 0.3,
+              "unit": "mmol",
+              "page": 5
+            },
+            {
+              "name": "CsOA precursor",
+              "role": "metal source",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 5
+            },
+            {
+              "name": "acetate",
+              "role": "",
+              "page": 5
+            },
+            {
+              "name": "n-hexane",
+              "role": "",
+              "page": 5
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing the solution",
+              "uses": [
+                "octadecene",
+                "oleic acid",
+                "oleamine"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 5
+            },
+            {
+              "action": "heat",
+              "description": "heating the solution to reaction temperature",
+              "uses": [
+                "octadecene",
+                "oleic acid",
+                "oleamine",
+                "PbBr2",
+                "PbI2"
+              ],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 5
+            },
+            {
+              "action": "cool",
+              "description": "cooling the reaction mixture",
+              "uses": [],
+              "time": 5,
+              "time_unit": "s",
+              "page": 5
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging the QDs",
+              "uses": [
+                "acetate"
+              ],
+              "page": 5
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing the QDs in n-hexane",
+              "uses": [
+                "n-hexane"
+              ],
+              "page": 5
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

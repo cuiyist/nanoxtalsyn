@@ -1,0 +1,581 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Luomeng Chao; Changwei Sun; Jianyong Dou; Jiaxin Li; Jia Liu; Yonghong Ma; Lihua Xiao (2021): NaxWO3 (Na/W ratio 1:1)",
+  "material": {
+    "formula": "Na0.077WO3",
+    "family": "Na0.077WO3 nanocrystals",
+    "elements": [
+      "Na",
+      "W",
+      "O"
+    ],
+    "components": [
+      "Na0.077WO3"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Solvothermal",
+  "sources": [
+    {
+      "id": "chao2021-nano11030731",
+      "doi": "10.3390/nano11030731",
+      "title": "Tunable Transparency and NIR-Shielding Properties of Nanocrystalline Sodium Tungsten Bronzes",
+      "authors": "Luomeng Chao; Changwei Sun; Jianyong Dou; Jiaxin Li; Jia Liu; Yonghong Ma; Lihua Xiao",
+      "year": 2021,
+      "url": "https://doi.org/10.3390/nano11030731",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information not read",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "chao2021-nano11030731",
+    "recipe_family": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "Na0.077WO3",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.4"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": "hexagonal",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "note": ""
+    },
+    "size": {
+      "value": 50,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "50 nm",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.7"
+        }
+      ],
+      "derivation": null
+    },
+    "morphology": {
+      "value": "sphere",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.7"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--wcl6",
+      "name": "WCl6",
+      "formula": null,
+      "role": "metal_precursor",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "concentration": {
+          "value": 0.015,
+          "minimum": null,
+          "maximum": null,
+          "unit": "M",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "0.015 M",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s01-heat",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--wcl6"
+      ]
+    },
+    {
+      "id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s02-cool",
+      "name": "mixture after step 2",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s01-heat"
+      ]
+    },
+    {
+      "id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s03-wash",
+      "name": "mixture after step 3",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s02-cool"
+      ]
+    },
+    {
+      "id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s04-dry",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s03-wash"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-heat",
+      "action": "heat",
+      "label": "Reacted at 200 °C for 4 h",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--wcl6"
+      ],
+      "outputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s01-heat"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 200,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "200 °C",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 4,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "4 h",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Reacted at 200 °C for 4 h",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s02-cool",
+      "action": "cool",
+      "label": "Natural cooling",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-heat"
+      ],
+      "inputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s01-heat"
+      ],
+      "outputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s02-cool"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 40,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "40 °C",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 1,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "1 h",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Natural cooling",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s03-wash",
+      "action": "wash",
+      "label": "Washed with pure water and ethanol",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s02-cool"
+      ],
+      "inputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s02-cool"
+      ],
+      "outputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s03-wash"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 40,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "40 °C",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 1,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "1 h",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Washed with pure water and ethanol",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s04-dry",
+      "action": "dry",
+      "label": "Dried in vacuum at 40 °C for 1 h",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s03-wash"
+      ],
+      "inputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s03-wash"
+      ],
+      "outputs": [
+        "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s04-dry"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 40,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "40 °C",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 1,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "1 h",
+          "evidence": [
+            {
+              "source_id": "chao2021-nano11030731",
+              "locator": "Main PDF p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Dried in vacuum at 40 °C for 1 h",
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--product",
+      "source_sample_label": "NaxWO3 (Na/W ratio 1:1)",
+      "batch_id": null,
+      "material_state_id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--after-s04-dry",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "Na0.077WO3",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chao2021-nano11030731",
+            "locator": "Main PDF p.4"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": "hexagonal",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chao2021-nano11030731",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "morphology": {
+        "value": "sphere",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chao2021-nano11030731",
+            "locator": "Main PDF p.7"
+          }
+        ],
+        "note": ""
+      },
+      "surface": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "notes": [
+        "Reactor: Teflon-lined autoclave (Main PDF p.2).",
+        "Reaction temperature: 200 degC (Main PDF p.2).",
+        "Reaction time: 4 h (Main PDF p.2)."
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--size",
+      "sample_id": "chao2021-nano11030731-naxwo3-na-w-ratio-1-1-1--product",
+      "property": "diameter",
+      "technique": "TEM",
+      "value": {
+        "value": 50,
+        "minimum": null,
+        "maximum": null,
+        "unit": "nm",
+        "status": "reported",
+        "approximate": false,
+        "qualifier": "",
+        "basis": "",
+        "raw_text": "50 nm",
+        "evidence": [
+          {
+            "source_id": "chao2021-nano11030731",
+            "locator": "Main PDF p.7"
+          }
+        ],
+        "derivation": null
+      },
+      "conditions": "",
+      "derives_from": [],
+      "evidence": [
+        {
+          "source_id": "chao2021-nano11030731",
+          "locator": "Main PDF p.7"
+        }
+      ]
+    }
+  ],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Ligand not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}
