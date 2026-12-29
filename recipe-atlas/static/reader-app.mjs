@@ -1,4 +1,4 @@
-import {mountProcessDrawing} from './recipe-process-drawing.mjs?v=0.56.2-0b833bb2626a';
+import {mountProcessDrawing} from './recipe-process-drawing.mjs?v=0.56.2-0ff5babf8536';
 import {readInternalIndex} from './internal-catalog-transport.mjs?v=0.56.0-index1';
 import {formulaFieldText,READER_COPY} from './source-field-copy.mjs?v=0.45.0';
 import {chooseMethodRecord,validateMethodFamilies} from './method-families.mjs?v=0.44.0';
@@ -14,7 +14,7 @@ import {quantityValue} from './quantity-value.mjs';
 
 import {chemicalRegistry,chemicalEntry,chemicalImage,chemicalCardPicture,openChemical,hasRotatableChemicalModel,chemicalButtonLabel,chemicalDisplayCaption} from './chemical-viewer.mjs?v=0.56.0';
 
-import {mountProtocol} from './protocol-visuals.mjs?v=0.56.2-0b833bb2626a';
+import {mountProtocol} from './protocol-visuals.mjs?v=0.56.2-0ff5babf8536';
 
 import {mountReaderStructures} from './reader-structures.mjs?v=0.56.0';
 

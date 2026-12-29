@@ -1,0 +1,235 @@
+[
+  {
+    "id": "b35ab2dd9387651075e5",
+    "doi": "10.1039/d2ra06956c",
+    "title": "A novel and sensitive ratiometric fluorescent quantum dot-based biosensor for alkaline phosphatase detection in biological samples via the inner-filter effect",
+    "authors": "Penghui Hu; Ruiyan Huang; Ye Xu; Tengfei Li; Jun Yin; Yu Yang; Yuan Liang; Xiaohan Mao; Li Ding; Chang Shu",
+    "year": "2023",
+    "journal": "RSC Advances",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 48,
+    "values_extracted": 148,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "Mn:ZnS QDs",
+        "structure": {
+          "composition": {
+            "value": "Mn:ZnS",
+            "page": 1
+          },
+          "architecture": {
+            "value": "doped",
+            "page": 1
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "ligand": {
+            "value": "MPA",
+            "page": 6
+          },
+          "size": {
+            "value": 3.68,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 312,
+            "unit": "nm",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 585,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "100 mL four-necked flask",
+            "page": 5
+          },
+          "reaction_temperature": {
+            "value": 270,
+            "unit": "°C",
+            "page": 5
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "min",
+            "page": 5
+          },
+          "chemicals": [
+            {
+              "name": "ZnSt2",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 5
+            },
+            {
+              "name": "MnSt2",
+              "role": "dopant",
+              "amount": 0.05,
+              "unit": "mmol",
+              "page": 5
+            },
+            {
+              "name": "sulphur powder",
+              "role": "anion source",
+              "amount": 5,
+              "unit": "mmol",
+              "page": 5
+            },
+            {
+              "name": "oleylamine",
+              "role": "ligand",
+              "amount": 7.5,
+              "unit": "mmol",
+              "page": 5
+            },
+            {
+              "name": "ODE",
+              "role": "solvent",
+              "amount": 50,
+              "unit": "ml",
+              "page": 5
+            },
+            {
+              "name": "Zn stock solution",
+              "role": "metal source",
+              "page": 5
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "The reaction mixture is degassed for 20 minutes by purging nitrogen",
+              "uses": [
+                "ZnSt2",
+                "MnSt2",
+                "sulphur powder",
+                "oleylamine",
+                "ODE"
+              ],
+              "time": 20,
+              "time_unit": "min",
+              "page": 5
+            },
+            {
+              "action": "heat",
+              "description": "The reaction mixture is heated to 270°C",
+              "uses": [
+                "ZnSt2",
+                "MnSt2",
+                "sulphur powder",
+                "oleylamine",
+                "ODE"
+              ],
+              "temperature": 270,
+              "temperature_unit": "°C",
+              "page": 5
+            },
+            {
+              "action": "inject",
+              "description": "Zn stock solution is injected into the reaction mixture",
+              "uses": [
+                "Zn stock solution"
+              ],
+              "temperature": 270,
+              "temperature_unit": "°C",
+              "page": 5
+            },
+            {
+              "action": "hold",
+              "description": "The reaction mixture is held at 250°C for 30 minutes",
+              "uses": [
+                "ZnSt2",
+                "MnSt2",
+                "sulphur powder",
+                "oleylamine",
+                "ODE",
+                "Zn stock solution"
+              ],
+              "temperature": 250,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 5
+            },
+            {
+              "action": "cool",
+              "description": "The reaction mixture is cooled down to room temperature",
+              "uses": [
+                "ZnSt2",
+                "MnSt2",
+                "sulphur powder",
+                "oleylamine",
+                "ODE",
+                "Zn stock solution"
+              ],
+              "page": 5
+            },
+            {
+              "action": "wash",
+              "description": "The crude product is washed three times with n-hexane",
+              "uses": [
+                "ZnSt2",
+                "MnSt2",
+                "sulphur powder",
+                "oleylamine",
+                "ODE",
+                "Zn stock solution"
+              ],
+              "page": 5
+            },
+            {
+              "action": "extract",
+              "description": "The precipitate is extracted with n-hexane",
+              "uses": [
+                "ZnSt2",
+                "MnSt2",
+                "sulphur powder",
+                "oleylamine",
+                "ODE",
+                "Zn stock solution"
+              ],
+              "page": 5
+            },
+            {
+              "action": "dry",
+              "description": "The QDs solution is dried at 65°C to obtain brown oil-dispersible Mn:ZnS QDs",
+              "uses": [
+                "ZnSt2",
+                "MnSt2",
+                "sulphur powder",
+                "oleylamine",
+                "ODE",
+                "Zn stock solution"
+              ],
+              "temperature": 65,
+              "temperature_unit": "°C",
+              "page": 5
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,197 @@
+[
+  {
+    "id": "515e193cf545d08f0de8",
+    "doi": "10.1039/d3an00590a",
+    "title": "NIR quantum dot construction of a fluorescence anisotropy signal amplification biosensor for sensitive, rapid and separation-free detection of dopamine in serum",
+    "authors": "Jing Liu; Ming Chen; Zhi-Ling Zhang; Xuechuan Hong; Zi-Li Yu; Zhi-Quan Tian",
+    "year": "2023",
+    "journal": "Analyst",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 33,
+    "values_extracted": 67,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "Ag2Se quantum dots (Ag2Se QDs)",
+        "structure": {
+          "composition": {
+            "value": "Ag2Se",
+            "page": 4
+          },
+          "architecture": {
+            "value": "core",
+            "page": 4
+          },
+          "ligand": {
+            "value": "PEG",
+            "page": 3
+          },
+          "size": {
+            "value": 2.7,
+            "unit": "nm",
+            "page": 4
+          },
+          "plqy": {
+            "value": 11.38,
+            "unit": "%",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 3
+          },
+          "reactor": {
+            "value": "three-necked flask",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 165,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "min",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "selenium powder",
+              "role": "anion source",
+              "page": 3
+            },
+            {
+              "name": "octadecene",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "silver acetate",
+              "role": "metal source",
+              "page": 3
+            },
+            {
+              "name": "octanethiol",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "octylamine grafted polyacrylic acid (OPA)",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "EDC·HCl",
+              "role": "crosslinker",
+              "page": 3
+            },
+            {
+              "name": "PEG (NH2-PEG-NH2)",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "dopamine nucleic acid aptamer (DA-Apt)",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "Ag2Se–NH2",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat to 210 °C to prepare ODE-Se",
+              "uses": [
+                "selenium powder",
+                "octadecene"
+              ],
+              "temperature": 210,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "cool to 120 °C and maintain for a certain time",
+              "uses": [],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "spin dry",
+              "description": "spin dry",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "mix",
+              "description": "Mix OPA with spin-dried quantum dots in trichloromethane",
+              "uses": [
+                "OPA"
+              ],
+              "page": 3
+            },
+            {
+              "action": "spin dry",
+              "description": "Dry the mixture in trichloromethane",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "dissolve",
+              "description": "Dissolve the spin-dried quantum dots in borate buffer",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "react",
+              "description": "react",
+              "uses": [
+                "EDC·HCl",
+                "PEG (NH2-PEG-NH2)"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "add",
+              "description": "add",
+              "uses": [
+                "dopamine nucleic acid aptamer (DA-Apt)",
+                "EDC·HCl",
+                "Ag2Se–NH2"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 4,
+              "time_unit": "h",
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

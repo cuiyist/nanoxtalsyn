@@ -1,0 +1,132 @@
+[
+  {
+    "id": "d695fd05ec70a1975d4d",
+    "doi": "10.1021/acsaelm.2c01351",
+    "title": "Effect of Excess Carriers on the Degradation of InP-Based Quantum-Dot Light-Emitting Diodes",
+    "authors": "Kyunghwan Kim; Donghyo Hahm; Geun Woo Baek; Taesoo Lee; Doyoon Shin; Jaemin Lim; Wan Ki Bae; Jeonghun Kwak",
+    "year": "2022",
+    "journal": "ACS Appl. Electron. Mater.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 39,
+    "values_extracted": 104,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pairs": [
+      {
+        "product": "InP/ZnSe/ZnS QDs with HA ligands",
+        "structure": {
+          "composition": {
+            "value": "InP/ZnSe/ZnS",
+            "page": 6
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 6
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 6
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 6
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "flask",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 260,
+            "unit": "°C",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "hexylamine",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "ethanol",
+              "role": "solvent",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 15,
+              "unit": "mL",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing the mixture",
+              "uses": [
+                "indium oleate",
+                "zinc oleate",
+                "1-octadecene"
+              ],
+              "page": 6
+            },
+            {
+              "action": "heat",
+              "description": "heating the mixture to nucleate InP cores",
+              "uses": [
+                "tris(trimethylsilyl)phosphine"
+              ],
+              "temperature": 260,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating QDs with ethanol",
+              "uses": [
+                "ethanol"
+              ],
+              "page": 6
+            },
+            {
+              "action": "add",
+              "description": "adding hexylamine to replace oleic acid",
+              "uses": [
+                "hexylamine"
+              ],
+              "page": 6
+            },
+            {
+              "action": "mix",
+              "description": "mixing for ligand exchange",
+              "uses": [
+                "hexylamine"
+              ],
+              "time": 24,
+              "time_unit": "h",
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

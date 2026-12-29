@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '0.41.9'
 PUBLIC_READER_VERSION = '0.56.0'
-AC1_VERSION = '0.56.2-0b833bb2626a'
+AC1_VERSION = '0.56.2-0ff5babf8536'
 L_VERSION = '0.46.0'
 M_MODULES = ('illustrated-record.mjs', 'material-guide.mjs', 'material-hub.mjs', 'reader-app.mjs', 'reader.css')
 H_VERSION = '0.43.0'
@@ -134,8 +134,8 @@ class PublicReaderCacheRollout(unittest.TestCase):
     def test_stale_or_unversioned_import_fails_same_reachable_graph_check(self):
         entries, modules = self.graph_inputs()
         for parent, before, after in (
-            ('illustrated-record.mjs', 'reader-app.mjs?v=0.56.2-0b833bb2626a', 'reader-app.mjs?v=0.41.7'),
-            ('material-hub.mjs', 'material-guide.mjs?v=0.56.2-0b833bb2626a', 'material-guide.mjs?v=0.41.7'),
+            ('illustrated-record.mjs', 'reader-app.mjs?v=0.56.2-0ff5babf8536', 'reader-app.mjs?v=0.41.7'),
+            ('material-hub.mjs', 'material-guide.mjs?v=0.56.2-0ff5babf8536', 'material-guide.mjs?v=0.41.7'),
             ('material-guide.mjs', 'reader-presentation-loader.mjs?v=0.56.0', 'reader-presentation-loader.mjs'),
             ('reader-app.mjs', 'reader-presentation-loader.mjs?v=0.56.0', 'reader-presentation-loader.mjs?v=0.41.10'),
             ('reader-app.mjs', 'method-families.mjs?v=0.44.0', 'method-families.mjs'),

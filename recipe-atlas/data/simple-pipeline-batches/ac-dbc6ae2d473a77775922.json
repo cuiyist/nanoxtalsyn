@@ -1,0 +1,205 @@
+[
+  {
+    "id": "9dc9c8cea2cb6924e4c7",
+    "doi": "10.1039/d2cc04694f",
+    "title": "Mechanistic insight into CdSe nanoplatelet-sensitized upconversion: size and stacking induced effects",
+    "authors": "Zachary A. VanOrman; Rachel Weiss; Alexander S. Bieber; Banghao Chen; Lea Nienhaus",
+    "year": "2023",
+    "journal": "Chem. Commun.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 215,
+    "page_count": 4,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "pairs": [
+      {
+        "product": "5.5 ML CdSe NPL5",
+        "structure": {
+          "composition": {
+            "value": "CdSe",
+            "page": 1
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 1
+          },
+          "shape": {
+            "value": "platelet",
+            "page": 1
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 1
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 9
+          },
+          "absorption_peak": {
+            "value": 533,
+            "unit": "nm",
+            "page": 7
+          },
+          "emission_peak": {
+            "value": 405,
+            "unit": "nm",
+            "page": 7
+          },
+          "plqy": {
+            "value": 4.6,
+            "unit": "%",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 6
+          },
+          "reactor": {
+            "value": "3-neck flask",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 250,
+            "unit": "°C",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 5,
+            "unit": "min",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "Cadmium myristate",
+              "role": "metal source",
+              "amount": 400,
+              "unit": "mg",
+              "page": 6
+            },
+            {
+              "name": "Selenium",
+              "role": "anion source",
+              "amount": 40,
+              "unit": "mg",
+              "page": 6
+            },
+            {
+              "name": "Octadecene",
+              "role": "solvent",
+              "amount": 30,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "Oleic acid",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "Hexanes",
+              "role": "",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing of Cd(myr)2 and ODE",
+              "uses": [
+                "Cadmium myristate",
+                "Octadecene"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "hr",
+              "page": 6
+            },
+            {
+              "action": "heat",
+              "description": "heating to 250°C",
+              "uses": [],
+              "temperature": 250,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "injection of Se in ODE",
+              "uses": [
+                "Selenium",
+                "Octadecene"
+              ],
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "injection of cadmium acetate",
+              "uses": [
+                "Cadmium acetate dihydrate"
+              ],
+              "page": 6
+            },
+            {
+              "action": "take aliquot",
+              "description": "taking 5 mL aliquots every 5 minutes",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 6
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing in hexanes",
+              "uses": [
+                "Hexanes"
+              ],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 4,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 19,
+        "offset": 4
+      }
+    ]
+  }
+]

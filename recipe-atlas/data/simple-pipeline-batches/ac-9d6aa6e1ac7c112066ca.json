@@ -1,0 +1,144 @@
+[
+  {
+    "id": "75432b2039d93ffb701a",
+    "doi": "10.1039/d1nr04071e",
+    "title": "Octahedral distortion driven by CsPbI 3 nanocrystal reaction temperature – the effects on phase stability and beyond",
+    "authors": "Anastasia Matuhina; G. Krishnamurthy Grandhi; Maning Liu; Jan-Henrik Smått; N. S. M. Viswanath; Harri Ali-Löytty; Kimmo Lahtonen; Paola Vivo",
+    "year": "2021",
+    "journal": "Nanoscale",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 23,
+    "values_extracted": 80,
+    "page_count": 11,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "150@NCs",
+        "structure": {
+          "composition": {
+            "value": "CsPbI3",
+            "page": 1
+          },
+          "architecture": {
+            "value": "nanocrystal",
+            "page": 1
+          },
+          "phase": {
+            "value": "orthorhombic (black) γ-CsPbI3",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleic acid/oleylamine",
+            "page": 2
+          },
+          "size": {
+            "value": 9.4,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "plqy": {
+            "value": 93,
+            "unit": "%",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "25 mL three-neck flask",
+            "page": 9
+          },
+          "reaction_temperature": {
+            "value": 150,
+            "unit": "°C",
+            "page": 9
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "s",
+            "page": 9
+          },
+          "chemicals": [
+            {
+              "name": "Cs2CO3",
+              "role": "metal source",
+              "amount": 407.3,
+              "unit": "mg",
+              "page": 9
+            },
+            {
+              "name": "PbI2",
+              "role": "anion source",
+              "amount": 216.7,
+              "unit": "mg",
+              "page": 9
+            },
+            {
+              "name": "Cs-oleate",
+              "role": "metal source",
+              "amount": 0.8,
+              "unit": "mL",
+              "page": 9
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "Degassing and heating the precursor solution",
+              "uses": [
+                "Cs2CO3",
+                "ODE",
+                "OA",
+                "PbI2",
+                "OlAm"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 2.5,
+              "time_unit": "hours",
+              "page": 9
+            },
+            {
+              "action": "inject",
+              "description": "Injecting Cs-oleate solution into the precursor solution",
+              "uses": [
+                "Cs-oleate"
+              ],
+              "page": 9
+            },
+            {
+              "action": "heat",
+              "description": "Maintaining the reaction temperature for nanocrystal growth",
+              "uses": [],
+              "time": 10,
+              "time_unit": "s",
+              "page": 9
+            },
+            {
+              "action": "dry",
+              "description": "Drying the nanocrystals",
+              "uses": [],
+              "page": 9
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

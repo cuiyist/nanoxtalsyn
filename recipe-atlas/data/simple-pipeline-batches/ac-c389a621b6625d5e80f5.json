@@ -1,0 +1,282 @@
+[
+  {
+    "id": "783a832a40f9bf944836",
+    "doi": "10.1021/acsphotonics.2c01638",
+    "title": "Versatile Use of 1,12-Diaminododecane as an Efficient Charge Balancer for High-Performance Quantum-Dot Light-Emitting Diodes",
+    "authors": "Seunghyun Rhee; Byeong Guk Jeong; Minseok Choi; Jaeyeop Lee; Woon Ho Jung; Jaehoon Lim; Jeongkyun Roh",
+    "year": "2023",
+    "journal": "ACS Photonics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 44,
+    "values_extracted": 143,
+    "page_count": 8,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/CdS quasi-type II QDs",
+        "structure": {
+          "size": {
+            "value": 2.0,
+            "unit": "nm",
+            "page": 3
+          },
+          "plqy": {
+            "value": 85,
+            "unit": "%",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "min",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "myristic acid (MA)",
+              "role": "ligand",
+              "page": 6
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "page": 6
+            },
+            {
+              "name": "TOPSe",
+              "role": "anion source",
+              "amount": 0.25,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "Cd(OA)2",
+              "role": "metal source",
+              "page": 6
+            },
+            {
+              "name": "1-dodecanethiol (DDT)",
+              "role": "anion source",
+              "page": 6
+            },
+            {
+              "name": "acetone",
+              "role": "",
+              "page": 6
+            },
+            {
+              "name": "toluene",
+              "role": "",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing of CdO, MA, and ODE",
+              "uses": [
+                "CdO",
+                "MA",
+                "ODE"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "add",
+              "description": "addition of Cd(OA)2 and DDT for CdS shelling",
+              "uses": [
+                "Cd(OA)2",
+                "DDT"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 6
+            },
+            {
+              "action": "purify",
+              "description": "precipitation and redispersion",
+              "uses": [
+                "acetone",
+                "toluene"
+              ],
+              "page": 6
+            }
+          ]
+        }
+      },
+      {
+        "product": "CdSe/ZnCdS type I QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnCdS",
+            "page": 6
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 6
+          },
+          "size": {
+            "value": 2.0,
+            "unit": "nm",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "min",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "TOPSe",
+              "role": "anion source",
+              "amount": 0.25,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "Zn(OA)2",
+              "role": "metal source",
+              "amount": 3,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "1-dodecanethiol (DDT)",
+              "role": "anion source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "Cd(OA)2",
+              "role": "metal source",
+              "amount": 2,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "Zn(OA)2",
+              "role": "metal source",
+              "page": 6
+            },
+            {
+              "name": "TOPS",
+              "role": "anion source",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 6
+            },
+            {
+              "name": "toluene",
+              "role": "",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating to form CdSe cores",
+              "uses": [
+                "CdO",
+                "MA",
+                "ODE",
+                "TOPSe"
+              ],
+              "page": 6
+            },
+            {
+              "action": "degas",
+              "description": "degassing of CdO, MA, and ODE",
+              "uses": [
+                "CdO",
+                "MA",
+                "ODE"
+              ],
+              "page": 6
+            },
+            {
+              "action": "add",
+              "description": "addition of Cd(OA)2, Zn(OA)2, and TOPS for ZnCdS shell growth",
+              "uses": [
+                "Cd(OA)2",
+                "Zn(OA)2",
+                "TOPS"
+              ],
+              "page": 6
+            },
+            {
+              "action": "purify",
+              "description": "precipitation and redispersion",
+              "uses": [
+                "acetone",
+                "toluene"
+              ],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 8,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 5,
+        "offset": 8
+      }
+    ]
+  }
+]

@@ -1,0 +1,319 @@
+[
+  {
+    "id": "03b509cac1ead5c1a149",
+    "doi": "10.1021/acs.jpclett.7b01426",
+    "title": "Strong Dependence of Quantum-Dot Delayed Luminescence on Excitation Pulse Width",
+    "authors": "Arianna Marchioro; Patrick J. Whitham; Heidi D. Nelson; Michael C. De Siena; Kathryn E. Knowles; Victor Z. Polinger; Philip J. Reid; Daniel R. Gamelin",
+    "year": "2017",
+    "journal": "J. Phys. Chem. Lett.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 58,
+    "values_extracted": 147,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "pairs": [
+      {
+        "product": "d = 3.9 nm CuInS2 quantum dots",
+        "structure": {
+          "composition": {
+            "value": "CuInS2",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core",
+            "page": 1
+          },
+          "phase": {
+            "value": "chalcopyrite",
+            "page": 8
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 1
+          },
+          "ligand": {
+            "value": "dodecanethiol",
+            "page": 8
+          },
+          "size": {
+            "value": 3.9,
+            "unit": "nm",
+            "page": 1
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 8
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 8
+          },
+          "reaction_temperature": {
+            "value": 230,
+            "unit": "°C",
+            "page": 8
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "indium acetate",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 8
+            },
+            {
+              "name": "copper iodide",
+              "role": "metal source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 8
+            },
+            {
+              "name": "dodecanethiol",
+              "role": "ligand",
+              "amount": 5,
+              "unit": "mL",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing using nitrogen",
+              "uses": [
+                "indium acetate",
+                "copper iodide",
+                "dodecanethiol"
+              ],
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "heating to 110 °C",
+              "uses": [
+                "indium acetate",
+                "copper iodide",
+                "dodecanethiol"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "heating to 230 °C",
+              "uses": [
+                "indium acetate",
+                "copper iodide",
+                "dodecanethiol"
+              ],
+              "temperature": 230,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "purify",
+              "description": "precipitation with ethanol and centrifugation",
+              "uses": [],
+              "page": 8
+            }
+          ]
+        }
+      },
+      {
+        "product": "d = 3.3 nm CdSe quantum dots",
+        "structure": {
+          "composition": {
+            "value": "CdSe",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core",
+            "page": 1
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 1
+          },
+          "size": {
+            "value": 3.3,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "absorption",
+            "page": 8
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 8
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "selenium powder",
+              "role": "anion source",
+              "amount": 0.19,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "solvent",
+              "amount": 4,
+              "unit": "mL",
+              "page": 8
+            },
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.152,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 1.01,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "ODE",
+              "role": "solvent",
+              "amount": 16,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "hexadecylamine",
+              "role": "ligand",
+              "amount": 2.01,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "trioctylphosphine oxide",
+              "role": "ligand",
+              "amount": 2.02,
+              "unit": "g",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing under vacuum",
+              "uses": [
+                "CdO",
+                "oleic acid",
+                "ODE"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "add",
+              "description": "add hexadecylamine and trioctylphosphine oxide",
+              "uses": [
+                "hexadecylamine",
+                "trioctylphosphine oxide"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "degas",
+              "description": "degassing under vacuum",
+              "uses": [
+                "hexadecylamine",
+                "trioctylphosphine oxide"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "inject",
+              "description": "injection of selenium solution",
+              "uses": [
+                "selenium powder",
+                "trioctylphosphine"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "grow",
+              "description": "growth of quantum dots",
+              "uses": [],
+              "time": 10,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "purify",
+              "description": "precipitation with ethanol and centrifugation",
+              "uses": [],
+              "page": 8
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 8,
+        "offset": 7
+      }
+    ]
+  }
+]

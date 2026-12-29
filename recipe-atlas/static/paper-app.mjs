@@ -1,4 +1,4 @@
-import {mountPaperDrawings} from './recipe-process-drawing.mjs?v=0.56.2-0b833bb2626a';
+import {mountPaperDrawings} from './recipe-process-drawing.mjs?v=0.56.2-0ff5babf8536';
 import {renderPendingVariants} from './pending-variants.mjs';
 import {expandReaderJSON} from './reader-json-transport.mjs?v=0.56.0';
 const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('id');

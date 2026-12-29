@@ -1,0 +1,208 @@
+[
+  {
+    "id": "c4f8dbad90cd01ce587b",
+    "doi": "10.1021/acssensors.0c00122",
+    "title": "3-Aminophenyl Boronic Acid Functionalized Quantum-Dot-Based Ratiometric Fluorescence Sensor for the Highly Sensitive Detection of Tyrosinase Activity",
+    "authors": "Man Wang; Jia-Ling Xie; Jun Li; Yao-Yao Fan; Xu Deng; Hui-Ling Duan; Zhi-Qi Zhang",
+    "year": "2020",
+    "journal": "ACS Sensors",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 32,
+    "values_extracted": 95,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "pairs": [
+      {
+        "product": "APBA-QDs",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "emission_peak": {
+            "value": 675,
+            "unit": "nm",
+            "page": 1
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "one-pot",
+            "page": 2
+          },
+          "reactor": {
+            "value": "50 mL water",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "CdCl2·2.5H2O",
+              "role": "metal source",
+              "amount": 0.5,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "trisodium citrate",
+              "role": "ligand",
+              "amount": 0.2,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "MPA",
+              "role": "ligand",
+              "amount": 52,
+              "unit": "μL",
+              "page": 2
+            },
+            {
+              "name": "Na2TeO3",
+              "role": "anion source",
+              "amount": 0.1,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "NaBH4",
+              "role": "reductant",
+              "amount": 37,
+              "unit": "mg",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "Dissolve CdCl2·2.5H2O and trisodium citrate in water.",
+              "uses": [
+                "CdCl2·2.5H2O",
+                "trisodium citrate"
+              ],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "Add MPA to the solution.",
+              "uses": [
+                "MPA"
+              ],
+              "page": 2
+            },
+            {
+              "action": "adjust pH",
+              "description": "Adjust the pH of the solution to 10.5.",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "Add Na2TeO3 and NaBH4 to the solution.",
+              "uses": [
+                "Na2TeO3",
+                "NaBH4"
+              ],
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "Precipitate the CdTe QDs with ethanol.",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "Centrifuge the solution to purify the CdTe QDs.",
+              "uses": [],
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "dry",
+              "description": "Dry the purified CdTe QDs in a vacuum.",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "Centrifuge the solution to remove unbound APBA.",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "Precipitate the APBA-QDs with ethanol.",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "Centrifuge the solution to purify the APBA-QDs.",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "dry",
+              "description": "Dry the APBA-QDs in a vacuum.",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 11,
+        "offset": 7
+      }
+    ]
+  }
+]

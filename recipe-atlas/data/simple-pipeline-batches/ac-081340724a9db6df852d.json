@@ -1,0 +1,323 @@
+[
+  {
+    "id": "2d4f804b307acf14a00e",
+    "doi": "10.1021/acs.chemmater.0c02870",
+    "title": "InP-Quantum-Dot-in-ZnS-Matrix Solids for Thermal and Air Stability",
+    "authors": "Seungjin Lee; Laxmi Kishore Sagar; Xiyan Li; Yitong Dong; Bin Chen; Yuan Gao; Dongxin Ma; Larissa Levina; Aidan Grenville; Sjoerd Hoogland; F. Pelayo García de Arquer; Edward H. Sargent",
+    "year": "2020",
+    "journal": "Chem. Mater.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 58,
+    "values_extracted": 112,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pairs": [
+      {
+        "product": "InP/ZnS core/shell QDs in ZnS matrix",
+        "structure": {
+          "composition": {
+            "value": "InP/ZnS",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 1
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "ligand": {
+            "value": "SCN−",
+            "page": 4
+          },
+          "size": {
+            "value": 4.2,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 475,
+            "unit": "nm",
+            "page": 3
+          },
+          "plqy": {
+            "value": 50,
+            "unit": "%",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reactor": {
+            "value": "100 mL Schlenk flask",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 310,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 10,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "Indium (III) acetate",
+              "role": "metal source",
+              "amount": 0.34,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 1.0,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 8.0,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "tris(trimethylsilyl)phosphine",
+              "role": "precursor",
+              "amount": 0.23,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "tri-n-octylphosphine",
+              "role": "precursor",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing the reaction mixture under vacuum",
+              "uses": [
+                "Indium (III) acetate",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 90,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "prepare",
+              "description": "preparing the phosphorous precursor solution",
+              "uses": [
+                "tris(trimethylsilyl)phosphine",
+                "tri-n-octylphosphine"
+              ],
+              "page": 2
+            },
+            {
+              "action": "inject",
+              "description": "injecting the phosphorous precursor solution into the In(OAc)3 solution",
+              "uses": [
+                "tris(trimethylsilyl)phosphine",
+                "tri-n-octylphosphine"
+              ],
+              "temperature": 310,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating InP QDs with IPA",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat",
+              "uses": [],
+              "temperature": 200,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "adding TOP-S",
+              "uses": [
+                "Tri-n-octylphosphine"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat",
+              "uses": [
+                "Zinc stearate",
+                "Tri-n-octylphosphine"
+              ],
+              "temperature": 225,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "adding TOP-S",
+              "uses": [
+                "Tri-n-octylphosphine"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat",
+              "uses": [
+                "Zinc stearate",
+                "Tri-n-octylphosphine"
+              ],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "time": 10,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "adding TOP-S",
+              "uses": [
+                "Tri-n-octylphosphine"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat",
+              "uses": [
+                "Zinc stearate",
+                "Tri-n-octylphosphine"
+              ],
+              "temperature": 270,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging the QDs to remove unreacted Zn stearate",
+              "uses": [],
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "disperse",
+              "description": "dispersing QDs in hexane",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "disperse",
+              "description": "dispersing QDs in n-hexane",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "spin-coat",
+              "description": "spin-coating QDs on glass substrates",
+              "uses": [],
+              "time": 30,
+              "time_unit": "s",
+              "page": 3
+            },
+            {
+              "action": "exchange",
+              "description": "ligand exchange with ZnS precursor",
+              "uses": [
+                "Zinc acetate dihydrate",
+                "Ammonium thiocyanate"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 3
+            },
+            {
+              "action": "wash",
+              "description": "washing with hexane",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "anneal",
+              "description": "anneal",
+              "uses": [],
+              "temperature": 200,
+              "temperature_unit": "°C",
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 12,
+        "offset": 7
+      }
+    ]
+  }
+]
