@@ -1,0 +1,184 @@
+[
+  {
+    "authors": "Ying-Chih Pu; Haixia Ma; Nicholas Sajben; Guangming Xia; Jinsong Zhang; Yat Li; Jin Z. Zhang",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "document_spans": [
+      {
+        "offset": 0,
+        "pages": 11,
+        "role": "main"
+      }
+    ],
+    "doi": "10.1021/acsaem.8b00563",
+    "figures": [],
+    "id": "74e296a3b1e566b0fb0f",
+    "journal": "ACS Appl. Energy Mater.",
+    "page_count": 11,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "CdSe QDs",
+        "recipe": {
+          "chemicals": [
+            {
+              "amount": 0.05,
+              "name": "CdO",
+              "page": 3,
+              "role": "metal source",
+              "unit": "g"
+            },
+            {
+              "amount": 0.3,
+              "name": "tetradecylphosphonic acid (TDPA)",
+              "page": 3,
+              "role": "ligand",
+              "unit": "g"
+            },
+            {
+              "amount": 2.0,
+              "name": "trioctylphosphine oxide (TOPO)",
+              "page": 3,
+              "role": "ligand",
+              "unit": "g"
+            },
+            {
+              "amount": 0.2,
+              "name": "Se powder",
+              "page": 3,
+              "role": "anion source",
+              "unit": "g"
+            },
+            {
+              "amount": 4.25,
+              "name": "trioctylphosphine (TOP)",
+              "page": 3,
+              "role": "solvent",
+              "unit": "mL"
+            }
+          ],
+          "steps": [
+            {
+              "action": "synthesize",
+              "description": "CdSe QDs synthesized according to previously reported methods",
+              "page": 2,
+              "uses": [
+                "CdSe QD precursors"
+              ]
+            },
+            {
+              "action": "heat",
+              "description": "heat to 100 °C",
+              "page": 3,
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "uses": [
+                "CdO",
+                "TDPA",
+                "TOPO"
+              ]
+            },
+            {
+              "action": "degas",
+              "description": "degas under vacuum",
+              "page": 3,
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "uses": []
+            },
+            {
+              "action": "heat",
+              "description": "heat to 300 °C",
+              "page": 3,
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_page": 3,
+              "time_unit": "h",
+              "uses": []
+            },
+            {
+              "action": "heat",
+              "description": "heat to 250 °C",
+              "page": 3,
+              "temperature": 250,
+              "temperature_unit": "°C",
+              "uses": [
+                "Se powder",
+                "TOP"
+              ]
+            },
+            {
+              "action": "inject",
+              "description": "inject TOP:Se solution into flask",
+              "page": 3,
+              "uses": [
+                "Se powder",
+                "TOP"
+              ]
+            },
+            {
+              "action": "cool",
+              "description": "rapid cooling to quench reaction",
+              "page": 3,
+              "uses": []
+            },
+            {
+              "action": "dilute",
+              "description": "dilute with toluene",
+              "page": 3,
+              "uses": []
+            },
+            {
+              "action": "add",
+              "description": "add methanol",
+              "page": 3,
+              "uses": []
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge to remove excess ligand and precursors",
+              "page": 3,
+              "uses": []
+            },
+            {
+              "action": "redisperse",
+              "description": "redisperse in toluene",
+              "page": 3,
+              "uses": []
+            }
+          ]
+        },
+        "structure": {
+          "architecture": {
+            "page": 2,
+            "value": "core"
+          },
+          "composition": {
+            "page": 2,
+            "value": "CdSe"
+          }
+        }
+      }
+    ],
+    "title": "Dependence of Interfacial Charge Transfer on Bifunctional Aromatic Molecular Linkers in CdSe Quantum Dot Sensitized TiO2 Photoelectrodes",
+    "values_extracted": 71,
+    "values_kept": 30,
+    "year": "2018"
+  }
+]
