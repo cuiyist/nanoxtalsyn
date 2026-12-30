@@ -55,10 +55,10 @@ def main():
     collection = read(ROOT/'dist/data/reader-collection.json')
     cards = collection_metrics_html(collection)
     body = '<div class="dataset-heading"><span class="eyebrow">PUBLISHED COLLECTION</span><h1>Materials and synthesis inventory</h1><p>Source-linked material systems and synthesis contributions.</p></div>'+cards
-    body += '<section class="record-section"><h2>Published material systems</h2><p>Counts below use direct synthesis targets. Component contributions are cross-links to the same records, not additional recipes.</p><div class="table-scroll"><table class="reagent-table"><thead><tr><th>Material system</th><th>Direct routes / variants</th><th>Component contributions</th><th>Controls</th></tr></thead><tbody>'
+    body += '<section class="record-section"><h2>Published material systems</h2><p>Counts below use direct synthesis targets. Component contributions are cross-links to the same records, not additional recipes. † marks a material listed only as a component.</p><div class="table-scroll"><table class="reagent-table"><thead><tr><th>Material system</th><th>Direct routes / variants</th><th>Component contributions</th><th>Controls</th></tr></thead><tbody>'
     for m in inventory['per_material']:
         if not m['public_hub_exists']: continue
-        label = m['material_system']+(' · component only' if m['public_hub_component_only'] else '')
+        label = m['material_system']+(' †' if m['public_hub_component_only'] else '')
         body += '<tr><td>'+link(label,m['material_hub_url'])+'</td><td>'+str(m['direct_synthesis_route_variant_count'])+'</td><td>'+str(m['component_route_contribution_count'])+'</td><td>'+str(m['contextual_control_count'])+'</td></tr>'
     body += '</tbody></table></div><p>Fe–O retains unresolved phase and stoichiometry. Core/shell products remain distinct material systems. A shell’s properties are not relabeled as properties of an isolated component.</p></section>'
     statuses = {'full_main_and_selected_si_independently_reviewed':'Complete supplied main + selected matched SI pages; remaining SI unreviewed','full_supplied_main_and_matched_si_review':'Complete supplied main + matched SI','full_supplied_main_review_si_unverified':'Complete supplied main; SI unverified','full_supplied_si_review_main_unverified':'Complete supplied SI; main unverified','legacy_main_article_review_si_unverified':'Main article reviewed; SI unverified','selected_recipe_and_figure_review':'Selected recipe and figures','published_numeric_benchmark':'Published experimental series'}

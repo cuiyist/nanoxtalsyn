@@ -1,0 +1,150 @@
+[
+  {
+    "id": "e4f68da7f3eee57f5023",
+    "doi": "10.3390/ma14071615",
+    "title": "3D Hierarchical Nanocrystalline CuS Cathode for Lithium Batteries",
+    "authors": "Gulnur Kalimuldina; Arailym Nurpeissova; Assyl Adylkhanova; Nurbolat Issatayev; Desmond Adair; Zhumabay Bakenov",
+    "year": "2021",
+    "journal": "Materials",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 26,
+    "values_extracted": 54,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "CuS/Cu foam",
+        "structure": {
+          "composition": {
+            "value": "CuS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "hierarchical nanocrystalline branches",
+            "page": 1
+          },
+          "phase": {
+            "value": "hexagonal",
+            "page": 3
+          },
+          "shape": {
+            "value": "nanosheet",
+            "page": 4
+          },
+          "ligand": {
+            "value": "none",
+            "page": 1
+          },
+          "size": {
+            "value": 500,
+            "unit": "nm",
+            "page": 4,
+            "dimension": "nanosheet_thickness",
+            "approximate": false
+          },
+          "size_method": {
+            "value": "SEM",
+            "page": 4
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solution processing",
+            "page": 1
+          },
+          "reactor": {
+            "value": "none",
+            "page": 1
+          },
+          "reaction_temperature": {
+            "value": 115,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "min",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "dimethyl sulfoxide",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "S powder",
+              "role": "anion source",
+              "amount": 0.4,
+              "unit": "g",
+              "page": 2
+            },
+            {
+              "name": "Cu foam",
+              "role": "",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat DMSO to 115°C",
+              "uses": [
+                "dimethyl sulfoxide"
+              ],
+              "temperature": 115,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolve S in DMSO",
+              "uses": [
+                "S powder"
+              ],
+              "temperature": 115,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "soak",
+              "description": "soak Cu foam in solution",
+              "uses": [
+                "Cu foam"
+              ],
+              "time": 3,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "dry",
+              "description": "dry Cu foam with CuS",
+              "uses": [],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "time": 24,
+              "time_unit": "h",
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

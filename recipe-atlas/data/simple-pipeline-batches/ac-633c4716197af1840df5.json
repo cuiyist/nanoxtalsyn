@@ -1,0 +1,209 @@
+[
+  {
+    "id": "105eab045b6cea25de6f",
+    "doi": "10.1039/d1nj00244a",
+    "title": "Temperature-programmed nitridation of monodispersed VO x nanoparticles into nanocrystalline superconducting oxygen-doped vanadium nitride",
+    "authors": "Khemchand Dewangan; Dadan Singh; Sandeep Kumar Singh Patel; Kamlesh Shrivas",
+    "year": "2021",
+    "journal": "New J. Chem.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 65,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "VN nanocrystals",
+        "structure": {
+          "composition": {
+            "value": "VN",
+            "page": 6
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 6
+          },
+          "phase": {
+            "value": "rock-salt",
+            "page": 6
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 1
+          },
+          "ligand": {
+            "value": "oleylamine",
+            "page": 3
+          },
+          "size": {
+            "value": 17.71,
+            "unit": "nm",
+            "page": 1
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 1
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "temperature-programmed reduction",
+            "page": 1
+          },
+          "reactor": {
+            "value": "horizontal quartz tube furnace",
+            "page": 2
+          },
+          "atmosphere": {
+            "value": "NH3",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 700,
+            "unit": "°C",
+            "page": 1
+          },
+          "reaction_time": {
+            "value": 4,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "vanadium(III) acetylacetonate",
+              "role": "metal source",
+              "amount": 2,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "oleylamine",
+              "role": "ligand",
+              "amount": 6,
+              "unit": "mmol",
+              "page": 2
+            },
+            {
+              "name": "phenyl ether",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "NH3",
+              "role": "atmosphere",
+              "page": 2
+            },
+            {
+              "name": "O2/N2",
+              "role": "atmosphere",
+              "page": 1
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve V(acac)3 and oleylamine in phenyl ether",
+              "uses": [
+                "vanadium(III) acetylacetonate",
+                "oleylamine",
+                "phenyl ether"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dry",
+              "description": "dry nanoparticles in vacuum",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "load",
+              "description": "load VOx nanoparticles into quartz tube furnace",
+              "uses": [
+                "vanadium(III) acetylacetonate",
+                "oleylamine",
+                "phenyl ether",
+                "NH3"
+              ],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat solution under NH3 atmosphere",
+              "uses": [
+                "vanadium(III) acetylacetonate",
+                "oleylamine",
+                "phenyl ether",
+                "NH3"
+              ],
+              "temperature": 260,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 4
+            },
+            {
+              "action": "cool",
+              "description": "cool to room temperature",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate with ethanol",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge to separate nanoparticles",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heat VOx in NH3 atmosphere",
+              "uses": [
+                "VOx",
+                "NH3"
+              ],
+              "time": 4,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "cool to room temperature",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 3,
+        "offset": 7
+      }
+    ]
+  }
+]

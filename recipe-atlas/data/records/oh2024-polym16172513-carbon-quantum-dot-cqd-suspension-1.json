@@ -1,0 +1,724 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Yena Oh; Kitae Park; Jamilur R. Ansari; Jongchul Seo (2024): Carbon quantum dot (CQD) suspension",
+  "material": {
+    "formula": "C",
+    "family": "C nanocrystals",
+    "elements": [
+      "C"
+    ],
+    "components": [
+      "C"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Hydrothermal",
+  "sources": [
+    {
+      "id": "oh2024-polym16172513",
+      "doi": "10.3390/polym16172513",
+      "title": "Using a Carbon Quantum Dot Suspension as a New Solvent for Clear Hydrophobic Surface Coating on Hydrophilic PVA Films",
+      "authors": "Yena Oh; Kitae Park; Jamilur R. Ansari; Jongchul Seo",
+      "year": 2024,
+      "url": "https://doi.org/10.3390/polym16172513",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information not read",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "oh2024-polym16172513",
+    "recipe_family": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "C",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    },
+    "size": {
+      "value": 4.1,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "4.1 nm",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "derivation": null
+    },
+    "morphology": {
+      "value": "sphere",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+      "name": "green tea leaves",
+      "formula": null,
+      "role": "reagent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "mass": {
+          "value": 5,
+          "minimum": null,
+          "maximum": null,
+          "unit": "g",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "5 g",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water",
+      "name": "water",
+      "formula": null,
+      "role": "solvent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {
+        "volume": {
+          "value": 100,
+          "minimum": null,
+          "maximum": null,
+          "unit": "mL",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "100 mL",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s01-sonicate",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ]
+    },
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s02-stir",
+      "name": "mixture after step 2",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s01-sonicate",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ]
+    },
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s03-heat",
+      "name": "mixture after step 3",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s02-stir",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ]
+    },
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s04-cool",
+      "name": "mixture after step 4",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s03-heat",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ]
+    },
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s05-filter",
+      "name": "mixture after step 5",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s04-cool",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ]
+    },
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s06-centrifuge",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s05-filter",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-sonicate",
+      "action": "sonicate",
+      "label": "Sonicate green tea leaves in water",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ],
+      "outputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s01-sonicate"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 10,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "10 min",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Sonicate green tea leaves in water",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "s02-stir",
+      "action": "stir",
+      "label": "Stir the mixture",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-sonicate"
+      ],
+      "inputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s01-sonicate",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ],
+      "outputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s02-stir"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 200,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "200 °C",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 30,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "30 min",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Stir the mixture",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "s03-heat",
+      "action": "heat",
+      "label": "Hydrothermal treatment",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s02-stir"
+      ],
+      "inputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s02-stir",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ],
+      "outputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s03-heat"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 200,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "200 °C",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 5,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "5 h",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Hydrothermal treatment",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "s04-cool",
+      "action": "cool",
+      "label": "Cool the mixture",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s03-heat"
+      ],
+      "inputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s03-heat",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ],
+      "outputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s04-cool"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 25,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "25 °C",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Cool the mixture",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "s05-filter",
+      "action": "filter",
+      "label": "Filter the mixture",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s04-cool"
+      ],
+      "inputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s04-cool",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ],
+      "outputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s05-filter"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 25,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "25 °C",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Filter the mixture",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    },
+    {
+      "id": "s06-centrifuge",
+      "action": "centrifuge",
+      "label": "Centrifuge the mixture",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s05-filter"
+      ],
+      "inputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s05-filter",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--green-tea-leaves",
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--water"
+      ],
+      "outputs": [
+        "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s06-centrifuge"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 15,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "15 min",
+          "evidence": [
+            {
+              "source_id": "oh2024-polym16172513",
+              "locator": "Main PDF p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Centrifuge the mixture",
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--product",
+      "source_sample_label": "Carbon quantum dot (CQD) suspension",
+      "batch_id": null,
+      "material_state_id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--after-s06-centrifuge",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "C",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "oh2024-polym16172513",
+            "locator": "Main PDF p.2"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "morphology": {
+        "value": "sphere",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "oh2024-polym16172513",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "surface": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "notes": [
+        "Reaction temperature: 200 degC (Main PDF p.3).",
+        "Reaction time: 5 h (Main PDF p.3)."
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--size",
+      "sample_id": "oh2024-polym16172513-carbon-quantum-dot-cqd-suspension-1--product",
+      "property": "diameter",
+      "technique": "TEM",
+      "value": {
+        "value": 4.1,
+        "minimum": null,
+        "maximum": null,
+        "unit": "nm",
+        "status": "reported",
+        "approximate": false,
+        "qualifier": "",
+        "basis": "",
+        "raw_text": "4.1 nm",
+        "evidence": [
+          {
+            "source_id": "oh2024-polym16172513",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "derivation": null
+      },
+      "conditions": "",
+      "derives_from": [],
+      "evidence": [
+        {
+          "source_id": "oh2024-polym16172513",
+          "locator": "Main PDF p.3"
+        }
+      ]
+    }
+  ],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Phase not reported in the extracted text.",
+      "Ligand not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reactor not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}

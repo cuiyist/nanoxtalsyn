@@ -1,0 +1,180 @@
+[
+  {
+    "id": "84968ac1de7dd59bc4ef",
+    "doi": "10.3390/ijms24065794",
+    "title": "In Vitro Tracking of Human Umbilical Vein Endothelial Cells Using Ultra-Sensitive Quantum Dot-Embedded Silica Nanoparticles",
+    "authors": "Jaehi Kim; Sunray Lee; Yeon Kyung Lee; Bomi Seong; Hyung-Mo Kim; San Kyeong; Wooyeon Kim; Kyeongmin Ham; Xuan-Hung Pham; Eunil Hahm; Ji Yeon Mun; Mukhtar Anthony Safaa; Yoon-Sik Lee; Bong-Hyun Jun; Hyun-Sook Park",
+    "year": "2023",
+    "journal": "International Journal of Molecular Sciences",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 32,
+    "values_extracted": 92,
+    "page_count": 11,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "QD2",
+        "structure": {
+          "composition": {
+            "value": "CdSe@ZnS",
+            "page": 8
+          },
+          "architecture": {
+            "value": "composite",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 8
+          },
+          "size": {
+            "value": 180,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 8
+          },
+          "absorption_peak": {
+            "value": 500,
+            "unit": "nm",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 620,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 8
+          },
+          "reaction_temperature": {
+            "value": 25,
+            "unit": "°C",
+            "page": 8
+          },
+          "reaction_time": {
+            "value": 20,
+            "unit": "h",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "tetraethyl orthosilicate (TEOS)",
+              "role": "precursor",
+              "amount": 1.6,
+              "unit": "mL",
+              "page": 8
+            },
+            {
+              "name": "absolute ethanol",
+              "role": "solvent",
+              "amount": 40,
+              "unit": "mL",
+              "page": 8
+            },
+            {
+              "name": "(3-mercaptopropyl)trimethoxysilane (MPTS)",
+              "role": "ligand",
+              "amount": 200,
+              "unit": "µL",
+              "page": 8
+            },
+            {
+              "name": "dichloromethane",
+              "role": "solvent",
+              "amount": 4,
+              "unit": "mL",
+              "page": 8
+            },
+            {
+              "name": "distilled water",
+              "role": "solvent",
+              "amount": 50,
+              "unit": "µL",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "mix TEOS, NH4OH, and ethanol",
+              "uses": [
+                "tetraethyl orthosilicate (TEOS)",
+                "ammonium hydroxide (NH4OH)",
+                "absolute ethanol"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "h",
+              "page": 8
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and wash silica NPs",
+              "uses": [],
+              "time": 15,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "modify",
+              "description": "thiol modification of silica NPs",
+              "uses": [
+                "(3-mercaptopropyl)trimethoxysilane (MPTS)",
+                "ammonium hydroxide (NH4OH)"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 12,
+              "time_unit": "h",
+              "page": 8
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and wash thiol-modified silica NPs",
+              "uses": [],
+              "page": 8
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and wash QD-densely embedded silica NPs",
+              "uses": [],
+              "page": 8
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge and wash final QD2",
+              "uses": [],
+              "page": 8
+            },
+            {
+              "action": "redisperse",
+              "description": "redisperse QD2 in water for storage",
+              "uses": [],
+              "page": 8
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "6a9bf72e125dfc80551c",
+    "doi": "10.3390/s21196604",
+    "title": "Quantum Dot Nanobeads Based Fluorescence Immunoassay for the Quantitative Detection of Sulfamethazine in Chicken and Milk",
+    "authors": "Daixian Wei; Jintao Liu; Zexiang Wang; Shu Zhou; Suhua Wang; Weipeng Tong; Juan Peng",
+    "year": "2021",
+    "journal": "Sensors",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 25,
+    "values_extracted": 64,
+    "page_count": 13,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pairs": [
+      {
+        "product": "QBs (Quantum Dot Nanobeads)",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 5
+          },
+          "shape": {
+            "value": "quasi-spherical",
+            "page": 5
+          },
+          "ligand": {
+            "value": "octadecylamine",
+            "page": 2
+          },
+          "size": {
+            "value": 158,
+            "unit": "nm",
+            "page": 5
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "microemulsion",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "CdSe/ZnS QDs",
+              "role": "core material",
+              "amount": 40,
+              "unit": "mg/mL",
+              "page": 2
+            },
+            {
+              "name": "PMMA",
+              "role": "encapsulation material",
+              "amount": 60,
+              "unit": "mg/mL",
+              "page": 2
+            },
+            {
+              "name": "PMAO",
+              "role": "encapsulation material",
+              "amount": 40,
+              "unit": "mg/mL",
+              "page": 2
+            },
+            {
+              "name": "SDS",
+              "role": "stabilizer",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "CdSe/ZnS QDs and PMMA/PMAO solutions are mixed",
+              "uses": [
+                "CdSe/ZnS QDs",
+                "PMMA",
+                "PMAO"
+              ],
+              "time": 3,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "remove solvent",
+              "description": "CHCl3 is removed using a rotary evaporator",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "The mixture is centrifuged and washed",
+              "uses": [],
+              "temperature": 4,
+              "temperature_unit": "°C",
+              "time": 15,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "modify surface",
+              "description": "The QBs are resuspended in NaOH solution to modify the surface",
+              "uses": [],
+              "time": 8,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "The QBs are washed with Millipore water",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": []
+  }
+]
