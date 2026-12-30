@@ -1,0 +1,191 @@
+[
+  {
+    "id": "bc107e50a54be761748e",
+    "doi": "10.1038/s41467-018-04623-9",
+    "title": "Hot-electron transfer in quantum-dot heterojunction films",
+    "authors": "Gianluca Grimaldi; Ryan W. Crisp; Stephanie ten Brinck; Felipe Zapata; Michiko van Ouwendorp; Nicolas Renaud; Nicholas Kirkwood; Wiel H. Evers; Sachin Kinge; Ivan Infante; Laurens D. A. Siebbeles; Arjan J. Houtepen",
+    "year": "2018",
+    "journal": "Nature Communications",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 61,
+    "values_extracted": 163,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "PbSe quantum dots",
+        "structure": {
+          "composition": {
+            "value": "PbSe",
+            "page": 8
+          },
+          "architecture": {
+            "value": "sphere",
+            "page": 8
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 8
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 8
+          },
+          "ligand": {
+            "value": "oleylamine",
+            "page": 8
+          },
+          "size": {
+            "value": 2.3,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 8
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 8
+          },
+          "reactor": {
+            "value": "3-neck BPF flask",
+            "page": 8
+          },
+          "reaction_temperature": {
+            "value": 120,
+            "unit": "°C",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "PbO",
+              "role": "metal source",
+              "amount": 1.35,
+              "unit": "g",
+              "page": 8,
+              "amount_page": 8
+            },
+            {
+              "name": "Se powder",
+              "role": "anion source",
+              "amount": 0.553,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "trioctylphosphine (TOP)",
+              "role": "solvent",
+              "page": 8
+            },
+            {
+              "name": "diphenylphosphine (DPP)",
+              "role": "ligand",
+              "amount": 0.13,
+              "unit": "mL",
+              "page": 8
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "page": 8
+            },
+            {
+              "name": "oleic acid (OA)",
+              "role": "ligand",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolving Se powder in trioctylphosphine and diphenylphosphine",
+              "uses": [
+                "Se powder",
+                "trioctylphosphine",
+                "diphenylphosphine"
+              ],
+              "page": 8
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolve",
+              "uses": [
+                "PbO",
+                "1-octadecene",
+                "oleic acid"
+              ],
+              "page": 8
+            },
+            {
+              "action": "degas",
+              "description": "degassing the Pb-precursor solution",
+              "uses": [
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 0.5,
+              "time_unit": "h",
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "heating the Pb-precursor solution",
+              "uses": [],
+              "temperature": 180,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "inject",
+              "description": "injection of Se precursor solution into Pb-precursor solution",
+              "uses": [
+                "Se powder",
+                "trioctylphosphine",
+                "diphenylphosphine"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating the QDs with ethanol",
+              "uses": [],
+              "page": 8
+            },
+            {
+              "action": "resuspend",
+              "description": "resuspending the QDs in hexane",
+              "uses": [],
+              "page": 8
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      }
+    ]
+  }
+]

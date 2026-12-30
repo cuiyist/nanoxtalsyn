@@ -1,0 +1,144 @@
+[
+  {
+    "id": "0f86493b0a2cd4e215eb",
+    "doi": "10.1021/ja071457c",
+    "title": "Surface Effects on Quantum Dot-Based Energy Transfer",
+    "authors": "Smita Dayal; Clemens Burda",
+    "year": "2007",
+    "journal": "Journal of the American Chemical Society",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 39,
+    "values_extracted": 127,
+    "page_count": 5,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pairs": [
+      {
+        "product": "CdSe-ZnS QD-Pc conjugates",
+        "structure": {
+          "size": {
+            "value": 5.3,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "optical",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 220,
+            "unit": "°C",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "cadmium oxide",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "selenium",
+              "role": "anion source",
+              "page": 2
+            },
+            {
+              "name": "TOPO",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "diethyl zinc",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "hexamethyl disilthiane",
+              "role": "anion source",
+              "page": 2
+            },
+            {
+              "name": "phthalocyanine",
+              "role": "energy acceptor",
+              "page": 1
+            },
+            {
+              "name": "QDs",
+              "role": "",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "inject",
+              "description": "inject precursors",
+              "uses": [
+                "cadmium oxide",
+                "selenium"
+              ],
+              "temperature": 250,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "quench",
+              "description": "quench growth by injecting into cold toluene",
+              "uses": [
+                "QDs"
+              ],
+              "page": 2
+            },
+            {
+              "action": "anneal",
+              "description": "anneal QDs with ZnS capping",
+              "uses": [
+                "diethyl zinc",
+                "hexamethyl disilthiane",
+                "TOP"
+              ],
+              "temperature": 220,
+              "temperature_unit": "°C",
+              "time": 40,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate QDs with methanol",
+              "uses": [
+                "QDs"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolve phthalocyanine in toluene",
+              "uses": [
+                "phthalocyanine"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 5,
+        "offset": 0
+      }
+    ]
+  }
+]

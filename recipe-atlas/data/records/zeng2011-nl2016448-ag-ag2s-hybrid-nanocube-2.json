@@ -1,0 +1,817 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Jie Zeng; Jing Tao; Dong Su; Yimei Zhu; Dong Qin; Younan Xia (2011): Ag-Ag2S hybrid nanocube",
+  "material": {
+    "formula": "Ag-Ag2S",
+    "family": "Ag-Ag2S nanocrystals",
+    "elements": [
+      "Ag",
+      "S"
+    ],
+    "components": [
+      "Ag",
+      "Ag2S"
+    ],
+    "architecture": "unresolved"
+  },
+  "method": "Synthesis as described in the source",
+  "sources": [
+    {
+      "id": "zeng2011-nl2016448",
+      "doi": "10.1021/nl2016448",
+      "title": "Selective Sulfuration at the Corner Sites of a Silver Nanocrystal and Its Use in Stabilization of the Shape",
+      "authors": "Jie Zeng; Jing Tao; Dong Su; Yimei Zhu; Dong Qin; Younan Xia",
+      "year": 2011,
+      "url": "https://doi.org/10.1021/nl2016448",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information text included in local extraction",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "zeng2011-nl2016448",
+    "recipe_family": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "Ag-Ag2S",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    },
+    "size": {
+      "value": null,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "not_reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "not reported",
+      "evidence": [],
+      "derivation": null
+    },
+    "morphology": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--silver-nitrate",
+      "name": "silver nitrate",
+      "formula": null,
+      "role": "metal_precursor",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--poly-vinyl-pyrrolidone",
+      "name": "poly(vinyl pyrrolidone)",
+      "formula": null,
+      "role": "ligand",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--sodium-borohydride",
+      "name": "sodium borohydride",
+      "formula": null,
+      "role": "reagent",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s01-dissolve",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--silver-nitrate"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s02-add",
+      "name": "mixture after step 2",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s01-dissolve",
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--sodium-borohydride"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s03-age",
+      "name": "mixture after step 3",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s02-add"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s04-centrifuge",
+      "name": "mixture after step 4",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s03-age"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s05-preheat-eg",
+      "name": "mixture after step 5",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s04-centrifuge"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s06-add-sodium-hydrosulfide",
+      "name": "mixture after step 6",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s05-preheat-eg"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s07-add-pvp",
+      "name": "mixture after step 7",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s06-add-sodium-hydrosulfide",
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--poly-vinyl-pyrrolidone"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s08-add-silver-nitrate",
+      "name": "mixture after step 8",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s07-add-pvp",
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--silver-nitrate"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s09-quench-reaction",
+      "name": "mixture after step 9",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s08-add-silver-nitrate"
+      ]
+    },
+    {
+      "id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s10-purify-product",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s09-quench-reaction"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-dissolve",
+      "action": "dissolve",
+      "label": "Dissolve",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--silver-nitrate"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s01-dissolve"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Dissolve",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    },
+    {
+      "id": "s02-add",
+      "action": "add",
+      "label": "Add",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-dissolve"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s01-dissolve",
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--sodium-borohydride"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s02-add"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 10,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "10 min",
+          "evidence": [
+            {
+              "source_id": "zeng2011-nl2016448",
+              "locator": "Supporting information p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Add",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    },
+    {
+      "id": "s03-age",
+      "action": "age",
+      "label": "The reaction solution was aged.",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s02-add"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s02-add"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s03-age"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "The reaction solution was aged.",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    },
+    {
+      "id": "s04-centrifuge",
+      "action": "centrifuge",
+      "label": "The product was cleaned by centrifugation.",
+      "stage": "workup",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s03-age"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s03-age"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s04-centrifuge"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 4,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "4 °C",
+          "evidence": [
+            {
+              "source_id": "zeng2011-nl2016448",
+              "locator": "Supporting information p.2"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "The product was cleaned by centrifugation.",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.2"
+        }
+      ]
+    },
+    {
+      "id": "s05-preheat-eg",
+      "action": "preheat eg",
+      "label": "Heat ethylene glycol in a round-bottomed flask",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s04-centrifuge"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s04-centrifuge"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s05-preheat-eg"
+      ],
+      "parameters": {
+        "temperature": {
+          "value": 150,
+          "minimum": null,
+          "maximum": null,
+          "unit": "degC",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "150 °C",
+          "evidence": [
+            {
+              "source_id": "zeng2011-nl2016448",
+              "locator": "Supporting information p.3"
+            }
+          ],
+          "derivation": null
+        },
+        "duration": {
+          "value": 1,
+          "minimum": null,
+          "maximum": null,
+          "unit": "h",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "1 h",
+          "evidence": [
+            {
+              "source_id": "zeng2011-nl2016448",
+              "locator": "Supporting information p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Heat ethylene glycol in a round-bottomed flask",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    },
+    {
+      "id": "s06-add-sodium-hydrosulfide",
+      "action": "add sodium hydrosulfide",
+      "label": "Add NaHS solution to the preheated EG",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s05-preheat-eg"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s05-preheat-eg"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s06-add-sodium-hydrosulfide"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 10,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "10 min",
+          "evidence": [
+            {
+              "source_id": "zeng2011-nl2016448",
+              "locator": "Supporting information p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Add NaHS solution to the preheated EG",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    },
+    {
+      "id": "s07-add-pvp",
+      "action": "add pvp",
+      "label": "Add PVP solution to the reaction mixture",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s06-add-sodium-hydrosulfide"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s06-add-sodium-hydrosulfide",
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--poly-vinyl-pyrrolidone"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s07-add-pvp"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 8,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "8 min",
+          "evidence": [
+            {
+              "source_id": "zeng2011-nl2016448",
+              "locator": "Supporting information p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Add PVP solution to the reaction mixture",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    },
+    {
+      "id": "s08-add-silver-nitrate",
+      "action": "add silver nitrate",
+      "label": "Add silver nitrate",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s07-add-pvp"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s07-add-pvp",
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--silver-nitrate"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s08-add-silver-nitrate"
+      ],
+      "parameters": {
+        "duration": {
+          "value": 20,
+          "minimum": null,
+          "maximum": null,
+          "unit": "min",
+          "status": "reported",
+          "approximate": false,
+          "qualifier": "",
+          "basis": "",
+          "raw_text": "20 min",
+          "evidence": [
+            {
+              "source_id": "zeng2011-nl2016448",
+              "locator": "Supporting information p.3"
+            }
+          ],
+          "derivation": null
+        }
+      },
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Add silver nitrate",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    },
+    {
+      "id": "s09-quench-reaction",
+      "action": "quench reaction",
+      "label": "Cool the reaction mixture",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s08-add-silver-nitrate"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s08-add-silver-nitrate"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s09-quench-reaction"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Cool the reaction mixture",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    },
+    {
+      "id": "s10-purify-product",
+      "action": "purify product",
+      "label": "Wash and redisperse the product",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s09-quench-reaction"
+      ],
+      "inputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s09-quench-reaction"
+      ],
+      "outputs": [
+        "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s10-purify-product"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Wash and redisperse the product",
+      "evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Supporting information p.3"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--product",
+      "source_sample_label": "Ag-Ag2S hybrid nanocube",
+      "batch_id": null,
+      "material_state_id": "zeng2011-nl2016448-ag-ag2s-hybrid-nanocube-2--after-s10-purify-product",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "Ag-Ag2S",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "zeng2011-nl2016448",
+            "locator": "Main PDF p.3"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "morphology": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "surface": {
+        "value": "PVP",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "zeng2011-nl2016448",
+            "locator": "Supporting information p.3"
+          }
+        ],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "zeng2011-nl2016448",
+          "locator": "Main PDF p.3"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "measurements": [],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Phase not reported in the extracted text.",
+      "Shape not reported in the extracted text.",
+      "Size not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reactor not reported in the extracted text.",
+      "Atmosphere not reported in the extracted text.",
+      "Reaction temperature not reported in the extracted text.",
+      "Reaction time not reported in the extracted text.",
+      "Amount of silver nitrate not reported in the extracted text.",
+      "Amount of poly(vinyl pyrrolidone) not reported in the extracted text.",
+      "Amount of sodium borohydride not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "1a822ab13d4f40cf7801",
+    "doi": "10.1021/ac901429a",
+    "title": "Ultrasensitive Detection of Trace Protein by Western Blot Based on POLY-Quantum Dot Probes",
+    "authors": "Wei Chen; Dinghua Xu; Liqiang Liu; Chifang Peng; Yingyue Zhu; Wei Ma; Ai Bian; Zhe Li; Zhengyu Jin; Shuifang Zhu; Chuanlai Xu; Libing Wang",
+    "year": "2009",
+    "journal": "Analytical Chemistry",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 29,
+    "values_extracted": 81,
+    "page_count": 5,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pairs": [
+      {
+        "product": "POLY-QDs",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 1
+          },
+          "architecture": {
+            "value": "doped",
+            "page": 1
+          },
+          "ligand": {
+            "value": "biotinylated denatured bovine serum albumin",
+            "page": 1
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "precipitation",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "bovine serum albumin",
+              "role": "ligand",
+              "amount": 264,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "NaBH4",
+              "role": "reductant",
+              "amount": 6.7,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "NHS-biotin",
+              "role": "ligand",
+              "amount": 25.6,
+              "unit": "µL",
+              "page": 2
+            },
+            {
+              "name": "thioglycolic acid",
+              "role": "stabilizer",
+              "page": 2
+            },
+            {
+              "name": "avidin",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mg/mL",
+              "page": 2
+            },
+            {
+              "name": "dimethyl sulfoxide",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "phosphate buffered saline",
+              "role": "solvent",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve BSA in ultrapure water",
+              "uses": [
+                "bovine serum albumin"
+              ],
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "add NaBH4 to BSA solution",
+              "uses": [
+                "NaBH4"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dilute",
+              "description": "dBSA diluted in PBS",
+              "uses": [
+                "BSA",
+                "phosphate buffered saline"
+              ],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge to remove excess NHS-biotin",
+              "uses": [
+                "NHS-biotin"
+              ],
+              "time": 15,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "dialyze",
+              "description": "dialyze QDs in PBS",
+              "uses": [
+                "thioglycolic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "incubate",
+              "description": "incubate B-dBSA with QDs",
+              "uses": [
+                "biotinylated denatured bovine serum albumin"
+              ],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "time": 15,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "add",
+              "description": "add avidin solution",
+              "uses": [
+                "avidin"
+              ],
+              "page": 2
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuge to remove excess avidin",
+              "uses": [
+                "avidin"
+              ],
+              "temperature": 4,
+              "temperature_unit": "°C",
+              "time": 5,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "redisperse",
+              "description": "resuspend precipitate in PBS",
+              "uses": [
+                "CdTe quantum dots",
+                "BSA",
+                "avidin",
+                "phosphate buffered saline"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 5,
+        "offset": 0
+      }
+    ]
+  }
+]
