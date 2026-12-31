@@ -1,0 +1,178 @@
+[
+  {
+    "id": "3f0e4f94081063d434fa",
+    "doi": "10.1021/acs.chemmater.5b01731",
+    "title": "Dual Sensitization Strategy for High-Performance Core/Shell/ Quasi-shell Quantum Dot Solar Cells",
+    "authors": "Atharva Sahasrabudhe; Sayan Bhattacharyya",
+    "year": "2015",
+    "journal": "Chemistry of Materials",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 62,
+    "values_extracted": 169,
+    "page_count": 12,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "CdTe/CdS core/shell QD656",
+        "structure": {
+          "composition": {
+            "value": "CdTe/CdS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "ligand": {
+            "value": "mercaptopropionic acid",
+            "page": 2
+          },
+          "size": {
+            "value": 2.4,
+            "unit": "nm",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 656,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 100,
+            "unit": "°C",
+            "page": 9
+          },
+          "chemicals": [
+            {
+              "name": "CdTe",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "CdS",
+              "role": "shell material",
+              "page": 2
+            },
+            {
+              "name": "mercaptopropionic acid",
+              "role": "ligand",
+              "amount": 60,
+              "unit": "μL",
+              "page": 2,
+              "amount_page": 9
+            },
+            {
+              "name": "CdCl2",
+              "role": "metal source",
+              "amount": 0.4,
+              "unit": "mmol",
+              "page": 9,
+              "amount_page": 9
+            },
+            {
+              "name": "NaHTe",
+              "role": "anion source",
+              "amount": 0.04,
+              "unit": "mmol",
+              "page": 9,
+              "amount_page": 9
+            },
+            {
+              "name": "NaOH",
+              "role": "pH adjustment",
+              "page": 9
+            },
+            {
+              "name": "deionized water",
+              "role": "solvent",
+              "page": 9
+            }
+          ],
+          "steps": [
+            {
+              "action": "synthesis",
+              "description": "synthesis of CdTe core QDs",
+              "uses": [
+                "CdTe",
+                "mercaptopropionic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "overgrowth",
+              "description": "overgrowth of CdS shell over CdTe core by thermal decomposition of thiourea under alkaline conditions",
+              "uses": [
+                "CdS"
+              ],
+              "page": 2
+            },
+            {
+              "action": "mix",
+              "description": "mix",
+              "uses": [
+                "CdCl2",
+                "3-mercaptopropionic acid",
+                "deionized water"
+              ],
+              "page": 9
+            },
+            {
+              "action": "adjust pH",
+              "description": "adjust pH",
+              "uses": [
+                "NaOH"
+              ],
+              "page": 9
+            },
+            {
+              "action": "inject",
+              "description": "inject",
+              "uses": [
+                "NaHTe"
+              ],
+              "page": 9
+            },
+            {
+              "action": "heat",
+              "description": "heat",
+              "uses": [],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 9,
+              "temperature_page": 9
+            },
+            {
+              "action": "puriﬁed",
+              "description": "puriﬁed by multiple precipitation−redispersion steps",
+              "uses": [],
+              "page": 9
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 12,
+        "offset": 0
+      }
+    ]
+  }
+]

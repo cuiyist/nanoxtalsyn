@@ -1,0 +1,221 @@
+[
+  {
+    "id": "734e6826e5a3fbe856d0",
+    "doi": "10.1021/ja0618999",
+    "title": "A Ratiometric CdSe/ZnS Nanocrystal pH Sensor",
+    "authors": "Preston T. Snee; Rebecca C. Somers; Gautham Nair; John P. Zimmer; Moungi G. Bawendi; Daniel G. Nocera",
+    "year": "2006",
+    "journal": "Journal of the American Chemical Society",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 36,
+    "values_extracted": 80,
+    "page_count": 2,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/ZnS nanocrystal conjugated with squaraine dye",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 4
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 4
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 4
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 4
+          },
+          "size": {
+            "value": 3.2,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "optical",
+            "page": 2
+          },
+          "plqy": {
+            "value": 7,
+            "unit": "%",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 4
+          },
+          "reactor": {
+            "value": "50 mL three-neck flask",
+            "page": 4
+          },
+          "reaction_temperature": {
+            "value": 360,
+            "unit": "°C",
+            "page": 4
+          },
+          "chemicals": [
+            {
+              "name": "cadmium 2,4-pentanedionate",
+              "role": "metal source",
+              "amount": 0.312,
+              "unit": "g",
+              "page": 4
+            },
+            {
+              "name": "trioctylphosphine",
+              "role": "solvent",
+              "amount": 6,
+              "unit": "mL",
+              "page": 4
+            },
+            {
+              "name": "dodecanal",
+              "role": "ligand",
+              "amount": 0.5,
+              "unit": "mL",
+              "page": 4
+            },
+            {
+              "name": "trioctylphosphine selenide (TOPSe)",
+              "role": "anion source",
+              "amount": 4,
+              "unit": "mL",
+              "page": 4
+            },
+            {
+              "name": "trioctylphosphine oxide",
+              "role": "solvent",
+              "amount": 6.25,
+              "unit": "g",
+              "page": 4
+            },
+            {
+              "name": "hexadecylamine",
+              "role": "ligand",
+              "amount": 5.75,
+              "unit": "g",
+              "page": 4
+            },
+            {
+              "name": "n-hexylphosphonic acid",
+              "role": "ligand",
+              "amount": 0.4,
+              "unit": "g",
+              "page": 4,
+              "amount_page": 4
+            },
+            {
+              "name": "decylamine",
+              "role": "ligand",
+              "amount": 0.5,
+              "unit": "mL",
+              "page": 4,
+              "amount_page": 4
+            },
+            {
+              "name": "bis-(trimethylsilyl)sulfide",
+              "role": "precursor",
+              "page": 5
+            },
+            {
+              "name": "CdSe/ZnS",
+              "role": "",
+              "page": 5
+            },
+            {
+              "name": "squaraine pH dye",
+              "role": "",
+              "page": 5
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat solvent to 360°C",
+              "uses": [
+                "trioctylphosphine",
+                "trioctylphosphine oxide",
+                "hexadecylamine"
+              ],
+              "temperature": 360,
+              "temperature_unit": "°C",
+              "page": 4
+            },
+            {
+              "action": "inject",
+              "description": "inject Cd and Se precursors",
+              "uses": [
+                "cadmium 2,4-pentanedionate",
+                "trioctylphosphine",
+                "dodecanal",
+                "trioctylphosphine selenide (TOPSe)"
+              ],
+              "temperature": 360,
+              "temperature_unit": "°C",
+              "page": 4
+            },
+            {
+              "action": "sonicate",
+              "description": "sonicate nanocrystals and polymer",
+              "uses": [
+                "CdSe/ZnS",
+                "poly(acrylic acid)"
+              ],
+              "page": 5
+            },
+            {
+              "action": "add",
+              "description": "add dye and EDC",
+              "uses": [
+                "squaraine pH dye",
+                "1-ethyl-3-(3-dimethylaminopropyl)carbodiimide (EDC)"
+              ],
+              "page": 5
+            },
+            {
+              "action": "dialyze",
+              "description": "purify conjugate",
+              "uses": [],
+              "page": 5
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 2,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 12,
+        "offset": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,214 @@
+[
+  {
+    "id": "d26f155dfa8ee438e12e",
+    "doi": "10.1038/nphoton.2013.70",
+    "title": "High-efficiency quantum-dot light-emitting devices with enhanced charge injection",
+    "authors": "Benjamin S. Mashford; Matthew Stevenson; Zoran Popović; Charles E. Hamilton; Zhaoqun Zhou; Craig Breen; Jonathan S. Steckel; Vladimir Bulović; Moungi G. Bawendi; Seth Coe‐Sullivan; Peter T. Kazlas",
+    "year": "2013",
+    "journal": "Nature Photonics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 36,
+    "values_extracted": 109,
+    "page_count": 6,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/CdS quantum dots (core-shell)",
+        "structure": {
+          "composition": {
+            "value": "CdSe/CdS",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 1
+          },
+          "size": {
+            "value": 6,
+            "unit": "nm",
+            "page": 1
+          },
+          "plqy": {
+            "value": 80,
+            "unit": "%",
+            "page": 9
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 8
+          },
+          "reactor": {
+            "value": "250 mL, 3-neck reactor",
+            "page": 8
+          },
+          "reaction_temperature": {
+            "value": 155,
+            "unit": "°C",
+            "page": 8
+          },
+          "reaction_time": {
+            "value": 45,
+            "unit": "min",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "TOPO",
+              "role": "solvent",
+              "amount": 200,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "ODPA",
+              "role": "ligand",
+              "amount": 16,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "CdSe cores",
+              "role": "metal source",
+              "page": 8
+            },
+            {
+              "name": "decylamine",
+              "role": "ligand",
+              "amount": 10,
+              "unit": "mL",
+              "page": 8
+            },
+            {
+              "name": "CdMe2",
+              "role": "metal source",
+              "amount": 1.26,
+              "unit": "g",
+              "page": 8
+            },
+            {
+              "name": "TMS2S",
+              "role": "anion source",
+              "amount": 1.58,
+              "unit": "g",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heating TOPO and ODPA mixture",
+              "uses": [
+                "TOPO",
+                "ODPA"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 75,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "cool",
+              "description": "cooling reactor to 85 °C",
+              "uses": [],
+              "temperature": 85,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "add",
+              "description": "adding CdSe cores and decylamine",
+              "uses": [
+                "CdSe cores",
+                "decylamine"
+              ],
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "heating reactor to 155 °C while adding CdMe2 and TMS2S",
+              "uses": [
+                "CdMe2",
+                "TMS2S"
+              ],
+              "temperature": 155,
+              "temperature_unit": "°C",
+              "time": 45,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "cool",
+              "description": "cooling reactor to 100 °C",
+              "uses": [],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "add",
+              "description": "adding methanol/2-isopropanol mixture",
+              "uses": [],
+              "page": 8
+            },
+            {
+              "action": "transfer",
+              "description": "transfer",
+              "uses": [],
+              "page": 9
+            },
+            {
+              "action": "centrifuge",
+              "description": "centrifuging to isolate nanocrystals",
+              "uses": [],
+              "time": 3,
+              "time_unit": "min",
+              "page": 9
+            },
+            {
+              "action": "wash",
+              "description": "washing with hexanes",
+              "uses": [],
+              "page": 9
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing in hexanes",
+              "uses": [],
+              "page": 9
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 6,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 7,
+        "offset": 6
+      }
+    ]
+  }
+]

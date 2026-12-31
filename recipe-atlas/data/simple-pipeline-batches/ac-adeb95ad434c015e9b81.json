@@ -1,0 +1,221 @@
+[
+  {
+    "id": "8cf80f5022d9184a22bb",
+    "doi": "10.1038/ncomms10766",
+    "title": "High-performance thermoelectric nanocomposites from nanocrystal building blocks",
+    "authors": "Maria Ibáñez; Zhishan Luo; Aziz Genç; Laura Piveteau; Silvia Ortega; Doris Cadavid; Oleksandr Dobrozhan; Yu Liu; Maarten Nachtegaal; Mona Zebarjadi; Jordi Arbiol; Maksym V. Kovalenko; Andreu Cabot",
+    "year": "2016",
+    "journal": "Nature Communications",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 38,
+    "values_extracted": 92,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "PbS–Ag nanocomposite",
+        "structure": {
+          "composition": {
+            "value": "PbS–Ag",
+            "page": 1
+          },
+          "architecture": {
+            "value": "composite",
+            "page": 1
+          },
+          "ligand": {
+            "value": "oleic acid",
+            "page": 5
+          },
+          "size": {
+            "value": 11.0,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "100 mL three-neck flask",
+            "page": 5
+          },
+          "reaction_temperature": {
+            "value": 210,
+            "unit": "°C",
+            "page": 5
+          },
+          "reaction_time": {
+            "value": 5,
+            "unit": "min",
+            "page": 5
+          },
+          "chemicals": [
+            {
+              "name": "PbO",
+              "role": "metal source",
+              "amount": 20.0,
+              "unit": "mmol",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 0.158,
+              "unit": "mol",
+              "page": 5
+            },
+            {
+              "name": "1-octadecene",
+              "role": "solvent",
+              "amount": 100.0,
+              "unit": "ml",
+              "page": 5
+            },
+            {
+              "name": "elemental sulfur",
+              "role": "anion source",
+              "amount": 20.0,
+              "unit": "mmol",
+              "page": 5
+            },
+            {
+              "name": "AgNO3",
+              "role": "metal source",
+              "amount": 1.0,
+              "unit": "mmol",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "Fe(NO3)3 · 9H2O",
+              "role": "reductant",
+              "amount": 0.01,
+              "unit": "mmol",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "CuOAc",
+              "role": "metal source",
+              "amount": 5.0,
+              "unit": "mmol",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "Pt(acac)2",
+              "role": "metal source",
+              "amount": 0.2,
+              "unit": "mmol",
+              "page": 6,
+              "amount_page": 6
+            },
+            {
+              "name": "Mn2(CO)10",
+              "role": "reductant",
+              "page": 6
+            },
+            {
+              "name": "PbS nanocrystals",
+              "role": "",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "mix",
+              "uses": [
+                "lead(II) oxide",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "page": 5
+            },
+            {
+              "action": "degas",
+              "description": "degassing of PbO and OA in ODE",
+              "uses": [
+                "PbO",
+                "oleic acid",
+                "1-octadecene"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 0.5,
+              "time_unit": "h",
+              "page": 5
+            },
+            {
+              "action": "inject",
+              "description": "Inject sulfur precursor",
+              "uses": [
+                "elemental sulfur"
+              ],
+              "page": 5
+            },
+            {
+              "action": "blend",
+              "description": "blending PbS and Ag nanocrystals",
+              "uses": [
+                "PbS nanocrystals",
+                "Ag nanocrystals"
+              ],
+              "page": 6
+            },
+            {
+              "action": "anneal",
+              "description": "annealing to remove organic ligands",
+              "uses": [
+                "PbS nanocrystals",
+                "Ag nanocrystals"
+              ],
+              "temperature": 450,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 6,
+              "temperature_page": 6,
+              "time_page": 6
+            },
+            {
+              "action": "press",
+              "description": "hot pressing into pellets",
+              "uses": [
+                "PbS nanocrystals",
+                "Ag nanocrystals"
+              ],
+              "temperature": 420,
+              "temperature_unit": "°C",
+              "time": 4,
+              "time_unit": "min",
+              "page": 6,
+              "temperature_page": 6,
+              "time_page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      }
+    ]
+  }
+]

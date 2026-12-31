@@ -1,0 +1,306 @@
+[
+  {
+    "id": "83c9f1d7a8dd1af95c51",
+    "doi": "10.1021/acsphotonics.1c01847",
+    "title": "Guided-Mode Resonator Coupled with Nanocrystal Intraband Absorption",
+    "authors": "Adrien Khalili; Mateusz Weis; Simon Gwénaël Mizrahi; Audrey Chu; Tung Huu Dang; Claire Abadie; Charlie Gréboval; Corentin Dabard; Yoann Prado; Xiang Zhen Xu; Emmanuel Péronne; Clément Livache; Sandrine Ithurria; Gilles Patriarche; Julien Ramade; Grégory Vincent; Davide Boschetto; Emmanuel Lhuillier",
+    "year": "2022",
+    "journal": "ACS Photonics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 60,
+    "values_extracted": 184,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "pairs": [
+      {
+        "product": "HgSe nanocrystals",
+        "structure": {
+          "composition": {
+            "value": "HgSe",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "size": {
+            "value": 5.0,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 2200,
+            "unit": "cm−1",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 100,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "min",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "dodecanethiol",
+              "role": "ligand",
+              "amount": 6.6,
+              "unit": "mmol",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing of the flask",
+              "uses": [
+                "mercury acetate",
+                "oleic acid",
+                "oleylamine"
+              ],
+              "time": 5,
+              "time_unit": "min",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "injection of DDT",
+              "uses": [
+                "dodecanethiol"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "min",
+              "page": 7,
+              "temperature_page": 7
+            },
+            {
+              "action": "cool",
+              "description": "cooling the flask",
+              "uses": [],
+              "time": 3,
+              "time_unit": "min",
+              "page": 7,
+              "time_page": 7
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitation with ethanol",
+              "uses": [],
+              "page": 7
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing in toluene",
+              "uses": [],
+              "page": 7
+            },
+            {
+              "action": "dry",
+              "description": "drying under vacuum",
+              "uses": [],
+              "time": 30,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing in toluene",
+              "uses": [],
+              "page": 7
+            }
+          ]
+        }
+      },
+      {
+        "product": "HgTe nanocrystals",
+        "structure": {
+          "composition": {
+            "value": "HgTe",
+            "page": 7
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "shape": {
+            "value": "tripod",
+            "page": 2
+          },
+          "ligand": {
+            "value": "oleylamine",
+            "page": 7
+          },
+          "size": {
+            "value": 5.0,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          },
+          "absorption_peak": {
+            "value": 4000,
+            "unit": "cm−1",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 7
+          },
+          "reactor": {
+            "value": "100 mL three-neck flask",
+            "page": 7
+          },
+          "reaction_temperature": {
+            "value": 80,
+            "unit": "°C",
+            "page": 7
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "min",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "oleylamine",
+              "role": "solvent",
+              "amount": 50,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "dodecanethiol",
+              "role": "ligand",
+              "page": 7
+            },
+            {
+              "name": "HgCl2",
+              "role": "metal source",
+              "page": 7
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing of the flask",
+              "uses": [
+                "mercury chloride",
+                "oleylamine"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 20,
+              "time_unit": "min",
+              "page": 6,
+              "temperature_page": 7
+            },
+            {
+              "action": "inject",
+              "description": "injection of DDT",
+              "uses": [
+                "dodecanethiol"
+              ],
+              "temperature": 80,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "min",
+              "page": 7,
+              "temperature_page": 7
+            },
+            {
+              "action": "cool",
+              "description": "cooling the flask",
+              "uses": [],
+              "time": 3,
+              "time_unit": "min",
+              "page": 7,
+              "time_page": 7
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitation with ethanol",
+              "uses": [],
+              "page": 7
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing in toluene",
+              "uses": [],
+              "page": 7
+            },
+            {
+              "action": "dry",
+              "description": "drying under vacuum",
+              "uses": [],
+              "time": 30,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing in toluene",
+              "uses": [],
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 9,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 14,
+        "offset": 9
+      }
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "4a3ba3ffc5f34a157651",
+    "doi": "10.1007/s00216-020-03123-4",
+    "title": "Development of a quantum dot–based lateral flow immunoassay with high reaction consistency to total aflatoxins in botanical materials",
+    "authors": "Yuxiang Wu; Binger Yu; Ping Cui; Tao Yu; Guoqing Shi; Zhiqiang Shen",
+    "year": "2021",
+    "journal": "Analytical and Bioanalytical Chemistry",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 23,
+    "values_extracted": 55,
+    "page_count": 9,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "pairs": [
+      {
+        "product": "QD-LFIA strip",
+        "structure": {
+          "composition": {
+            "value": "ZnCdSe/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "ligand": {
+            "value": "carboxyl",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 610,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "other",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 37,
+            "unit": "°C",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "EDC",
+              "role": "crosslinker",
+              "amount": 20,
+              "unit": "mg mL−1",
+              "page": 3
+            },
+            {
+              "name": "QDs",
+              "role": "label",
+              "amount": 10,
+              "unit": "mg mL−1",
+              "page": 3
+            },
+            {
+              "name": "purified mAb",
+              "role": "antibody",
+              "amount": 3,
+              "unit": "mg mL−1",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "add EDC to QDs",
+              "uses": [
+                "EDC",
+                "QDs"
+              ],
+              "temperature": 37,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 3,
+              "time_page": 3
+            },
+            {
+              "action": "add",
+              "description": "add purified mAb to reaction mixture",
+              "uses": [
+                "purified mAb"
+              ],
+              "temperature": 37,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "incubate",
+              "description": "maintain solution at 4 °C overnight",
+              "uses": [],
+              "temperature": 4,
+              "temperature_unit": "°C",
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "separate unreacted mAb",
+              "uses": [],
+              "time": 0.5,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "spray",
+              "description": "spray solution on glass fibre",
+              "uses": [],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 9,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 16,
+        "offset": 9
+      }
+    ]
+  }
+]

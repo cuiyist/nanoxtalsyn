@@ -1,0 +1,199 @@
+[
+  {
+    "id": "7772cd05204e3c93d741",
+    "doi": "10.1021/acs.jpcc.5b07895",
+    "title": "UV Light Detection from CdS Nanocrystal Sensitized Graphene Photodetectors at kHz Frequencies",
+    "authors": "Davide Spirito; Stefan Kudera; Vaidotas Miseikis; Carlo Giansante; Camilla Coletti; Roman Krahne",
+    "year": "2015",
+    "journal": "The Journal of Physical Chemistry C",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 34,
+    "values_extracted": 73,
+    "page_count": 6,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pairs": [
+      {
+        "product": "CdS nanocrystals",
+        "structure": {
+          "composition": {
+            "value": "CdS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core",
+            "page": 2
+          },
+          "size": {
+            "value": 3.0,
+            "unit": "nm",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "heat-up",
+            "page": 2
+          },
+          "reactor": {
+            "value": "three-neck flask",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 293.0,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 330.0,
+            "unit": "s",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 130.0,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "octadecene",
+              "role": "solvent",
+              "amount": 63.0,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 4.35,
+              "unit": "mL",
+              "page": 2
+            },
+            {
+              "name": "sulfur",
+              "role": "anion source",
+              "amount": 24.0,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "methylbenzenethiol",
+              "role": "",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "mix",
+              "description": "mix CdO, octadecene, and oleic acid",
+              "uses": [
+                "CdO",
+                "octadecene",
+                "oleic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heating the mixture to 120 °C under vacuum",
+              "uses": [
+                "CdO",
+                "octadecene",
+                "oleic acid"
+              ],
+              "temperature": 120.0,
+              "temperature_unit": "°C",
+              "time": 30.0,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "degas",
+              "description": "purging cycles of nitrogen and vacuum",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heating the flask to 300 °C under nitrogen",
+              "uses": [],
+              "temperature": 300.0,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "cooling the flask to 100 °C",
+              "uses": [],
+              "temperature": 100.0,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heating the solution to 293 °C",
+              "uses": [],
+              "temperature": 293.0,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "maintaining the temperature at 250 °C after injection",
+              "uses": [],
+              "temperature": 250.0,
+              "temperature_unit": "°C",
+              "time": 330.0,
+              "time_unit": "s",
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitating the nanocrystals with methanol",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "ligand_exchange",
+              "description": "replace oleate with methylbenzenethiolate",
+              "uses": [
+                "methylbenzenethiol",
+                "trioctylamine"
+              ],
+              "page": 2
+            },
+            {
+              "action": "spin_coat",
+              "description": "spin coat on graphene devices",
+              "uses": [
+                "chloroform",
+                "dichlorobenzene"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 6,
+        "offset": 0
+      }
+    ]
+  }
+]
