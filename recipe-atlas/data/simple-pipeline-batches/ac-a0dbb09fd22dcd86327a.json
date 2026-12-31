@@ -1,0 +1,282 @@
+[
+  {
+    "id": "1bd18d5961d45e1a7583",
+    "doi": "10.3390/ijms12096357",
+    "title": "Recognition-Mediated Assembly of Quantum Dot Polymer Conjugates with Controlled Morphology",
+    "authors": "Vikas Nandwana; Chandramouleeswaran Subramani; Serkan Eymur; Yi-Cheun Yeh; Gulen Yesilbag Tonga; Murat Tonga; Youngdo Jeong; Boqian Yang; Michael D. Barnes; Graeme Cooke; Vincent M. Rotello",
+    "year": "2011",
+    "journal": "International Journal of Molecular Sciences",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 54,
+    "values_extracted": 101,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "Thy-QD",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 6
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 6
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "thymine-functionalized alkanethiol",
+            "page": 6
+          },
+          "size": {
+            "value": 3.5,
+            "unit": "nm",
+            "page": 6
+          },
+          "emission_peak": {
+            "value": 537,
+            "unit": "nm",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "50 mL three-neck flask",
+            "page": 6
+          },
+          "reaction_temperature": {
+            "value": 350,
+            "unit": "°C",
+            "page": 6
+          },
+          "reaction_time": {
+            "value": 3,
+            "unit": "h",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "CdO",
+              "role": "metal source",
+              "amount": 0.4,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "tetradecyl phosphonic acid",
+              "role": "ligand",
+              "amount": 0.8,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "trioctylphosphine oxide",
+              "role": "solvent",
+              "amount": 9.77,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "Se",
+              "role": "anion source",
+              "amount": 0.53,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "trioctyl phosphine",
+              "role": "solvent",
+              "page": 6
+            },
+            {
+              "name": "TOPO",
+              "role": "ligand",
+              "amount": 10.3,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "hexadecylamine",
+              "role": "ligand",
+              "amount": 6.2,
+              "unit": "mmol",
+              "page": 6
+            },
+            {
+              "name": "diethylzinc",
+              "role": "reagent",
+              "amount": 1.6,
+              "unit": "mmol",
+              "page": 6,
+              "amount_page": 6
+            },
+            {
+              "name": "hexamethyl-disilathiane",
+              "role": "reagent",
+              "amount": 1.3,
+              "unit": "mmol",
+              "page": 6,
+              "amount_page": 6
+            },
+            {
+              "name": "HS-(CH2)5-TEG ligands",
+              "role": "ligand",
+              "page": 6
+            },
+            {
+              "name": "Diethylzinc (ZnEt2)",
+              "role": "metal source",
+              "amount": 1.6,
+              "unit": "mmol",
+              "page": 6,
+              "amount_page": 6
+            },
+            {
+              "name": "hexamethyl-disilathiane (TMS)2S",
+              "role": "anion source",
+              "amount": 1.3,
+              "unit": "mmol",
+              "page": 6,
+              "amount_page": 6
+            },
+            {
+              "name": "Thymine functionalized alkanethiol",
+              "role": "ligand",
+              "page": 6
+            },
+            {
+              "name": "dodecanethiol",
+              "role": "ligand",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "CdO, TDPA, and TOPO are heated to 350°C under Ar flow.",
+              "uses": [
+                "CdO",
+                "tetradecyl phosphonic acid",
+                "trioctylphosphine oxide"
+              ],
+              "temperature": 350,
+              "temperature_unit": "°C",
+              "time": 3,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "Se solution is injected into the hot solution.",
+              "uses": [
+                "Se",
+                "trioctyl phosphine"
+              ],
+              "temperature": 270,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 6,
+              "time_page": 6
+            },
+            {
+              "action": "heat",
+              "description": "CdSe core solution is mixed with TOPO and HDA and heated to 150°C.",
+              "uses": [
+                "TOPO",
+                "hexadecylamine"
+              ],
+              "temperature": 150,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "inject",
+              "description": "Shell solution is injected into the QD mixture.",
+              "uses": [
+                "diethylzinc",
+                "hexamethyl-disilathiane"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "purify",
+              "description": "CdSe/ZnS QDs purified and precipitated",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "stir",
+              "description": "TOPO functionalized QDs are mixed with HS-(CH2)5-TEG ligands in DCM and stirred for 24 h.",
+              "uses": [
+                "HS-(CH2)5-TEG ligands"
+              ],
+              "time": 24,
+              "time_unit": "h",
+              "page": 6
+            },
+            {
+              "action": "precipitate",
+              "description": "QDs precipitated in hexanes",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "add",
+              "description": "Thymine functionalized alkanethiol and dodecanethiol are added to the QD solution.",
+              "uses": [
+                "thymine-functionalized alkanethiol",
+                "dodecanethiol"
+              ],
+              "temperature": 39,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "days",
+              "page": 6
+            },
+            {
+              "action": "evaporate",
+              "description": "Solvent evaporated from reaction mixture",
+              "uses": [],
+              "page": 6
+            },
+            {
+              "action": "precipitate",
+              "description": "QDs precipitated with methanol and centrifuged",
+              "uses": [],
+              "page": 6
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      }
+    ]
+  }
+]

@@ -12,6 +12,15 @@ def read(p): return json.loads(p.read_text(encoding='utf-8'))
 def esc(s): return html.escape(str(s))
 def link(label, url): return '<a href="'+esc(url)+'">'+esc(label)+'</a>'
 
+def count_cells(values):
+    # The end tag of a td immediately followed by another td is optional.
+    # Keep the last one explicit. Only decimal counts get this spelling.
+    counts = list(values)
+    if len(counts) not in (3, 6) or any(type(n) is not int or n < 0 for n in counts):
+        raise ValueError('Invalid inventory count cells')
+    return ''.join('<td>' + str(n) for n in counts) + '</td>'
+
+
 def main():
     inventory = generate(ROOT)
     summary = inventory['summary']
@@ -59,7 +68,9 @@ def main():
     for m in inventory['per_material']:
         if not m['public_hub_exists']: continue
         label = m['material_system']+(' †' if m['public_hub_component_only'] else '')
-        body += '<tr><td>'+link(label,m['material_hub_url'])+'</td><td>'+str(m['direct_synthesis_route_variant_count'])+'</td><td>'+str(m['component_route_contribution_count'])+'</td><td>'+str(m['contextual_control_count'])+'</td></tr>'
+        body += '<tr><td>'+link(label,m['material_hub_url'])+'</td>'+count_cells((
+            m['direct_synthesis_route_variant_count'], m['component_route_contribution_count'],
+            m['contextual_control_count']))+'</tr>'
     body += '</tbody></table></div><p>Fe–O retains unresolved phase and stoichiometry. Core/shell products remain distinct material systems. A shell’s properties are not relabeled as properties of an isolated component.</p></section>'
     statuses = {'full_main_and_selected_si_independently_reviewed':'Complete supplied main + selected matched SI pages; remaining SI unreviewed','full_supplied_main_and_matched_si_review':'Complete supplied main + matched SI','full_supplied_main_review_si_unverified':'Complete supplied main; SI unverified','full_supplied_si_review_main_unverified':'Complete supplied SI; main unverified','legacy_main_article_review_si_unverified':'Main article reviewed; SI unverified','selected_recipe_and_figure_review':'Selected recipe and figures','published_numeric_benchmark':'Published experimental series'}
     body += '<section class="record-section"><h2>Contributing papers</h2><p>Source scopes and citations are available in the '+link('source library','library.html')+'.</p><div class="table-scroll"><table class="reagent-table inventory-papers"><thead><tr><th>Source and review scope</th><th>Routes</th><th>Controls</th><th>Procedures</th><th>Observations</th><th>Experimental rows</th><th>Experimental series</th></tr></thead><tbody>'
@@ -67,7 +78,7 @@ def main():
         paper = next((v for v in library['papers'] if v['doi'].lower()==p['doi'].lower()),None)
         url = p.get('paper_review_url') or ('paper.html?id='+paper['id'] if paper else 'dataset.html')
         cell = link(p['title'],url)+'<small>'+str(p['year'])+' · '+link(p['doi'],p['url'])+'</small><small>'+esc(statuses.get(p['review_status'],p['review_status'].replace('_',' ')))+'</small>'
-        body += '<tr><td>'+cell+'</td>'+''.join('<td>'+str(p.get(k,0))+'</td>' for k in ['synthesis_route_variant_count','contextual_control_count','procedure_count','contextual_observation_count','experimental_row_count','benchmark_row_count'])+'</tr>'
+        body += '<tr><td>'+cell+'</td>'+count_cells(p.get(k,0) for k in ['synthesis_route_variant_count','contextual_control_count','procedure_count','contextual_observation_count','experimental_row_count','benchmark_row_count'])+'</tr>'
     body += '</tbody></table></div></section><section class="record-section"><h2>Review and website standard</h2><p>Each material page follows the CdSe standard: precursors and stocks; illustrated synthesis protocol; final structures and original characterization; properties; and referenced chemical intuition. Missing source information stays explicit. Crystal references, diagrams and author interpretations do not become measured training labels.</p><p>'+link('Download the inventory JSON ↓','data/inventory-summary.json')+' · '+link('Open the synthesis dataset →','dataset.html')+'</p></section>'
     page = shell('Materials and synthesis inventory',body,'inventory.mjs').replace('class="dataset-main"','class="dataset-main inventory-main"')
     (ROOT/'dist/inventory.html').write_text(page,encoding='utf-8',newline='\n')

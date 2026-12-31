@@ -1,0 +1,219 @@
+[
+  {
+    "id": "b707c282e59850a7667d",
+    "doi": "10.1155/2016/8237029",
+    "title": "Quantitative Imaging and In Situ Concentration Measurements of Quantum Dot Nanomaterials in Variably Saturated Porous Media",
+    "authors": "Burcu Uyuşur; Preston T. Snee; Chunyan Li; Christophe J. G. Darnault",
+    "year": "2016",
+    "journal": "Journal of Nanomaterials",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 64,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/ZnS QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "ligand": {
+            "value": "tetradecylphosphonic acid, octylamine-modified polyacrylic acid",
+            "page": 2
+          },
+          "size": {
+            "value": 463,
+            "unit": "nm",
+            "page": 4
+          },
+          "size_method": {
+            "value": "Dynamic Light Scattering (DLS)",
+            "page": 4
+          },
+          "emission_peak": {
+            "value": 550,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "precipitation",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 160,
+            "unit": "°C",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "Trioctylphosphine Oxide (TOPO)",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "Trioctylphosphine (TOP)",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "Methanol",
+              "role": "precipitant",
+              "page": 2
+            },
+            {
+              "name": "Isopropanol",
+              "role": "precipitant",
+              "page": 2
+            },
+            {
+              "name": "Decylamine",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "Tetradecylphosphonic acid",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "Chloroform",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "Octylamine-modified polyacrylic acid",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "Cd and Se precursors",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "Zn and S precursors",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "neutralized amphiphilic polymer (octylamine-modified polyacrylic acid)",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "deionized water",
+              "role": "solvent",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing of TOPO",
+              "uses": [
+                "Trioctylphosphine Oxide (TOPO)"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "degas",
+              "description": "degassing of TOPO under N2",
+              "uses": [
+                "Trioctylphosphine Oxide (TOPO)"
+              ],
+              "temperature": 360,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "transfer",
+              "description": "transfer of Cd and Se precursors into TOPO",
+              "uses": [
+                "Trioctylphosphine (TOP)",
+                "Cd precursor",
+                "Se precursor"
+              ],
+              "page": 2
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitation of QDs with methanol and isopropanol",
+              "uses": [
+                "Methanol",
+                "Isopropanol"
+              ],
+              "page": 2
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersion into TOPO/TOP/decylamine solution",
+              "uses": [
+                "Trioctylphosphine (TOP)",
+                "Decylamine",
+                "Tetradecylphosphonic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "heat",
+              "description": "heating to disperse Zn and S precursors",
+              "uses": [
+                "Zn precursor",
+                "S precursor"
+              ],
+              "temperature": 160,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "purify",
+              "description": "purification with methanol, isopropanol, and chloroform",
+              "uses": [
+                "Methanol",
+                "Isopropanol",
+                "Chloroform",
+                "Octylamine-modified polyacrylic acid"
+              ],
+              "page": 2
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersion in water",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      }
+    ]
+  }
+]

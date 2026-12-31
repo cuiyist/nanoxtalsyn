@@ -1,0 +1,289 @@
+[
+  {
+    "id": "6968b6e5c65747650cbd",
+    "doi": "10.1101/2020.03.18.990846",
+    "title": "Hybrid quantum dot - collagen extracellular matrices for in situ optical monitoring of cardiomyocyte activity by two-photon fluorescence",
+    "authors": "Stijn Jooken; Yovan de Coene; Olivier Deschaume; Olga Krylychkina; Thierry Verbiest; Koen Clays; Geert Callewaert; Carmen Bartic",
+    "year": "2020",
+    "journal": "openRxiv",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 46,
+    "values_extracted": 87,
+    "page_count": 22,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "pairs": [
+      {
+        "product": "CdSe/ZnS core-shell QD-functionalized collagen nanofibers",
+        "structure": {
+          "composition": {
+            "value": "CdSe/ZnS",
+            "page": 5
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 5
+          },
+          "ligand": {
+            "value": "octadecylamine",
+            "page": 5
+          },
+          "emission_peak": {
+            "value": 630,
+            "unit": "nm",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "phase transfer",
+            "page": 14
+          },
+          "reaction_temperature": {
+            "value": 37,
+            "unit": "°C",
+            "page": 15
+          },
+          "reaction_time": {
+            "value": 4,
+            "unit": "hours",
+            "page": 15
+          },
+          "chemicals": [
+            {
+              "name": "CdSe/ZnS core-shell QDs",
+              "role": "nanoparticle",
+              "amount": 10,
+              "unit": "μM",
+              "page": 14
+            },
+            {
+              "name": "poly-styrene-co-maleic anhydride (PSMA)",
+              "role": "encapsulation",
+              "amount": 20,
+              "unit": "mg",
+              "page": 14
+            },
+            {
+              "name": "ethanolamine",
+              "role": "ligand exchange",
+              "page": 14
+            },
+            {
+              "name": "monomeric collagen",
+              "role": "matrix",
+              "page": 15
+            },
+            {
+              "name": "phosphate-buffered saline (PBS)",
+              "role": "pH adjustment",
+              "page": 15
+            },
+            {
+              "name": "1-Ethyl-3-(3-dimethylaminopropyl)-carbodiimide (EDC)",
+              "role": "crosslinker",
+              "amount": 5,
+              "unit": "mM",
+              "page": 15
+            },
+            {
+              "name": "sulfo-N-hydroxysulfosuccinimide (NHS)",
+              "role": "crosslinker",
+              "amount": 5,
+              "unit": "mM",
+              "page": 15
+            },
+            {
+              "name": "MES buffer",
+              "role": "buffer",
+              "page": 15
+            },
+            {
+              "name": "methanol",
+              "role": "",
+              "page": 14
+            },
+            {
+              "name": "aceton",
+              "role": "",
+              "page": 14
+            },
+            {
+              "name": "water-soluble QDs",
+              "role": "",
+              "page": 15
+            },
+            {
+              "name": "borosilicate glass coverslips",
+              "role": "",
+              "page": 15
+            },
+            {
+              "name": "piranha solution",
+              "role": "",
+              "page": 15
+            },
+            {
+              "name": "ultrapure water",
+              "role": "",
+              "page": 15
+            },
+            {
+              "name": "nitrogen flow",
+              "role": "",
+              "page": 15
+            },
+            {
+              "name": "poly-L-lysine (PLL)",
+              "role": "",
+              "page": 15
+            },
+            {
+              "name": "PSMA encapsulated QDs",
+              "role": "",
+              "page": 15
+            }
+          ],
+          "steps": [
+            {
+              "action": "centrifuge",
+              "description": "Remove excess ligands from QD solution",
+              "uses": [
+                "CdSe/ZnS core-shell QDs",
+                "methanol",
+                "aceton"
+              ],
+              "page": 14
+            },
+            {
+              "action": "mix",
+              "description": "Mix QD solution with PSMA",
+              "uses": [
+                "CdSe/ZnS core-shell QDs",
+                "poly-styrene-co-maleic anhydride (PSMA)"
+              ],
+              "time": 4,
+              "time_unit": "hours",
+              "page": 14
+            },
+            {
+              "action": "shake",
+              "description": "Transfer QDs to water phase",
+              "uses": [
+                "ethanolamine"
+              ],
+              "time": 4,
+              "time_unit": "hours",
+              "page": 14,
+              "time_page": 14
+            },
+            {
+              "action": "purify",
+              "description": "Purify water-soluble QDs",
+              "uses": [
+                "water-soluble QDs"
+              ],
+              "page": 15
+            },
+            {
+              "action": "clean",
+              "description": "Clean glass coverslips",
+              "uses": [
+                "borosilicate glass coverslips",
+                "piranha solution",
+                "ultrapure water",
+                "nitrogen flow"
+              ],
+              "time": 20,
+              "time_unit": "min",
+              "page": 15
+            },
+            {
+              "action": "coat",
+              "description": "Coat coverslips with poly-L-lysine",
+              "uses": [
+                "poly-L-lysine (PLL)"
+              ],
+              "page": 15
+            },
+            {
+              "action": "self-assemble",
+              "description": "Self-assemble collagen fibers",
+              "uses": [
+                "monomeric collagen",
+                "phosphate-buffered saline (PBS)"
+              ],
+              "temperature": 37,
+              "temperature_unit": "°C",
+              "time": 4,
+              "time_unit": "hours",
+              "page": 15
+            },
+            {
+              "action": "sonicate",
+              "description": "Break up collagen fiber network",
+              "uses": [
+                "collagen"
+              ],
+              "time": 10,
+              "time_unit": "s",
+              "page": 15
+            },
+            {
+              "action": "covalently bind",
+              "description": "Covalently bind QDs to collagen matrices",
+              "uses": [
+                "PSMA encapsulated QDs",
+                "EDC",
+                "NHS"
+              ],
+              "time": 30,
+              "time_unit": "min",
+              "page": 15
+            },
+            {
+              "action": "incubate",
+              "description": "Incubate QD-collagen mixture",
+              "uses": [
+                "collagen coated coverslip"
+              ],
+              "time": 2,
+              "time_unit": "hours",
+              "page": 15
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 22,
+        "offset": 0
+      }
+    ]
+  }
+]

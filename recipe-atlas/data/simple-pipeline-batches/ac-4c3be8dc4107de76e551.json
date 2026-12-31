@@ -1,0 +1,192 @@
+[
+  {
+    "id": "660e4ca303395852e828",
+    "doi": "10.1038/s41467-025-63684-9",
+    "title": "Lattice-matched molecular-anchor design for high-performance perovskite quantum dot light-emitting diodes",
+    "authors": "Jiawei Chen; Xiangyu Liu; Bo Cai; Yuanzhuang Cheng; Hao Wen; Danlei Zhu; Yaonan Xiong; Linjie Dai; Xinghua Yan; Baixu Xiang; Xiyu Luo; Wenjing Feng; Jiuyao Du; Shuyue Dong; Qingsong Shan; Shulin Chen; Haibo Zeng; Qihua Xiong; Lian Duan; Dongxin Ma",
+    "year": "2025",
+    "journal": "Nature Communications",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 27,
+    "values_extracted": 83,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "pairs": [
+      {
+        "product": "CsPbI3 QDs treated with TMeOPPO-p",
+        "structure": {
+          "composition": {
+            "value": "CsPbI3",
+            "page": 6
+          },
+          "phase": {
+            "value": "cubic",
+            "page": 2
+          },
+          "shape": {
+            "value": "cubic",
+            "page": 2
+          },
+          "plqy": {
+            "value": 97,
+            "unit": "%",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reactor": {
+            "value": "100 mL three-neck flask",
+            "page": 7
+          },
+          "reaction_temperature": {
+            "value": 180,
+            "unit": "°C",
+            "page": 7
+          },
+          "reaction_time": {
+            "value": 15,
+            "unit": "s",
+            "page": 7
+          },
+          "chemicals": [
+            {
+              "name": "PbI2",
+              "role": "metal source",
+              "page": 7
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "amount": 10.0,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "oleyl amine",
+              "role": "ligand",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 2.0,
+              "unit": "mL",
+              "page": 7
+            },
+            {
+              "name": "Caesium stearate (CsSt)",
+              "role": "metal source",
+              "page": 6
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "Degassing the mixture under nitrogen flow",
+              "uses": [
+                "PbI2",
+                "ODE",
+                "OAm",
+                "OA"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 5,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "heat",
+              "description": "Heating the mixture to solubilize PbI2",
+              "uses": [
+                "PbI2",
+                "ODE",
+                "OAm",
+                "OA"
+              ],
+              "temperature": 180,
+              "temperature_unit": "°C",
+              "page": 7
+            },
+            {
+              "action": "inject",
+              "description": "Injecting caesium precursor into the solution",
+              "uses": [
+                "CsSt"
+              ],
+              "time": 15,
+              "time_unit": "s",
+              "page": 7
+            },
+            {
+              "action": "purify",
+              "description": "First-round purification using isopropanol and centrifugation",
+              "uses": [],
+              "time": 1,
+              "time_unit": "min",
+              "page": 7
+            },
+            {
+              "action": "purify",
+              "description": "Second-round purification using OAmI and ethyl acetate",
+              "uses": [
+                "TMeOPPO-p"
+              ],
+              "time": 1,
+              "time_unit": "min",
+              "page": 7
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 18,
+        "offset": 10
+      }
+    ]
+  }
+]

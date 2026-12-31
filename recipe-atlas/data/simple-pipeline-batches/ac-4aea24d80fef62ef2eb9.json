@@ -1,0 +1,250 @@
+[
+  {
+    "id": "634211bec3c2b0a71b09",
+    "doi": "10.1038/s41566-025-01757-3",
+    "title": "Water-induced high-performance quantum-dot light-emitting diodes",
+    "authors": "Wangxiao Jin; Siyu He; Xiuyuan Lu; Xitong Zhu; Dijiong Liu; Guolong Sun; Yanlei Hao; Zuyan Chen; Chenyang Wang; Jiejun Zeng; Zhi Zheng; Xiaolin Yan; Yiran Yan; Longjia Wu; Xiongfeng Lin; Wenjun Hou; Weiran Cao; Chuan Liu; Xiaoci Liang; Yuan Gao; Yunzhou Deng; Kaisheng Cao; Yingguo Yang; Feng Gao; Yizheng Jin",
+    "year": "2025",
+    "journal": "Nature Photonics",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 39,
+    "values_extracted": 104,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "pairs": [
+      {
+        "product": "blue CdZnSe/ZnSe/CdZnS core/shell QDs",
+        "structure": {
+          "composition": {
+            "value": "CdZnSe/ZnSe/CdZnS",
+            "page": 5
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 5
+          },
+          "emission_peak": {
+            "value": 474,
+            "unit": "nm",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 8
+          },
+          "reactor": {
+            "value": "100-ml three-necked flask",
+            "page": 8
+          },
+          "reaction_temperature": {
+            "value": 300,
+            "unit": "°C",
+            "page": 8
+          },
+          "reaction_time": {
+            "value": 60,
+            "unit": "min",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "Zn(OAc)2",
+              "role": "metal source",
+              "amount": 10,
+              "unit": "mmol",
+              "page": 8
+            },
+            {
+              "name": "oleic acid",
+              "role": "ligand",
+              "amount": 10,
+              "unit": "mmol",
+              "page": 8
+            },
+            {
+              "name": "octadecene",
+              "role": "solvent",
+              "amount": 20,
+              "unit": "ml",
+              "page": 8
+            },
+            {
+              "name": "Se-TOP",
+              "role": "anion source",
+              "amount": 0.5,
+              "unit": "ml",
+              "page": 8
+            },
+            {
+              "name": "Cd(OA)2",
+              "role": "metal source",
+              "amount": 0.6,
+              "unit": "ml",
+              "page": 8
+            },
+            {
+              "name": "S-TOP",
+              "role": "anion source",
+              "amount": 1,
+              "unit": "ml",
+              "page": 8
+            },
+            {
+              "name": "Cd(OA)2",
+              "role": "metal source",
+              "amount": 2,
+              "unit": "ml",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "add",
+              "description": "add",
+              "uses": [
+                "Zn(OAc)2",
+                "OA",
+                "octadecene"
+              ],
+              "page": 8
+            },
+            {
+              "action": "degas",
+              "description": "degassing under vacuum",
+              "uses": [
+                "Zn(OAc)2",
+                "oleic acid",
+                "octadecene"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "heating to reaction temperature",
+              "uses": [
+                "Zn(OAc)2",
+                "oleic acid",
+                "octadecene"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "inject",
+              "description": "injection of Se-TOP and Cd(OA)2 for core growth",
+              "uses": [
+                "Se-TOP",
+                "Cd(OA)2"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 60,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "inject",
+              "description": "injection of Se-TOP for ZnS shell",
+              "uses": [
+                "Se-TOP"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "inject",
+              "description": "injection of S-TOP and Cd(OA)2 for outer CdZnS shell",
+              "uses": [
+                "S-TOP",
+                "Cd(OA)2"
+              ],
+              "temperature": 300,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 8
+            },
+            {
+              "action": "cool",
+              "description": "cooling to room temperature",
+              "uses": [],
+              "page": 8
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitation with ethanol",
+              "uses": [],
+              "page": 8
+            },
+            {
+              "action": "redisperse",
+              "description": "redispersing in n-hexane",
+              "uses": [],
+              "page": 8
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 26,
+        "offset": 10
+      }
+    ]
+  }
+]

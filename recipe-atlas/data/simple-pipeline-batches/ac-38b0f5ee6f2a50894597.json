@@ -1,0 +1,152 @@
+[
+  {
+    "id": "669d72b9e07fbf41cea2",
+    "doi": "10.1103/physrevb.102.035437",
+    "title": "Influence of local structures on the energy transfer efficiencies of quantum-dot films",
+    "authors": "Lintao Peng; Xuedan Ma; Hua Zhu; Ou Chen; Wei Wang",
+    "year": "2020",
+    "journal": "Physical Review B",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 21,
+    "values_extracted": 105,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "hexagonal pyramid-shaped CdSe/CdS core-shell QDs",
+        "structure": {
+          "composition": {
+            "value": "CdSe/CdS",
+            "page": 2
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 2
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 2
+          },
+          "shape": {
+            "value": "hexagonal pyramid",
+            "page": 2
+          },
+          "ligand": {
+            "value": "surface ligands",
+            "page": 2
+          },
+          "size": {
+            "value": 8.1,
+            "unit": "nm",
+            "page": 9
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 9
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "50 mL flask",
+            "page": 8
+          },
+          "reaction_temperature": {
+            "value": 380,
+            "unit": "°C",
+            "page": 8
+          },
+          "chemicals": [
+            {
+              "name": "ODPA",
+              "role": "ligand",
+              "page": 8
+            },
+            {
+              "name": "TOP",
+              "role": "solvent",
+              "amount": 2.0,
+              "unit": "mL",
+              "page": 8
+            },
+            {
+              "name": "Se",
+              "role": "anion source",
+              "page": 8
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "heat mixture to 150 °C and degas under vacuum",
+              "uses": [
+                "CdO",
+                "ODPA",
+                "TOPO"
+              ],
+              "temperature": 150,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "hour",
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "heat mixture to 320 °C under nitrogen flow",
+              "uses": [
+                "CdO",
+                "ODPA",
+                "TOPO"
+              ],
+              "temperature": 320,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "heat",
+              "description": "heat mixture to 380 °C and inject Se/TOP solution",
+              "uses": [
+                "TOP",
+                "Se"
+              ],
+              "temperature": 380,
+              "temperature_unit": "°C",
+              "page": 8
+            },
+            {
+              "action": "cool",
+              "description": "cool to room temperature and precipitate QDs",
+              "uses": [],
+              "page": 8
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 5,
+        "offset": 7
+      }
+    ]
+  }
+]

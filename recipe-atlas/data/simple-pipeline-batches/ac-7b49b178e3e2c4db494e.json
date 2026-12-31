@@ -1,0 +1,300 @@
+[
+  {
+    "id": "c29a12521e78e2f8b65d",
+    "doi": "10.1039/c1ee02253a",
+    "title": "High-performance quantum dot-sensitized solar cells based on sensitization with CuInS2quantum dots/CdS heterostructure",
+    "authors": "Tzung-Luen Li; Yuh-Lang Lee; Hsisheng Teng",
+    "year": "2012",
+    "journal": "Energy Environ. Sci.",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 50,
+    "values_extracted": 84,
+    "page_count": 10,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "pairs": [
+      {
+        "product": "TiO2/CuInS2-QDs/CdS/ZnS photoanode",
+        "structure": {
+          "composition": {
+            "value": "CuInS2, CdS, ZnS",
+            "page": 1
+          },
+          "architecture": {
+            "value": "heterostructure",
+            "page": 2
+          },
+          "phase": {
+            "value": "anatase",
+            "page": 4
+          },
+          "ligand": {
+            "value": "MPA",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "absorption_peak": {
+            "value": 780,
+            "unit": "nm",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "solvothermal",
+            "page": 3
+          },
+          "reactor": {
+            "value": "Teﬂon-lined stainless steel autoclave (200 mL in capacity)",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 110,
+            "unit": "°C",
+            "page": 3
+          },
+          "reaction_time": {
+            "value": 1,
+            "unit": "h",
+            "page": 3
+          },
+          "chemicals": [
+            {
+              "name": "CuCl",
+              "role": "metal source",
+              "amount": 0.01,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "InCl3",
+              "role": "metal source",
+              "amount": 0.01,
+              "unit": "mmol",
+              "page": 3
+            },
+            {
+              "name": "OA",
+              "role": "ligand",
+              "amount": 0.198,
+              "unit": "mL",
+              "page": 3,
+              "amount_page": 3
+            },
+            {
+              "name": "hexane",
+              "role": "solvent",
+              "amount": 30,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "Sulfur solution",
+              "role": "anion source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 3,
+              "amount_page": 3
+            },
+            {
+              "name": "Sulfur",
+              "role": "anion source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 3,
+              "amount_page": 3
+            },
+            {
+              "name": "3-mercaptopropionic acid (MPA)",
+              "role": "ligand",
+              "page": 4
+            },
+            {
+              "name": "ethyl acetate",
+              "role": "",
+              "page": 4
+            },
+            {
+              "name": "TiCl4",
+              "role": "",
+              "page": 4
+            },
+            {
+              "name": "sulfuric acid",
+              "role": "",
+              "page": 4
+            },
+            {
+              "name": "Cd(NO3)2",
+              "role": "",
+              "page": 4
+            },
+            {
+              "name": "Na2S",
+              "role": "",
+              "page": 4
+            },
+            {
+              "name": "Zn(NO3)2",
+              "role": "",
+              "page": 4
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "Heating the mixture to 120 °C",
+              "uses": [
+                "CuCl",
+                "InCl3",
+                "OA"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "inject",
+              "description": "Injecting sulfur solution into the mixture",
+              "uses": [
+                "Sulfur solution"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 1,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "cool",
+              "description": "Cooling the autoclave to room temperature",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "wash",
+              "description": "Washing the QDs with ethanol–methanol solution",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "centrifuge",
+              "description": "Centrifuging the QDs",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "disperse",
+              "description": "Dispersing the QDs in hexane",
+              "uses": [],
+              "page": 3
+            },
+            {
+              "action": "precipitate",
+              "description": "Precipitating MPA-capped QDs",
+              "uses": [
+                "ethyl acetate",
+                "hexane"
+              ],
+              "page": 4
+            },
+            {
+              "action": "deposit",
+              "description": "deposit",
+              "uses": [
+                "TiCl4"
+              ],
+              "temperature": 70,
+              "temperature_unit": "°C",
+              "page": 4,
+              "temperature_page": 4
+            },
+            {
+              "action": "modify",
+              "description": "modify",
+              "uses": [
+                "MPA",
+                "sulfuric acid"
+              ],
+              "temperature": 110,
+              "temperature_unit": "°C",
+              "time": 12,
+              "time_unit": "h",
+              "page": 4,
+              "temperature_page": 4,
+              "time_page": 4
+            },
+            {
+              "action": "adsorb",
+              "description": "adsorb",
+              "uses": [
+                "MPA-capped CuInS2 QDs"
+              ],
+              "time": 24,
+              "time_unit": "h",
+              "page": 4,
+              "time_page": 4
+            },
+            {
+              "action": "deposit",
+              "description": "Depositing CdS layers via SILAR",
+              "uses": [
+                "Cd(NO3)2",
+                "Na2S"
+              ],
+              "page": 4
+            },
+            {
+              "action": "deposit",
+              "description": "Depositing ZnS layer via SILAR",
+              "uses": [
+                "Zn(NO3)2",
+                "Na2S"
+              ],
+              "time": 2,
+              "time_unit": "min",
+              "page": 4,
+              "time_page": 4
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 10,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 8,
+        "offset": 10
+      }
+    ]
+  }
+]
