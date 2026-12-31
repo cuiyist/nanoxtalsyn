@@ -68,6 +68,20 @@ class InventoryRows(HTMLParser):
         require(False, 'Unexpected standalone Inventory element')
 
 
+# HTMLParser does not implement the browser's optional-end-tag rules. Expand
+# only the exact all-decimal tail produced by build_inventory.count_cells for
+# the strict row parser. The transported bytes, checksums and bounds stay native.
+COUNT_TAILS = tuple(re.compile(rb'(?<=</td>)(?:<td>(?:0|[1-9][0-9]*)){' +
+                               str(n).encode() + rb'}</td>(?=</tr>)') for n in (3, 6))
+
+
+def checked_markup(body, slot):
+    def explicit(match):
+        cells = match[0].split(b'<td>')[1:]
+        return b'<td>' + b'</td><td>'.join(cells)
+    return COUNT_TAILS[slot].sub(explicit, body)
+
+
 def project(raw, files):
     require(LOADER in files and raw.count(b'</body>')==raw.count(RAW)==1 and MARKER not in raw and MODULE not in raw,
             'Require exact existing Inventory and its direct JSON download')
@@ -78,7 +92,7 @@ def project(raw, files):
         require(not slots or slots[-1][1]<start, 'Overlapping Inventory table windows')
         body=raw[start+len(b'<tbody>'):end-len(b'</tbody>')]
         require(0<len(body)<cap, 'Inventory table exceeds its separate native size bound')
-        parser=InventoryRows(slot); parser.feed(body.decode('utf-8','strict')); parser.close()
+        parser=InventoryRows(slot); parser.feed(checked_markup(body,slot).decode('utf-8','strict')); parser.close()
         require(not parser.stack and 1<=parser.rows<=10_000, 'Incomplete Inventory table')
         packed=b64encode(gzip.compress(body,compresslevel=9,mtime=0))
         head=(f'<tbody data-compact-inventory-table="{slot}" data-length="{len(body)}" data-count="{parser.rows}" '

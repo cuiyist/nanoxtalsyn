@@ -34,6 +34,25 @@ class InventoryTransportTest(unittest.TestCase):
         self.assertGreater(counts['bytes_saved'],0)
         self.assertEqual(packed.count(b'href="data/inventory-summary.json"'),3)
 
+    def test_adjacent_count_cells_keep_all_rows_and_bounds(self):
+        original=fixture()
+        short=original.replace(b'<td>12</td>'*6,b'<td>12'*6+b'</td>')
+        short=short.replace(b'<td>12</td>'*3,b'<td>12'*3+b'</td>')
+        self.assertEqual(len(original)-len(short),24*(2+5)*5)
+        packed,stats=project(short,{LOADER:{}})
+        self.assertEqual(stats['rows'],[24,24])
+        self.assertEqual(n6.packed_inventory_tables('inventory.html',packed),short)
+        for wrong in (b'<td>text',b'<td>01',b'<td>12</td>',b'<td id="n">12',b''):
+            with self.subTest(wrong=wrong):
+                with self.assertRaises(ValueError):
+                    project(short.replace(b'<td>12',wrong,1),{LOADER:{}})
+        for anchor,limit in zip(ANCHORS,(200_000,1_600_000),strict=True):
+            start=short.index(b'<tbody>',short.index(anchor))+len(b'<tbody>')
+            end=short.index(b'</tbody>',start)
+            padded=short[:start]+b' '*(limit-(end-start))+short[start:]
+            with self.assertRaisesRegex(ValueError,'native size bound'):
+                project(padded,{LOADER:{}})
+
     def test_scanner_rejects_wrong_page_fallback_slot_and_integrity(self):
         small,_=project(fixture(),{LOADER:{}})
         bad=(('index.html',small),('inventory.html',small.replace(MODULE,b'')),
