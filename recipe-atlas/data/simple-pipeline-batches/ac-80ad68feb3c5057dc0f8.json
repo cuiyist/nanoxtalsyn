@@ -1,0 +1,231 @@
+[
+  {
+    "id": "c3203e11a386475b71be",
+    "doi": "10.1038/s41598-021-93223-7",
+    "title": "Quantum dot assisted luminescent hexarhenium cluster dye for a transparent luminescent solar concentrator",
+    "authors": "Jun Choi; Kyungkon Kim; Sung-Jin Kim",
+    "year": "2021",
+    "journal": "Scientific Reports",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 72,
+    "values_extracted": 169,
+    "page_count": 11,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "Zinc-doped CuGaS/ZnS core/shell quantum dots (ZQD)",
+        "structure": {
+          "architecture": {
+            "value": "core/shell",
+            "page": 1
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "size": {
+            "value": 3.62,
+            "unit": "nm",
+            "page": 3
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 3
+          },
+          "absorption_peak": {
+            "value": 345,
+            "unit": "nm",
+            "page": 6
+          },
+          "plqy": {
+            "value": 78,
+            "unit": "%",
+            "page": 6
+          }
+        },
+        "recipe": {
+          "reaction_temperature": {
+            "value": 240,
+            "unit": "°C",
+            "page": 9
+          },
+          "reaction_time": {
+            "value": 5,
+            "unit": "min",
+            "page": 9
+          },
+          "chemicals": [
+            {
+              "name": "CuI",
+              "role": "metal source",
+              "amount": 0.0625,
+              "unit": "mmol",
+              "page": 9
+            },
+            {
+              "name": "GaI3",
+              "role": "metal source",
+              "amount": 0.5,
+              "unit": "mmol",
+              "page": 9
+            },
+            {
+              "name": "Sulfur",
+              "role": "anion source",
+              "amount": 1,
+              "unit": "mmol",
+              "page": 9
+            },
+            {
+              "name": "1-dodecanethiol (DDT)",
+              "role": "solvent",
+              "amount": 1.5,
+              "unit": "mL",
+              "page": 9
+            },
+            {
+              "name": "Oleylamine (OLA)",
+              "role": "solvent",
+              "amount": 5,
+              "unit": "mL",
+              "page": 9
+            },
+            {
+              "name": "ZnCl2",
+              "role": "doping agent",
+              "amount": 1.5,
+              "unit": "mmol",
+              "page": 9
+            },
+            {
+              "name": "Zinc acetate",
+              "role": "shell precursor",
+              "amount": 8,
+              "unit": "mmol",
+              "page": 9
+            },
+            {
+              "name": "oleic acid (OA)",
+              "role": "solvent",
+              "page": 9
+            },
+            {
+              "name": "1-octadecene (ODE)",
+              "role": "solvent",
+              "amount": 4,
+              "unit": "mL",
+              "page": 9
+            }
+          ],
+          "steps": [
+            {
+              "action": "degas",
+              "description": "degassing the mixture",
+              "uses": [
+                "CuI",
+                "GaI3",
+                "Sulfur",
+                "1-dodecanethiol (DDT)",
+                "Oleylamine (OLA)"
+              ],
+              "temperature": 120,
+              "temperature_unit": "°C",
+              "page": 9
+            },
+            {
+              "action": "heat",
+              "description": "heating to grow core QDs",
+              "uses": [
+                "CuI",
+                "GaI3",
+                "Sulfur",
+                "1-dodecanethiol (DDT)",
+                "Oleylamine (OLA)"
+              ],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "time": 5,
+              "time_unit": "min",
+              "page": 9
+            },
+            {
+              "action": "add",
+              "description": "add",
+              "uses": [
+                "ZnCl2"
+              ],
+              "page": 9
+            },
+            {
+              "action": "inject",
+              "description": "injecting ZnS shell precursor",
+              "uses": [
+                "Zinc acetate",
+                "Oleic acid (OA)",
+                "1-octadecene (ODE)"
+              ],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "time": 75,
+              "time_unit": "min",
+              "page": 9
+            },
+            {
+              "action": "inject",
+              "description": "second ZnS shell injection",
+              "uses": [
+                "Zinc acetate",
+                "Oleic acid (OA)",
+                "1-octadecene (ODE)",
+                "1-dodecanethiol (DDT)"
+              ],
+              "temperature": 240,
+              "temperature_unit": "°C",
+              "time": 30,
+              "time_unit": "min",
+              "page": 9
+            },
+            {
+              "action": "inject",
+              "description": "final ZnS shell injection",
+              "uses": [
+                "Zinc stearate",
+                "1-octadecene (ODE)",
+                "1-dodecanethiol (DDT)"
+              ],
+              "temperature": 250,
+              "temperature_unit": "°C",
+              "page": 9
+            },
+            {
+              "action": "purify",
+              "description": "purifying the QDs",
+              "uses": [],
+              "page": 9
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 11,
+        "offset": 0
+      }
+    ]
+  }
+]

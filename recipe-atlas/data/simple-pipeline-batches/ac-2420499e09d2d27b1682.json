@@ -1,0 +1,282 @@
+[
+  {
+    "id": "e971094642d04cce7b63",
+    "doi": "10.1039/c2cc30422h",
+    "title": "A quantum dot-intercalating dye dual-donor FRET based biosensor",
+    "authors": "Haiyan Zhang; Dejian Zhou",
+    "year": "2012",
+    "journal": "Chemical Communications",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 39,
+    "values_extracted": 69,
+    "page_count": 3,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pairs": [
+      {
+        "product": "GSH–QD–TBA5",
+        "structure": {
+          "composition": {
+            "value": "CdSe–ZnS",
+            "page": 1
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 1
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 8
+          },
+          "ligand": {
+            "value": "glutathione",
+            "page": 1
+          },
+          "size": {
+            "value": 3.4,
+            "unit": "nm",
+            "page": 1
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 8
+          },
+          "absorption_peak": {
+            "value": 540,
+            "unit": "nm",
+            "page": 1
+          },
+          "emission_peak": {
+            "value": 540,
+            "unit": "nm",
+            "page": 1
+          },
+          "plqy": {
+            "value": 65,
+            "unit": "%",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "ligand exchange",
+            "page": 1
+          },
+          "reaction_time": {
+            "value": 30,
+            "unit": "min",
+            "page": 6
+          },
+          "chemicals": [
+            {
+              "name": "CdSe/ZnS core/shell QD",
+              "role": "nanoparticle",
+              "page": 4
+            },
+            {
+              "name": "glutathione",
+              "role": "ligand",
+              "page": 5
+            },
+            {
+              "name": "TBA",
+              "role": "DNA",
+              "amount": 30,
+              "unit": "nmole",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "EDC",
+              "role": "activator",
+              "amount": 30,
+              "unit": "mg",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "NHS",
+              "role": "activator",
+              "amount": 15,
+              "unit": "mg",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "NaHCO3",
+              "role": "buffer",
+              "amount": 50,
+              "unit": "mM",
+              "page": 5,
+              "amount_page": 5
+            },
+            {
+              "name": "QD-GSH",
+              "role": "",
+              "page": 5
+            }
+          ],
+          "steps": [
+            {
+              "action": "precipitate",
+              "description": "TOPO-QD precipitated by EtOH",
+              "uses": [
+                "CdSe/ZnS core/shell QD"
+              ],
+              "page": 4
+            },
+            {
+              "action": "shake",
+              "description": "mixture shaken for 30 min",
+              "uses": [
+                "CdSe/ZnS core/shell QD",
+                "glutathione",
+                "KOH"
+              ],
+              "time": 30,
+              "time_unit": "min",
+              "page": 5
+            },
+            {
+              "action": "centrifuge",
+              "description": "precipitate centrifuged",
+              "uses": [
+                "CdSe/ZnS core/shell QD",
+                "glutathione",
+                "KOH"
+              ],
+              "page": 5
+            },
+            {
+              "action": "dissolve",
+              "description": "precipitate dissolved in water",
+              "uses": [
+                "CdSe/ZnS core/shell QD",
+                "glutathione",
+                "KOH"
+              ],
+              "page": 5
+            },
+            {
+              "action": "activate",
+              "description": "carboxylic acid groups activated with EDC/NHS",
+              "uses": [
+                "QD-GSH",
+                "EDC",
+                "NHS"
+              ],
+              "time": 1,
+              "time_unit": "h",
+              "page": 5,
+              "time_page": 5
+            },
+            {
+              "action": "wash",
+              "description": "precipitate washed with water",
+              "uses": [
+                "QD-GSH",
+                "EDC",
+                "NHS"
+              ],
+              "page": 5
+            },
+            {
+              "action": "add",
+              "description": "TBA added to QD-GSH",
+              "uses": [
+                "QD-GSH",
+                "TBA"
+              ],
+              "page": 5
+            },
+            {
+              "action": "store",
+              "description": "store",
+              "uses": [
+                "QD-GSH",
+                "TBA"
+              ],
+              "temperature": 4,
+              "temperature_unit": "°C",
+              "page": 5,
+              "temperature_page": 5
+            },
+            {
+              "action": "add",
+              "description": "EtOH added to solution",
+              "uses": [
+                "QD-GSH",
+                "TBA"
+              ],
+              "page": 5
+            },
+            {
+              "action": "store",
+              "description": "store",
+              "uses": [
+                "QD-GSH",
+                "TBA"
+              ],
+              "time": 1,
+              "time_unit": "hour",
+              "page": 5,
+              "time_page": 5
+            },
+            {
+              "action": "centrifuge",
+              "description": "solution centrifuged",
+              "uses": [
+                "QD-GSH",
+                "TBA"
+              ],
+              "page": 5
+            },
+            {
+              "action": "wash",
+              "description": "precipitate washed with EtOH, water, and NaHCO3",
+              "uses": [
+                "QD-GSH",
+                "TBA"
+              ],
+              "page": 5
+            },
+            {
+              "action": "dissolve",
+              "description": "pellet dissolved in water",
+              "uses": [
+                "QD-GSH",
+                "TBA"
+              ],
+              "page": 5
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 3,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 9,
+        "offset": 3
+      }
+    ]
+  }
+]

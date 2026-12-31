@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.3.0",
+  "record_id": "chen2026-d6ee02888h-apa-nanocrystals-1",
+  "revision": 1,
+  "record_type": "literature_protocol",
+  "title": "Hao-Hsin Chen; Zhangyuchang Lu; Qize Tang; Zhiqiang Chen; Weizheng Huang; Dengke Wang; Juntao Hu; Jiang Wu; Yu Chen; Xiaosong Zhang; Zheng-Hong Lu; Yongqiang Ji; Deying Luo; Rui Zhu; Peng Chen (2026): APA-nanocrystals",
+  "material": {
+    "formula": "CsPbI3",
+    "family": "CsPbI3 nanocrystals",
+    "elements": [
+      "Cs",
+      "Pb",
+      "I"
+    ],
+    "components": [
+      "CsPbI3"
+    ],
+    "architecture": "single_material"
+  },
+  "method": "Hot injection",
+  "sources": [
+    {
+      "id": "chen2026-d6ee02888h",
+      "doi": "10.1039/d6ee02888h",
+      "title": "Ligand-engineered nanocrystal seeds enable certified 27.07% steady-state efficiency in inverted perovskite solar cells",
+      "authors": "Hao-Hsin Chen; Zhangyuchang Lu; Qize Tang; Zhiqiang Chen; Weizheng Huang; Dengke Wang; Juntao Hu; Jiang Wu; Yu Chen; Xiaosong Zhang; Zheng-Hong Lu; Yongqiang Ji; Deying Luo; Rui Zhu; Peng Chen",
+      "year": 2026,
+      "url": "https://doi.org/10.1039/d6ee02888h",
+      "main_status": "main text read by the extraction pipeline",
+      "si_status": "supporting information text included in local extraction",
+      "reuse_status": "bibliographic citation and extracted values only"
+    }
+  ],
+  "lineage": {
+    "source_group": "chen2026-d6ee02888h",
+    "recipe_family": "chen2026-d6ee02888h-apa-nanocrystals-1",
+    "parent_record_id": null,
+    "batch_id": null,
+    "duplicate_of": null
+  },
+  "intended_target": {
+    "composition": {
+      "value": "CsPbI3",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chen2026-d6ee02888h",
+          "locator": "Main PDF p.1"
+        }
+      ],
+      "note": ""
+    },
+    "phase": {
+      "value": null,
+      "status": "not_reported",
+      "evidence": [],
+      "note": ""
+    },
+    "size": {
+      "value": null,
+      "minimum": null,
+      "maximum": null,
+      "unit": "nm",
+      "status": "not_reported",
+      "approximate": false,
+      "qualifier": "",
+      "basis": "",
+      "raw_text": "not reported",
+      "evidence": [],
+      "derivation": null
+    },
+    "morphology": {
+      "value": "nanocrystal",
+      "status": "reported",
+      "evidence": [
+        {
+          "source_id": "chen2026-d6ee02888h",
+          "locator": "Main PDF p.1"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "materials": [
+    {
+      "id": "chen2026-d6ee02888h-apa-nanocrystals-1--4-aminobenzenephosphonic-acid-apa",
+      "name": "4-aminobenzenephosphonic acid (APA)",
+      "formula": null,
+      "role": "ligand",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "chen2026-d6ee02888h",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "chen2026-d6ee02888h-apa-nanocrystals-1--cspbi3",
+      "name": "CsPbI3",
+      "formula": null,
+      "role": "starting_particles",
+      "stage": "synthesis",
+      "identity": {
+        "pubchem_cid": null,
+        "smiles": null
+      },
+      "quantities": {},
+      "notes": [],
+      "evidence": [
+        {
+          "source_id": "chen2026-d6ee02888h",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "stocks": [],
+  "material_states": [
+    {
+      "id": "chen2026-d6ee02888h-apa-nanocrystals-1--after-s01-inject",
+      "name": "mixture after step 1",
+      "kind": "reaction_batch",
+      "parent_ids": [
+        "chen2026-d6ee02888h-apa-nanocrystals-1--4-aminobenzenephosphonic-acid-apa"
+      ]
+    },
+    {
+      "id": "chen2026-d6ee02888h-apa-nanocrystals-1--after-s02-add",
+      "name": "product as isolated",
+      "kind": "product",
+      "parent_ids": [
+        "chen2026-d6ee02888h-apa-nanocrystals-1--after-s01-inject",
+        "chen2026-d6ee02888h-apa-nanocrystals-1--4-aminobenzenephosphonic-acid-apa"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "s01-inject",
+      "action": "inject",
+      "label": "Inject APA ligand",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [],
+      "inputs": [
+        "chen2026-d6ee02888h-apa-nanocrystals-1--4-aminobenzenephosphonic-acid-apa"
+      ],
+      "outputs": [
+        "chen2026-d6ee02888h-apa-nanocrystals-1--after-s01-inject"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Inject APA ligand",
+      "evidence": [
+        {
+          "source_id": "chen2026-d6ee02888h",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    },
+    {
+      "id": "s02-add",
+      "action": "add",
+      "label": "Ligand exchange",
+      "stage": "synthesis",
+      "branch": "",
+      "optional": false,
+      "depends_on": [
+        "s01-inject"
+      ],
+      "inputs": [
+        "chen2026-d6ee02888h-apa-nanocrystals-1--after-s01-inject",
+        "chen2026-d6ee02888h-apa-nanocrystals-1--4-aminobenzenephosphonic-acid-apa"
+      ],
+      "outputs": [
+        "chen2026-d6ee02888h-apa-nanocrystals-1--after-s02-add"
+      ],
+      "parameters": {},
+      "environment": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "endpoint": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "retained_fraction": null,
+      "description": "Ligand exchange",
+      "evidence": [
+        {
+          "source_id": "chen2026-d6ee02888h",
+          "locator": "Main PDF p.2"
+        }
+      ]
+    }
+  ],
+  "condition_options": [],
+  "products": [
+    {
+      "sample_id": "chen2026-d6ee02888h-apa-nanocrystals-1--product",
+      "source_sample_label": "APA-nanocrystals",
+      "batch_id": null,
+      "material_state_id": "chen2026-d6ee02888h-apa-nanocrystals-1--after-s02-add",
+      "parent_sample_id": null,
+      "composition": {
+        "value": "CsPbI3",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chen2026-d6ee02888h",
+            "locator": "Main PDF p.1"
+          }
+        ],
+        "note": ""
+      },
+      "phase": {
+        "value": null,
+        "status": "not_reported",
+        "evidence": [],
+        "note": ""
+      },
+      "morphology": {
+        "value": "nanocrystal",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chen2026-d6ee02888h",
+            "locator": "Main PDF p.1"
+          }
+        ],
+        "note": ""
+      },
+      "surface": {
+        "value": "4-aminobenzenephosphonic acid (APA)",
+        "status": "reported",
+        "evidence": [
+          {
+            "source_id": "chen2026-d6ee02888h",
+            "locator": "Main PDF p.2"
+          }
+        ],
+        "note": ""
+      },
+      "recipe_link": "explicit",
+      "link_evidence": [
+        {
+          "source_id": "chen2026-d6ee02888h",
+          "locator": "Main PDF p.2"
+        }
+      ],
+      "notes": [
+        "Reactor: not specified (Main PDF p.2)."
+      ]
+    }
+  ],
+  "measurements": [],
+  "structure_assets": [],
+  "quality": {
+    "review_status": "source_extracted",
+    "review_scope": "Processed by two separate local-model extraction passes and the owner-calibrated CHECK V6. Chemical names and steps may be retained through source-quote support under that CHECK; Only approved numeric fields can be kept from one pass with contiguous source-quote support and no conflicting value in the other pass; all other numeric fields require agreement. It has not been independently audited.",
+    "missing_fields": [
+      "Phase not reported in the extracted text.",
+      "Size not reported in the extracted text.",
+      "Emission peak not reported in the extracted text.",
+      "Plqy not reported in the extracted text.",
+      "Reaction temperature not reported in the extracted text.",
+      "Reaction time not reported in the extracted text.",
+      "Amount of 4-aminobenzenephosphonic acid (APA) not reported in the extracted text.",
+      "Amount of CsPbI3 not reported in the extracted text."
+    ],
+    "conflicts": [],
+    "requested_tasks": [],
+    "experimental_outcome": "reported_product"
+  },
+  "context_links": [],
+  "collection": "reviewed_literature",
+  "reader_role": "synthesis_route"
+}
