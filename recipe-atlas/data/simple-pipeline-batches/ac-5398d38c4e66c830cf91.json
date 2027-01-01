@@ -1,0 +1,203 @@
+[
+  {
+    "id": "79611fa2588299ff84fd",
+    "doi": "10.3390/nano11123351",
+    "title": "Nonlinear Absorption and Refraction of Picosecond and Femtosecond Pulses in HgTe Quantum Dot Films",
+    "authors": "Arturs Bundulis; Ivan A. Shuklov; Vyacheslav V. Kim; Alaa A. Mardini; Jurgis Grube; Janis Alnis; Anna A. Lizunova; Vladimir F. Razumov; Rashid A. Ganeev",
+    "year": "2021",
+    "journal": "Nanomaterials",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 31,
+    "values_extracted": 75,
+    "page_count": 11,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "HgTe quantum dots (4 nm)",
+        "structure": {
+          "composition": {
+            "value": "HgTe",
+            "page": 3
+          },
+          "phase": {
+            "value": "zinc blende",
+            "page": 3
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "ligand": {
+            "value": "1-dodecanethiol",
+            "page": 3
+          },
+          "size": {
+            "value": 4.0,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "hot injection",
+            "page": 2
+          },
+          "reactor": {
+            "value": "two round bottom flasks equipped with septa",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 60,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 90,
+            "unit": "min",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "HgCl2",
+              "role": "metal source",
+              "page": 2
+            },
+            {
+              "name": "DDT",
+              "role": "ligand",
+              "page": 2
+            },
+            {
+              "name": "TCE",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "TOP",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "Methanol",
+              "role": "precipitant",
+              "page": 2
+            },
+            {
+              "name": "Acetonitrile",
+              "role": "solvent",
+              "page": 2
+            },
+            {
+              "name": "Oleylamine",
+              "role": "solvent",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "dissolve",
+              "description": "dissolve HgCl2 in oleylamine",
+              "uses": [
+                "HgCl2",
+                "oleylamine"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "time": 60,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "dissolve",
+              "description": "dissolve TOPTe in oleylamine",
+              "uses": [
+                "TOPTe",
+                "oleylamine"
+              ],
+              "temperature": 100,
+              "temperature_unit": "°C",
+              "page": 2
+            },
+            {
+              "action": "cool",
+              "description": "cool solutions to 60 °C",
+              "uses": [],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "time": 90,
+              "time_unit": "min",
+              "page": 2,
+              "time_page": 2
+            },
+            {
+              "action": "inject",
+              "description": "inject solution B into solution A",
+              "uses": [
+                "TOPTe",
+                "HgCl2",
+                "oleylamine"
+              ],
+              "temperature": 60,
+              "temperature_unit": "°C",
+              "time": 90,
+              "time_unit": "min",
+              "page": 2
+            },
+            {
+              "action": "quench",
+              "description": "add quenching mixture and cool",
+              "uses": [
+                "TCE",
+                "DDT",
+                "TOP"
+              ],
+              "page": 2
+            },
+            {
+              "action": "isolate",
+              "description": "isolate nanocrystals by precipitation and centrifugation",
+              "uses": [
+                "methanol",
+                "TCE",
+                "acetonitrile"
+              ],
+              "page": 2
+            },
+            {
+              "action": "dry",
+              "description": "dry precipitate under argon",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "filter",
+              "description": "filter solution using syringe filter",
+              "uses": [],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 11,
+        "offset": 0
+      }
+    ]
+  }
+]
