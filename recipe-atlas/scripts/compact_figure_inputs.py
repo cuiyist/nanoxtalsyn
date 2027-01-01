@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 from zipfile import ZIP_STORED, ZipFile
 
-from pages_figure_routes import CAP, HOSTS, PATH, route_codec, valid_raster_signature
+from pages_figure_routes import CAP, HOSTS, PATH, COPY_PREFIX, mirror_path, route_codec, valid_raster_signature
 from pages_release_downloads import require
 
 
@@ -26,15 +26,36 @@ def checked_pin(pin, size_limit):
 def identified_figure_plan(plan):
     require(plan.get('schema')=='nanoxtalsyn-private-figure-route-plan/1' and COMMIT.fullmatch(plan['source_commit']),
             'Only the exact checked Source figure plan can supply transport input')
-    scope=set(); hosts={k:{} for k in HOSTS}
+    scope=set(); destinations=set(); staged=set(); hosts={k:{} for k in HOSTS}
     for row in plan['assets']:
         src=row['current_site_path']; dest=row['derivative_path']; host=row['host']; origin=PATH.fullmatch(src)
-        require(origin and src not in scope and host in hosts and route_codec(src,dest) and
-                (host=='main' or origin[1]=='paper-reviews') and dest not in hosts[host],
+        # Keep ordinary derivative keys for the build. Only approved raster families
+        # may use an authenticated paper-review alias on the second host.
+        require(origin and origin[1] in ('paper-reviews','figures','source-figures')
+                and src.startswith('assets/') and src.casefold() not in scope
+                and not src.casefold().startswith(COPY_PREFIX) and host in hosts
+                and route_codec(src,dest), 'Unexpected figure host/path or duplicate source')
+        delivery = dest if host=='main' else mirror_path(dest)
+        alias = (host=='mirror' and origin[1] in ('figures','source-figures')
+                 and dest.endswith(('.webp','.avif')) and delivery==COPY_PREFIX+dest[7:])
+        # Even on separate hosts two names may collide when assembled into the
+        # same derivative tree. Do not deduplicate on byte identity.
+        require((host=='main' or origin[1]=='paper-reviews' or alias)
+                and dest.casefold() not in staged and (host,delivery.casefold()) not in destinations,
                 'No duplicate, unexpected derivative or nonapproved host/path')
-        scope.add(src)
+        destinations.add((host,delivery.casefold()))
+        staged.add(dest.casefold())
+        scope.add(src.casefold())
         hosts[host][dest]=(origin[1],checked_pin({'bytes':row['derivative_bytes'],'sha256':row['derivative_sha256']},CAP))
-    require(all(hosts.values()),'This handoff format requires all three approved origins')
+    require(hosts['mirror'] and hosts['mirror3'], 'Both checked auxiliary origins are required')
+    if not hosts['main']:
+        # Only the AO5 layout may omit primary figure archives. Bind all assets,
+        # original pins, placement and exact fallbacks, independently of the
+        # varying commit ID checked by the surrounding workflow.
+        data={k:v for k,v in plan.items() if k!='source_commit'}
+        content=json.dumps(data,sort_keys=True,separators=(',',':'),allow_nan=False,ensure_ascii=False).encode()
+        require(sha256(content).hexdigest()=='3b848b7aaaaad71c10615028edef12b09ea7eba2ea1db88db8379ed8a1745cb9',
+                'Unverified all-mirror layout')
     return hosts
 
 
@@ -95,7 +116,7 @@ def assemble(plan,bundle,local_artifacts,mirror2,mirror3,destination):
                 store(m.filename,archive.read(m),p)
     for label,root in zip(('mirror','mirror3'),inputs[1:],strict=True):
         for target,(family,meta) in hosts[label].items():
-            store(f'{family}/{target}', read_regular(root,target,meta),meta)
+            store(f'{family}/{target}', read_regular(root,mirror_path(target),meta),meta)
     return {'source_commit':plan['source_commit'],'derivative_routes':sum(len(x) for x in hosts.values()),
             'unique_staged_assets':len(written),'published':False}
 
