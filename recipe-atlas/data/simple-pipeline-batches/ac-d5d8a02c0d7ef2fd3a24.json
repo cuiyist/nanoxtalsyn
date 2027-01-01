@@ -1,0 +1,241 @@
+[
+  {
+    "id": "1f16b98887b75246a154",
+    "doi": "10.1021/ja070713i",
+    "title": "Singlet Oxygen Production by Peptide-Coated Quantum Dot−Photosensitizer Conjugates",
+    "authors": "James M. Tsay; Michael Trzoss; Lixin Shi; Xiangxu Kong; Matthias Selke; Michael E. Jung; Shimon Weiss",
+    "year": "2007",
+    "journal": "Journal of the American Chemical Society",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 71,
+    "values_extracted": 135,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairs": [
+      {
+        "product": "peptide-coated CdSe/CdS/ZnS quantum dots conjugated with chlorin e6",
+        "structure": {
+          "composition": {
+            "value": "CdSe/CdS/ZnS",
+            "page": 3
+          },
+          "architecture": {
+            "value": "core/shell",
+            "page": 3
+          },
+          "phase": {
+            "value": "crystal",
+            "page": 3
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 3
+          },
+          "size_method": {
+            "value": "fluorescence correlation spectroscopy",
+            "page": 5
+          },
+          "emission_peak": {
+            "value": 620,
+            "unit": "nm",
+            "page": 3
+          }
+        },
+        "recipe": {
+          "chemicals": [
+            {
+              "name": "chlorin e6 monoethylene diamine monoamide",
+              "role": "photosensitizer",
+              "page": 3
+            },
+            {
+              "name": "lysine-terminated peptides",
+              "role": "ligand",
+              "amount": 1,
+              "unit": "mg",
+              "page": 3,
+              "amount_page": 3
+            },
+            {
+              "name": "decanedioic acid disuccinimidyl ester",
+              "role": "linker",
+              "page": 3
+            },
+            {
+              "name": "amine-terminated chlorin e6",
+              "role": "photosensitizer",
+              "page": 3
+            },
+            {
+              "name": "dimethylsulfoxide",
+              "role": "solvent",
+              "amount": 50,
+              "unit": "µL",
+              "page": 3,
+              "amount_page": 3
+            },
+            {
+              "name": "SMCC",
+              "role": "linker",
+              "page": 3
+            },
+            {
+              "name": "cadmium oxide",
+              "role": "metal source",
+              "page": 3
+            },
+            {
+              "name": "selenium powder",
+              "role": "anion source",
+              "page": 3
+            },
+            {
+              "name": "trioctylphosphine oxide",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "tributylphosphine",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "dimethyl cadmium",
+              "role": "metal source",
+              "page": 3
+            },
+            {
+              "name": "diethyl zinc",
+              "role": "metal source",
+              "page": 3
+            },
+            {
+              "name": "N-hydroxy succinimide",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "1-ethyl-3-(3-dimethyllaminopropyl)carbodiimide",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "6-bromohexanoic acid",
+              "role": "ligand",
+              "page": 3
+            },
+            {
+              "name": "pyridine",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "deuterium dioxide",
+              "role": "solvent",
+              "page": 3
+            },
+            {
+              "name": "CdSe/CdS/ZnS QDs",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "TMAOH",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "NAP 5 or NAP 10 column",
+              "role": "",
+              "page": 3
+            },
+            {
+              "name": "PBS buffer",
+              "role": "",
+              "page": 3
+            }
+          ],
+          "steps": [
+            {
+              "action": "heat",
+              "description": "synthesis of CdSe/CdS/ZnS QDs",
+              "uses": [
+                "cadmium oxide",
+                "selenium powder",
+                "trioctylphosphine oxide",
+                "tributylphosphine",
+                "dimethyl cadmium",
+                "diethyl zinc"
+              ],
+              "page": 3
+            },
+            {
+              "action": "incubate",
+              "description": "incubate decanedioic acid disuccinimidyl ester with lysine-terminated peptides in DMSO",
+              "uses": [
+                "decanedioic acid disuccinimidyl ester",
+                "lysine-terminated peptides",
+                "dimethylsulfoxide"
+              ],
+              "time": 1,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "incubate",
+              "description": "incubate amine-terminated chlorin e6 with peptide-NHS ester conjugates",
+              "uses": [
+                "amine-terminated chlorin e6"
+              ],
+              "time": 1,
+              "time_unit": "h",
+              "page": 3
+            },
+            {
+              "action": "precipitate",
+              "description": "precipitate and redisperse QDs in pyridine",
+              "uses": [
+                "CdSe/CdS/ZnS QDs",
+                "pyridine"
+              ],
+              "page": 3
+            },
+            {
+              "action": "add",
+              "description": "add TMAOH to trigger deprotonation of sulfhydryl groups",
+              "uses": [
+                "TMAOH"
+              ],
+              "page": 3
+            },
+            {
+              "action": "purify",
+              "description": "purify conjugates using NAP 5 or NAP 10 column and dialysis",
+              "uses": [
+                "NAP 5 or NAP 10 column",
+                "PBS buffer"
+              ],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ca61258a36e2af913630",
+    "doi": "10.1039/d0an00035c",
+    "title": "Rapid screening and quantitative detection of Salmonella using a quantum dot nanobead-based biosensor",
+    "authors": "Jiao Hu; Feng Tang; Yong-Zhong Jiang; Cui Liu",
+    "year": "2020",
+    "journal": "The Analyst",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 33,
+    "values_extracted": 77,
+    "page_count": 7,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pairs": [
+      {
+        "product": "quantum dot nanobeads (QDNS)",
+        "structure": {
+          "composition": {
+            "value": "ZnCdSe/ZnS",
+            "page": 2
+          },
+          "shape": {
+            "value": "sphere",
+            "page": 2
+          },
+          "ligand": {
+            "value": "carboxyl",
+            "page": 2
+          },
+          "emission_peak": {
+            "value": 610,
+            "unit": "nm",
+            "page": 2
+          }
+        },
+        "recipe": {
+          "method": {
+            "value": "layer-by-layer assembly",
+            "page": 2
+          },
+          "reaction_temperature": {
+            "value": 25,
+            "unit": "°C",
+            "page": 2
+          },
+          "reaction_time": {
+            "value": 4,
+            "unit": "h",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "carboxylated poly(styrene/acrylamide) copolymer nanospheres",
+              "role": "template",
+              "amount": 20,
+              "unit": "mg",
+              "page": 2
+            },
+            {
+              "name": "branched poly(ethylene imine)",
+              "role": "modifier",
+              "amount": 0.2,
+              "unit": "g",
+              "page": 2,
+              "amount_page": 2
+            },
+            {
+              "name": "EDC",
+              "role": "activator",
+              "page": 2
+            },
+            {
+              "name": "hydrophobic QDs",
+              "role": "quantum dot",
+              "page": 2
+            },
+            {
+              "name": "branched poly(ethylene imine)",
+              "role": "modifier",
+              "amount": 0.2,
+              "unit": "g",
+              "page": 2,
+              "amount_page": 2
+            },
+            {
+              "name": "tetraethylorthosilicate",
+              "role": "shell material",
+              "page": 2
+            },
+            {
+              "name": "(3-aminopropyl) triethoxysilane",
+              "role": "shell material",
+              "page": 2
+            },
+            {
+              "name": "succinic anhydride",
+              "role": "modifier",
+              "page": 2
+            },
+            {
+              "name": "N-hydroxysuccinimide (NHS)",
+              "role": "crosslinker",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "react",
+              "description": "react PSt-AAm-COOH with PEI under EDC activation",
+              "uses": [
+                "carboxylated poly(styrene/acrylamide) copolymer nanospheres",
+                "branched poly(ethylene imine)",
+                "EDC"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 4,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "dehydrate",
+              "description": "dehydrate the PEI-modified nanospheres with absolute ethyl alcohol",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "react",
+              "description": "react with hydrophobic QDs in hexanol",
+              "uses": [
+                "hydrophobic QDs"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "wash",
+              "description": "wash to remove excess QDs",
+              "uses": [],
+              "page": 2
+            },
+            {
+              "action": "react",
+              "description": "react with branched poly(ethylene imine) in PBS",
+              "uses": [
+                "branched poly(ethylene imine)"
+              ],
+              "temperature": 25,
+              "temperature_unit": "°C",
+              "time": 2,
+              "time_unit": "h",
+              "page": 2
+            },
+            {
+              "action": "assemble",
+              "description": "assemble QDs and PEI three times",
+              "uses": [
+                "hydrophobic QDs",
+                "branched poly(ethylene imine)"
+              ],
+              "page": 2
+            },
+            {
+              "action": "treat",
+              "description": "treat with tetraethylorthosilicate and (3-aminopropyl) triethoxysilane",
+              "uses": [
+                "tetraethylorthosilicate",
+                "(3-aminopropyl) triethoxysilane"
+              ],
+              "page": 2
+            },
+            {
+              "action": "modify",
+              "description": "modify with succinic anhydride",
+              "uses": [
+                "succinic anhydride"
+              ],
+              "page": 2
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 7,
+        "offset": 0
+      },
+      {
+        "role": "si",
+        "pages": 3,
+        "offset": 7
+      }
+    ]
+  }
+]

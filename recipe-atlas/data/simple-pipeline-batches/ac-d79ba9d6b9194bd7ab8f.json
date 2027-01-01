@@ -1,0 +1,146 @@
+[
+  {
+    "id": "fb196fc7385e6694f4de",
+    "doi": "10.1021/bc3004809",
+    "title": "Quantum-Dot-Conjugated Graphene as a Probe for Simultaneous Cancer-Targeted Fluorescent Imaging, Tracking, and Monitoring Drug Delivery",
+    "authors": "Mei-Ling Chen; Ye-Ju He; Xu-Wei Chen; Jian-Hua Wang",
+    "year": "2013",
+    "journal": "Bioconjugate Chemistry",
+    "check": "owner-calibrated two-pass CHECK; source-quote support",
+    "values_kept": 19,
+    "values_extracted": 64,
+    "page_count": 11,
+    "pages_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pairs": [
+      {
+        "product": "graphene-HQDs",
+        "structure": {
+          "composition": {
+            "value": "CdTe",
+            "page": 2
+          },
+          "size_method": {
+            "value": "TEM",
+            "page": 4
+          },
+          "emission_peak": {
+            "value": 560,
+            "unit": "nm",
+            "page": 3
+          },
+          "plqy": {
+            "value": 12,
+            "unit": "%",
+            "page": 5
+          }
+        },
+        "recipe": {
+          "reactor": {
+            "value": "beaker",
+            "page": 3
+          },
+          "reaction_temperature": {
+            "value": 100,
+            "unit": "°C",
+            "page": 2
+          },
+          "chemicals": [
+            {
+              "name": "thioglycolic acid",
+              "role": "ligand",
+              "amount": 36,
+              "unit": "μL",
+              "page": 3
+            },
+            {
+              "name": "Cd2+",
+              "role": "metal source",
+              "amount": 1.65,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "TEOS",
+              "role": "shell material",
+              "amount": 0.49,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "ammonia",
+              "role": "reagent",
+              "amount": 0.5,
+              "unit": "mL",
+              "page": 3
+            },
+            {
+              "name": "hydrazine hydrate",
+              "role": "reducing agent",
+              "page": 2
+            }
+          ],
+          "steps": [
+            {
+              "action": "precipitate",
+              "description": "precipitate CdTe nanocrystals with 2-propanol",
+              "uses": [
+                "thioglycolic acid",
+                "Cd2+"
+              ],
+              "page": 2
+            },
+            {
+              "action": "redisperse",
+              "description": "redisperse CdTe nanocrystals in aqueous solution",
+              "uses": [
+                "Cd2+",
+                "thioglycolic acid"
+              ],
+              "page": 3
+            },
+            {
+              "action": "mix",
+              "description": "mix with ammonia and TEOS",
+              "uses": [
+                "ammonia",
+                "TEOS"
+              ],
+              "page": 3
+            },
+            {
+              "action": "filter",
+              "description": "filter to remove composite fibers",
+              "uses": [
+                "Cd2+",
+                "thioglycolic acid",
+                "TEOS",
+                "ammonia"
+              ],
+              "page": 3
+            }
+          ]
+        }
+      }
+    ],
+    "figures": [],
+    "document_spans": [
+      {
+        "role": "main",
+        "pages": 11,
+        "offset": 0
+      }
+    ]
+  }
+]
